@@ -4,7 +4,7 @@ import { InlineMessage } from '@/shared/ui/message'
 import type { ReactNode } from 'react'
 import { pictureOf, type MascotPose } from '@/shared/assets/mascot-pictures'
 import { siteUrl } from '@/shared/config/sites'
-import { Lockup, Mark } from '@/shared/ui/brand'
+import { Lockup } from '@/shared/ui/brand'
 import { MascotArt } from '@/shared/ui/illustrations'
 import { Stepper, type StepperStep } from '@/shared/ui/stepper'
 import { LanguageSwitch } from '@/shared/ui/language-switch'
@@ -136,7 +136,6 @@ export function AuthHero({ eyebrow, headline, headlineSoft, cardTitle, children,
   return (
     <AuthFrame>
       <div className="relative flex flex-col gap-3">
-        <Mark className="h-11 self-start" />
         {eyebrow ? <p className="text-small font-medium text-primary-ink">{eyebrow}</p> : null}
         <Heading as="h2" first={headline} second={headlineSoft} />
         {corner ? <div className="absolute top-0 right-0">{corner}</div> : null}
