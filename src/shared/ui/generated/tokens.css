@@ -81,7 +81,7 @@
   --bb-accent: #FF8A00; /* the one primary action, the selected item (owner 2026-12-02: brand orange #FF8A00 replaces the Fluent blue; text on it is dark) */
   --bb-accent-hover: #FF9E1F;
   --bb-accent-pressed: #E67A00;
-  --bb-on-accent: #242424; /* text and icons on accent: dark grey, white on #FF8A00 is only 2.2:1 */
+  --bb-on-accent: #6B3A00; /* text and icons on accent (owner 2026-12-02): brown #6B3A00, 3.98:1 on #FF8A00, enough for button labels as large text, not for body text */
   --bb-accent-subtle: #FFF6EA; /* selected row, chip or nav item fill */
   --bb-on-accent-subtle: #A85400;
   --bb-accent-border: #FFD49A;
@@ -203,7 +203,7 @@
   --bb-accent: #FF8A00;
   --bb-accent-hover: #FF9E1F;
   --bb-accent-pressed: #E67A00;
-  --bb-on-accent: #242424;
+  --bb-on-accent: #6B3A00;
   --bb-accent-subtle: #3A2600;
   --bb-on-accent-subtle: #FFB347;
   --bb-accent-border: #A85400;
