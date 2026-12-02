@@ -39,7 +39,7 @@ export function SellerStatisticsPage() {
         <div className="flex flex-col gap-2">
           <h1>{t('Doanh thu')}</h1>
           <p className="max-w-3xl text-ui text-muted-foreground">
-            {t('Chỉ tính đơn đã giao, theo ngày giao (giờ Việt Nam): tiền khách đã trả, gồm phí giao và chưa trừ hoa hồng. Phần quán nhận được nằm ở Thu nhập và sao kê.')}
+            {t('Chỉ tính đơn đã giao theo ngày giao, giờ Việt Nam: tiền khách đã trả, gồm phí giao và chưa trừ hoa hồng. Phần quán nhận được nằm ở Thu nhập và sao kê.')}
           </p>
         </div>
         <RangePicker state={state} />

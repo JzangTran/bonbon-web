@@ -169,7 +169,7 @@ function ComponentDocPage({ doc }: { doc: ComponentDoc }) {
               <Section id="source" title={tx('Mã nguồn', 'Source')}>
                 <P>
                   {tx(
-                    'Android và iOS dùng chung component này trong bonbon-mobile (React Native), cùng tên với web.',
+                    'Android và iOS dùng chung component này trong bonbon-mobile viết bằng React Native, cùng tên với web.',
                     'Android and iOS share this component in bonbon-mobile (React Native), with the same name as on the web.',
                   )}
                 </P>

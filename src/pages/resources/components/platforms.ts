@@ -32,7 +32,7 @@ export const PLATFORMS: Record<string, PlatformInfo> = {
 <Button title="Chuyển sang Đang giao" size="lg" loading={saving} fullWidth />`,
       notes: [
         tx('Chữ nằm trong prop title, không phải children.', 'The text goes in the title prop, not children.'),
-        tx('Loại: primary, outline (bằng secondary trên web), ghost, destructive.', 'Types: primary, outline (the web secondary), ghost, destructive.'),
+        tx('Loại: primary, outline, ghost, destructive. Outline tương ứng secondary trên web.', 'Types: primary, outline (the web secondary), ghost, destructive.'),
         tx('Cỡ md cao 48, lg cao 56 cho nút chuyển trạng thái đơn của người bán.', 'Size md is 48 tall, lg is 56 for the seller\'s order status button.'),
         tx('loading thay chữ bằng vòng quay và khoá nút.', 'loading replaces the text with a spinner and locks the button.'),
       ],
@@ -52,12 +52,12 @@ export const PLATFORMS: Record<string, PlatformInfo> = {
       source: "import { Input } from '@/shared/ui'",
       code: `<Input label="Số điện thoại" keyboardType="phone-pad" value={phone} onChangeText={setPhone} error={errors.phone} />`,
       notes: [
-        tx('Nhãn và câu lỗi là prop của Input (label, error), không cần Label riêng.', 'The label and the error are Input props (label, error), no separate Label.'),
+        tx('Nhãn và câu lỗi là prop label và error của Input, không cần Label riêng.', 'The label and the error are Input props (label, error), no separate Label.'),
         tx('Có giới hạn độ dài mặc định theo loại bàn phím nếu không đặt maxLength.', 'Has a default length limit by keyboard type when maxLength is not set.'),
-        tx('Chọn keyboardType đúng (phone-pad, email-address, number-pad) để bàn phím hợp nội dung.', 'Pick the right keyboardType (phone-pad, email-address, number-pad) so the keyboard fits the content.'),
+        tx('Chọn keyboardType đúng như phone-pad, email-address, number-pad để bàn phím hợp nội dung.', 'Pick the right keyboardType (phone-pad, email-address, number-pad) so the keyboard fits the content.'),
       ],
       android: tx('Android: đặt biểu mẫu trong vùng cuộn để bàn phím không che ô cuối.', 'Android: put forms in a scroll area so the keyboard never covers the last field.'),
-      ios: tx('iOS: dùng textContentType (telephoneNumber, emailAddress) để iOS gợi ý tự điền.', 'iOS: set textContentType (telephoneNumber, emailAddress) so iOS can offer autofill.'),
+      ios: tx('iOS: dùng textContentType như telephoneNumber, emailAddress để iOS gợi ý tự điền.', 'iOS: set textContentType (telephoneNumber, emailAddress) so iOS can offer autofill.'),
     },
   },
   segmented: {
@@ -121,7 +121,7 @@ export const PLATFORMS: Record<string, PlatformInfo> = {
         tx('Trượt từ dưới lên trên lớp nền tối 40 %; có thanh kéo ở trên và tiêu đề bắt buộc.', 'Slides up over a 40% dark scrim; has a handle on top and a required title.'),
         tx('Bấm vào nền tối thì đóng. Đáy sheet chừa vùng an toàn của máy.', 'Tapping the scrim closes it. The bottom keeps the device safe area.'),
       ],
-      android: tx('Android: nút Back của hệ thống đóng sheet (onRequestClose).', 'Android: the system Back button closes the sheet (onRequestClose).'),
+      android: tx('Android: nút Back của hệ thống đóng sheet qua onRequestClose.', 'Android: the system Back button closes the sheet (onRequestClose).'),
       ios: tx('iOS: chưa hỗ trợ vuốt xuống để đóng; người dùng bấm vào nền tối.', 'iOS: swipe down to close is not supported yet; people tap the scrim.'),
     },
   },

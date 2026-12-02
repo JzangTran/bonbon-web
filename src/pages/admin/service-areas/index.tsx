@@ -29,7 +29,7 @@ function km(text: string): number {
 
 function kmError(e: Errors, field: string, text: string, label: string) {
   const n = km(text)
-  if (Number.isNaN(n)) e[field] = t('Hãy nhập {v0}{v1} (km).', { v0: label[0].toLowerCase(), v1: label.slice(1) })
+  if (Number.isNaN(n)) e[field] = t('Hãy nhập {v0}{v1} km.', { v0: label[0].toLowerCase(), v1: label.slice(1) })
   else if (n < 0.1 || n > 50) e[field] = t('{v0} từ 0,1 đến 50 km.', { v0: label })
   else if (Math.round(n * 10) !== n * 10) e[field] = t('{v0} chỉ lấy một chữ số thập phân.', { v0: label })
 }
@@ -65,7 +65,7 @@ export function AdminServiceAreasPage() {
         <div className="max-w-2xl">
           <h1 className="text-title-1">{t('Khu vực phục vụ')}</h1>
           <p className="text-body-sm text-muted-foreground">
-            {t('Mỗi khu vực là một hình tròn quanh một tâm (một chung cư, một khu công nghiệp). Quán có vị trí nằm trong hình tròn thuộc khu vực đó và không đặt bán kính giao vượt mức tối đa của khu vực. Quán nằm ngoài mọi khu vực không mở được.')}
+            {t('Mỗi khu vực là một hình tròn quanh một tâm như một chung cư hay một khu công nghiệp. Quán nằm trong hình tròn thuộc khu vực đó và không đặt bán kính giao vượt mức tối đa. Quán nằm ngoài mọi khu vực không mở được.')}
           </p>
         </div>
         {canWrite ? (
@@ -233,10 +233,10 @@ function AreaForm({ area }: { area: ServiceArea | null }) {
                 )}
               </div>
             </FormRow>
-            <FormRow label={t('Bán kính khu vực (km)')} required htmlFor="area-radius" hint={t('Quán cách tâm không quá chừng này thì thuộc khu vực.')} error={errors.radiusKm}>
+            <FormRow label={t('Bán kính khu vực, km')} required htmlFor="area-radius" hint={t('Quán cách tâm không quá chừng này thì thuộc khu vực.')} error={errors.radiusKm}>
               <Input id="area-radius" inputMode="decimal" maxLength={4} value={radius} onChange={(e) => setRadius(e.target.value)} />
             </FormRow>
-            <FormRow label={t('Giao tối đa (km)')} required htmlFor="area-max" hint={t('Bán kính giao lớn nhất quán trong khu vực được đặt.')} error={errors.maxDeliveryRadiusKm}>
+            <FormRow label={t('Giao tối đa, km')} required htmlFor="area-max" hint={t('Bán kính giao lớn nhất quán trong khu vực được đặt.')} error={errors.maxDeliveryRadiusKm}>
               <Input id="area-max" inputMode="decimal" maxLength={4} value={maxDelivery} onChange={(e) => setMaxDelivery(e.target.value)} />
             </FormRow>
             {area ? (

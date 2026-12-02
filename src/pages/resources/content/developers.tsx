@@ -70,7 +70,7 @@ const authentication: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Đăng nhập trả về một access token (JWT, sống 30 phút) và một refresh token (7 ngày). Gửi access token ở header Authorization; khi hết hạn, đổi refresh token lấy cặp mới.',
+              'Đăng nhập trả về một access token dạng JWT sống 30 phút và một refresh token sống 7 ngày. Gửi access token ở header Authorization, khi hết hạn thì đổi refresh token lấy cặp mới.',
               'Signing in returns an access token (JWT, valid 30 minutes) and a refresh token (7 days). Send the access token in the Authorization header; when it expires, exchange the refresh token for a new pair.',
             )}
           </P>
@@ -91,8 +91,8 @@ const authentication: ResourceDoc = {
         <List
           items={[
             tx('Một tài khoản có thể vừa là khách vừa là người bán; mỗi token mang đúng một vai trò.', 'One account can be both customer and seller; each token carries exactly one role.'),
-            tx('Quyền (ví dụ order:read, earnings:read) nằm trong token; API kiểm tra quyền ở từng endpoint.', 'Permissions (e.g. order:read, earnings:read) are in the token; the API checks them on every endpoint.'),
-            tx('Thao tác nhạy cảm (đổi mật khẩu, cấu hình) cần đã đăng nhập trong 10 phút gần nhất.', 'Sensitive actions (changing the password, configuration) require a sign-in within the last 10 minutes.'),
+            tx('Quyền như order:read, earnings:read nằm trong token, API kiểm tra quyền ở từng endpoint.', 'Permissions (e.g. order:read, earnings:read) are in the token; the API checks them on every endpoint.'),
+            tx('Thao tác nhạy cảm như đổi mật khẩu hay cấu hình cần đã đăng nhập trong 10 phút gần nhất.', 'Sensitive actions (changing the password, configuration) require a sign-in within the last 10 minutes.'),
           ]}
         />
       ),
@@ -126,7 +126,7 @@ const makingRequests: ResourceDoc = {
           head={['Header', tx('Dùng để', 'Purpose')]}
           rows={[
             [<C>Authorization</C>, tx('Access token của người gọi', 'The caller\'s access token')],
-            [<C>Accept-Language</C>, tx('vi hoặc en: ngôn ngữ của câu lỗi trả về (đang triển khai)', 'vi or en: the language of returned error messages (rolling out)')],
+            [<C>Accept-Language</C>, tx('vi hoặc en: ngôn ngữ của câu lỗi trả về, đang triển khai', 'vi or en: the language of returned error messages (rolling out)')],
             [<C>X-Client-Channel</C>, tx('WEB hoặc MOBILE, để ghi nhận nguồn gọi', 'WEB or MOBILE, to record where calls come from')],
             [<C>X-App-Platform</C>, tx('ANDROID hoặc IOS; web không gửi', 'ANDROID or IOS; the web does not send it')],
             [<C>X-App-Version</C>, tx('Phiên bản ứng dụng điện thoại; thấp hơn bản tối thiểu thì nhận 426 APP_UPDATE_REQUIRED', 'The phone app version; below the minimum, calls get 426 APP_UPDATE_REQUIRED')],
@@ -157,9 +157,9 @@ const makingRequests: ResourceDoc = {
         <P>
           {tx('Danh sách nhận ', 'Lists take ')}
           <C>page</C>
-          {tx(' (từ 0) và ', ' (from 0) and ')}
+          {tx(' từ 0 và ', ' from 0 and ')}
           <C>size</C>
-          {tx(' (1–100); kết quả có ', ' (1–100); results include ')}
+          {tx(' từ 1 đến 100, kết quả có ', ' from 1 to 100; results include ')}
           <C>total</C>
           {tx(' để tính số trang.', ' to work out the number of pages.')}
         </P>
@@ -170,7 +170,7 @@ const makingRequests: ResourceDoc = {
 
 const errors: ResourceDoc = {
   summary: tx(
-    'Mọi lỗi theo chuẩn Problem Details (RFC 9457): một mã ổn định cho chương trình và một câu cho người đọc.',
+    'Mọi lỗi theo chuẩn Problem Details RFC 9457, gồm một mã ổn định cho chương trình và một câu cho người đọc.',
     'Every error follows Problem Details (RFC 9457): a stable code for programs and a sentence for people.',
   ),
   sections: [
@@ -216,7 +216,7 @@ const rateLimits: ResourceDoc = {
             <C>429</C>
             {tx(' kèm header ', ' with a ')}
             <C>Retry-After</C>
-            {tx(' (số giây nên chờ).', ' header (seconds to wait).')}
+            {tx(', cho biết số giây nên chờ.', ' header, the seconds to wait.')}
           </P>
           <Principle>{tx('Chờ đúng Retry-After rồi mới gửi lại; đừng thử lại liên tục.', 'Wait for Retry-After before resending; never retry in a tight loop.')}</Principle>
         </>
@@ -274,7 +274,7 @@ const apiReference: ResourceDoc = {
           <List
             items={[
               tx('Tài liệu tương tác: xem và thử gọi từng endpoint ngay trên trình duyệt.', 'Interactive reference: browse and try every endpoint right in the browser.'),
-              tx('Tài liệu OpenAPI 3 (JSON): dùng để sinh mã client cho ngôn ngữ của bạn.', 'OpenAPI 3 document (JSON): use it to generate a client for your language.'),
+              tx('Tài liệu OpenAPI 3 dạng JSON, dùng để sinh mã client cho ngôn ngữ của bạn.', 'OpenAPI 3 document (JSON): use it to generate a client for your language.'),
             ]}
           />
           {referenceLinks}

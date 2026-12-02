@@ -61,7 +61,7 @@ export const COMPONENTS: ComponentDoc[] = [
     },
     types: [
       { name: t('Nút chính'), text: t('Nền cam đậm. Dành cho hành động quan trọng nhất của một vùng; mỗi vùng chỉ có một.'), demo: <Button>Button</Button> },
-      { name: t('Nút phụ'), text: t('Nền nhạt. Cho hành động đi kèm nút chính hoặc nhiều hành động ngang hàng; nút viền (outline) cho hành động thứ hai rõ hơn.'), demo: <Button variant="secondary">Button</Button> },
+      { name: t('Nút phụ'), text: t('Nền nhạt, cho hành động đi kèm nút chính hoặc nhiều hành động ngang hàng. Nút viền cho hành động thứ hai rõ hơn.'), demo: <Button variant="secondary">Button</Button> },
       { name: t('Nút chữ'), text: t('Không nền, chữ xám. Cho hành động ít quan trọng hoặc lặp lại nhiều lần trong danh sách, như Huỷ hay Bỏ qua.'), demo: <Button variant="ghost">Button</Button> },
       { name: t('Nút nguy hiểm'), text: t('Nền đỏ. Chỉ cho hành động không hoàn tác được, như từ chối đơn hay xoá tài khoản; thường đi qua một bước xác nhận.'), demo: <Button variant="destructive">Button</Button> },
       {
@@ -88,14 +88,14 @@ export const COMPONENTS: ComponentDoc[] = [
       },
       {
         title: t('Đang xử lý và không dùng được'),
-        text: t('Khi đang gửi, nút mờ đi, đổi chữ (Đang gửi…) và không bấm được lần nữa, để không tạo hai đơn. Nút không dùng được cũng mờ; hãy nói lý do ngay cạnh nó.'),
+        text: t('Khi đang gửi, nút mờ đi, đổi chữ thành Đang gửi… và không bấm được nữa để không tạo hai đơn. Nút không dùng được cũng mờ, hãy nói lý do ngay cạnh nó.'),
         demo: <Button disabled>Button</Button>,
       },
     ],
     layout: {
       text: [
         t('Mỗi vùng chỉ một nút chính cho việc quan trọng nhất. Các nút còn lại dùng nút phụ hoặc nút chữ để không rối mắt.'),
-        t('Nút chính đứng trước (bên trái) các nút khác. Các nút đi cùng nhau cách nhau 8 px.'),
+        t('Nút chính đứng trước, bên trái các nút khác. Các nút đi cùng nhau cách nhau 8 px.'),
       ],
       rules: [
         {
@@ -122,7 +122,7 @@ export const COMPONENTS: ComponentDoc[] = [
     },
     accessibility: [
       { title: t('Độ tương phản'), text: t('Chữ trên nút đạt tối thiểu 4,5:1 với nền ở mọi trạng thái; biểu tượng đạt 3:1. Nút không dùng được không cần đạt.') },
-      { title: t('Nút chỉ có biểu tượng'), text: t('Luôn có aria-label nói việc nó làm (ví dụ "Đóng", "Mở menu"), vì trình đọc màn hình không đọc được hình.') },
+      { title: t('Nút chỉ có biểu tượng'), text: t('Luôn có aria-label nói việc nó làm, ví dụ "Đóng", "Mở menu", vì trình đọc màn hình không đọc được hình.') },
       { title: t('Bàn phím'), text: t('Nút nhận Tab và bấm bằng Enter hoặc Space; vòng viền khi chọn bằng bàn phím luôn hiện, không bị ẩn.') },
     ],
     content: [
@@ -135,7 +135,7 @@ export const COMPONENTS: ComponentDoc[] = [
     slug: 'text-link',
     name: 'TextLink',
     summary: t('Liên kết đưa người xem tới một trang hoặc một phần khác.'),
-    when: t('Dùng liên kết trong câu chữ để dẫn sang nơi khác. Muốn làm một việc (lưu, gửi, xoá) thì dùng nút.'),
+    when: t('Dùng liên kết trong câu chữ để dẫn sang nơi khác. Muốn lưu, gửi hay xoá thì dùng nút.'),
     example: {
       demo: (
         <p className="text-body">
@@ -153,7 +153,7 @@ export const COMPONENTS: ComponentDoc[] = [
       { title: t('Giữ màu chữ xung quanh'), text: t('Liên kết trong đoạn văn màu đen; trong chữ chú thích màu xám. Gạch chân cam là dấu hiệu duy nhất.') },
     ],
     layout: {
-      text: [t('Mục điều hướng (menu, breadcrumb, thanh bên, tab) không phải liên kết trong câu chữ: chúng không gạch chân mà đổi nền khi rê chuột.')],
+      text: [t('Mục điều hướng như menu, breadcrumb, thanh bên, tab không phải liên kết trong câu chữ. Chúng không gạch chân mà đổi nền khi rê chuột.')],
       rules: [
         {
           ok: true,
@@ -208,7 +208,7 @@ import { Label } from '@/shared/ui/label'
     types: [
       {
         name: t('Một dòng'),
-        text: t('Cho tên, số, email. Có thể hiện số ký tự đã gõ ở góc phải (showCount).'),
+        text: t('Cho tên, số, email. Có thể hiện số ký tự đã gõ ở góc phải bằng showCount.'),
         demo: (
           <div className={field}>
             <Label htmlFor="ex-1">{tx('Nhãn', 'Label')}</Label>
@@ -253,7 +253,7 @@ import { Label } from '@/shared/ui/label'
       },
     ],
     layout: {
-      text: [t('Nhãn đặt trên ô, sát ô (8 px). Các ô của một biểu mẫu cách nhau 20 px; nhóm ô khác chủ đề cách xa hơn, có tiêu đề nhỏ.')],
+      text: [t('Nhãn đặt trên ô, cách ô 8 px. Các ô của một biểu mẫu cách nhau 20 px, nhóm ô khác chủ đề cách xa hơn và có tiêu đề nhỏ.')],
       rules: [
         {
           ok: true,
@@ -270,7 +270,7 @@ import { Label } from '@/shared/ui/label'
           caption: t('Không dùng chữ mờ trong ô thay cho nhãn'),
           demo: (
             <div className={field}>
-              <Input placeholder={tx('Nhãn (bắt buộc)', 'Label (required)')} aria-label={tx('Nhãn', 'Label')} />
+              <Input placeholder={tx('Nhãn bắt buộc', 'Label (required)')} aria-label={tx('Nhãn', 'Label')} />
             </div>
           ),
         },
@@ -282,7 +282,7 @@ import { Label } from '@/shared/ui/label'
     ],
     content: [
       { title: t('Nhãn ngắn, gọi đúng tên thứ cần nhập'), text: t('"Số điện thoại", không phải "Vui lòng nhập số điện thoại của bạn".') },
-      { title: t('Chữ mờ là ví dụ'), text: t('Đặt một ví dụ thật trong ô ("Ví dụ: Mì Cay Cay"), không lặp lại nhãn.') },
+      { title: t('Chữ mờ là ví dụ'), text: t('Đặt một ví dụ thật trong ô như "Ví dụ: Mì Cay Cay", không lặp lại nhãn.') },
     ],
   },
   {
@@ -357,16 +357,16 @@ import { Label } from '@/shared/ui/label'
     slug: 'pagination',
     name: 'Pagination',
     summary: t('Phân trang chia một danh sách dài thành nhiều trang và cho chọn số dòng mỗi trang.'),
-    when: t('Dùng dưới mọi bảng và danh sách có thể dài hơn một trang. Danh sách luôn ngắn (dưới 25 dòng) thì không cần.'),
+    when: t('Dùng dưới mọi bảng và danh sách có thể dài hơn một trang. Danh sách luôn dưới 25 dòng thì không cần.'),
     example: { demo: <PaginationDemo />, code: `const paging = usePaging()
 // send paging.page and paging.size when loading data
 <Pagination paging={paging} total={data.total} />` },
     behavior: [
       { title: t('Số dòng mỗi trang'), text: t('Mặc định 25 dòng; người xem chọn được 50 hoặc 75. Đổi số dòng thì quay về trang đầu.') },
-      { title: t('Đổi bộ lọc'), text: t('Khi bộ lọc hoặc ô tìm kiếm đổi, danh sách quay về trang đầu (paging.reset()).') },
+      { title: t('Đổi bộ lọc'), text: t('Khi bộ lọc hoặc ô tìm kiếm đổi, danh sách quay về trang đầu bằng paging.reset.') },
     ],
     layout: { text: [t('Nằm ngay dưới danh sách, chiếm hết chiều ngang: bên trái là vị trí và số dòng, bên phải là các nút chuyển trang.')], rules: [] },
-    accessibility: [{ title: t('Nút có tên'), text: t('Các nút mũi tên có aria-label (Trang đầu, Trang trước…); trang hiện tại có aria-current="page".') }],
+    accessibility: [{ title: t('Nút có tên'), text: t('Các nút mũi tên có aria-label như Trang đầu, Trang trước…, trang hiện tại có aria-current="page".') }],
   },
   {
     slug: 'badge',
@@ -436,7 +436,7 @@ import { Label } from '@/shared/ui/label'
       ],
     },
     accessibility: [{ title: t('Tiêu đề cột thật'), text: t('Dùng thead và th để trình đọc màn hình đọc tên cột cùng giá trị.') }],
-    content: [{ title: t('Tên cột ngắn'), text: t('"Tổng", "Khách", "Gửi lúc". Đơn vị đặt trong giá trị (129.000 ₫), không trong tên cột.') }],
+    content: [{ title: t('Tên cột ngắn'), text: t('"Tổng", "Khách", "Gửi lúc". Đơn vị đặt trong giá trị như 129.000 ₫, không đặt trong tên cột.') }],
   },
   {
     slug: 'stat-tile',
@@ -494,7 +494,7 @@ import { Label } from '@/shared/ui/label'
         {
           ok: false,
           caption: t('Không dùng hai trục cho hai đơn vị khác nhau'),
-          demo: <p className="max-w-xs text-center text-ui text-muted-foreground">{t('Doanh thu (₫) và số đơn trên cùng một biểu đồ hai trục: tách thành hai biểu đồ.')}</p>,
+          demo: <p className="max-w-xs text-center text-ui text-muted-foreground">{t('Doanh thu theo đồng và số đơn trên cùng một biểu đồ hai trục: tách thành hai biểu đồ.')}</p>,
         },
       ],
     },

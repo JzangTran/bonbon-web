@@ -121,7 +121,7 @@ function ProfileCard() {
     <Card>
       <CardHeader>
         <CardTitle>{t('Thông tin cá nhân')}</CardTitle>
-        <CardDescription>{t('Email đăng nhập: ')}{profile.data?.email ?? '…'}{t(' (không đổi được)')}</CardDescription>
+        <CardDescription>{t('Email đăng nhập: ')}{profile.data?.email ?? '…'}{t(', không đổi được')}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={form.handleSubmit((v) => save.mutate(v))} className="flex flex-col gap-4" noValidate>

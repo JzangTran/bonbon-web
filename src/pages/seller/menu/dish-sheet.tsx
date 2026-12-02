@@ -172,16 +172,16 @@ export function DishSheet({
             {fieldErrors.name ? <p role="alert" className="text-body-sm text-destructive">{fieldErrors.name}</p> : null}
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="dish-desc">{t('Mô tả (không bắt buộc)')}</Label>
+            <Label htmlFor="dish-desc">{t('Mô tả nếu có')}</Label>
             <Textarea id="dish-desc" maxLength={500} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="dish-price">{t('Giá (₫)')}</Label>
+              <Label htmlFor="dish-price">{t('Giá')}</Label>
               <Input id="dish-price" required inputMode="numeric" className="tabular-nums" value={price} onChange={(e) => setPrice(e.target.value)} />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="dish-original">{t('Giá gốc (₫, khi giảm giá)')}</Label>
+              <Label htmlFor="dish-original">{t('Giá gốc khi giảm giá')}</Label>
               <Input
                 id="dish-original"
                 inputMode="numeric"

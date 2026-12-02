@@ -44,7 +44,7 @@ export function SellerPerformancePage() {
       <div>
         <h1 className="text-title-1">{t('Hiệu suất cửa hàng')}</h1>
         <p className="text-body-sm text-muted-foreground">
-          {t('Đơn thất bại do quán (từ chối, không trả lời kịp, không giao đi kịp, huỷ sau khi nhận, khiếu nại hoàn cả đơn, không đến khi giao). Đơn khách huỷ, thanh toán quá hạn và hoàn một phần không bị tính.')}
+          {t('Đơn thất bại do quán gồm từ chối, không trả lời kịp, không giao đi kịp, huỷ sau khi nhận, khiếu nại hoàn cả đơn và không đến khi giao. Đơn khách huỷ, thanh toán quá hạn và hoàn một phần không bị tính.')}
         </p>
       </div>
 
@@ -80,7 +80,7 @@ export function SellerPerformancePage() {
                   : t('Quán đang đạt yêu cầu.')}
           </p>
           <p className="text-caption text-muted-foreground">
-            {t('Mỗi tuần (thứ Hai) hệ thống đánh giá tuần vừa đóng: từ ')}{p?.minOrders}{t(' đơn trở lên mà tỷ lệ lỗi vượt ')}{p?.thresholdPercent}{t('% thì bị 1 điểm; điểm hết hạn sau 90 ngày.')}
+            {t('Mỗi thứ Hai, hệ thống đánh giá tuần vừa đóng: từ ')}{p?.minOrders}{t(' đơn trở lên mà tỷ lệ lỗi vượt ')}{p?.thresholdPercent}{t('% thì bị 1 điểm; điểm hết hạn sau 90 ngày.')}
           </p>
         </StatsPanel>
       ) : null}
@@ -89,7 +89,7 @@ export function SellerPerformancePage() {
         label={t('Xem')}
         options={[
           { id: 'weeks', label: t('Theo tuần') },
-          { id: 'penalties', label: t('Điểm phạt ({v0})', { v0: (p?.penalties ?? []).length }) },
+          { id: 'penalties', label: t('Điểm phạt: {v0}', { v0: (p?.penalties ?? []).length }) },
         ]}
         value={view}
         onChange={setView}
@@ -103,7 +103,7 @@ export function SellerPerformancePage() {
           metrics={WEEK_METRICS}
           current={[...(p.weeks ?? [])].reverse()}
           label={(w) => formatDay(w.start)}
-          full={(w) => `${formatDay(w.start)} – ${formatDay(w.end)}${w.current ? t(' (tạm tính)') : ''}`}
+          full={(w) => `${formatDay(w.start)} – ${formatDay(w.end)}${w.current ? t(', tạm tính') : ''}`}
           initialKind="line"
         />
       ) : null}
@@ -127,7 +127,7 @@ export function SellerPerformancePage() {
                 <tr key={w.start} className={cn('border-t border-grey-200', week === w.start && 'font-medium text-primary-ink')}>
                   <td className="px-3 py-3">
                     {formatDay(w.start)} – {formatDay(w.end)}
-                    {w.current ? <span className="ml-2 text-caption text-muted-foreground">{t('(tạm tính)')}</span> : null}
+                    {w.current ? <span className="ml-2 text-caption text-muted-foreground">{t('Tạm tính')}</span> : null}
                   </td>
                   <td className="px-3 py-3 text-right tabular-nums">{w.finishedOrders}</td>
                   <td className="px-3 py-3 text-right tabular-nums">{w.faultOrders}</td>
@@ -205,7 +205,7 @@ export function SellerPerformancePage() {
                       if (appealing?.id) appeal.mutate({ id: appealing.id, reason }, { onSuccess: () => setAppealing(null) })
                     }}
                   >
-                    <p className="text-body-sm text-muted-foreground">{t('Mỗi điểm kháng nghị được một lần. Trong lúc chờ, hạn chế (nếu có) vẫn giữ nguyên; nếu được chấp nhận, điểm được miễn và hậu quả tính lại ngay.')}</p>
+                    <p className="text-body-sm text-muted-foreground">{t('Mỗi điểm kháng nghị được một lần. Trong lúc chờ, hạn chế nếu có vẫn giữ nguyên. Nếu được chấp nhận, điểm được miễn và hậu quả tính lại ngay.')}</p>
                     <Label htmlFor={`appeal-${pen.id}`}>{t('Vì sao điểm này không đúng?')}</Label>
                     <Textarea id={`appeal-${pen.id}`} autoFocus rows={4} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t('Ví dụ: tuần đó bếp mất điện, có biên bản của điện lực')} />
                     <div className="flex gap-2">

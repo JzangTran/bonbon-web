@@ -45,10 +45,10 @@ export function AdminLookupCustomerPage() {
               {full ? <Badge className="bg-warning-subtle text-warning-fg">{t('Đang xem đầy đủ, đã ghi nhật ký')}</Badge> : <Button size="sm" variant="outline" onClick={() => setAsking(true)}><EyeIcon />{t(' Xem đầy đủ')}</Button>}
             </div>
             <p>
-              <span className="text-muted-foreground">Email:</span> {full?.email ?? c.email} {c.emailVerified ? t('(đã xác minh)') : t('(chưa xác minh)')}
+              <span className="text-muted-foreground">Email:</span> {full?.email ?? c.email} {c.emailVerified ? t('· đã xác minh') : t('· chưa xác minh')}
             </p>
             <p>
-              <span className="text-muted-foreground">{t('Số điện thoại:')}</span> {full?.phone ?? c.phone ?? t('chưa có (chưa xác minh)')}
+              <span className="text-muted-foreground">{t('Số điện thoại:')}</span> {full?.phone ?? c.phone ?? t('chưa có, chưa xác minh')}
             </p>
             <p>
               <span className="text-muted-foreground">{t('Tạo lúc:')}</span> {formatDateTime(c.createdAt)}

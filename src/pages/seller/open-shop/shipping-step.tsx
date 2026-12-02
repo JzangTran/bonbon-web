@@ -22,7 +22,7 @@ type Body = {
 /** A whole number of dong between 0 and `max` when something was typed. */
 function money(e: Errors, field: string, value: number | undefined, label: string, max: number) {
   if (value === undefined) return
-  if (Number.isNaN(value) || !Number.isInteger(value) || value < 0) e[field] = t('{v0} phải là số tiền (đồng), không âm.', { v0: label })
+  if (Number.isNaN(value) || !Number.isInteger(value) || value < 0) e[field] = t('{v0} phải là số tiền không âm.', { v0: label })
   else if (value > max) e[field] = t('{v0} tối đa {v1} ₫.', { v0: label, v1: max.toLocaleString(intlLocale) })
 }
 
@@ -48,7 +48,7 @@ export function ShippingStep({ shop, onNext }: { shop: ShopApplication; onNext: 
     } else if (Number.isNaN(r) || r < 0.1) e.deliveryRadiusKm = t('Bán kính giao từ 0,1 km.')
     else if (cap !== undefined && r > cap) e.deliveryRadiusKm = t('Bán kính giao tối đa {v0} km.', { v0: cap })
     const f = num(fee)
-    if (f === undefined && strict) e.deliveryFee = t('Hãy nhập phí giao hàng (0 nếu miễn phí).')
+    if (f === undefined && strict) e.deliveryFee = t('Hãy nhập phí giao hàng, nhập 0 nếu miễn phí.')
     money(e, 'deliveryFee', f, t('Phí giao hàng'), 1_000_000)
     money(e, 'freeDeliveryThreshold', num(free), t('Mức miễn phí giao'), 100_000_000)
     money(e, 'minOrderValue', num(min), t('Đơn tối thiểu'), 100_000_000)
@@ -66,7 +66,7 @@ export function ShippingStep({ shop, onNext }: { shop: ShopApplication; onNext: 
   return (
     <StepCard
       title={t('2 · Giao hàng và thời gian')}
-      description={t('Giờ Việt Nam. Phí giao hàng là doanh thu của cửa hàng (không có tài xế riêng).')}
+      description={t('Giờ Việt Nam. Phí giao hàng là doanh thu của cửa hàng vì không có tài xế riêng.')}
       footer={<SaveButtons pending={save.isPending} onSave={submit} />}
     >
       <FormRow label={t('Khu vực phục vụ')} hint={t('Tính theo vị trí quán ở bước 1; khu vực quyết định bán kính giao tối đa.')}>
@@ -76,16 +76,16 @@ export function ShippingStep({ shop, onNext }: { shop: ShopApplication; onNext: 
           <p className="flex min-h-9 items-center text-body-sm text-destructive">{t('Chưa xác định. Hãy quay lại bước 1 và định vị quán.')}</p>
         )}
       </FormRow>
-      <Field id="ship-radius" label={t('Bán kính giao (km)')} required hint={`Tối đa ${cap} km${area ? t(' ở {v0}', { v0: area.name }) : ''}, tính đường chim bay từ cửa hàng.`} error={save.errors.deliveryRadiusKm}>
+      <Field id="ship-radius" label={t('Bán kính giao, km')} required hint={`Tối đa ${cap} km${area ? t(' ở {v0}', { v0: area.name }) : ''}, tính đường chim bay từ cửa hàng.`} error={save.errors.deliveryRadiusKm}>
         <Input id="ship-radius" inputMode="decimal" maxLength={5} value={radius} onChange={(e) => setRadius(e.target.value)} />
       </Field>
-      <Field id="ship-fee" label={t('Phí giao hàng (₫)')} required hint={t('0 = miễn phí.')} error={save.errors.deliveryFee}>
+      <Field id="ship-fee" label={t('Phí giao hàng')} required hint={t('0 = miễn phí.')} error={save.errors.deliveryFee}>
         <Input id="ship-fee" inputMode="numeric" maxLength={9} value={fee} onChange={(e) => setFee(e.target.value)} />
       </Field>
-      <Field id="ship-free" label={t('Miễn phí giao từ (₫, tuỳ chọn)')} error={save.errors.freeDeliveryThreshold}>
+      <Field id="ship-free" label={t('Miễn phí giao từ, không bắt buộc')} error={save.errors.freeDeliveryThreshold}>
         <Input id="ship-free" inputMode="numeric" maxLength={11} value={free} onChange={(e) => setFree(e.target.value)} />
       </Field>
-      <Field id="ship-min" label={t('Đơn tối thiểu (₫, tuỳ chọn)')} error={save.errors.minOrderValue}>
+      <Field id="ship-min" label={t('Đơn tối thiểu, không bắt buộc')} error={save.errors.minOrderValue}>
         <Input id="ship-min" inputMode="numeric" maxLength={11} value={min} onChange={(e) => setMin(e.target.value)} />
       </Field>
       <FormRow label={t('Giờ mở cửa')} required error={save.errors.openingHours} className="@xl:[&>div]:max-w-none">

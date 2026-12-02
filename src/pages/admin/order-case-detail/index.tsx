@@ -164,7 +164,7 @@ function DecidePanel({ detail }: { detail: AdminCaseDetail }) {
         </div>
       ) : null}
       <div className="flex flex-col gap-2">
-        <Label htmlFor="decision-reason">{t('Lý do (khách và quán đều thấy)')}</Label>
+        <Label htmlFor="decision-reason">{t('Lý do, khách và quán đều thấy')}</Label>
         <Textarea id="decision-reason" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
       </div>
       <div className="flex flex-wrap gap-2">

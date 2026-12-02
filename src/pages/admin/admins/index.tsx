@@ -43,7 +43,7 @@ export function AdminsPage() {
       <Card>
         <CardHeader>
           <CardTitle>{t('Thêm quản trị viên')}</CardTitle>
-          <CardDescription>{t('Người được thêm sẽ nhận email để tự đặt mật khẩu (liên kết hiệu lực 24 giờ).')}</CardDescription>
+          <CardDescription>{t('Người được thêm sẽ nhận email để tự đặt mật khẩu, liên kết có hiệu lực 24 giờ.')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={submit} className="flex flex-col gap-4">

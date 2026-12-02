@@ -55,7 +55,7 @@ const principles: ResourceDoc = {
       body: (
         <P>
           {tx(
-            'Mục đang chọn (chip, mục menu) có nền cam nhạt và chữ cam đậm; tab đang chọn có gạch dưới màu cam. Rê chuột lên mục khác cho nền nhạt. Viền chỉ xuất hiện quanh ô nhập, thẻ cần tách khỏi trang, và bảng.',
+            'Mục đang chọn như chip hay mục menu có nền cam nhạt và chữ cam đậm, tab đang chọn có gạch dưới màu cam. Rê chuột lên mục khác cho nền nhạt. Viền chỉ có quanh ô nhập, thẻ cần tách khỏi trang và bảng.',
             'The selected item (chip, menu item) gets a pale orange fill and dark orange text; the selected tab an orange underline. Hovering other items gives a subtle fill. Borders only around inputs, cards that must stand apart, and tables.',
           )}
         </P>
@@ -151,7 +151,7 @@ const logo: ResourceDoc = {
 
 const color: ResourceDoc = {
   summary: tx(
-    'Màu giúp người xem biết đâu là nội dung, đâu là việc chính, đâu là thứ đang chọn và đâu là việc cần để ý. Màu theo ba lớp: thang màu gốc, vai trò (accent, textSecondary, warningSubtle…), rồi component. Màn hình chỉ dùng vai trò.',
+    'Màu giúp người xem biết đâu là nội dung, việc chính, thứ đang chọn và việc cần để ý. Màu chia ba lớp là thang màu gốc, vai trò như accent hay textSecondary, rồi đến component. Màn hình chỉ dùng vai trò.',
     'Colour tells people what is content, what the main action is, what is selected and what needs attention. It comes in three layers: palettes, roles (accent, textSecondary, warningSubtle…), then components. Screens only use roles.',
   ),
   sections: [
@@ -162,7 +162,7 @@ const color: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Màu thương hiệu là cam, nối tiếp logo và linh vật. Nút chính, mục đang chọn và viền focus dùng Orange 600 #CF430D: chữ trắng trên nền này đạt 4,71:1. Liên kết trong đoạn văn dùng Orange 700 #B33A0C, đọc rõ ở cỡ 14 px. Orange 500 chỉ cho logo và mảng lớn, không bao giờ cho chữ. Màu trung tính là xám ấm (stone), hơi ngả về cam để cả trang cùng một tông.',
+              'Màu thương hiệu là cam #FF8A00 và cam sáng #FFB347, lấy từ logo. Nút chính dùng nền #FF8A00 với chữ nâu #6B3A00. Liên kết, chữ nhấn và viền focus dùng cam đậm #A85400 để đọc rõ trên nền trắng. Màu trung tính là các sắc xám.',
               'The brand colour is orange, continuing the logo and the mascot. Primary buttons, selected items and focus rings use Orange 600 #CF430D: white text on it reaches 4.71:1. Links in running text use Orange 700 #B33A0C, readable at 14 px. Orange 500 is for the logo and large shapes only, never text. Neutrals are warm stone, tinted towards the orange so the whole page shares one tone.',
             )}
           </P>
@@ -178,7 +178,7 @@ const color: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Mỗi trạng thái có ba sắc: màu chính (biểu tượng), nền nhạt (Subtle) và chữ trên nền nhạt (onSubtle). Cảnh báo dùng vàng hổ phách, không dùng cam, để không lẫn với thương hiệu. Trạng thái luôn có chữ hoặc biểu tượng đi kèm, không chỉ dựa vào màu.',
+              'Mỗi trạng thái có ba sắc: màu chính cho biểu tượng, nền nhạt Subtle và chữ trên nền nhạt onSubtle. Trạng thái luôn có chữ hoặc biểu tượng đi kèm, không chỉ dựa vào màu.',
               'Each state has three shades: the main colour (icons), a pale fill (Subtle) and text on that fill (onSubtle). Warnings use amber, not orange, so they never read as the brand. A state always comes with words or an icon, never colour alone.',
             )}
           </P>
@@ -207,11 +207,11 @@ const color: ResourceDoc = {
       title: tx('Một nguồn, hai giao diện, tự kiểm tra', 'One source, two themes, self-checking'),
       body: (
         <P>
-          {tx('Giá trị nằm trong repo bonbon-design; lệnh npm run sync sinh ra token cho web (', 'Values live in the bonbon-design repo; npm run sync generates the web tokens (')}
+          {tx('Giá trị nằm trong repo bonbon-design, lệnh npm run sync sinh ra token cho web như ', 'Values live in the bonbon-design repo; npm run sync generates the web tokens such as ')}
           <C>--bb-accent</C>
-          {tx(') và cho điện thoại (', ') and the phone tokens (')}
+          {tx(' và cho điện thoại như ', ' and the phone tokens such as ')}
           <C>theme.accent</C>
-          {tx('). Mỗi vai trò có giá trị sáng và tối, và bộ kiểm thử đo độ tương phản WCAG của từng cặp chữ và nền ở cả hai giao diện.', '). Every role has a light and a dark value, and the tests measure the WCAG contrast of every text and background pair in both themes.')}
+          {tx('. Mỗi vai trò có giá trị sáng và tối, và bộ kiểm thử đo độ tương phản WCAG của từng cặp chữ và nền ở cả hai giao diện.', '. Every role has a light and a dark value, and the tests measure the WCAG contrast of every text and background pair in both themes.')}
         </P>
       ),
     },
@@ -334,7 +334,7 @@ const iconography: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Biểu tượng đứng trước chữ và mang màu của chữ. Biểu tượng chỉ đứng một mình khi ý nghĩa rất quen (đóng, tìm, thêm) và luôn có aria-label nói việc nó làm. Biểu tượng trang trí có aria-hidden.',
+              'Biểu tượng đứng trước chữ và mang màu của chữ. Biểu tượng chỉ đứng một mình khi ý nghĩa rất quen như đóng, tìm, thêm, và luôn có aria-label nói việc nó làm. Biểu tượng trang trí có aria-hidden.',
               'Icons sit before the text and take its colour. An icon stands alone only when its meaning is very familiar (close, search, add), and then always has an aria-label saying what it does. Decorative icons have aria-hidden.',
             )}
           </P>
@@ -389,8 +389,8 @@ const layout: ResourceDoc = {
           <P>
             {tx('Trên điện thoại các bước là token ', 'On phones the steps are the ')}
             <C>spacing</C>
-            {tx('; trên web là lớp Tailwind theo bội số 4 px (', ' tokens; on the web they are Tailwind classes in 4 px multiples (')}
-            <C>gap-2</C> = 8 px, <C>gap-6</C> = 24 px).
+            {tx(', trên web là lớp Tailwind theo bội số 4 px như ', ' tokens; on the web they are Tailwind classes in 4 px multiples such as ')}
+            <C>gap-2</C> = 8 px, <C>gap-6</C> = 24 px.
           </P>
         </>
       ),
@@ -416,7 +416,7 @@ const layout: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Trên điện thoại mọi thứ bấm được cao ít nhất 48 (touchTarget.min), lớn hơn mức 44 pt của iOS và bằng 48 dp của Android. Nút chuyển trạng thái đơn của người bán cao 56 (touchTarget.large) vì họ bấm khi tay bận.',
+              'Trên điện thoại mọi thứ bấm được cao ít nhất 48, tức touchTarget.min, lớn hơn mức 44 pt của iOS và bằng 48 dp của Android. Nút chuyển trạng thái đơn của người bán cao 56, tức touchTarget.large, vì họ bấm khi tay bận.',
               'On phones everything tappable is at least 48 tall (touchTarget.min), above the iOS 44 pt minimum and equal to the Android 48 dp. The seller\'s next-status button is 56 tall (touchTarget.large) because they press it with busy hands.',
             )}
           </P>
@@ -474,7 +474,7 @@ const material: ResourceDoc = {
       body: (
         <P>
           {tx(
-            'Ảnh món và ảnh quán bo 12 px như thẻ. Khi chưa có ảnh, ô ảnh để trống màu image-slot (#F2F2F2), không đặt ảnh mẫu.',
+            'Ảnh món và ảnh quán bo góc như thẻ. Khi chưa có ảnh, ô ảnh để trống màu image-slot, không đặt ảnh mẫu.',
             'Dish and shop photos are rounded 12 px like cards. When there is no photo, the slot stays empty in image-slot (#F2F2F2), never a placeholder picture.',
           )}
         </P>
@@ -510,9 +510,9 @@ const motion: ResourceDoc = {
       body: (
         <>
           <P>
-            {tx('Khi thiết bị bật giảm chuyển động, hiệu ứng xuất hiện dần và phóng ảnh tắt (', 'When the device asks for reduced motion, reveal and zoom effects are off (')}
+            {tx('Khi thiết bị bật giảm chuyển động qua ', 'When the device asks for reduced motion through ')}
             <C>prefers-reduced-motion</C>, <C>motion-reduce:</C>
-            {tx('). Nội dung vẫn hiện đầy đủ, chỉ không di chuyển.', '). Content still appears in full, it just does not move.')}
+            {tx(', hiệu ứng xuất hiện dần và phóng ảnh tắt. Nội dung vẫn hiện đầy đủ, chỉ không di chuyển.', ', reveal and zoom effects are off. Content still appears in full, it just does not move.')}
           </P>
           <Principle>{tx('Nếu bỏ chuyển động mà người xem vẫn hiểu, chuyển động đó phải ngắn hơn 300 ms.', 'If people still understand without the motion, it must be shorter than 300 ms.')}</Principle>
         </>

@@ -20,7 +20,7 @@ export async function checkUpload(file: File, { maxMb, pdf = false }: { maxMb: n
     const bitmap = await createImageBitmap(file)
     const { width, height } = bitmap
     bitmap.close()
-    if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) return t('Ảnh quá lớn (tối đa {v0} px mỗi cạnh).', { v0: MAX_IMAGE_SIDE })
+    if (width > MAX_IMAGE_SIDE || height > MAX_IMAGE_SIDE) return t('Ảnh quá lớn, mỗi cạnh tối đa {v0} px.', { v0: MAX_IMAGE_SIDE })
   } catch {
     return t('Không đọc được ảnh này. Hãy chọn ảnh khác.')
   }

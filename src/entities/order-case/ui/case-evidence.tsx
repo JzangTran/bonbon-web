@@ -54,7 +54,7 @@ export function CaseEvidence({ orderCase }: { orderCase: OrderCase }) {
             <>
               <dt className="text-muted-foreground">{t('Quán chịu')}</dt>
               <dd className="tabular-nums">
-                {formatVnd(orderCase.shopBears)}{t(' (đã trừ hoa hồng được hoàn lại)')}
+                {formatVnd(orderCase.shopBears)}{t(', đã trừ hoa hồng được hoàn lại')}
               </dd>
             </>
           ) : null}

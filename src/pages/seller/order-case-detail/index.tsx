@@ -39,7 +39,7 @@ export function SellerOrderCaseDetailPage() {
             <Card className="gap-3 p-4">
               <h3 className="font-semibold">{t('Quán trả lời')}</h3>
               <p className="text-body-sm text-muted-foreground">
-                {t('Chấp nhận thì khách được hoàn ')}{formatVnd(c.refundAmount)}{t(' ngay và quán chịu ')}{formatVnd(c.shopBears)}{t(' trong sổ cái (phần hoa hồng của số này được hoàn lại cho quán). Phản đối thì quản trị viên xem ảnh và lý do của hai bên rồi quyết định.')}
+                {t('Chấp nhận thì khách được hoàn ')}{formatVnd(c.refundAmount)}{t(' ngay và quán chịu ')}{formatVnd(c.shopBears)}{t(' trong sổ cái, phần hoa hồng của số này được hoàn lại cho quán. Nếu phản đối, quản trị viên xem ảnh và lý do của hai bên rồi quyết định.')}
               </p>
               <div className="flex flex-wrap gap-2">
                 <Button onClick={() => setAccepting(true)}>{t('Chấp nhận')}</Button>

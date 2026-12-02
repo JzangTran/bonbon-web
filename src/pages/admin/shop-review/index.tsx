@@ -114,7 +114,7 @@ export function ShopReviewQueuePage() {
             ) : null}
             {queue.data?.map(({ shop, resubmitted }) => (
               <TableRow key={shop?.vendorId}>
-                <TableCell className="font-medium">{shop?.name ?? t('(chưa đặt tên)')}</TableCell>
+                <TableCell className="font-medium">{shop?.name ?? t('Chưa đặt tên')}</TableCell>
                 <TableCell>{[shop?.ward, shop?.province].filter(Boolean).join(', ') || '—'}</TableCell>
                 <TableCell>{shop?.businessType ? BUSINESS_TYPE[shop.businessType] : '—'}</TableCell>
                 <TableCell title={shop?.submittedAt}>{formatRelative(shop?.submittedAt)}</TableCell>

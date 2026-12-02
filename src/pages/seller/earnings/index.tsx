@@ -59,7 +59,7 @@ export function SellerEarningsPage() {
               ? t('Đây là hoa hồng của các đơn quán đã thu tiền mặt từ khách. Quán trả lại cho bonbon bằng chuyển khoản; khi quản trị viên ghi nhận, số này giảm đi.')
               : (s.balance ?? 0) === 0
                 ? t('Hiện hai bên không nợ nhau.')
-                : t('Đây là tiền khách đã thanh toán online cho đơn của quán (trừ hoa hồng). bonbon chuyển cho quán theo từng đợt; mỗi lần chuyển sẽ hiện ở sổ cái bên dưới kèm mã giao dịch.')}
+                : t('Đây là tiền khách đã thanh toán online cho đơn của quán, đã trừ hoa hồng. bonbon chuyển cho quán theo từng đợt, mỗi lần chuyển hiện ở sổ cái bên dưới kèm mã giao dịch.')}
           </p>
           <p className="text-caption text-muted-foreground">
             {s.lastPayoutAt ? t('Lần chuyển gần nhất: {v0} lúc {v1}.', { v0: formatVnd(s.lastPayoutAmount), v1: formatDateTime(s.lastPayoutAt) }) : t('bonbon chưa chuyển tiền cho quán lần nào.')}

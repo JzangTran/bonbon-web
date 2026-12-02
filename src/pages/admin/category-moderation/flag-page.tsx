@@ -152,11 +152,11 @@ function FlagStep({ dish, onBack, onDone }: { dish: ShopDish; onBack: () => void
         <CategorySelect id="flag-category" options={options} value={suggested} onChange={setSuggested} loading={tree.isPending} />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="flag-reason">{t('Lý do (quán sẽ thấy)')}</Label>
+        <Label htmlFor="flag-reason">{t('Lý do, quán sẽ thấy')}</Label>
         <Textarea id="flag-reason" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="flag-hours">{t('Thời gian quán được sửa (giờ, tối đa 168)')}</Label>
+        <Label htmlFor="flag-hours">{t('Số giờ quán được sửa, tối đa 168')}</Label>
         <Input id="flag-hours" type="number" min={1} max={168} className="max-w-32" value={hours} onChange={(e) => setHours(e.target.value)} />
         <p className="text-caption text-muted-foreground">{t('Quá hạn hệ thống tự chuyển món sang ngành bạn chọn; quán có 7 ngày để đồng ý hoặc kháng nghị.')}</p>
       </div>

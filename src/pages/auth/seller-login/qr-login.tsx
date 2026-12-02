@@ -110,7 +110,7 @@ export function QrPanel({ onSignedIn }: { onSignedIn: (data: LoginResponse) => v
   return (
     <div className="flex flex-col items-center gap-4">
       <p className="text-center text-body-sm text-text-secondary">
-        {t('Mở ứng dụng bonbon trên điện thoại (đã đăng nhập tài khoản người bán), vào Tài khoản, chọn Quét mã đăng nhập web rồi hướng camera vào mã này.')}
+        {t('Mở app bonbon đã đăng nhập tài khoản người bán, vào Tài khoản, chọn Quét mã đăng nhập web rồi quét mã này.')}
       </p>
       <div className="relative grid size-60 place-items-center rounded-md border bg-white p-2">
         {session ? (

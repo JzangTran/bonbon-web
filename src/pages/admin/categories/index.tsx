@@ -202,7 +202,7 @@ function EditCategory({ node, all, onDeleted }: { node: Node; all: Node[]; onDel
       <CardHeader>
         <CardTitle>{t('Sửa: ')}{node.name}</CardTitle>
         <CardDescription>
-          {isRoot ? t('Ngành gốc cố định, chỉ đặt được tỷ lệ hoa hồng (áp dụng cho mọi ngành không tự đặt).') : t('Ngành cấp {v0}.', { v0: node.level })}
+          {isRoot ? t('Ngành gốc cố định, chỉ đặt được tỷ lệ hoa hồng dùng cho mọi ngành không tự đặt.') : t('Ngành cấp {v0}.', { v0: node.level })}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -324,7 +324,7 @@ function CreateCategory({ parent, root, onCreated }: { parent: Node | null; root
       <CardHeader>
         <CardTitle>{t('Thêm ngành con')}</CardTitle>
         <CardDescription>
-          {t('Thêm vào “')}{target.name}{t('” (cấp ')}{(target.level ?? 0) + 1}{t('). Chọn một ngành bên trái để thêm vào ngành đó.')}
+          {t('Thêm vào “')}{target.name}{t('”, cấp ')}{(target.level ?? 0) + 1}{t('. Chọn một ngành bên trái để thêm vào ngành đó.')}
         </CardDescription>
       </CardHeader>
       <CardContent>

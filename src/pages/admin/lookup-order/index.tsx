@@ -174,7 +174,7 @@ export function AdminLookupOrderPage() {
               <h2 className="font-semibold">{t('Trò chuyện giữa khách và quán')}</h2>
               {canChat ? (
                 <Link className="text-link" to={consolePath(`/conversations/${o.conversationId}`)}>
-                  {t('Đọc cuộc trò chuyện (được ghi nhật ký)')}
+                  {t('Đọc cuộc trò chuyện, có ghi nhật ký')}
                 </Link>
               ) : (
                 <p className="text-muted-foreground">{t('Có cuộc trò chuyện, nhưng bạn không có quyền đọc.')}</p>
