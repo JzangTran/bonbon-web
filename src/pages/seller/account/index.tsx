@@ -50,7 +50,6 @@ export function SellerAccountPage() {
         tabs={[
           { id: 'profile', label: t('Thông tin cá nhân') },
           { id: 'security', label: t('Đăng nhập và bảo mật') },
-          { id: 'team', label: t('Tài khoản chính') },
           { id: 'privacy', label: t('Quyền riêng tư') },
         ]}
         value={tab}
