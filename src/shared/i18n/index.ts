@@ -5,8 +5,11 @@ import { EN } from './en'
 export type Locale = 'vi' | 'en'
 export const LOCALES: readonly Locale[] = ['vi', 'en']
 const STORAGE_KEY = 'bonbon.locale'
+/** English is hidden for now: no switch is shown and every page is in Vietnamese. Set to true to bring it back. */
+export const ENGLISH_ENABLED = false
 
 function detect(): Locale {
+  if (!ENGLISH_ENABLED) return 'vi'
   try {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'vi' || saved === 'en') return saved

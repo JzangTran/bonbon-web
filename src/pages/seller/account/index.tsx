@@ -13,7 +13,7 @@ import { Label } from '@/shared/ui/label'
 import { FormError, FormSuccess } from '@/widgets/auth-shell'
 import { merchantPath } from '@/shared/config/sites'
 import { PageTabs } from '@/shared/ui/workspace-slots'
-import { t } from '@/shared/i18n'
+import { ENGLISH_ENABLED, t } from '@/shared/i18n'
 import { compactPhone, isPersonName, isVnPhone, passwordProblem } from '@/shared/lib/validate'
 import { PasswordStrength } from '@/shared/ui/password-strength'
 import { LanguageSwitch } from '@/shared/ui/language-switch'
@@ -76,6 +76,7 @@ export function SellerAccountPage() {
 
 /** The language of the pages, remembered on this device. */
 function LanguageCard() {
+  if (!ENGLISH_ENABLED) return null
   return (
     <Card>
       <CardHeader>
