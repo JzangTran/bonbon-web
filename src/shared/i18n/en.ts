@@ -16,7 +16,7 @@ export const EN: Record<string, string> = {
   "Đặt món từ quán dưới sảnh. ": "Order from the shop downstairs. ",
   "Giao tận cửa.": "Delivered to your door.",
   "Quán ăn trong chung cư và khu công nghiệp của bạn, trong một ứng dụng.": "The food shops in your apartment complex and industrial park, in one app.",
-  "Minh hoạ: gấu bonbon đeo tạp dề cam bưng đĩa cơm chiên nóng hổi, từ quán dưới sảnh tới căn hộ của bạn": "Illustration: the bonbon bear in an orange apron carrying a plate of hot fried rice, from the shop downstairs to your flat",
+  "Minh hoạ: linh vật bonbon, chú shiba bánh bao ngồi trong hộp giấy, vui vẻ chào bạn": "Illustration: the bonbon mascot, a shiba bun sitting in its paper box, waving hello",
   "Quán dưới sảnh": "Shop downstairs",
   "S1 · 120 m": "S1 · 120 m",
   "Giao tới": "Delivering to",

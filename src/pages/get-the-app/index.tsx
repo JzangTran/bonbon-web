@@ -18,7 +18,7 @@ export function GetTheAppPage({ audience }: { audience: 'seller' | 'staff' }) {
     <div className="flex min-h-svh flex-col bg-background text-ink">
       <header className="flex h-16 items-center justify-between px-5">
         <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')}>
-          <Lockup className="h-7" />
+          <Lockup className="h-9" />
         </a>
         <LanguageSwitch compact />
       </header>

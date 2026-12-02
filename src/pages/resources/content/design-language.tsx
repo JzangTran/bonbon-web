@@ -97,8 +97,8 @@ const principles: ResourceDoc = {
 
 const logo: ResourceDoc = {
   summary: tx(
-    'Logo bonbon là con gấu cạnh chữ bonbon. Tải bản đúng cho nền bạn dùng và giữ các quy tắc bên dưới để logo luôn rõ.',
-    'The bonbon logo is the bear beside the bonbon wordmark. Download the right version for your background and keep the rules below so it always reads clearly.',
+    'Logo bonbon là chú shiba bánh bao ngồi trong hộp giấy cạnh chữ bonbon. Tải bản phù hợp với chỗ bạn dùng và giữ các quy tắc bên dưới để logo luôn rõ.',
+    'The bonbon logo is the shiba bun sitting in its paper box beside the bonbon wordmark. Download the version that fits where you use it and keep the rules below so it always reads clearly.',
   ),
   sections: [
     {
@@ -108,8 +108,8 @@ const logo: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Tất cả là SVG, phóng to không vỡ. Bản màu cho nền sáng, bản trắng cho nền tối. Hình con gấu là "Saving Bear Market" trong bộ Streamline Freehand, dùng theo giấy phép CC BY 4.0: nơi nào đặt logo cần ghi nguồn.',
-              'All files are SVG and scale without blurring. The colour version is for light backgrounds, the white one for dark. The bear is "Saving Bear Market" from Streamline Freehand, used under CC BY 4.0: wherever the logo appears, credit the source.',
+              'Tất cả là ảnh PNG nền trong suốt. Logo có sẵn viền trắng nên đặt được trên cả nền sáng và nền tối. Logo ngang dùng cho đầu trang, logo đứng cho màn hình chờ và ảnh đại diện, biểu tượng cho chỗ rất nhỏ.',
+              'All files are PNG with a transparent background. The logo has its own white outline, so it works on light and dark backgrounds. Use the horizontal logo in headers, the stacked one for splash screens and avatars, and the mark for very small places.',
             )}
           </P>
           <LogoGrid />
@@ -162,7 +162,7 @@ const color: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Màu thương hiệu là cam, nối tiếp logo và chú gấu. Nút chính, mục đang chọn và viền focus dùng Orange 600 #CF430D: chữ trắng trên nền này đạt 4,71:1. Liên kết trong đoạn văn dùng Orange 700 #B33A0C, đọc rõ ở cỡ 14 px. Orange 500 chỉ cho logo và mảng lớn, không bao giờ cho chữ. Màu trung tính là xám ấm (stone), hơi ngả về cam để cả trang cùng một tông.',
+              'Màu thương hiệu là cam, nối tiếp logo và linh vật. Nút chính, mục đang chọn và viền focus dùng Orange 600 #CF430D: chữ trắng trên nền này đạt 4,71:1. Liên kết trong đoạn văn dùng Orange 700 #B33A0C, đọc rõ ở cỡ 14 px. Orange 500 chỉ cho logo và mảng lớn, không bao giờ cho chữ. Màu trung tính là xám ấm (stone), hơi ngả về cam để cả trang cùng một tông.',
               'The brand colour is orange, continuing the logo and the mascot. Primary buttons, selected items and focus rings use Orange 600 #CF430D: white text on it reaches 4.71:1. Links in running text use Orange 700 #B33A0C, readable at 14 px. Orange 500 is for the logo and large shapes only, never text. Neutrals are warm stone, tinted towards the orange so the whole page shares one tone.',
             )}
           </P>

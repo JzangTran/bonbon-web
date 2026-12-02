@@ -80,7 +80,7 @@ export function DocsFrame({ label, tabs, tab, sidebar, aside, wide = false, sear
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex shrink-0 items-center gap-3">
             <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')} className="flex items-center">
-              <Lockup className="h-7" />
+              <Lockup className="h-9" />
             </a>
             <span className="text-ui text-muted-foreground">{label}</span>
           </div>

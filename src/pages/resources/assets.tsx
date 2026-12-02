@@ -8,13 +8,10 @@ import type { SwatchColor } from './colors'
 type Asset = { file: string; name: string; tags: string[]; ground: 'light' | 'dark' | 'brand'; note: string }
 
 const LOGOS: Asset[] = [
-  { file: 'bonbon-lockup-color.svg', name: t('Logo ngang, bản màu'), tags: ['Logo', 'SVG', t('Nền sáng')], ground: 'light', note: t('Dùng trên nền trắng hoặc nền sáng.') },
-  { file: 'bonbon-lockup-white.svg', name: t('Logo ngang, bản trắng'), tags: ['Logo', 'SVG', t('Nền tối')], ground: 'dark', note: t('Dùng trên nền đen mực hoặc xanh đậm.') },
-  { file: 'bonbon-logo-color.svg', name: t('Logo đứng, bản màu'), tags: ['Logo', 'SVG', t('Nền sáng')], ground: 'light', note: t('Khi cần logo vuông hơn, ví dụ ảnh đại diện.') },
-  { file: 'bonbon-logo-white.svg', name: t('Logo đứng, bản trắng'), tags: ['Logo', 'SVG', t('Nền tối')], ground: 'dark', note: t('Bản trắng của logo đứng.') },
-  { file: 'bonbon-mark-color.svg', name: t('Biểu tượng, bản màu'), tags: [t('Biểu tượng'), 'SVG'], ground: 'light', note: t('Chỉ khuôn mặt, không có chữ: dùng ở chỗ rất nhỏ.') },
-  { file: 'bonbon-mark-white.svg', name: t('Biểu tượng, bản trắng'), tags: [t('Biểu tượng'), 'SVG'], ground: 'dark', note: t('Bản trắng của biểu tượng.') },
-  { file: 'bonbon-mark-bg.svg', name: t('Biểu tượng trên nền vuông'), tags: [t('Biểu tượng'), 'SVG', t('Có nền')], ground: 'brand', note: t('Dùng làm biểu tượng ứng dụng; nền vuông chưa bo góc.') },
+  { file: 'bonbon-lockup.png', name: t('Logo ngang'), tags: ['Logo', 'PNG'], ground: 'light', note: t('Dùng cho đầu trang và chỗ có nhiều chiều ngang. Viền trắng sẵn có nên đặt được trên cả nền sáng và nền tối.') },
+  { file: 'bonbon-logo-stacked.png', name: t('Logo đứng'), tags: ['Logo', 'PNG'], ground: 'light', note: t('Khi cần logo vuông hơn, ví dụ màn hình chờ hoặc ảnh đại diện.') },
+  { file: 'bonbon-mark.png', name: t('Biểu tượng'), tags: [t('Biểu tượng'), 'PNG'], ground: 'light', note: t('Chỉ khuôn mặt, không có chữ: dùng ở chỗ rất nhỏ.') },
+  { file: 'bonbon-app-icon.png', name: t('Biểu tượng ứng dụng'), tags: [t('Biểu tượng'), 'PNG', t('Có nền')], ground: 'brand', note: t('Biểu tượng ứng dụng trên nền cam bo góc.') },
 ]
 
 const groundClass: Record<Asset['ground'], string> = { light: 'bg-card', dark: 'bg-ink', brand: 'bg-grey-50' }
@@ -39,7 +36,7 @@ export function LogoGrid() {
               className="mt-auto flex h-10 items-center justify-center gap-2 rounded-full bg-button px-4 text-ui font-medium text-button-foreground outline-none hover:bg-button-hover focus-visible:ring-2 focus-visible:ring-ring"
             >
               <DownloadIcon className="size-4" aria-hidden="true" />
-              {t('Tải xuống SVG')}
+              {t('Tải xuống PNG')}
             </a>
           </li>
         )

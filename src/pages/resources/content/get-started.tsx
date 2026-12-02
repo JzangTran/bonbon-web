@@ -49,6 +49,18 @@ const whatsNew: ResourceDoc = {
       ),
     },
     {
+      id: '2026-12-02',
+      title: tx('02/12/2026 · Logo và linh vật mới', '2 Dec 2026 · New logo and mascot'),
+      body: (
+        <P>
+          {tx(
+            'Logo và linh vật đổi sang chú shiba bánh bao ngồi trong hộp giấy, kèm bộ 21 sticker cho các trạng thái của ứng dụng. Biểu tượng ứng dụng là chú shiba trên nền cam bo góc.',
+            'The logo and mascot are now a shiba bun sitting in a paper box, with a set of 21 stickers for the states of the apps. The app icon is the shiba on a rounded orange square.',
+          )}
+        </P>
+      ),
+    },
+    {
       id: '2026-10-28',
       title: tx('28/10/2026 · Logo con gấu', '28 Oct 2026 · The bear logo'),
       body: (

@@ -341,7 +341,7 @@ export function BlogPostView({
           </article>
           <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
             <div className="flex flex-col items-center gap-1 rounded-xl border border-grey-200 bg-grey-50 p-6 text-center">
-              <img src="/brand/bonbon-mark-color.svg" alt="" className="mb-3 size-16 rounded-full bg-white p-2" />
+              <img src="/brand/bonbon-mark.png" alt="" className="mb-3 h-16 w-auto" />
               <p className="text-body font-medium">{t('Đội ngũ bonbon')}</p>
               <p className="text-ui text-muted-foreground">{t('Cập nhật ngày ')}{formatDate(updated)}</p>
             </div>

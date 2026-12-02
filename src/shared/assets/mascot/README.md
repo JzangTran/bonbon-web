@@ -1,6 +1,6 @@
 # bonbon mascot pictures
 
-Every picture of the bonbon polar bear lives here as `<name>.webp` (transparent background). The pages use a picture as soon as its
+Every picture of the bonbon mascot (the shiba bun in its paper box, 2026-12-02) lives here as `<name>.webp` (transparent background). The pages use a picture as soon as its
 file is here; until then they keep the old line illustration.
 
 ## Already in use
@@ -59,3 +59,29 @@ Add the pose line of each picture below.
 
 Then one line for the pose. When the picture has a white background, cut it out (flood fill from the edges, so the white fur is
 kept) before saving the WebP, so it also sits on dark surfaces.
+
+## Where the pictures come from (2026-12-02)
+
+Each pose is a trimmed WebP (at most 800 px) of one sticker in `docs/images/png/sticker/` (local only, not in git):
+
+| Pose | Sticker |
+|---|---|
+| serve | excited |
+| phone, update | phone |
+| cook | order-confirmed |
+| deliver | delivery |
+| eat | drink |
+| wave | wink |
+| not-found, search | map |
+| empty-orders | idle |
+| all-clear | content |
+| empty-chat | blank-sign |
+| empty-notifications | sleep |
+| check-email | mail |
+| verified | verified |
+| payment-done | celebrate |
+| maintenance | maintenance |
+| error | confused |
+| seller-desk | happy |
+
+Not used yet: love, angry, love-letter, hearts.

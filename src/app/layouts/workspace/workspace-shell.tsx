@@ -122,7 +122,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
             </button>
           ) : null}
           <Link to={homePath} className="flex items-center">
-            <Lockup className="h-6" />
+            <Lockup className="h-8" />
           </Link>
           {focus ? (
             <span className="hidden rounded-xs bg-accent px-3 py-1 text-caption font-semibold text-accent-foreground sm:inline">{focus.label}</span>

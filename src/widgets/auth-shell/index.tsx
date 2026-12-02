@@ -49,7 +49,7 @@ function AuthFrame({ children, footer }: { children: ReactNode; footer?: ReactNo
       <div className="flex min-h-svh flex-col px-6 sm:px-12 xl:pl-[8.5rem]">
         <header className="flex h-20 items-center justify-between gap-4">
           <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')} className="flex items-center">
-            <Lockup className="h-7" />
+            <Lockup className="h-9" />
           </a>
           <LanguageSwitch compact />
         </header>
@@ -133,7 +133,7 @@ export function AuthHero({ eyebrow, headline, headlineSoft, cardTitle, children,
   return (
     <AuthFrame>
       <div className="flex flex-col gap-3">
-        <Mark className="h-9 self-start" />
+        <Mark className="h-11 self-start" />
         <p className="text-small font-medium text-primary">{eyebrow}</p>
         <Heading as="h2" first={headline} second={headlineSoft} />
       </div>
