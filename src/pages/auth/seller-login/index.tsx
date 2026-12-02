@@ -48,7 +48,7 @@ export function SellerLoginPage() {
   const [mode, setMode] = useState<'password' | 'qr'>('password')
   // the seller sign-up sends an email that already has an account here, with what to do next
   const arrived = location.state as { email?: string; notice?: string } | null
-  const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: arrived?.email ?? '', password: '' } })
+  const form = useForm<Values>({ mode: 'onTouched', resolver: zodResolver(schema), defaultValues: { email: arrived?.email ?? '', password: '' } })
 
   const finish = (data: LoginResponse) => {
     if (data.deletionCancelled) {

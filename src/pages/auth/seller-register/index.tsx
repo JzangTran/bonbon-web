@@ -64,7 +64,7 @@ export function SellerRegisterPage() {
   const [checking, setChecking] = useState(false)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const form = useForm<Values>({
+  const form = useForm<Values>({ mode: 'onTouched',
     resolver: zodResolver(schema),
     defaultValues: { name: '', email: '', password: '', acceptTerms: false, marketing: false },
   })
