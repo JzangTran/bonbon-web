@@ -118,7 +118,7 @@ export function SellerEarningsPage() {
             </thead>
             <tbody>
               {(statement.data?.periods ?? []).map((p) => (
-                <tr key={p.start} className={cn('border-t border-grey-200', period?.start === p.start && 'font-medium text-primary')}>
+                <tr key={p.start} className={cn('border-t border-grey-200', period?.start === p.start && 'font-medium text-primary-ink')}>
                   <td className="px-3 py-3">{periodLabel(p.start ?? '', granularity)}</td>
                   <td className="px-3 py-3 text-right tabular-nums">{p.orders}</td>
                   <td className="px-3 py-3 text-right tabular-nums">{formatVnd(p.foodValue)}</td>

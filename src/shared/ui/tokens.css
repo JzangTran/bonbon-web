@@ -36,7 +36,7 @@
 
 :root {
   /* palettes the pages still name directly (prefer the roles below in new code) */
-  /* "brand-*" meant the action colour in v4/v5 pages: it follows the signal blue now; real orange stays under orange-* */
+  /* "brand-*" is the action colour: the brand orange again since 2026-12-02 (it was the Fluent blue in v6) */
   --orange-50: var(--bb-orange-50);
   --orange-100: var(--bb-orange-100);
   --orange-500: var(--bb-orange-500);
@@ -201,6 +201,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-link: var(--link);
+  /* text in the action colour: the dark brand orange, since #FF8A00 itself is too light for text on white */
+  --color-primary-ink: var(--bb-link);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -251,13 +253,13 @@
   --color-grey-300: var(--grey-300);
   --color-grey-400: var(--grey-400);
   --color-grey-600: var(--grey-600);
-  --color-brand-50: var(--bb-blue-160);
-  --color-brand-100: var(--bb-blue-150);
-  --color-brand-500: var(--bb-blue-80);
-  --color-brand-600: var(--bb-blue-80);
-  --color-brand-700: var(--bb-blue-70);
-  --color-brand-800: var(--bb-blue-60);
-  --color-brand-900: var(--bb-blue-40);
+  --color-brand-50: var(--bb-orange-50);
+  --color-brand-100: var(--bb-orange-100);
+  --color-brand-500: var(--bb-orange-500);
+  --color-brand-600: var(--bb-orange-600);
+  --color-brand-700: var(--bb-orange-700);
+  --color-brand-800: var(--bb-orange-800);
+  --color-brand-900: var(--bb-orange-900);
   --color-orange-500: var(--bb-orange-500);
   --color-amber-50: var(--amber-50);
   --color-amber-400: var(--amber-400);

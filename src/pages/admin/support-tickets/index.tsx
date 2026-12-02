@@ -50,7 +50,7 @@ export function AdminSupportTicketsPage() {
               setTab(tItem.id)
               paging.reset()
             }}
-            className={cn('-mb-px min-h-10 border-b-2 px-3 text-body-sm whitespace-nowrap', tab === tItem.id ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted-foreground')}
+            className={cn('-mb-px min-h-10 border-b-2 px-3 text-body-sm whitespace-nowrap', tab === tItem.id ? 'border-primary font-semibold text-primary-ink' : 'border-transparent text-muted-foreground')}
           >
             {tItem.label}
             {tab === tItem.id && total > 0 ? ` (${total})` : ''}

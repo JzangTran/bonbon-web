@@ -141,7 +141,7 @@ export function UnitPicker({
                 className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-body-sm outline-none hover:bg-ws-fill focus-visible:bg-ws-fill"
               >
                 <span>{item.name}</span>
-                {item.code === selected ? <CheckIcon className="size-4 text-primary" aria-hidden="true" /> : null}
+                {item.code === selected ? <CheckIcon className="size-4 text-primary-ink" aria-hidden="true" /> : null}
               </button>
             </li>
           ))}

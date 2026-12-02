@@ -49,7 +49,7 @@ export function TabsDemo({ withCounts = true, labels }: { withCounts?: boolean; 
             onClick={() => setTab(x.id)}
             className={cn(
               '-mb-px flex h-11 items-center gap-2 rounded-t-md border-b-2 px-4 text-ui outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring',
-              tab === x.id ? 'border-primary font-medium text-primary' : 'border-transparent text-muted-foreground',
+              tab === x.id ? 'border-primary font-medium text-primary-ink' : 'border-transparent text-muted-foreground',
             )}
           >
             {x.label}
@@ -120,7 +120,7 @@ export function SampleTable({ messy = false }: { messy?: boolean }) {
           {ROWS.map((r) => (
             <TableRow key={r.name}>
               <TableCell className="font-medium">{r.name}</TableCell>
-              <TableCell>{messy ? <span className="text-primary">STATUS_CODE</span> : <Badge>{r.status}</Badge>}</TableCell>
+              <TableCell>{messy ? <span className="text-primary-ink">STATUS_CODE</span> : <Badge>{r.status}</Badge>}</TableCell>
               <TableCell className={messy ? '' : 'text-right tabular-nums'}>{messy ? `${r.amount}đ` : `${r.amount.toLocaleString(intlLocale)} ₫`}</TableCell>
             </TableRow>
           ))}

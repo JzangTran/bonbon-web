@@ -24,7 +24,7 @@ export function GetTheAppPage({ audience }: { audience: 'seller' | 'staff' }) {
       </header>
       <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pb-12 text-center">
         {staff ? (
-          <span className="flex size-20 items-center justify-center rounded-full bg-accent text-primary">
+          <span className="flex size-20 items-center justify-center rounded-full bg-accent text-primary-ink">
             <MonitorIcon className="size-9" strokeWidth={1.75} aria-hidden="true" />
           </span>
         ) : picture ? (

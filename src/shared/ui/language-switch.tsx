@@ -45,7 +45,7 @@ export function LanguageSwitch({ className, tone = 'default', compact = false }:
                 'flex h-8 min-w-8 items-center justify-center rounded-full px-1.5 text-caption font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 tone === 'light'
                   ? selected ? 'bg-white text-ink' : 'text-white hover:bg-white/10'
-                  : selected ? 'text-primary ring-1 ring-primary/40' : 'text-muted-foreground hover:text-ink',
+                  : selected ? 'text-primary-ink ring-1 ring-primary/40' : 'text-muted-foreground hover:text-ink',
               )}
             >
               {l.short}

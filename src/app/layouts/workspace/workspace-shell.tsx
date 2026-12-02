@@ -103,7 +103,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
     <div className="ws-root flex h-svh flex-col bg-frame text-body-sm text-ink">
       <a
         href="#main"
-        className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-body-sm font-semibold text-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2 focus:ring-ring"
+        className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-body-sm font-semibold text-primary-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2 focus:ring-ring"
       >
         {t('Bỏ qua đến nội dung chính')}
       </a>
@@ -145,7 +145,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
           >
             <BellIcon className="size-[18px]" aria-hidden="true" />
             {unread > 0 ? (
-              <span className="absolute top-0.5 right-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-primary px-1 text-caption font-semibold text-white tabular-nums">
+              <span className="absolute top-0.5 right-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-primary px-1 text-caption font-semibold text-primary-foreground tabular-nums">
                 {unread > 99 ? '99+' : unread}
               </span>
             ) : null}
@@ -176,7 +176,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
           ) : null}
           <DropdownMenu>
             <DropdownMenuTrigger className="flex h-9 items-center gap-2 rounded-control pr-2 pl-1 text-body-sm outline-none hover:bg-background/70 focus-visible:ring-2 focus-visible:ring-ring">
-              <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-full bg-accent text-caption font-semibold text-primary">
+              <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-full bg-accent text-caption font-semibold text-primary-ink">
                 {name.trim().charAt(0).toUpperCase() || '?'}
               </span>
               <span className="hidden max-w-40 truncate sm:inline">{name}</span>
@@ -280,7 +280,7 @@ function SpaceTabs({ spaces, current, onNavigate }: { spaces: Space[]; current: 
               on ? 'bg-background font-semibold text-ink' : 'text-text-secondary hover:bg-surface-strong hover:text-ink',
             )}
           >
-            <Icon className={cn('size-[18px]', on && 'text-primary')} aria-hidden="true" />
+            <Icon className={cn('size-[18px]', on && 'text-primary-ink')} aria-hidden="true" />
             {s.label}
           </Link>
         )
@@ -309,7 +309,7 @@ function AppRail({ spaces, current }: { spaces: Space[]; current: string }) {
             onClick={() => setWiggle(s.key + Date.now())}
             className={cn(
               'group relative flex w-14 flex-col items-center gap-1 rounded-control py-2 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
-              on ? 'text-primary' : 'text-text-secondary hover:bg-background/60 hover:text-ink',
+              on ? 'text-primary-ink' : 'text-text-secondary hover:bg-background/60 hover:text-ink',
             )}
           >
             {on ? <span aria-hidden="true" className="absolute top-1/2 left-0 h-5 w-[3px] -translate-y-1/2 rounded-full bg-primary" /> : null}

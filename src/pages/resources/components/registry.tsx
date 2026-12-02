@@ -341,7 +341,7 @@ import { Label } from '@/shared/ui/label'
           demo: (
             <div className="flex gap-1 rounded-lg bg-white px-2 text-ui text-muted-foreground">
               {[tx('Bước 1', 'Step 1'), tx('Bước 2', 'Step 2'), tx('Bước 3', 'Step 3')].map((tItem, i) => (
-                <span key={tItem} className={cn('border-b-2 px-4 py-3', i === 0 ? 'border-primary text-primary' : 'border-transparent')}>
+                <span key={tItem} className={cn('border-b-2 px-4 py-3', i === 0 ? 'border-primary text-primary-ink' : 'border-transparent')}>
                   {tItem}
                 </span>
               ))}

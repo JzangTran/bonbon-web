@@ -78,15 +78,15 @@
   --bb-text-secondary: #424242; /* descriptions, metadata (colorNeutralForeground2) */
   --bb-text-tertiary: #616161; /* captions, placeholders, timestamps (colorNeutralForeground3) */
   --bb-text-disabled: #BDBDBD; /* disabled controls only (exempt from contrast) */
-  --bb-accent: #0F6CBD; /* the one primary action, the selected item, focus (colorBrandBackground) */
-  --bb-accent-hover: #115EA3;
-  --bb-accent-pressed: #0C3B5E;
-  --bb-on-accent: #FFFFFF; /* text and icons on accent */
-  --bb-accent-subtle: #EBF3FC; /* selected row, chip or nav item fill */
-  --bb-on-accent-subtle: #0F548C;
-  --bb-accent-border: #CFE4FA;
-  --bb-link: #115EA3; /* links in text (colorBrandForegroundLink) */
-  --bb-focus-ring: #0F6CBD;
+  --bb-accent: #FF8A00; /* the one primary action, the selected item (owner 2026-12-02: brand orange #FF8A00 replaces the Fluent blue; text on it is dark) */
+  --bb-accent-hover: #FF9E1F;
+  --bb-accent-pressed: #E67A00;
+  --bb-on-accent: #242424; /* text and icons on accent: dark grey, white on #FF8A00 is only 2.2:1 */
+  --bb-accent-subtle: #FFF6EA; /* selected row, chip or nav item fill */
+  --bb-on-accent-subtle: #A85400;
+  --bb-accent-border: #FFD49A;
+  --bb-link: #A85400; /* links in text: the dark orange, readable on white */
+  --bb-focus-ring: #A85400;
   --bb-brand: #FF8A00; /* bonbon's own colour: logo, mascot, app icon. Never a button, never text */
   --bb-neutral-action: #242424; /* a strong neutral action (dark button on marketing pages) */
   --bb-on-neutral-action: #FFFFFF;
@@ -105,8 +105,8 @@
   --bb-on-info-subtle: #0F548C;
   --bb-promo: #A85400; /* discount and voucher labels: the only orange text */
   --bb-promo-subtle: #FFF6EA;
-  --bb-chart-1: #0F6CBD;
-  --bb-chart-2: #E67A00;
+  --bb-chart-1: #FF8A00;
+  --bb-chart-2: #0F6CBD;
   --bb-chart-3: #1B9E6E;
   --bb-chart-4: #0C3B5E;
   --bb-chart-5: #9E9E9E;
@@ -200,15 +200,15 @@
   --bb-text-secondary: #D6D6D6;
   --bb-text-tertiary: #ADADAD;
   --bb-text-disabled: #5C5C5C;
-  --bb-accent: #0F6CBD;
-  --bb-accent-hover: #115EA3;
-  --bb-accent-pressed: #0C3B5E;
-  --bb-on-accent: #FFFFFF;
-  --bb-accent-subtle: #082338;
-  --bb-on-accent-subtle: #96C6FA;
-  --bb-accent-border: #0C3B5E;
-  --bb-link: #479EF5;
-  --bb-focus-ring: #479EF5;
+  --bb-accent: #FF8A00;
+  --bb-accent-hover: #FF9E1F;
+  --bb-accent-pressed: #E67A00;
+  --bb-on-accent: #242424;
+  --bb-accent-subtle: #3A2600;
+  --bb-on-accent-subtle: #FFB347;
+  --bb-accent-border: #A85400;
+  --bb-link: #FFB347;
+  --bb-focus-ring: #FFB347;
   --bb-brand: #FF9E1F;
   --bb-neutral-action: #FFFFFF;
   --bb-on-neutral-action: #242424;
@@ -227,8 +227,8 @@
   --bb-on-info-subtle: #96C6FA;
   --bb-promo: #FFB347;
   --bb-promo-subtle: #3A2600;
-  --bb-chart-1: #479EF5;
-  --bb-chart-2: #FF9E1F;
+  --bb-chart-1: #FF9E1F;
+  --bb-chart-2: #479EF5;
   --bb-chart-3: #3CC28F;
   --bb-chart-4: #B4D6FA;
   --bb-chart-5: #9E9E9E;

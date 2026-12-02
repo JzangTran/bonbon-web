@@ -94,7 +94,7 @@ export function MobileMenu({
             <ul className="divide-y divide-grey-200">
               {items.map((item) =>
                 item.kind === 'link' ? (
-                  <li key={item.label}>{item.render(cn(row, item.current && 'text-primary'), close)}</li>
+                  <li key={item.label}>{item.render(cn(row, item.current && 'text-primary-ink'), close)}</li>
                 ) : (
                   <li key={item.label}>
                     <button
@@ -104,7 +104,7 @@ export function MobileMenu({
                         setGroup(group === item.label ? null : item.label)
                         setColumn(null)
                       }}
-                      className={cn(row, item.current && 'text-primary')}
+                      className={cn(row, item.current && 'text-primary-ink')}
                     >
                       {item.label}
                       <ChevronDownIcon className={cn('size-5 text-muted-foreground transition-transform duration-300', group === item.label && 'rotate-180')} aria-hidden="true" />

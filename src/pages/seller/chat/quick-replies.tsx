@@ -29,7 +29,7 @@ export function QuickReplyPicker({ matches, active, onPick }: { matches: QuickRe
             }}
             className={cn('flex w-full flex-col items-start gap-0.5 px-3 py-2 text-left text-body-sm hover:bg-muted', i === active && 'bg-muted')}
           >
-            <span className="font-mono text-caption text-primary">/{r.shortcut}</span>
+            <span className="font-mono text-caption text-primary-ink">/{r.shortcut}</span>
             <span className="line-clamp-2">{r.text}</span>
           </button>
         </li>
@@ -128,7 +128,7 @@ export function QuickReplyEditor() {
       <ul className="flex flex-col divide-y rounded-sm border empty:hidden">
         {(replies.data ?? []).map((r) => (
           <li key={r.id} className="flex items-start gap-3 px-3 py-2 text-body-sm">
-            <span className="w-20 shrink-0 font-mono text-caption text-primary">/{r.shortcut}</span>
+            <span className="w-20 shrink-0 font-mono text-caption text-primary-ink">/{r.shortcut}</span>
             <span className="min-w-0 flex-1 line-clamp-2">{r.text}</span>
             <Button variant="ghost" size="icon-sm" aria-label={t('Sửa')} onClick={() => open(r)}>
               <PencilIcon />

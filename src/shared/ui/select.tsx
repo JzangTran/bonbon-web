@@ -64,7 +64,7 @@ export function SelectItem({ className, children, ...props }: React.ComponentPro
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        'relative flex w-full cursor-default items-center rounded-lg py-2 pr-8 pl-2.5 text-ui text-ink outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-grey-100 data-[state=checked]:font-medium data-[state=checked]:text-primary',
+        'relative flex w-full cursor-default items-center rounded-lg py-2 pr-8 pl-2.5 text-ui text-ink outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-grey-100 data-[state=checked]:font-medium data-[state=checked]:text-primary-ink',
         className,
       )}
       {...props}

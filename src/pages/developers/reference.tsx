@@ -101,7 +101,7 @@ export function DeveloperReferencePage() {
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <p className="text-small font-medium text-primary">{t('bonbon dành cho lập trình viên')}</p>
+          <p className="text-small font-medium text-primary-ink">{t('bonbon dành cho lập trình viên')}</p>
           <h1 className="text-title-1">{spec.data?.info?.title ?? t('Tài liệu API')}</h1>
           <p className="text-body-sm text-muted-foreground">
             {t('Địa chỉ gốc')}: <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-caption">{baseUrl}</code>

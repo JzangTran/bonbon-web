@@ -66,7 +66,7 @@ export function SellerReviewsPage() {
             }}
             className={cn(
               '-mb-px min-h-10 border-b-2 px-3 text-body-sm whitespace-nowrap',
-              unreplied === tab.unreplied ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted-foreground',
+              unreplied === tab.unreplied ? 'border-primary font-semibold text-primary-ink' : 'border-transparent text-muted-foreground',
             )}
           >
             {tab.label}

@@ -25,7 +25,7 @@ export function DevelopersHomePage() {
   return (
     <main className="mx-auto flex min-h-svh max-w-3xl flex-col justify-center gap-8 px-4 py-16">
       <div className="flex flex-col gap-3">
-        <p className="text-small font-medium text-primary">{t('bonbon dành cho lập trình viên')}</p>
+        <p className="text-small font-medium text-primary-ink">{t('bonbon dành cho lập trình viên')}</p>
         <h1 className="text-title-1">{t('Tài liệu API bonbon')}</h1>
         <p className="text-muted-foreground">
           {t('Mọi endpoint, tham số và mã lỗi của API bonbon. Trang này chỉ mở cho tài khoản đã liên hệ đội ngũ phát triển và được quản trị viên duyệt.')}
@@ -38,7 +38,7 @@ export function DevelopersHomePage() {
           [t('Đăng nhập'), t('Được duyệt thì đăng nhập để đọc tài liệu.')],
         ].map(([title, text], i) => (
           <li key={title} className="flex flex-col gap-1 rounded-sm border bg-card p-4">
-            <span className="text-caption font-semibold text-primary">{i + 1}</span>
+            <span className="text-caption font-semibold text-primary-ink">{i + 1}</span>
             <span className="font-medium">{title}</span>
             <span className="text-body-sm text-muted-foreground">{text}</span>
           </li>

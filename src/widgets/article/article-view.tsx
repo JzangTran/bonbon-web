@@ -46,7 +46,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
             )
           case 'ul':
             return (
-              <ul key={i} className="flex list-disc flex-col gap-2 pl-6 marker:text-primary">
+              <ul key={i} className="flex list-disc flex-col gap-2 pl-6 marker:text-primary-ink">
                 {b.items.map((item) => (
                   <li key={item}>
                     <Inline text={item} />
@@ -56,7 +56,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
             )
           case 'ol':
             return (
-              <ol key={i} className="flex list-decimal flex-col gap-2 pl-6 marker:font-semibold marker:text-primary">
+              <ol key={i} className="flex list-decimal flex-col gap-2 pl-6 marker:font-semibold marker:text-primary-ink">
                 {b.items.map((item) => (
                   <li key={item}>
                     <Inline text={item} />
@@ -125,7 +125,7 @@ export function Toc({ headings }: { headings: Heading[] }) {
             className={cn(
               'block rounded-md py-1.5 pr-2 leading-5 text-muted-foreground outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring',
               h.level === 3 ? 'pl-6' : 'pl-3',
-              active === h.id && 'font-medium text-primary',
+              active === h.id && 'font-medium text-primary-ink',
             )}
           >
             {h.text}
@@ -167,7 +167,7 @@ export function DocsSidebar({ groups, current }: { groups: { title: string; item
               aria-current={item.to === current ? 'page' : undefined}
               className={cn(
                 'rounded-md px-3 py-1.5 text-ui leading-5 text-muted-foreground outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring',
-                item.to === current && 'font-medium text-primary',
+                item.to === current && 'font-medium text-primary-ink',
               )}
             >
               {item.label}
@@ -272,7 +272,7 @@ function ShareRow({ title, url }: { title: string; url: string }) {
           }}
           className={round}
         >
-          {copied ? <CheckIcon className="size-4 text-primary" aria-hidden="true" /> : <LinkIcon className="size-4" aria-hidden="true" />}
+          {copied ? <CheckIcon className="size-4 text-primary-ink" aria-hidden="true" /> : <LinkIcon className="size-4" aria-hidden="true" />}
         </button>
       </div>
     </div>
@@ -322,7 +322,7 @@ export function BlogPostView({
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
           <article className="min-w-0">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <span className="text-caption font-medium text-primary">Blog</span>
+              <span className="text-caption font-medium text-primary-ink">Blog</span>
               <Link to={allPath} className="text-link text-ui text-ink">
                 {t('Xem tất cả bài viết')}
               </Link>

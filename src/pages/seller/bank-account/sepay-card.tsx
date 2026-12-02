@@ -171,7 +171,7 @@ export function SepayCard() {
         {apiKey ? (
           <div className="flex flex-col gap-2 rounded-sm border border-primary/40 bg-accent/30 p-3">
             <p className="flex items-center gap-2 text-label">
-              <CheckCircle2Icon className="size-4 text-primary" aria-hidden="true" />
+              <CheckCircle2Icon className="size-4 text-primary-ink" aria-hidden="true" />
               {t('Khoá chỉ hiện một lần. Sao chép ngay.')}
             </p>
             <Copy value={apiKey} label={t('Sao chép khoá')} />

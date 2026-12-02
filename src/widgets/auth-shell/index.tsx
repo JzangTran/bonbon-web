@@ -134,7 +134,7 @@ export function AuthHero({ eyebrow, headline, headlineSoft, cardTitle, children,
     <AuthFrame>
       <div className="flex flex-col gap-3">
         <Mark className="h-11 self-start" />
-        <p className="text-small font-medium text-primary">{eyebrow}</p>
+        <p className="text-small font-medium text-primary-ink">{eyebrow}</p>
         <Heading as="h2" first={headline} second={headlineSoft} />
       </div>
       <section aria-label={cardTitle} className="flex flex-col gap-4">
@@ -187,7 +187,7 @@ export function AuthStepPage({ steps, current, title, description, onBack, child
 export function SuccessMark({ mascot }: { mascot?: MascotPose }) {
   if (mascot && pictureOf(mascot)) return <MascotArt pose={mascot} fallback="success" className="mx-auto w-44" />
   return (
-    <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary">
+    <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary-ink">
       <CheckIcon className="size-6" />
     </span>
   )

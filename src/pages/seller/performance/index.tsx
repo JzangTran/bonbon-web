@@ -124,7 +124,7 @@ export function SellerPerformancePage() {
             </thead>
             <tbody>
               {(p?.weeks ?? []).map((w) => (
-                <tr key={w.start} className={cn('border-t border-grey-200', week === w.start && 'font-medium text-primary')}>
+                <tr key={w.start} className={cn('border-t border-grey-200', week === w.start && 'font-medium text-primary-ink')}>
                   <td className="px-3 py-3">
                     {formatDay(w.start)} – {formatDay(w.end)}
                     {w.current ? <span className="ml-2 text-caption text-muted-foreground">{t('(tạm tính)')}</span> : null}

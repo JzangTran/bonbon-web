@@ -53,7 +53,7 @@ function Soft({ children }: { children: ReactNode }) {
 /** The black round badge that carries an icon next to a short point. */
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary [&_svg]:size-5 sm:size-10 sm:bg-transparent sm:[&_svg]:size-6" aria-hidden="true">
+    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary-ink [&_svg]:size-5 sm:size-10 sm:bg-transparent sm:[&_svg]:size-6" aria-hidden="true">
       {children}
     </span>
   )
@@ -74,7 +74,7 @@ function Hero() {
             <ChevronRightIcon className="size-4" aria-hidden="true" />
           </a>
           <h1 className="max-w-[56rem] text-display text-balance">
-            {t('Đặt món từ quán dưới sảnh. ')}<span className="text-primary">{t('Giao tận cửa.')}</span>
+            {t('Đặt món từ quán dưới sảnh. ')}<span className="text-primary-ink">{t('Giao tận cửa.')}</span>
           </h1>
           <p className="max-w-2xl text-body text-text-secondary">{t('Quán ăn trong toà và trong khu của bạn, trong một ứng dụng.')}</p>
           <div id="get-app" className="flex scroll-mt-24 flex-wrap justify-center gap-3">
@@ -139,7 +139,7 @@ function OrderSteps() {
           <div className="mb-2 flex aspect-[5/4] items-end justify-center overflow-hidden rounded-2xl bg-white px-4 pt-4 ring-1 ring-grey-200">
             <BearScene kind={bear} className="max-h-full w-auto max-w-full" />
           </div>
-          <span className="text-label text-primary">
+          <span className="text-label text-primary-ink">
             {t('Bước ')}{i + 1} · {chip}
           </span>
           <h3 className="text-title-3">{title}</h3>
@@ -189,7 +189,7 @@ function StepCarousel() {
               <span className="absolute top-4 left-4 flex size-9 items-center justify-center rounded-full bg-white text-label text-ink shadow-sm">
                 {i + 1}
               </span>
-              <span className="absolute top-5 right-4 rounded-xs bg-white/85 px-2.5 py-1 text-caption text-primary">{chip}</span>
+              <span className="absolute top-5 right-4 rounded-xs bg-white/85 px-2.5 py-1 text-caption text-primary-ink">{chip}</span>
               <BearScene kind={bear} className="max-h-full w-auto max-w-full mix-blend-multiply" />
             </div>
             <div className="flex flex-1 flex-col gap-1.5 bg-white/70 p-5">
@@ -254,7 +254,7 @@ function SellerBand() {
       <Wrap className="flex flex-wrap items-center gap-10 sm:gap-14">
         <div className="flex min-w-0 flex-[1_1_30rem] flex-col gap-6">
           <h2 className="text-title-1 text-balance lg:text-display">
-            {t('Bán cho hàng xóm, ')}<span className="text-primary">{t('giữ lại nhiều hơn từ mỗi đơn')}</span>
+            {t('Bán cho hàng xóm, ')}<span className="text-primary-ink">{t('giữ lại nhiều hơn từ mỗi đơn')}</span>
           </h2>
           <p className="text-lead text-muted-foreground">
             {t('Hoa hồng thấp hơn các ứng dụng giao đồ ăn lớn. Bạn tự đặt bán kính giao, phí giao và giờ mở cửa; tự giao trong khu, không phụ thuộc tài xế.')}
@@ -268,7 +268,7 @@ function SellerBand() {
                   {i + 1}
                 </span>
                 <span className="flex flex-col gap-1 pt-1.5 sm:pt-0">
-                  <span className="hidden text-label text-primary sm:block">{t('Bước ')}{i + 1}</span>
+                  <span className="hidden text-label text-primary-ink sm:block">{t('Bước ')}{i + 1}</span>
                   <b className="text-label">{step.title}</b>
                   <span className="text-ui text-muted-foreground">{step.body}</span>
                 </span>
@@ -336,7 +336,7 @@ function Faq() {
         <div className="grid gap-10 md:grid-cols-2 md:gap-12">
           {FAQ.map((group) => (
             <div key={group.group} className="flex flex-col gap-3">
-              <h3 className="text-label text-primary">{group.group}</h3>
+              <h3 className="text-label text-primary-ink">{group.group}</h3>
               {group.items.map((item) => (
                 <details key={item.q} className="group rounded-panel bg-card px-4 py-4 sm:px-6">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-title-3 outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">

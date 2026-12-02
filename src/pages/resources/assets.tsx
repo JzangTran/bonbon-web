@@ -83,7 +83,7 @@ function Swatch({ color }: { color: SwatchColor }) {
           aria-label={t('Sao chép mã màu {v0}', { v0: color.hex })}
           className="flex size-10 shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
         >
-          {copied ? <CheckIcon className="size-5 text-primary" /> : <CopyIcon className="size-5" />}
+          {copied ? <CheckIcon className="size-5 text-primary-ink" /> : <CopyIcon className="size-5" />}
         </button>
       </div>
       <p className="px-0.5 pb-1 text-sm leading-6 text-muted-foreground">{color.use}</p>

@@ -180,7 +180,7 @@ export function ResourceSearch({ tab }: { tab: TabKey }) {
                         <span className="text-ui text-ink">{s.label}</span>
                         {s.hint ? <span className="text-caption text-muted-foreground">{s.hint}</span> : null}
                       </span>
-                      {s.id === scope ? <CheckIcon className="size-4 text-primary" aria-hidden="true" /> : null}
+                      {s.id === scope ? <CheckIcon className="size-4 text-primary-ink" aria-hidden="true" /> : null}
                     </button>
                   </li>
                 ))}
