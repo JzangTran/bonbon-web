@@ -2,7 +2,7 @@ import QRCode from 'qrcode'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, problemCode, problemMessage, type components } from '@/shared/api'
 import { Button } from '@/shared/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
+import { MonitorIcon } from 'lucide-react'
 import { t } from '@/shared/i18n'
 
 type LoginResponse = components['schemas']['LoginResponse']
@@ -12,33 +12,38 @@ type Session = { sessionId: string; pollToken: string; image: string; expiresAt:
 const POLL_MS = 2000
 
 /**
- * "Đăng nhập bằng mã QR" (login-qr-code.md): the page shows a code, the seller scans it with the bonbon app they are already signed in
- * to and confirms there. Only this browser holds the poll token, so the code on screen is not enough to take the sign-in.
+ * The corner of the sign-in form, after the QR corner of large shopping sites: a folded corner with a QR code that turns the form
+ * into the code, and a screen icon on the code that turns it back into the password form. A short bubble beside it says what it does.
  */
-export function QrLogin({ onSignedIn }: { onSignedIn: (data: LoginResponse) => void }) {
-  const [open, setOpen] = useState(false)
+export function CornerSwitch({ mode, onSwitch }: { mode: 'password' | 'qr'; onSwitch: () => void }) {
+  const label = mode === 'qr' ? t('Đăng nhập bằng mật khẩu') : t('Đăng nhập bằng mã QR')
   return (
-    <>
-      <Button type="button" variant="outline" size="lg" onClick={() => setOpen(true)}>
-        <QrGlyph />
-        {t('Đăng nhập bằng mã QR')}
-      </Button>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle>{t('Đăng nhập bằng mã QR')}</DialogTitle>
-            <DialogDescription>
-              {t('Mở ứng dụng bonbon trên điện thoại (đã đăng nhập tài khoản người bán), vào Tài khoản, chọn Quét mã đăng nhập web rồi hướng camera vào mã này.')}
-            </DialogDescription>
-          </DialogHeader>
-          {open ? <QrPanel onSignedIn={onSignedIn} /> : null}
-        </DialogContent>
-      </Dialog>
-    </>
+    <div className="flex items-start gap-2">
+      <span className="relative mt-2 hidden rounded-control border border-accent-border bg-accent px-2.5 py-1.5 text-caption font-semibold text-primary-ink sm:block">
+        {label}
+        <span aria-hidden="true" className="absolute top-1/2 -right-[5px] size-2.5 -translate-y-1/2 rotate-45 border-t border-r border-accent-border bg-accent" />
+      </span>
+      <button
+        type="button"
+        onClick={onSwitch}
+        aria-label={label}
+        title={label}
+        className="group relative size-14 overflow-hidden rounded-tr-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {/* the folded corner: the icon fills the corner, the lower left half is cut away */}
+        <span aria-hidden="true" className="absolute inset-0 flex items-start justify-end p-1.5 text-primary-ink transition-colors group-hover:text-ink [clip-path:polygon(0_0,100%_0,100%_100%)]">
+          {mode === 'qr' ? <MonitorIcon className="size-9" strokeWidth={1.5} /> : <QrGlyph className="size-9" />}
+        </span>
+      </button>
+    </div>
   )
 }
 
-function QrPanel({ onSignedIn }: { onSignedIn: (data: LoginResponse) => void }) {
+/**
+ * "Đăng nhập bằng mã QR" (login-qr-code.md): the form shows a code, the seller scans it with the bonbon app they are already signed
+ * in to and confirms there. Only this browser holds the poll token, so the code on screen is not enough to take the sign-in.
+ */
+export function QrPanel({ onSignedIn }: { onSignedIn: (data: LoginResponse) => void }) {
   const [session, setSession] = useState<Session | null>(null)
   const [state, setState] = useState<State | 'LOADING'>('LOADING')
   const [error, setError] = useState<string | null>(null)
@@ -104,6 +109,9 @@ function QrPanel({ onSignedIn }: { onSignedIn: (data: LoginResponse) => void }) 
 
   return (
     <div className="flex flex-col items-center gap-4">
+      <p className="text-center text-body-sm text-text-secondary">
+        {t('Mở ứng dụng bonbon trên điện thoại (đã đăng nhập tài khoản người bán), vào Tài khoản, chọn Quét mã đăng nhập web rồi hướng camera vào mã này.')}
+      </p>
       <div className="relative grid size-60 place-items-center rounded-md border bg-white p-2">
         {session ? (
           <img src={session.image} alt={t('Mã QR đăng nhập')} className={faded ? 'size-full opacity-15' : 'size-full'} />
@@ -135,9 +143,9 @@ function QrPanel({ onSignedIn }: { onSignedIn: (data: LoginResponse) => void }) 
   )
 }
 
-function QrGlyph() {
+function QrGlyph({ className = 'size-4' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="none" stroke="currentColor" strokeWidth={1.8}>
+    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none" stroke="currentColor" strokeWidth={1.5}>
       <rect x="3" y="3" width="7" height="7" rx="1" />
       <rect x="14" y="3" width="7" height="7" rx="1" />
       <rect x="3" y="14" width="7" height="7" rx="1" />

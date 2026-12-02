@@ -53,7 +53,8 @@ function AuthFrame({ children, footer }: { children: ReactNode; footer?: ReactNo
           </a>
           <LanguageSwitch compact />
         </header>
-        <main className="flex w-full max-w-[30rem] flex-1 flex-col justify-center gap-6 py-10">{children}</main>
+        {/* 400 px: the widest the Google button can be drawn, so it lines up with the other buttons */}
+        <main className="flex w-full max-w-[25rem] flex-1 flex-col justify-center gap-6 py-10">{children}</main>
         <footer className="flex flex-wrap items-center gap-x-5 gap-y-1 pb-8 text-small text-muted-foreground">
           {footer}
           {SUPPORT_EMAIL ? (
@@ -109,7 +110,7 @@ export function AuthShell({ title, description, children, footer, bare = false }
   if (bare) {
     return (
       <div className="bb-auth flex min-h-svh flex-col items-center justify-center gap-6 bg-white px-6">
-        <div className="flex w-full max-w-[30rem] flex-col gap-6">{body}</div>
+        <div className="flex w-full max-w-[25rem] flex-col gap-6">{body}</div>
       </div>
     )
   }
@@ -120,22 +121,25 @@ export function AuthShell({ title, description, children, footer, bare = false }
  * The sign-in and sign-up entry: a two-line heading (`headline` soft, `headlineSoft` in ink), the form, and a line under it
  * ("Bạn mới biết đến bonbon? Đăng ký"). `cardTitle` names the form for assistive tech; `eyebrow` sits above the heading.
  */
-export function AuthHero({ eyebrow, headline, headlineSoft, cardTitle, children, footer }: {
+export function AuthHero({ eyebrow, headline, headlineSoft, cardTitle, children, footer, corner }: {
   heading: string
-  eyebrow: string
+  eyebrow?: string
   headline: string
   headlineSoft?: string
   points?: { icon: ReactNode; text: string }[]
   cardTitle: string
   children: ReactNode
   footer: ReactNode
+  /** a small control in the top right corner of the form, e.g. switching between password and QR sign-in */
+  corner?: ReactNode
 }) {
   return (
     <AuthFrame>
-      <div className="flex flex-col gap-3">
+      <div className="relative flex flex-col gap-3">
         <Mark className="h-11 self-start" />
-        <p className="text-small font-medium text-primary-ink">{eyebrow}</p>
+        {eyebrow ? <p className="text-small font-medium text-primary-ink">{eyebrow}</p> : null}
         <Heading as="h2" first={headline} second={headlineSoft} />
+        {corner ? <div className="absolute top-0 right-0">{corner}</div> : null}
       </div>
       <section aria-label={cardTitle} className="flex flex-col gap-4">
         <h1 className="sr-only">{cardTitle}</h1>
