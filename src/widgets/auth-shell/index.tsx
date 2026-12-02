@@ -135,10 +135,11 @@ export function AuthHero({ eyebrow, headline, headlineSoft, cardTitle, children,
 }) {
   return (
     <AuthFrame>
-      <div className="relative flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
+        {/* the corner control sits on its own line at the top right, so it never covers the heading */}
+        {corner ? <div className="-mb-1 flex justify-end">{corner}</div> : null}
         {eyebrow ? <p className="text-small font-medium text-primary-ink">{eyebrow}</p> : null}
         <Heading as="h2" first={headline} second={headlineSoft} />
-        {corner ? <div className="absolute top-0 right-0">{corner}</div> : null}
       </div>
       <section aria-label={cardTitle} className="flex flex-col gap-4">
         <h1 className="sr-only">{cardTitle}</h1>
