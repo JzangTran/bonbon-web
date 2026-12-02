@@ -6,7 +6,8 @@ export type SwatchColor = { name: string; hex: string; token: string; use: strin
 export const BRAND_COLORS: SwatchColor[] = [
   { name: 'Orange 600 · accent', hex: '#CF430D', token: '--bb-accent', use: tx('Nút chính, mục đang chọn, viền focus. Chữ trắng trên nền này đạt 4,71:1.', 'Primary button, selected item, focus ring. White text on it reaches 4.71:1.') },
   { name: 'Orange 700 · link', hex: '#B33A0C', token: '--bb-link', use: tx('Liên kết trong đoạn văn, chữ nhãn khuyến mãi (5,95:1).', 'Links in running text, promo label text (5.95:1).') },
-  { name: 'Orange 500 · brand', hex: '#F45A16', token: '--bb-brand', use: tx('Logo, linh vật, mảng thương hiệu lớn. Không dùng cho chữ.', 'Logo, mascot, large brand shapes. Never text.') },
+  { name: 'Orange 500 · brand', hex: '#FF8A00', token: '--bb-brand', use: tx('Logo, linh vật, mảng thương hiệu lớn. Không dùng cho chữ.', 'Logo, mascot, large brand shapes. Never text.') },
+  { name: 'Orange 300 · brand light', hex: '#FFB347', token: '--bb-orange-300', use: tx('Tông sáng của màu thương hiệu, dùng cho mảng nền và minh hoạ đi cùng logo. Không dùng cho chữ.', 'The light tone of the brand colour, for fills and illustrations next to the logo. Never for text.') },
   { name: 'Orange 50 · accentSubtle', hex: '#FFF4ED', token: '--bb-accent-subtle', use: tx('Nền chip và mục menu đang chọn.', 'Fill of a selected chip or menu item.') },
   { name: 'Stone 900 · text', hex: '#1C1A18', token: '--bb-text', use: tx('Tiêu đề và nội dung.', 'Titles and body text.') },
   { name: 'Stone 600 · textSecondary', hex: '#5E5952', token: '--bb-text-secondary', use: tx('Mô tả, thông tin phụ.', 'Descriptions, metadata.') },

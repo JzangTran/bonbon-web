@@ -19,7 +19,7 @@ export function OrangeRibbon({ className, variant = 'sweep', fade = false }: { c
     <svg aria-hidden="true" viewBox={shape.box} fill="none" className={cn('pointer-events-none', className)}>
       <defs>
         <filter id={`${id}-shade`} x="-20%" y="-20%" width="140%" height="150%">
-          <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#a52a00" floodOpacity="0.25" />
+          <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#a85400" floodOpacity="0.25" />
         </filter>
         {fade ? (
           <>
@@ -53,7 +53,7 @@ export function OrangeRibbon({ className, variant = 'sweep', fade = false }: { c
  */
 const TUBES = 7
 const TUBE = 18
-const RAMP = ['#c4380a', '#e84a10', '#ff6224', '#ff8040', '#ffa066']
+const RAMP = ['#c46200', '#e67a00', '#ff8a00', '#ff9e1f', '#ffb347']
 const LAYERS: [number, string][] = (() => {
   const half = (TUBES * TUBE) / 2
   const out: [number, string][] = []
@@ -111,13 +111,13 @@ export function OrangeKnot({ className }: { className?: string }) {
     <svg aria-hidden="true" viewBox="0 -30 1000 520" fill="none" className={cn('pointer-events-none', className)}>
       <defs>
         <linearGradient id={`${id}-front`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="440">
-          <stop offset="0" stopColor="#ff9a52" />
-          <stop offset="0.5" stopColor="#ff7433" />
-          <stop offset="1" stopColor="#ff5a1f" />
+          <stop offset="0" stopColor="#ffb347" />
+          <stop offset="0.5" stopColor="#ff9e1f" />
+          <stop offset="1" stopColor="#ff8a00" />
         </linearGradient>
         <linearGradient id={`${id}-back`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="440">
-          <stop offset="0" stopColor="#ff7f3c" />
-          <stop offset="1" stopColor="#ec4a12" />
+          <stop offset="0" stopColor="#ff9e1f" />
+          <stop offset="1" stopColor="#e67a00" />
         </linearGradient>
         <filter id={`${id}-blur`} x="-10%" y="-20%" width="120%" height="140%">
           <feGaussianBlur stdDeviation="10" />
@@ -130,7 +130,7 @@ export function OrangeKnot({ className }: { className?: string }) {
         const face = g(back ? 'back' : 'front')
         return (
           <g key={i} strokeLinecap="butt" strokeLinejoin="round">
-            <path d={d} stroke="#b83300" strokeOpacity="0.28" strokeWidth={118} transform="translate(0 14)" filter={g('blur')} />
+            <path d={d} stroke="#a85400" strokeOpacity="0.28" strokeWidth={118} transform="translate(0 14)" filter={g('blur')} />
             <path d={d} stroke="#e4440e" strokeWidth={120} />
             <path d={d} stroke={face} strokeWidth={114} />
             {[84, 50, 18].map((w) => (
