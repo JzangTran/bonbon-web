@@ -26,7 +26,7 @@ export function Stepper({ steps, current, onSelect, className }: {
             className={cn(
               'flex size-7 shrink-0 items-center justify-center rounded-full border-2 text-caption font-semibold',
               done && 'border-primary bg-primary text-primary-foreground',
-              active && !done && 'border-primary bg-card text-primary',
+              active && !done && 'border-primary bg-card text-primary-ink',
               !done && !active && 'border-border bg-card text-muted-foreground',
             )}
           >

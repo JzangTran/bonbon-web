@@ -39,7 +39,7 @@ export function SellerOrderCasesPage() {
       <div>
         <h1 className="text-title-1">{t('Khiếu nại của khách')}</h1>
         <p className="text-body-sm text-muted-foreground">
-          {t('Khách báo chưa nhận được hàng, thiếu món, sai món hoặc chất lượng. Bạn có 12 giờ để chấp nhận (khách được hoàn tiền) hoặc phản đối (quản trị viên quyết định). Không trả lời kịp cũng chuyển cho quản trị viên.')}
+          {t('Khách báo chưa nhận được hàng, thiếu món, sai món hoặc chất lượng kém. Bạn có 12 giờ để chấp nhận và hoàn tiền cho khách, hoặc phản đối để quản trị viên quyết định. Không trả lời kịp cũng chuyển cho quản trị viên.')}
         </p>
       </div>
 

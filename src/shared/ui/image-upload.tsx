@@ -43,7 +43,7 @@ export function ImageUpload({
         )}
       >
         {previewUrl && !pdf ? <img src={previewUrl} alt={label} className="absolute inset-0 size-full object-cover" /> : null}
-        {previewUrl && pdf ? <FileTextIcon className="size-8 text-primary" aria-hidden="true" /> : null}
+        {previewUrl && pdf ? <FileTextIcon className="size-8 text-primary-ink" aria-hidden="true" /> : null}
         {!previewUrl ? <PlusIcon className="size-8" aria-hidden="true" /> : null}
         {pending ? (
           <span className="absolute inset-0 flex items-center justify-center bg-card/70">

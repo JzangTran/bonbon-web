@@ -138,7 +138,7 @@ function MerchantItem({ m }: { m: MerchantRow }) {
       <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block rounded-sm border bg-card p-4 hover:bg-muted/50">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-semibold">
-            {m.name ?? t('(chưa đặt tên)')} <Badge className={cn('ml-2', badge.className)}>{badge.label}</Badge>
+            {m.name ?? t('Chưa đặt tên')} <Badge className={cn('ml-2', badge.className)}>{badge.label}</Badge>
           </p>
           <p className="text-body-sm text-muted-foreground">
             {m.ratingAverage !== undefined && m.ratingAverage !== null ? `★ ${m.ratingAverage.toLocaleString(intlLocale, { maximumFractionDigits: 1 })} (${m.ratingCount})` : t('Chưa có đánh giá')}

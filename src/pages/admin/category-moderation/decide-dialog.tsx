@@ -38,12 +38,12 @@ export function DecideDialog({ kase, decision, onClose }: { kase: CategoryCase |
         ) : null}
         {accept ? (
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="decide-other">{t('Hoặc chuyển sang ngành khác (giải thích trong lý do)')}</Label>
+            <Label htmlFor="decide-other">{t('Hoặc chuyển sang ngành khác và giải thích trong lý do')}</Label>
             <CategorySelect id="decide-other" options={options} value={other} onChange={setOther} loading={tree.isPending} />
           </div>
         ) : null}
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="decide-reason">{t('Lý do (quán sẽ thấy)')}</Label>
+          <Label htmlFor="decide-reason">{t('Lý do, quán sẽ thấy')}</Label>
           <Textarea id="decide-reason" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
         <FormError message={error} />

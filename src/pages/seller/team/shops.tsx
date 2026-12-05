@@ -88,7 +88,7 @@ export function SellerTeamShopsPage() {
       </ul>
       {past.length ? (
         <details className="text-body-sm">
-          <summary className="cursor-pointer text-muted-foreground">{t('Lịch sử liên kết ({n})').replace('{n}', String(past.length))}</summary>
+          <summary className="cursor-pointer text-muted-foreground">{t('Lịch sử liên kết: {n}').replace('{n}', String(past.length))}</summary>
           <ul className="mt-3 flex flex-col gap-2">
             {past.map((l) => (
               <li key={l.id} className="flex justify-between gap-3">

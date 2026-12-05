@@ -91,7 +91,7 @@ export function AdminDataRequestsPage() {
               {r.details ? <p className="text-body-sm whitespace-pre-line">{r.details}</p> : null}
               {open ? (
                 <p className="text-caption text-muted-foreground">
-                  {t('Hạn hoàn thành {d} ({rel})').replace('{d}', formatDateTime(r.dueAt)).replace('{rel}', formatRelative(r.dueAt))}
+                  {t('Hạn hoàn thành {d}, {rel}').replace('{d}', formatDateTime(r.dueAt)).replace('{rel}', formatRelative(r.dueAt))}
                   {r.status === 'RECEIVED' ? ` · ${t('hạn phản hồi {d}').replace('{d}', formatDateTime(r.ackDueAt))}` : ''}
                 </p>
               ) : r.responseNote ? (

@@ -41,7 +41,7 @@ export function SellerBankAccountPage() {
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-lg text-body-sm text-muted-foreground">
-          {t('Khách chuyển khoản (VietQR) và bonbon chi trả số dư vào tài khoản này.')}
+          {t('Khách chuyển khoản VietQR và bonbon chi trả số dư vào tài khoản này.')}
         </p>
         {/* only the shop account itself, never a main account or member */}
         {canChange ? (

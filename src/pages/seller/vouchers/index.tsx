@@ -179,19 +179,19 @@ function VoucherForm({ onDone }: { onDone: () => void }) {
               value={type}
               onChange={(e) => setType(e.target.value as 'PERCENT' | 'FIXED')}
             >
-              <option value="PERCENT">{t('Phần trăm (%)')}</option>
+              <option value="PERCENT">{t('Phần trăm')}</option>
               <option value="FIXED">{t('Số tiền (₫)')}</option>
             </select>
           </Field>
-          <Field id="voucher-value" label={type === 'PERCENT' ? t('Mức giảm (%)') : t('Mức giảm (₫)')}>
+          <Field id="voucher-value" label={type === 'PERCENT' ? t('Mức giảm theo phần trăm') : t('Mức giảm theo số tiền')}>
             <Input id="voucher-value" inputMode="numeric" maxLength={type === 'PERCENT' ? 3 : 8} value={value} onChange={(e) => setValue(e.target.value.replace(/\D/g, ''))} />
           </Field>
           {type === 'PERCENT' ? (
-            <Field id="voucher-max" label={t('Giảm tối đa (₫, không bắt buộc)')}>
+            <Field id="voucher-max" label={t('Giảm tối đa, không bắt buộc')}>
               <Input id="voucher-max" inputMode="numeric" maxLength={8} value={maxDiscount} onChange={(e) => setMaxDiscount(e.target.value.replace(/\D/g, ''))} />
             </Field>
           ) : null}
-          <Field id="voucher-min" label={t('Đơn tối thiểu (₫, không bắt buộc)')}>
+          <Field id="voucher-min" label={t('Đơn tối thiểu, không bắt buộc')}>
             <Input id="voucher-min" inputMode="numeric" maxLength={8} value={minOrder} onChange={(e) => setMinOrder(e.target.value.replace(/\D/g, ''))} />
           </Field>
           <Field id="voucher-from" label={t('Bắt đầu')}>
@@ -200,10 +200,10 @@ function VoucherForm({ onDone }: { onDone: () => void }) {
           <Field id="voucher-to" label={t('Kết thúc')}>
             <Input id="voucher-to" type="datetime-local" value={to} onChange={(e) => setTo(e.target.value)} />
           </Field>
-          <Field id="voucher-limit" label={t('Tổng lượt dùng (bỏ trống là không giới hạn)')}>
+          <Field id="voucher-limit" label={t('Tổng lượt dùng, bỏ trống là không giới hạn')}>
             <Input id="voucher-limit" inputMode="numeric" maxLength={8} value={limit} onChange={(e) => setLimit(e.target.value.replace(/\D/g, ''))} />
           </Field>
-          <Field id="voucher-per-customer" label={t('Lượt mỗi khách (bỏ trống là không giới hạn)')}>
+          <Field id="voucher-per-customer" label={t('Lượt mỗi khách, bỏ trống là không giới hạn')}>
             <Input id="voucher-per-customer" inputMode="numeric" maxLength={4} value={perCustomer} onChange={(e) => setPerCustomer(e.target.value.replace(/\D/g, ''))} />
           </Field>
           <div className="flex flex-col gap-3 sm:col-span-2">

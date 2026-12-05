@@ -93,7 +93,7 @@ export function CardGrid({ articles, initial = 6, step = 6 }: { articles: Articl
           onClick={() => setShown((n) => n + step)}
           className="min-h-12 w-full rounded-control bg-grey-100 px-6 text-ui font-medium text-ink outline-none hover:bg-grey-200 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          {t('Xem thêm (')}{articles.length - shown})
+          {t('Xem thêm ')}{articles.length - shown}
         </button>
       ) : null}
     </div>

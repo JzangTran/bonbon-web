@@ -5,21 +5,21 @@ import { Mascot } from './mascot'
 function Tag({ kicker, value, className }: { kicker: string; value: string; className: string }) {
   return (
     <div className={`absolute flex flex-col items-start ${className}`}>
-      <span className="rounded-t-md bg-white px-2.5 pt-1 text-caption font-semibold text-primary sm:text-caption">{kicker}</span>
+      <span className="rounded-t-md bg-white px-2.5 pt-1 text-caption font-semibold text-primary-ink sm:text-caption">{kicker}</span>
       <span className="rounded-md rounded-tl-none bg-ink px-3 py-1.5 text-ui font-semibold text-white sm:text-body">{value}</span>
     </div>
   )
 }
 
 /**
- * The landing picture: the bonbon polar bear in its apron, holding out a plate of hot fried rice, standing in front of the page's
- * ribbon with no backdrop of its own. Name-card tags say where the shop is, where the food goes and how fast.
+ * The landing picture: the bonbon mascot, a shiba bun sitting in its paper box, greeting the visitor in front of the page's ribbon
+ * with no backdrop of its own. Name-card tags say where the shop is, where the food goes and how fast.
  */
 export function HeroPoster() {
   return (
     <div
       role="img"
-      aria-label={t('Minh hoạ: gấu bonbon đeo tạp dề cam bưng đĩa cơm chiên nóng hổi, từ quán dưới sảnh tới căn hộ của bạn')}
+      aria-label={t('Minh hoạ: linh vật bonbon, chú shiba bánh bao ngồi trong hộp giấy, vui vẻ chào bạn')}
       className="relative aspect-[16/11] sm:aspect-[16/7.5]"
     >
       <Mascot pose="serve" face="excited" className="absolute bottom-0 left-1/2 w-[46%] -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_80%,transparent)] sm:w-[36%]" />

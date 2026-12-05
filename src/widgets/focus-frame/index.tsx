@@ -31,7 +31,7 @@ export function FocusFrame({ title, exitTo, loginPath = merchantPath('/login'), 
     <div className="ws-root flex min-h-svh flex-col bg-ws-ground text-body-sm">
       <a
         href="#main"
-        className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-body-sm font-semibold text-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2 focus:ring-ring"
+        className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-body-sm font-semibold text-primary-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2 focus:ring-ring"
       >
         {t('Bỏ qua đến nội dung chính')}
       </a>

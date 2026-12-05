@@ -34,7 +34,7 @@ export function List({ title, items, ordered = false }: { title?: string; items:
   return (
     <div className="flex flex-col gap-2">
       {title ? <p className="text-body text-ink">{title}</p> : null}
-      <Tag className={cn('flex flex-col gap-1.5 pl-5 text-body text-ink', ordered ? 'list-decimal' : 'list-disc marker:text-primary')}>
+      <Tag className={cn('flex flex-col gap-1.5 pl-5 text-body text-ink', ordered ? 'list-decimal' : 'list-disc marker:text-primary-ink')}>
         {items.map((item, i) => (
           <li key={i}>{item}</li>
         ))}

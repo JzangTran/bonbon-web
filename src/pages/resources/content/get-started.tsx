@@ -16,18 +16,18 @@ const whatsNew: ResourceDoc = {
           <List
             items={[
               tx('Token có một nguồn duy nhất: repo bonbon-design. Lệnh npm run sync sinh token cho web và điện thoại; bộ kiểm thử đo độ tương phản của mọi cặp màu ở giao diện sáng và tối.', 'Tokens have one source: the bonbon-design repo. npm run sync generates the web and phone tokens; the tests measure the contrast of every colour pair in light and dark.'),
-              tx('Nút chính cam đậm #CF430D (4,71:1 với chữ trắng); liên kết #B33A0C; xám ấm cùng tông cam; cảnh báo dùng vàng hổ phách.', 'Primary buttons in dark orange #CF430D (4.71:1 with white); links #B33A0C; warm stone neutrals; warnings in amber.'),
-              tx('Be Vietnam Pro thay Inter trên web và điện thoại; tám kiểu chữ có tên (display, title-1/2/3, body, body-sm, label, caption).', 'Be Vietnam Pro replaces Inter on web and phone; eight named styles (display, title-1/2/3, body, body-sm, label, caption).'),
+              tx('Nút chính cam đậm #CF430D đạt 4,71:1 với chữ trắng, liên kết #B33A0C, xám ấm cùng tông cam, cảnh báo dùng vàng hổ phách.', 'Primary buttons in dark orange #CF430D (4.71:1 with white); links #B33A0C; warm stone neutrals; warnings in amber.'),
+              tx('Be Vietnam Pro thay Inter trên web và điện thoại, với tám kiểu chữ có tên là display, title-1/2/3, body, body-sm, label, caption.', 'Be Vietnam Pro replaces Inter on web and phone; eight named styles (display, title-1/2/3, body, body-sm, label, caption).'),
               tx('Nút, ô nhập, chip bo 10 px; thẻ 12 px; tròn chỉ cho ảnh đại diện, công tắc, chấm.', 'Buttons, fields and chips 10 px; cards 12 px; circles only for avatars, switches and dots.'),
               tx('Thang phản hồi 5 bậc thay cho toast: tại chỗ, nội tuyến, banner, snackbar có hoàn tác, trang kết quả. Mỗi thông điệp nói chuyện gì xảy ra, có nghĩa gì, làm gì tiếp.', 'A five-rung feedback ladder replaces toasts: in place, inline, banner, undoable snackbar, result page. Every message says what happened, what it means, what next.'),
               tx('Component mới: Text, IconButton, TextField, Chip, Switch, Checkbox, Avatar, ListItem, Price, Rating, QuantityStepper, Spinner, InlineMessage, Banner, Snackbar, ResultPage.', 'New components: Text, IconButton, TextField, Chip, Switch, Checkbox, Avatar, ListItem, Price, Rating, QuantityStepper, Spinner, InlineMessage, Banner, Snackbar, ResultPage.'),
             ]}
           />
           <P>
-            {tx('Tên v4 (', 'v4 names (')}
+            {tx('Tên v4 như ', 'v4 names such as ')}
             <C>text-h1</C>, <C>text-ui</C>, <C>grey-100</C>
-            {tx(') vẫn chạy và trỏ về v5; màn hình mới dùng tên v5 (', ') still work and point to v5; new screens use v5 names (')}
-            <C>text-title-1</C>, <C>text-body-sm</C>, <C>bg-surface-subtle</C>).
+            {tx(' vẫn chạy và trỏ về v5, màn hình mới dùng tên v5 như ', ' still work and point to v5; new screens use v5 names such as ')}
+            <C>text-title-1</C>, <C>text-body-sm</C>, <C>bg-surface-subtle</C>.
           </P>
         </>
       ),
@@ -40,7 +40,7 @@ const whatsNew: ResourceDoc = {
           <List
             items={[
               tx('Mọi trang web có tiếng Việt và tiếng Anh. Ngôn ngữ mặc định theo trình duyệt, đổi bằng nút VI/EN và được nhớ trên thiết bị.', 'Every web page has Vietnamese and English. The language follows the browser, can be switched with VI/EN and is remembered on the device.'),
-              tx('Tên component luôn là tiếng Anh và trùng tên trong mã nguồn (Button, PageTabs, StatTile…), để sau này tách thành thư viện UI riêng.', 'Component names are always English and match the source code (Button, PageTabs, StatTile…), so they can become a separate UI library later.'),
+              tx('Tên component luôn là tiếng Anh và trùng tên trong mã nguồn như Button, PageTabs, StatTile, để sau này tách thành thư viện UI riêng.', 'Component names are always English and match the source code (Button, PageTabs, StatTile…), so they can become a separate UI library later.'),
               tx('Tài nguyên thiết kế được sắp lại theo năm phần: Bắt đầu, Ngôn ngữ thiết kế, Khung và hướng dẫn UX, Token cho web và Thành phần.', 'The brand site is reorganised into five parts: Get started, Design language, UX frameworks and guidelines, Web tokens and Components.'),
             ]}
           />
@@ -49,12 +49,24 @@ const whatsNew: ResourceDoc = {
       ),
     },
     {
+      id: '2026-12-02',
+      title: tx('02/12/2026 · Logo và linh vật mới', '2 Dec 2026 · New logo and mascot'),
+      body: (
+        <P>
+          {tx(
+            'Logo và linh vật đổi sang chú shiba bánh bao ngồi trong hộp giấy, kèm bộ 21 sticker cho các trạng thái của ứng dụng. Biểu tượng ứng dụng là chú shiba trên nền cam bo góc.',
+            'The logo and mascot are now a shiba bun sitting in a paper box, with a set of 21 stickers for the states of the apps. The app icon is the shiba on a rounded orange square.',
+          )}
+        </P>
+      ),
+    },
+    {
       id: '2026-10-28',
       title: tx('28/10/2026 · Logo con gấu', '28 Oct 2026 · The bear logo'),
       body: (
         <P>
           {tx(
-            'Logo dùng hình con gấu "Saving Bear Market" của Streamline Freehand (CC BY 4.0) cạnh chữ bonbon. Biểu tượng ứng dụng là gấu trắng trên nền cam. Mọi nơi đặt logo cần ghi nguồn theo giấy phép.',
+            'Logo dùng hình con gấu "Saving Bear Market" của Streamline Freehand theo giấy phép CC BY 4.0, cạnh chữ bonbon. Biểu tượng ứng dụng là gấu trắng trên nền cam. Mọi nơi đặt logo cần ghi nguồn theo giấy phép.',
             'The logo uses the "Saving Bear Market" bear from Streamline Freehand (CC BY 4.0) beside the bonbon wordmark. The app icon is a white bear on orange. Every place showing the logo must credit the source under the licence.',
           )}
         </P>
@@ -87,7 +99,7 @@ const whatsNew: ResourceDoc = {
       body: (
         <P>
           {tx(
-            'Nút, chip, tab, nhãn và ô tìm kiếm là hình viên thuốc. Ô nhập bo 8 px, bề mặt (thẻ, sheet, ảnh) bo 12 px. Web và ứng dụng điện thoại dùng cùng các giá trị.',
+            'Nút, chip, tab, nhãn và ô tìm kiếm là hình viên thuốc. Ô nhập bo 8 px, bề mặt như thẻ, sheet, ảnh bo 12 px. Web và ứng dụng điện thoại dùng cùng các giá trị.',
             'Buttons, chips, tabs, badges and search fields are pills. Fields are rounded 8 px, surfaces (cards, sheets, photos) 12 px. The web and the phone app use the same values.',
           )}
         </P>
@@ -132,7 +144,7 @@ const design: ResourceDoc = {
         <>
           <P>
             {tx(
-              'Mỗi component có trang riêng: nó là gì, khi nào dùng, các loại, hành vi, bố cục, trợ năng và cách viết chữ. Tên component trong bản thiết kế phải trùng tên trong mã (Button, không phải "Nút cam").',
+              'Mỗi component có trang riêng nói nó là gì, khi nào dùng, các loại, hành vi, bố cục, trợ năng và cách viết chữ. Tên component trong bản thiết kế phải trùng tên trong mã, ví dụ Button chứ không phải "Nút cam".',
               'Each component has its own page: what it is, when to use it, its types, behaviour, layout, accessibility and how to write for it. Component names in a design must match the code (Button, not "Orange button").',
             )}
           </P>
@@ -171,7 +183,7 @@ const design: ResourceDoc = {
 
 const develop: ResourceDoc = {
   summary: tx(
-    'Dùng hệ thống thiết kế trong mã: web (React, Tailwind) và ứng dụng điện thoại (React Native) đọc cùng giá trị token và dùng component cùng tên.',
+    'Dùng hệ thống thiết kế trong mã: web viết bằng React và Tailwind, ứng dụng điện thoại viết bằng React Native, cùng đọc giá trị token và dùng component cùng tên.',
     'Use the design system in code: the web (React, Tailwind) and the phone app (React Native) read the same token values and use components with the same names.',
   ),
   sections: [
@@ -193,7 +205,7 @@ import { t } from '@/shared/i18n'
 <Button variant="secondary" className="text-muted-foreground">{t('Lưu nháp')}</Button>`}</Code>
           <List
             items={[
-              tx('Chữ trên giao diện luôn qua t(); câu tiếng Anh nằm ở src/shared/i18n/en.ts.', 'Interface text always goes through t(); the English is in src/shared/i18n/en.ts.'),
+              tx('Chữ trên giao diện luôn đi qua hàm t, câu tiếng Anh nằm ở src/shared/i18n/en.ts.', 'Interface text always goes through t(); the English is in src/shared/i18n/en.ts.'),
               tx('Theo Feature-Sliced Design: shared/ui không import từ entities, features hay pages.', 'Follow Feature-Sliced Design: shared/ui never imports from entities, features or pages.'),
               tx('Chạy npm run lint và npm run build trước khi mở PR.', 'Run npm run lint and npm run build before opening a PR.'),
             ]}
@@ -247,7 +259,7 @@ const theme = useTheme()
     },
   ],
   takeaway: tx(
-    'Import component theo đúng tên, đọc màu qua token, và đưa mọi chữ qua t(): ba việc đó giữ web và điện thoại nhìn như một.',
+    'Import component theo đúng tên, đọc màu qua token, và đưa mọi chữ qua hàm t. Ba việc đó giữ web và điện thoại nhìn như một.',
     'Import components by their names, read colours through tokens, and send all text through t(): those three keep the web and the phone looking like one product.',
   ),
 }

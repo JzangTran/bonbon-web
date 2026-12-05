@@ -80,7 +80,7 @@ export function CloseShopCard() {
           </div>
         </fieldset>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="close-text">{needsText ? t('Ghi rõ lý do') : t('Ghi chú thêm (không bắt buộc)')}</Label>
+          <Label htmlFor="close-text">{needsText ? t('Ghi rõ lý do') : t('Ghi chú thêm nếu có')}</Label>
           <Textarea id="close-text" rows={2} maxLength={500} value={text} onChange={(e) => setText(e.target.value)} />
         </div>
         <label className="flex items-start gap-2 text-body-sm">

@@ -55,7 +55,7 @@ export function AdminSupportTicketDetailPage() {
                 </Link>
               ) : null}
             </div>
-            {tItem.closedBy ? <p className="text-muted-foreground">{t('Đóng bởi ')}{tItem.closedBy === 'SYSTEM' ? t('hệ thống (quá hạn không ai nhắn thêm)') : tItem.closedBy === 'USER' ? t('người dùng') : t('quản trị viên')}.</p> : null}
+            {tItem.closedBy ? <p className="text-muted-foreground">{t('Đóng bởi ')}{tItem.closedBy === 'SYSTEM' ? t('hệ thống, vì quá hạn không ai nhắn thêm') : tItem.closedBy === 'USER' ? t('người dùng') : t('quản trị viên')}.</p> : null}
           </Card>
 
           <Card className="p-4">

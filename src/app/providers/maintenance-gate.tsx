@@ -50,7 +50,7 @@ export function MaintenanceGate() {
   if (m?.active) {
     return (
       <div role="status" className="sticky top-0 z-50 border-b bg-warning-subtle px-4 py-2 text-center text-body-sm text-warning-fg">
-        {full ? t('Hệ thống đang bảo trì (quản trị viên vẫn dùng được). ') : t('Hệ thống đang bảo trì: chỉ xem được, các thao tác ghi sẽ bị từ chối. ')}
+        {full ? t('Hệ thống đang bảo trì, quản trị viên vẫn dùng được. ') : t('Hệ thống đang bảo trì: chỉ xem được, các thao tác ghi sẽ bị từ chối. ')}
         {m.message}
         {m.endsAt ? t(' Dự kiến xong lúc {v0}.', { v0: formatDateTime(m.endsAt) }) : ''}
       </div>

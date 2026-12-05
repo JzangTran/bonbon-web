@@ -42,7 +42,7 @@ export function AdminSettlementPage() {
       <div>
         <h1 className="text-title-1">{t('Đối soát')}</h1>
         <p className="text-body-sm text-muted-foreground">
-          {t('Số dư dương: nền tảng nợ quán (chủ yếu tiền khách trả online). Số dư âm: quán nợ nền tảng (hoa hồng đơn tiền mặt). Mọi số liệu tính từ sổ cái.')}
+          {t('Số dư dương là nền tảng nợ quán, chủ yếu tiền khách trả online. Số dư âm là quán nợ nền tảng, thường là hoa hồng đơn tiền mặt. Mọi số liệu tính từ sổ cái.')}
         </p>
       </div>
       {overview.isError ? <FormError message={problemMessage(overview.error)} /> : null}

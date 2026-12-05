@@ -206,7 +206,7 @@ function ArticleEditor({ initial }: { initial: { id: string | null; draft: HelpD
             </div>
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="help-keywords">{t('Từ khoá (cách nhau bằng dấu phẩy, tối đa 20)')}</Label>
+            <Label htmlFor="help-keywords">{t('Từ khoá, cách nhau bằng dấu phẩy, tối đa 20')}</Label>
             <Input id="help-keywords" value={keywords} onChange={(e) => setKeywords(e.target.value)} placeholder={t('hoàn tiền, khiếu nại')} />
           </div>
           {save.isError ? <FormError message={problemMessage(save.error)} /> : null}

@@ -64,7 +64,7 @@ export function SellerRegisterPage() {
   const [checking, setChecking] = useState(false)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const form = useForm<Values>({
+  const form = useForm<Values>({ mode: 'onTouched',
     resolver: zodResolver(schema),
     defaultValues: { name: '', email: '', password: '', acceptTerms: false, marketing: false },
   })
@@ -216,7 +216,7 @@ export function SellerRegisterPage() {
         {errors.acceptTerms ? <p role="alert" className="text-body-sm text-destructive">{errors.acceptTerms.message}</p> : null}
         <label className="flex items-start gap-2 text-body-sm text-muted-foreground">
           <input type="checkbox" className="mt-1" {...form.register('marketing')} />
-          {t('Nhận tin khuyến mãi và hướng dẫn bán hàng qua email (không bắt buộc).')}
+          {t('Nhận tin khuyến mãi và hướng dẫn bán hàng qua email nếu bạn muốn.')}
         </label>
 
         <Captcha onToken={setCaptchaToken} />

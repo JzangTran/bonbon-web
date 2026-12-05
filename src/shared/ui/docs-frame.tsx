@@ -32,7 +32,7 @@ export function DocsRail({ groups, current, label = t('Mục lục') }: { groups
                     aria-current={on ? 'page' : undefined}
                     className={cn(
                       '-ml-px flex min-h-8 items-center rounded-r-md border-l py-1.5 pr-1.5 pl-3 text-ui outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-                      on ? 'border-primary font-medium text-primary' : 'border-transparent text-muted-foreground hover:border-grey-400',
+                      on ? 'border-primary font-medium text-primary-ink' : 'border-transparent text-muted-foreground hover:border-grey-400',
                     )}
                   >
                     {item.label}
@@ -72,7 +72,7 @@ export function DocsFrame({ label, tabs, tab, sidebar, aside, wide = false, sear
   const embedded = isEmbedded()
   return (
     <div className="relative flex min-h-svh flex-col overflow-x-clip bg-background text-ink">
-      <a href="#main" className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-ui font-medium text-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+      <a href="#main" className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-ui font-medium text-primary-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         {t('Bỏ qua đến nội dung chính')}
       </a>
       {embedded ? null : (
@@ -80,7 +80,7 @@ export function DocsFrame({ label, tabs, tab, sidebar, aside, wide = false, sear
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex shrink-0 items-center gap-3">
             <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')} className="flex items-center">
-              <Lockup className="h-7" />
+              <Lockup className="h-9" />
             </a>
             <span className="text-ui text-muted-foreground">{label}</span>
           </div>
@@ -106,7 +106,7 @@ export function DocsFrame({ label, tabs, tab, sidebar, aside, wide = false, sear
                 aria-current={on ? 'page' : undefined}
                 className={cn(
                   '-mb-px flex shrink-0 items-center gap-2 rounded-t-md border-b-2 px-3 py-2.5 text-ui whitespace-nowrap outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring',
-                  on ? 'border-primary font-medium text-primary' : 'border-transparent text-muted-foreground',
+                  on ? 'border-primary font-medium text-primary-ink' : 'border-transparent text-muted-foreground',
                 )}
               >
                 <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />

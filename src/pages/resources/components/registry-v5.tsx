@@ -80,7 +80,7 @@ export const V5_COMPONENTS: ComponentDoc[] = [
     slug: 'switch',
     name: 'Switch',
     summary: t('Cài đặt bật tắt có hiệu lực ngay.'),
-    when: t('Dùng khi bật là có tác dụng luôn (nhận đơn, loại thông báo). Lựa chọn chờ bấm Lưu thì dùng Checkbox.'),
+    when: t('Dùng khi bật là có tác dụng ngay, như nhận đơn hay loại thông báo. Lựa chọn chờ bấm Lưu thì dùng Checkbox.'),
     example: { demo: <SwitchDemo />, code: `<Switch checked={on} onCheckedChange={setOn} aria-labelledby="label-id" />` },
     content: [{ title: t('Nhãn nói trạng thái'), text: t('Nhãn cạnh công tắc nói điều đang xảy ra: "Đang nhận đơn".') }],
   },

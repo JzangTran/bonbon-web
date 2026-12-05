@@ -70,10 +70,10 @@ function SubAccount({ current, canEdit }: { current: string | null; canEdit: boo
   return (
     <form onSubmit={submit} className="flex flex-col gap-2 rounded-sm border p-3" noValidate>
       <Label htmlFor="sepay-va" className="text-body-sm font-semibold">
-        {t('Mã tài khoản ảo (VA) SePay')}
+        {t('Mã tài khoản ảo SePay')}
       </Label>
       <p className="text-caption text-muted-foreground">
-        {t('Chỉ cần khi SePay yêu cầu nội dung chuyển khoản bắt đầu bằng SEVQR TKP… (ví dụ VietinBank cá nhân). Nhập phần mã sau TKP, mã VietQR sẽ tự ghi đúng nội dung.')}
+        {t('Chỉ cần khi SePay yêu cầu nội dung chuyển khoản bắt đầu bằng SEVQR TKP…, ví dụ tài khoản VietinBank cá nhân. Nhập phần mã sau TKP, mã VietQR sẽ tự ghi đúng nội dung.')}
       </p>
       <div className="flex flex-wrap gap-2">
         <Input
@@ -171,7 +171,7 @@ export function SepayCard() {
         {apiKey ? (
           <div className="flex flex-col gap-2 rounded-sm border border-primary/40 bg-accent/30 p-3">
             <p className="flex items-center gap-2 text-label">
-              <CheckCircle2Icon className="size-4 text-primary" aria-hidden="true" />
+              <CheckCircle2Icon className="size-4 text-primary-ink" aria-hidden="true" />
               {t('Khoá chỉ hiện một lần. Sao chép ngay.')}
             </p>
             <Copy value={apiKey} label={t('Sao chép khoá')} />

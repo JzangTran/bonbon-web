@@ -65,7 +65,7 @@ export function RangePicker({ state, steps = true, comparable = true }: { state:
         </ActionGroup>
       ) : null}
       <p className="text-small text-muted-foreground">
-        {range.from === range.to ? day(range.from) : `${day(range.from)} – ${day(range.to)}`} ({daysInRange(range.from, range.to)}{t(' ngày)')}
+        {range.from === range.to ? day(range.from) : `${day(range.from)} – ${day(range.to)}`} · {daysInRange(range.from, range.to)}{t(' ngày')}
         {compare && comparable ? t(' · so với {v0} – {v1}', { v0: day(previous.from), v1: day(previous.to) }) : ''}
       </p>
     </div>

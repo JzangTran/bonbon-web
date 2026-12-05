@@ -133,7 +133,7 @@ export function GoogleSignIn() {
           </label>
           <label className="flex items-start gap-3 text-body-sm text-muted-foreground">
             <input type="checkbox" className="mt-0.5 size-4" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
-            {t('Nhận tin khuyến mãi qua email (không bắt buộc).')}
+            {t('Nhận tin khuyến mãi qua email nếu bạn muốn.')}
           </label>
           <Button
             type="button"

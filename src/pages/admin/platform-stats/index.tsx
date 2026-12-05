@@ -62,7 +62,7 @@ export function AdminPlatformStatsPage() {
         <div className="flex flex-col gap-2">
           <h1>{t('Thống kê hệ thống')}</h1>
           <p className="max-w-3xl text-ui text-muted-foreground">
-            {t('Chỉ tính đơn đã giao, theo ngày giao (giờ Việt Nam). Doanh thu gộp là tiền khách đã trả, gồm phí giao; hoa hồng là thu nhập của nền tảng, chưa trừ phần hoàn lại do khiếu nại.')}
+            {t('Chỉ tính đơn đã giao, theo ngày giao giờ Việt Nam. Doanh thu gộp là tiền khách đã trả, gồm phí giao. Hoa hồng là thu nhập của nền tảng, chưa trừ phần hoàn lại do khiếu nại.')}
           </p>
         </div>
         <PageTabs label={t('Thống kê')} tabs={TABS} value={tab} onValueChange={(id) => setTab(id as Tab)} />

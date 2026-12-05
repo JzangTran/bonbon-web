@@ -68,7 +68,7 @@ export function ReportDialog({ target, open, onOpenChange }: { target: ReportTar
         </fieldset>
         <div className="flex flex-col gap-1">
           <label htmlFor="report-note" className="text-label">
-            {reason === 'OTHER' ? t('Mô tả (bắt buộc)') : t('Mô tả thêm (không bắt buộc)')}
+            {reason === 'OTHER' ? t('Mô tả') : t('Mô tả thêm nếu có')}
           </label>
           <Textarea id="report-note" maxLength={500} rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
           <span className="self-end text-caption text-muted-foreground">{note.length}/500</span>

@@ -144,7 +144,7 @@ function CaseItem({ c, onDecide }: { c: CategoryCase; onDecide: (decision: 'ACCE
       {c.appealNote ? <p className="rounded-sm bg-muted px-3 py-2 text-body-sm">{t('Quán giải thích: ')}{c.appealNote}</p> : null}
       {c.decisionReason ? (
         <p className="text-caption text-muted-foreground">
-          {t('Quyết định (')}{formatDateTime(c.decidedAt)}): {c.decisionReason}
+          {t('Quyết định lúc ')}{formatDateTime(c.decidedAt)}: {c.decisionReason}
         </p>
       ) : null}
       {c.status === 'APPEALED' ? (

@@ -28,7 +28,7 @@ export function ImagePicker({ files, onChange }: { files: File[]; onChange: (fil
       />
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" variant="outline" size="sm" disabled={files.length >= MAX} onClick={() => input.current?.click()}>
-          <ImageIcon />{t(' Đính kèm ảnh (')}{files.length}/{MAX})
+          <ImageIcon />{t(' Đính kèm ảnh ')}{files.length}/{MAX}
         </Button>
         {files.map((f, i) => (
           <span key={`${f.name}-${i}`} className="inline-flex items-center gap-1 rounded-sm bg-muted px-2 py-1 text-caption">

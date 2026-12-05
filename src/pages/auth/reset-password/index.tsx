@@ -35,7 +35,7 @@ export function SetPasswordPage({ mode }: { mode: 'reset' | 'initial' }) {
   const token = params.get('token') ?? ''
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState(false)
-  const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { newPassword: '', confirmPassword: '' } })
+  const form = useForm<Values>({ mode: 'onTouched', resolver: zodResolver(schema), defaultValues: { newPassword: '', confirmPassword: '' } })
   const errors = form.formState.errors
   const typed = useWatch({ control: form.control, name: 'newPassword' })
 

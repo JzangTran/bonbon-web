@@ -75,7 +75,7 @@ function Evidence({ report: r }: { report: ReportDetail }) {
       <div className="flex flex-col gap-2">
         {r.evidence && e.conversationId ? (
           <Link to={consolePath(`/conversations/${String(e.conversationId)}`)} className="text-link self-start text-caption">
-            {t('Mở cả cuộc trò chuyện (được ghi lại)')}
+            {t('Mở cả cuộc trò chuyện, có ghi lại')}
           </Link>
         ) : null}
         {[...before, ...(message ? [message] : []), ...after].map((m) => (
@@ -94,7 +94,7 @@ function Evidence({ report: r }: { report: ReportDetail }) {
     return (
       <div className="text-body-sm">
         <p className="font-medium">{String(e.reviewerName ?? '')} · {String(e.rating ?? '')}★ · {String(e.shopName ?? '')}</p>
-        <p className="whitespace-pre-wrap">{String(e.comment ?? t('(không có nhận xét)'))}</p>
+        <p className="whitespace-pre-wrap">{String(e.comment ?? t('Không có nhận xét'))}</p>
       </div>
     )
   }
@@ -142,7 +142,7 @@ function DecideCard({ report: r }: { report: ReportDetail }) {
         </label>
       ) : null}
       <label htmlFor="decision-reason" className="text-label">
-        {t('Lý do (người bị xử lý sẽ đọc)')}
+        {t('Lý do, người bị xử lý sẽ đọc')}
       </label>
       <Textarea id="decision-reason" maxLength={500} rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
       {decide.isError ? <FormError message={problemMessage(decide.error)} /> : null}

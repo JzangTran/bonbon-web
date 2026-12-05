@@ -17,9 +17,12 @@ import { LegalNote } from '@/widgets/auth-shell/legal-note'
 import { SELLER_POINTS } from '@/widgets/auth-shell/seller-points'
 import { merchantPath } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
-import { QrLogin } from './qr-login'
+import { CornerSwitch, QrPanel } from './qr-login'
 
-/** A main account signs in as `name:main`, a member as `name:code` (seller-team); everyone else with an email. */
+/**
+ * A main account signs in as `name:main`, a member as `name:code` (seller-team); everyone else with an email. The team sign-in still
+ * works here but is not advertised on the form (owner 2026-12-02: hidden from the UI).
+ */
 const TEAM_LOGIN = /^[a-z0-9._-]{2,40}:[a-z0-9._-]{2,40}$/
 const isTeamLogin = (v: string) => TEAM_LOGIN.test(v.trim().toLowerCase())
 
@@ -27,7 +30,7 @@ const schema = z.object({
   email: z
     .string()
     .trim()
-    .refine((v) => isTeamLogin(v) || z.email().safeParse(v).success, t('Nhập email, hoặc tên đăng nhập nhóm dạng tên:main / tên:mã')),
+    .refine((v) => isTeamLogin(v) || z.email().safeParse(v).success, t('Email không hợp lệ')),
   password: z.string().min(1, t('Vui lòng nhập mật khẩu')).max(100, t('Mật khẩu tối đa 100 ký tự')),
 })
 type Values = z.infer<typeof schema>
@@ -42,9 +45,10 @@ export function SellerLoginPage() {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null)
   const [resent, setResent] = useState(false)
+  const [mode, setMode] = useState<'password' | 'qr'>('password')
   // the seller sign-up sends an email that already has an account here, with what to do next
   const arrived = location.state as { email?: string; notice?: string } | null
-  const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { email: arrived?.email ?? '', password: '' } })
+  const form = useForm<Values>({ mode: 'onTouched', resolver: zodResolver(schema), defaultValues: { email: arrived?.email ?? '', password: '' } })
 
   const finish = (data: LoginResponse) => {
     if (data.deletionCancelled) {
@@ -119,11 +123,10 @@ export function SellerLoginPage() {
   return (
     <AuthHero
       heading={t('Đăng nhập')}
-      eyebrow={t('bonbon dành cho người bán')}
-      headline={t('Bán hàng')}
-      headlineSoft={t('ngay trong khu của bạn')}
+      headline={t('Đăng nhập vào trang bán hàng')}
       points={SELLER_POINTS}
       cardTitle={t('Đăng nhập')}
+      corner={<CornerSwitch mode={mode} onSwitch={() => setMode(mode === 'qr' ? 'password' : 'qr')} />}
       footer={
         <>
           {t('Bạn mới biết đến bonbon?')}{' '}
@@ -133,62 +136,64 @@ export function SellerLoginPage() {
         </>
       }
     >
-      {arrived?.notice ? <FormSuccess message={arrived.notice} /> : null}
-      <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="email" className="sr-only">
-            {t('Email hoặc tên đăng nhập nhóm')}
-          </Label>
-          <Input
-            id="email"
-            type="text"
-            inputMode="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            autoComplete="username"
-            placeholder={t('Email hoặc tên:main')}
-            aria-describedby="login-hint"
-            className="h-11"
-            aria-invalid={!!form.formState.errors.email}
-            {...form.register('email')}
-          />
-          {form.formState.errors.email ? (
-            <p role="alert" className="text-body-sm text-destructive">{form.formState.errors.email.message}</p>
-          ) : (
-            <p id="login-hint" className="text-caption text-muted-foreground">{t('Tài khoản chính: tên:main. Thành viên: tên:mã do chủ cấp.')}</p>
-          )}
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="password" className="sr-only">
-            {t('Mật khẩu')}
-          </Label>
-          <PasswordInput
-            id="password"
-            autoComplete="current-password"
-            placeholder={t('Mật khẩu')}
-            className="h-11"
-            aria-invalid={!!form.formState.errors.password}
-            {...form.register('password')}
-          />
-          {form.formState.errors.password ? <p role="alert" className="text-body-sm text-destructive">{form.formState.errors.password.message}</p> : null}
-        </div>
-        {needsCaptcha ? <Captcha onToken={setCaptchaToken} /> : null}
-        <FormError message={error} />
-        {unverifiedEmail && !resent ? (
-          <Button type="button" variant="outline" onClick={resend}>
-            {t('Gửi lại email xác thực')}
+      {mode === 'qr' ? (
+        <QrPanel onSignedIn={finish} />
+      ) : (
+        <>
+        {arrived?.notice ? <FormSuccess message={arrived.notice} /> : null}
+        <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="email" className="sr-only">
+              {t('Email')}
+            </Label>
+            <Input
+              id="email"
+              type="text"
+              inputMode="email"
+              autoCapitalize="none"
+              spellCheck={false}
+              autoComplete="username"
+              placeholder={t('Email')}
+              className="h-11"
+              aria-invalid={!!form.formState.errors.email}
+              {...form.register('email')}
+            />
+            {form.formState.errors.email ? (
+              <p role="alert" className="text-body-sm text-destructive">{form.formState.errors.email.message}</p>
+            ) : null}
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="password" className="sr-only">
+              {t('Mật khẩu')}
+            </Label>
+            <PasswordInput
+              id="password"
+              autoComplete="current-password"
+              placeholder={t('Mật khẩu')}
+              className="h-11"
+              aria-invalid={!!form.formState.errors.password}
+              {...form.register('password')}
+            />
+            {form.formState.errors.password ? <p role="alert" className="text-body-sm text-destructive">{form.formState.errors.password.message}</p> : null}
+          </div>
+          {needsCaptcha ? <Captcha onToken={setCaptchaToken} /> : null}
+          <FormError message={error} />
+          {unverifiedEmail && !resent ? (
+            <Button type="button" variant="outline" onClick={resend}>
+              {t('Gửi lại email xác thực')}
+            </Button>
+          ) : null}
+          {resent ? <FormSuccess message={t('Nếu tài khoản cần xác thực, chúng tôi đã gửi lại liên kết. Hãy kiểm tra hộp thư.')} /> : null}
+          <Button type="submit" size="lg" disabled={form.formState.isSubmitting}>
+            {form.formState.isSubmitting ? t('Đang đăng nhập…') : t('Đăng nhập')}
           </Button>
-        ) : null}
-        {resent ? <FormSuccess message={t('Nếu tài khoản cần xác thực, chúng tôi đã gửi lại liên kết. Hãy kiểm tra hộp thư.')} /> : null}
-        <Button type="submit" size="lg" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? t('Đang đăng nhập…') : t('Đăng nhập')}
-        </Button>
-        <Link to="/forgot-password" className="text-link -mt-2 self-start text-caption">
-          {t('Quên mật khẩu')}
-        </Link>
-      </form>
-      <GoogleSignIn />
-      <QrLogin onSignedIn={finish} />
+          <Link to="/forgot-password" className="text-link -mt-2 self-start text-caption">
+            {t('Quên mật khẩu')}
+          </Link>
+        </form>
+        <GoogleSignIn />
+        </>
+      )}
       <LegalNote action={t('đăng nhập')} />
     </AuthHero>
   )

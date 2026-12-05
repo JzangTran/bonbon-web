@@ -33,7 +33,7 @@ export function MegaMenu({ label, current, columns, feature, renderLink }: {
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className={cn(barItemClass, current && 'text-primary')}>
+      <PopoverTrigger className={cn(barItemClass, current && 'text-primary-ink')}>
         {label}
         <ChevronDownIcon className={cn('size-4 transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </PopoverTrigger>
@@ -42,7 +42,7 @@ export function MegaMenu({ label, current, columns, feature, renderLink }: {
           <nav aria-label={label} className={cn('grid gap-6 sm:gap-0', columns.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}>
             {columns.map((col, i) => (
               <div key={col.label} className={cn('flex flex-col gap-1', i > 0 && 'sm:border-l sm:border-grey-200 sm:pl-6', i < columns.length - 1 && 'sm:pr-6')}>
-                <p className="mb-2 font-mono text-caption font-medium text-primary">{col.label}</p>
+                <p className="mb-2 font-mono text-caption font-medium text-primary-ink">{col.label}</p>
                 {col.links.map((l) => (
                   <div key={l.label}>{renderLink(l, link, close)}</div>
                 ))}
@@ -52,7 +52,7 @@ export function MegaMenu({ label, current, columns, feature, renderLink }: {
           {feature ? (
             <div className="flex flex-col gap-3 rounded-lg border border-grey-200 bg-beige-50 p-3">
               <img src={feature.article.image} alt={feature.article.imageAlt} className="aspect-[16/9] w-full rounded-md bg-image-slot object-cover" />
-              <p className="px-1 text-small text-primary">{feature.kicker ?? formatDate(feature.article.updated)}</p>
+              <p className="px-1 text-small text-primary-ink">{feature.kicker ?? formatDate(feature.article.updated)}</p>
               <p className="line-clamp-3 px-1 text-ui text-ink">{feature.article.title}</p>
               {renderLink(
                 { label: feature.action, to: articlePath(feature.article.collection, feature.article.slug) },
@@ -65,14 +65,14 @@ export function MegaMenu({ label, current, columns, feature, renderLink }: {
         <a
           href={siteUrl('merchant', '/register')}
           onClick={close}
-          className="group relative mt-6 flex items-center justify-between gap-4 overflow-hidden rounded-lg bg-primary px-5 py-4 text-white outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group relative mt-6 flex items-center justify-between gap-4 overflow-hidden rounded-lg bg-primary px-5 py-4 text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <OrangeRibbon variant="sweep" className="pointer-events-none absolute -top-32 right-0 w-80 opacity-40 mix-blend-screen" />
           <span className="relative flex items-center gap-3">
             <StoreIcon className="size-7 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span className="flex flex-col">
               <span className="text-body font-medium">{t('Mở quán trên bonbon')}</span>
-              <span className="text-small text-white/85">{t('Bán cho cư dân trong toà và trong khu, hoa hồng thấp, tự giao.')}</span>
+              <span className="text-small text-primary-foreground/85">{t('Bán cho cư dân trong toà và trong khu, hoa hồng thấp, tự giao.')}</span>
             </span>
           </span>
           <span className="relative hidden shrink-0 items-center gap-1.5 rounded-xs bg-white px-4 py-2 text-ui font-medium text-ink sm:inline-flex">

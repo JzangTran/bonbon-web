@@ -18,9 +18,9 @@ const colorTokens: ResourceDoc = {
           <P>
             {tx('Token có cột Tailwind dùng được như ', 'Tokens with a Tailwind column work as ')}
             <C>bg-primary</C>, <C>text-muted-foreground</C>, <C>border-border</C>
-            {tx('. Token không có lớp (như ', '. Tokens without a class (like ')}
+            {tx('. Token không có lớp như ', '. Tokens without a class such as ')}
             <C>--orange-600</C>
-            {tx(') là tầng bảng màu, chỉ dùng để định nghĩa token khác.', ') are the palette layer, only used to define other tokens.')}
+            {tx(' là tầng bảng màu, chỉ dùng để định nghĩa token khác.', ' are the palette layer, only used to define other tokens.')}
           </P>
           <Principle>{tx('Ưu tiên token ngữ nghĩa; chỉ dùng tầng bảng màu khi định nghĩa token mới.', 'Prefer semantic tokens; use the palette layer only to define new tokens.')}</Principle>
         </>

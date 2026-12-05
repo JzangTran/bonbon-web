@@ -51,7 +51,7 @@ export function ResourceTree({ sections, current, label }: { sections: TreeSecti
                         aria-current={on ? 'page' : undefined}
                         className={cn(
                           '-ml-px flex min-h-8 items-center rounded-r-md border-l py-1.5 pr-1.5 pl-3 text-ui outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-                          on ? 'border-primary font-medium text-primary' : 'border-transparent text-muted-foreground hover:border-grey-400',
+                          on ? 'border-primary font-medium text-primary-ink' : 'border-transparent text-muted-foreground hover:border-grey-400',
                         )}
                       >
                         {item.label}

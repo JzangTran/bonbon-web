@@ -16,14 +16,14 @@ export function NotFoundPage() {
     <div className="flex min-h-svh flex-col bg-white text-ink">
       <header className="flex h-16 items-center justify-between px-5 sm:px-8">
         <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')}>
-          <Lockup className="h-7" />
+          <Lockup className="h-9" />
         </a>
         <LanguageSwitch compact />
       </header>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-8 px-6 pb-12 md:flex-row md:gap-16">
         {picture ? <img src={picture} alt="" aria-hidden="true" className="w-52 shrink-0 mix-blend-multiply sm:w-64 md:order-2 md:w-80" /> : null}
         <div className="flex max-w-md flex-col items-center gap-4 text-center md:items-start md:text-left">
-          <p className="text-ui font-semibold text-primary">{t('Lỗi 404')}</p>
+          <p className="text-ui font-semibold text-primary-ink">{t('Lỗi 404')}</p>
           <h1 className="text-display tracking-[-0.02em] text-balance sm:text-display">{t('Ơ, trang này đi đâu mất rồi?')}</h1>
           <p className="text-body text-muted-foreground text-balance">
             {t('Gấu bonbon đã tìm khắp toà mà không thấy. Đường dẫn có thể bị gõ sai, hoặc trang đã được chuyển đi nơi khác.')}

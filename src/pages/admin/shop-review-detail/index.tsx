@@ -61,7 +61,7 @@ export function ShopReviewDetailPage() {
         <ChevronLeftIcon className="size-4" />{t(' Duyệt cửa hàng')}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-title-1">{shop.name ?? t('(chưa đặt tên)')}</h1>
+        <h1 className="text-title-1">{shop.name ?? t('Chưa đặt tên')}</h1>
         <Badge className={status.className}>{status.label}</Badge>
         <span className="text-body-sm text-muted-foreground" title={formatDateTime(shop.submittedAt)}>
           {t('Gửi ')}{formatRelative(shop.submittedAt)}
@@ -151,7 +151,7 @@ function DecisionPanel({ shop }: { shop: Detail }) {
             ))}
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="reject-reason">{t('Lý do (người bán sẽ thấy)')}</Label>
+            <Label htmlFor="reject-reason">{t('Lý do, người bán sẽ thấy')}</Label>
             <Textarea id="reject-reason" rows={4} maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} />
           </div>
           <Button

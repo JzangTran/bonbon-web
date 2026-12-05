@@ -337,16 +337,8 @@ const routes: RouteObject[] = [
             lazy: () => import('@/pages/admin/category-moderation/flag-page').then((m) => ({ Component: m.FlagDishPage })),
           },
           {
-            path: 'service-areas',
-            lazy: () => import('@/pages/admin/service-areas').then((m) => ({ Component: m.AdminServiceAreasPage })),
-          },
-          {
-            path: 'service-areas/new',
-            lazy: () => import('@/pages/admin/service-areas').then((m) => ({ Component: m.AdminServiceAreaEditPage })),
-          },
-          {
-            path: 'service-areas/:id',
-            lazy: () => import('@/pages/admin/service-areas').then((m) => ({ Component: m.AdminServiceAreaEditPage })),
+            path: 'delivery-radius',
+            lazy: () => import('@/pages/admin/delivery-radius').then((m) => ({ Component: m.AdminDeliveryRadiusPage })),
           },
           {
             path: 'merchants',

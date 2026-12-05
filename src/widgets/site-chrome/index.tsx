@@ -147,11 +147,11 @@ function PublicHeader() {
               'menu' in item ? (
                 <MegaMenu key={item.label} label={item.label} current={current(item)} columns={[...MENUS[item.menu].columns]} feature={feature(item.menu)} renderLink={resourceLink} />
               ) : 'site' in item ? (
-                <a key={item.label} href={target(item).href} className={cn(linkClass, current(item) && 'text-primary')}>
+                <a key={item.label} href={target(item).href} className={cn(linkClass, current(item) && 'text-primary-ink')}>
                   {item.label}
                 </a>
               ) : (
-                <PublicLink key={item.to} to={item.to} className={cn(linkClass, current(item) && 'text-primary')}>
+                <PublicLink key={item.to} to={item.to} className={cn(linkClass, current(item) && 'text-primary-ink')}>
                   {item.label}
                 </PublicLink>
               ),
@@ -279,7 +279,7 @@ function PublicFooter() {
                 <div className="grid gap-8 sm:grid-cols-3 sm:gap-0">
                   {group.columns.map((col, i) => (
                     <div key={col.label} className={cn('flex flex-col gap-3', i > 0 && 'sm:border-l sm:border-grey-200 sm:pl-8', i < group.columns.length - 1 && 'sm:pr-8')}>
-                      <h3 className="text-caption font-medium text-primary">{col.label}</h3>
+                      <h3 className="text-caption font-medium text-primary-ink">{col.label}</h3>
                       <ul className="flex flex-col gap-2.5">
                         {col.links.map((link) => (
                           <li key={link.label}>
@@ -294,18 +294,18 @@ function PublicFooter() {
             ))}
           </div>
           <div className="flex flex-col gap-4">
-            <a href={siteUrl('merchant', '/register')} className="group relative flex flex-col gap-2 overflow-hidden rounded-2xl bg-primary p-6 text-white">
+            <a href={siteUrl('merchant', '/register')} className="group relative flex flex-col gap-2 overflow-hidden rounded-2xl bg-primary p-6 text-primary-foreground">
               <OrangeRibbon variant="hook" className="absolute -top-24 -right-24 w-72 opacity-40 mix-blend-screen" />
               <StoreIcon className="relative size-6" strokeWidth={1.5} aria-hidden="true" />
               <span className="relative mt-2 text-body font-medium">{t('Mở quán trên bonbon')}</span>
-              <span className="relative text-small text-white/85">{t('Bán cho cư dân ngay trong toà và khu của bạn, hoa hồng thấp, tự giao trong khu.')}</span>
+              <span className="relative text-small text-primary-foreground/85">{t('Bán cho cư dân ngay trong toà và khu của bạn, hoa hồng thấp, tự giao trong khu.')}</span>
               <span className="relative mt-3 inline-flex w-fit items-center gap-1.5 rounded-xs bg-white px-3.5 py-1.5 text-small font-medium text-ink">
                 {t('Bắt đầu')}
                 <ChevronRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </a>
             <PublicLink to="/guides/getting-started" className="group flex flex-col gap-2 rounded-2xl bg-accent p-6">
-              <BookOpenIcon className="size-6 text-primary" strokeWidth={1.5} aria-hidden="true" />
+              <BookOpenIcon className="size-6 text-primary-ink" strokeWidth={1.5} aria-hidden="true" />
               <span className="mt-2 text-body font-medium text-ink">{t('Hướng dẫn mở quán')}</span>
               <span className="text-small text-muted-foreground">{t('Ba bước từ tạo tài khoản tới đơn hàng đầu tiên.')}</span>
               <span className="text-link mt-1 text-small font-medium">{t('Đọc hướng dẫn')}</span>

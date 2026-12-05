@@ -115,10 +115,10 @@ export function TaxStep({ shop, onNext }: { shop: ShopApplication; onNext: () =>
       <Field id="tax-address" label={t('Địa chỉ đăng ký kinh doanh')} required error={save.errors.businessAddress}>
         <Input id="tax-address" maxLength={300} value={businessAddress} onChange={(e) => setBusinessAddress(e.target.value)} />
       </Field>
-      <Field id="tax-code" label={t('Mã số thuế')} required hint={t('10 số, 10 số kèm mã chi nhánh (-001), hoặc 12 số CCCD.')} error={save.errors.taxCode}>
+      <Field id="tax-code" label={t('Mã số thuế')} required hint={t('10 số, 10 số kèm mã chi nhánh -001, hoặc 12 số CCCD.')} error={save.errors.taxCode}>
         <Input id="tax-code" inputMode="numeric" maxLength={14} value={taxCode} onChange={(e) => setTaxCode(e.target.value)} />
       </Field>
-      <FormRow label={t('Email nhận hoá đơn điện tử (tối đa 5)')} required error={save.errors.invoiceEmails}>
+      <FormRow label={t('Email nhận hoá đơn điện tử, tối đa 5')} required error={save.errors.invoiceEmails}>
         {emails.map((value, i) => (
           <div key={i} className="flex flex-col gap-1">
             <div className="flex gap-2">
