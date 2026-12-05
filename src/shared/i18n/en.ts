@@ -3014,4 +3014,7 @@ export const EN: Record<string, string> = {
   "Chưa có thông báo nào. Đơn mới, thanh toán và đánh giá sẽ báo ở đây.": "No notifications yet. New orders, payments and reviews will show here.",
   "Chưa đọc: ": "Unread: ",
   "Xem tất cả trong Hộp thư": "See everything in the inbox",
+  "Bạn không có quyền xem cài đặt này.": "You do not have permission to view this setting.",
+  "Áp dụng cho lần lưu sau của các quán; quán đã duyệt giữ bán kính hiện tại.": "Applies the next time shops save; approved shops keep their current radius.",
+  "Tối đa {v0} km, tính đường chim bay từ cửa hàng.": "At most {v0} km, in a straight line from the shop.",
 }

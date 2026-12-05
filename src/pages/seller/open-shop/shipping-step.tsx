@@ -37,7 +37,6 @@ export function ShippingStep({ shop, onNext }: { shop: ShopApplication; onNext: 
   const [min, setMin] = useState(s?.minOrderValue?.toString() ?? '')
   const save = useStep((body: Body) => api.PUT('/api/merchant/shop/steps/2', { body }))
   const cap = shop.maxDeliveryRadiusKm
-  const area = shop.serviceArea
 
   const problems = (strict: boolean): Errors => {
     const e: Errors = {}
@@ -69,14 +68,7 @@ export function ShippingStep({ shop, onNext }: { shop: ShopApplication; onNext: 
       description={t('Giờ Việt Nam. Phí giao hàng là doanh thu của cửa hàng vì không có tài xế riêng.')}
       footer={<SaveButtons pending={save.isPending} onSave={submit} />}
     >
-      <FormRow label={t('Khu vực phục vụ')} hint={t('Tính theo vị trí quán ở bước 1; khu vực quyết định bán kính giao tối đa.')}>
-        {area ? (
-          <p className="flex min-h-9 items-center text-label">{area.name}</p>
-        ) : (
-          <p className="flex min-h-9 items-center text-body-sm text-destructive">{t('Chưa xác định. Hãy quay lại bước 1 và định vị quán.')}</p>
-        )}
-      </FormRow>
-      <Field id="ship-radius" label={t('Bán kính giao, km')} required hint={`Tối đa ${cap} km${area ? t(' ở {v0}', { v0: area.name }) : ''}, tính đường chim bay từ cửa hàng.`} error={save.errors.deliveryRadiusKm}>
+      <Field id="ship-radius" label={t('Bán kính giao, km')} required hint={t('Tối đa {v0} km, tính đường chim bay từ cửa hàng.', { v0: cap })} error={save.errors.deliveryRadiusKm}>
         <Input id="ship-radius" inputMode="decimal" maxLength={5} value={radius} onChange={(e) => setRadius(e.target.value)} />
       </Field>
       <Field id="ship-fee" label={t('Phí giao hàng')} required hint={t('0 = miễn phí.')} error={save.errors.deliveryFee}>

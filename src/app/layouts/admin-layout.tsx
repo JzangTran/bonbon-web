@@ -82,7 +82,7 @@ const SETTINGS: NavParent[] = [
     key: 'platform',
     label: t('Nền tảng'),
     icon: MapPinnedIcon,
-    children: [{ to: consolePath('/service-areas'), label: t('Khu vực phục vụ') }],
+    children: [{ to: consolePath('/delivery-radius'), label: t('Bán kính giao tối đa') }],
   },
   {
     key: 'access',
