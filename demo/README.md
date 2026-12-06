@@ -18,3 +18,17 @@ $env:ADMIN_EMAIL='admin@example.com'; $env:ADMIN_PASSWORD='...'; npm run demo:du
 ```
 - `SHOP`: tên quán muốn duyệt; bỏ trống thì duyệt hồ sơ gửi sớm nhất.
 - `CONSOLE_URL`: gốc trang quản trị, mặc định `http://localhost:5173/console` (bản demo: `https://console.<tên miền>`).
+
+## Giao đơn (nối tiếp xác nhận đơn)
+Quán bấm Bắt đầu chuẩn bị rồi Giao đi. Sau đó chạy `mobile/demo/nhan-hang.yaml` để khách xác nhận đã nhận món.
+```powershell
+$env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:giao-don
+```
+- `ORDER`: số đơn, ví dụ `1024`; bỏ trống thì lấy đơn đầu tiên ở mục Đang làm.
+
+## Chuỗi demo đầy đủ
+1. `npm run demo:duyet-quan` (quản trị duyệt quán)
+2. `mobile/demo/dat-mon.yaml` (khách đặt món)
+3. `npm run demo:xac-nhan-don` (quán nhận đơn)
+4. `npm run demo:giao-don` (quán làm món và giao đi)
+5. `mobile/demo/nhan-hang.yaml` (khách xác nhận đã nhận món)
