@@ -103,7 +103,7 @@ const STEPS = [
     bear: 'order' as BearKind,
     chip: t('Chờ quán xác nhận'),
     title: t('Chọn món và đặt'),
-    body: t('Thấy phí giao và tổng tiền trước khi đặt. Trả tiền mặt hoặc qua MoMo.'),
+    body: t('Thấy phí giao và tổng tiền trước khi đặt. Trả tiền mặt hoặc chuyển khoản.'),
   },
   {
     bear: 'cook' as BearKind,
@@ -217,7 +217,7 @@ function StepCarousel() {
 
 const TRUST = [
   { icon: ShieldCheckIcon, title: t('Quán đã xác minh'), body: t('Mỗi quán gửi giấy tờ và được bonbon duyệt trước khi bán.') },
-  { icon: WalletIcon, title: t('Tiền mặt hoặc MoMo'), body: t('Trả khi nhận món, hoặc thanh toán trước qua ví MoMo.') },
+  { icon: WalletIcon, title: t('Tiền mặt hoặc chuyển khoản'), body: t('Trả khi nhận món, hoặc chuyển khoản trước bằng mã VietQR.') },
   { icon: MessageCircleIcon, title: t('Có người lo khi đơn trục trặc'), body: t('Báo vấn đề ngay trong app; bonbon theo dõi tới khi xong.') },
 ]
 
@@ -312,7 +312,7 @@ const FAQ: { group: string; items: { q: string; a: string }[] }[] = [
     items: [
       { q: t('bonbon giao tới đâu?'), a: t('Mỗi quán tự đặt bán kính giao quanh quán. App chỉ hiện những quán giao được tới địa chỉ bạn đã lưu.') },
       { q: t('Phí giao bao nhiêu?'), a: t('Do từng quán đặt và hiện rõ trước khi đặt; nhiều quán miễn phí giao khi đơn đủ một mức nhất định.') },
-      { q: t('Đơn bị sai hoặc không tới thì sao?'), a: t('Báo vấn đề trong mục Đơn hàng. Đơn trả trước qua MoMo được hoàn tiền khi lỗi thuộc về quán.') },
+      { q: t('Đơn bị sai hoặc không tới thì sao?'), a: t('Báo vấn đề trong mục Đơn hàng. Đơn chuyển khoản trước được hoàn tiền khi lỗi thuộc về quán.') },
     ],
   },
   {
