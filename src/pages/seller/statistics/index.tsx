@@ -39,6 +39,7 @@ export function SellerStatisticsPage() {
       {revenue.isError ? <FormError message={problemMessage(revenue.error)} /> : null}
       <div data-bleed="" className={revenue.isFetching ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
         <StatStrip
+          foldable={false}
           loading={revenue.isPending}
           stats={[
             { label: t('Đơn đã giao'), value: (totals?.orders ?? 0).toLocaleString(intlLocale), hint: deltaText(totals?.orders, prev?.orders) },
