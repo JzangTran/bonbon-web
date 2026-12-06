@@ -1,4 +1,4 @@
-import { t, tx } from '@/shared/i18n'
+import { t } from '@/shared/i18n'
 import { Toc } from '@/widgets/article/article-view'
 import { Breadcrumb } from '@/widgets/article/parts'
 import { PageSeo } from '@/widgets/article/seo'
@@ -7,7 +7,7 @@ import { ResourceFrame } from './frame'
 import { useScrollToHash } from './use-scroll-to-hash'
 import { RESOURCES_PATH, pagePath, pageTitle, sectionOf, tabOf, tabPath, type TabKey } from './site'
 
-const KEY_TAKEAWAY = tx('Điều cần nhớ', 'Key takeaway')
+const KEY_TAKEAWAY = 'Điều cần nhớ'
 
 /** One written page of the resources site. */
 export function ResourceDocPage({ tab, section, slug, doc }: { tab: TabKey; section: string; slug: string; doc: ResourceDoc }) {

@@ -8,12 +8,11 @@ import { Lockup } from '@/shared/ui/brand'
 import { siteButton, siteButtonSolid } from './buttons'
 import { SITE, siteUrl, type Site, legalUrl } from '@/shared/config/sites'
 import { OrangeRibbon } from '@/shared/ui/orange-ribbon'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { MegaMenu, barItemClass } from './resources-menu'
 import { MobileMenu, type MobileMenuItem } from './mobile-menu'
 import { MENUS, type MenuKey, type ResourceLink } from './resources'
 import { articlesOf } from '@/entities/article'
-import { t, tx } from '@/shared/i18n'
+import { t } from '@/shared/i18n'
 
 
 type NavLink = { label: string; to: string }
@@ -159,7 +158,6 @@ function PublicHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSwitch compact />
             {area ? (
               <a href={area.href} className={cn(siteButtonSolid, 'hidden min-h-9 px-4 text-body-sm sm:inline-flex')}>
                 {area.label}
@@ -206,7 +204,7 @@ function footerGroups(): { title: string; columns: FooterColumn[] }[] {
     {
       title: t('Tài nguyên'),
       columns: [
-        { label: t('Đọc thêm'), links: [{ label: 'Blog', to: '/blog' }, { label: tx('Thiết kế', 'Design'), to: '/resources/design' }, { label: tx('Nhà phát triển', 'Developers'), to: '/resources/developers' }] },
+        { label: t('Đọc thêm'), links: [{ label: 'Blog', to: '/blog' }, { label: 'Thiết kế', to: '/resources/design' }, { label: 'Nhà phát triển', to: '/resources/developers' }] },
         {
           label: t('Hỗ trợ'),
           links: [
@@ -316,7 +314,6 @@ function PublicFooter() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Lockup className="h-7" />
-            <LanguageSwitch />
           </div>
           <div className="flex flex-col gap-1 text-small text-muted-foreground">
             <span>© {new Date().getFullYear()}{t(' bonbon. Đặt món từ quán trong khu.')}</span>

@@ -1,5 +1,4 @@
 import { siteUrl } from '@/shared/config/sites'
-import { tx } from '@/shared/i18n'
 import { buttonClass } from '@/shared/ui/button'
 import { C, Code, DataTable, List, P, Principle } from '../doc'
 import type { ResourceDoc } from '../doc'
@@ -7,46 +6,43 @@ import type { ResourceDoc } from '../doc'
 const referenceLinks = (
   <div className="flex flex-wrap gap-2">
     <a href={siteUrl('developers')} className={buttonClass()}>
-      {tx('Trang dành cho lập trình viên', 'Developer portal')}
+      {'Trang dành cho lập trình viên'}
     </a>
     <a href={siteUrl('developers', '/request')} className={buttonClass({ variant: 'secondary' })}>
-      {tx('Xin quyền truy cập API', 'Request API access')}
+      {'Xin quyền truy cập API'}
     </a>
   </div>
 )
 
 const overview: ResourceDoc = {
-  summary: tx(
-    'bonbon có một API REST duy nhất cho ứng dụng điện thoại, kênh người bán và trang quản trị. Các trang này tóm tắt những gì cần biết trước khi gọi API; từng endpoint, tham số và mã lỗi nằm trong tài liệu API đầy đủ.',
-    'bonbon has one REST API for the phone app, the seller channel and the admin site. These pages summarise what to know before calling it; every endpoint, parameter and error code is in the full API reference.',
-  ),
+  summary: 'bonbon có một API REST duy nhất cho ứng dụng điện thoại, kênh người bán và trang quản trị. Các trang này tóm tắt những gì cần biết trước khi gọi API; từng endpoint, tham số và mã lỗi nằm trong tài liệu API đầy đủ.',
   sections: [
     {
       id: 'audiences',
-      title: tx('Endpoint theo người dùng', 'Endpoints by audience'),
+      title: 'Endpoint theo người dùng',
       body: (
         <DataTable
-          head={[tx('Nhóm', 'Group'), tx('Ai gọi', 'Who calls it'), tx('Ví dụ', 'Example')]}
+          head={['Nhóm', 'Ai gọi', 'Ví dụ']}
           rows={[
-            [tx('Chung', 'Common'), tx('Mọi người, kể cả chưa đăng nhập', 'Everyone, signed in or not'), <C>/api/auth/login</C>],
-            [tx('Khách', 'Customer'), tx('Ứng dụng điện thoại', 'The phone app'), <C>/api/orders</C>],
-            [tx('Người bán', 'Seller'), tx('Kênh người bán, web và điện thoại', 'The seller channel, web and phone'), <C>/api/merchant/orders</C>],
-            [tx('Quản trị', 'Admin'), tx('Trang quản trị', 'The admin site'), <C>/api/merchants</C>],
+            ['Chung', 'Mọi người, kể cả chưa đăng nhập', <C>/api/auth/login</C>],
+            ['Khách', 'Ứng dụng điện thoại', <C>/api/orders</C>],
+            ['Người bán', 'Kênh người bán, web và điện thoại', <C>/api/merchant/orders</C>],
+            ['Quản trị', 'Trang quản trị', <C>/api/merchants</C>],
           ]}
         />
       ),
     },
     {
       id: 'start',
-      title: tx('Bắt đầu gọi API', 'Start calling the API'),
+      title: 'Bắt đầu gọi API',
       body: (
         <>
           <List
             ordered
             items={[
-              tx('Đọc trang Xác thực để lấy access token.', 'Read Authentication to get an access token.'),
-              tx('Đọc trang Gửi yêu cầu để biết header và định dạng dữ liệu.', 'Read Making requests for headers and data formats.'),
-              tx('Thử từng endpoint trong tài liệu tương tác, hoặc sinh client từ OpenAPI.', 'Try each endpoint in the interactive reference, or generate a client from OpenAPI.'),
+              'Đọc trang Xác thực để lấy access token.',
+              'Đọc trang Gửi yêu cầu để biết header và định dạng dữ liệu.',
+              'Thử từng endpoint trong tài liệu tương tác, hoặc sinh client từ OpenAPI.',
             ]}
           />
           {referenceLinks}
@@ -54,45 +50,36 @@ const overview: ResourceDoc = {
       ),
     },
   ],
-  takeaway: tx('Một API cho mọi ứng dụng bonbon; tài liệu tương tác và OpenAPI là nguồn chính xác nhất.', 'One API for every bonbon app; the interactive reference and OpenAPI are the source of truth.'),
+  takeaway: 'Một API cho mọi ứng dụng bonbon; tài liệu tương tác và OpenAPI là nguồn chính xác nhất.',
 }
 
 const authentication: ResourceDoc = {
-  summary: tx(
-    'Mọi lời gọi cần đăng nhập mang một access token. Token ngắn hạn, được làm mới bằng refresh token, và mang theo vai trò cùng quyền của người gọi.',
-    'Every call that needs a signed-in user carries an access token. Tokens are short-lived, renewed with a refresh token, and carry the caller\'s role and permissions.',
-  ),
+  summary: 'Mọi lời gọi cần đăng nhập mang một access token. Token ngắn hạn, được làm mới bằng refresh token, và mang theo vai trò cùng quyền của người gọi.',
   sections: [
     {
       id: 'tokens',
-      title: tx('Lấy và làm mới token', 'Get and refresh tokens'),
+      title: 'Lấy và làm mới token',
       body: (
         <>
           <P>
-            {tx(
-              'Đăng nhập trả về một access token dạng JWT sống 30 phút và một refresh token sống 7 ngày. Gửi access token ở header Authorization, khi hết hạn thì đổi refresh token lấy cặp mới.',
-              'Signing in returns an access token (JWT, valid 30 minutes) and a refresh token (7 days). Send the access token in the Authorization header; when it expires, exchange the refresh token for a new pair.',
-            )}
+            {'Đăng nhập trả về một access token dạng JWT sống 30 phút và một refresh token sống 7 ngày. Gửi access token ở header Authorization, khi hết hạn thì đổi refresh token lấy cặp mới.'}
           </P>
           <Code>{`Authorization: Bearer eyJhbGciOiJIUzI1NiJ9…`}</Code>
           <Principle>
-            {tx(
-              'Refresh token chỉ dùng được một lần: dùng lại một token cũ sẽ thu hồi cả chuỗi phiên.',
-              'A refresh token works only once: reusing an old one revokes the whole session chain.',
-            )}
+            {'Refresh token chỉ dùng được một lần: dùng lại một token cũ sẽ thu hồi cả chuỗi phiên.'}
           </Principle>
         </>
       ),
     },
     {
       id: 'roles',
-      title: tx('Vai trò và quyền', 'Roles and permissions'),
+      title: 'Vai trò và quyền',
       body: (
         <List
           items={[
-            tx('Một tài khoản có thể vừa là khách vừa là người bán; mỗi token mang đúng một vai trò.', 'One account can be both customer and seller; each token carries exactly one role.'),
-            tx('Quyền như order:read, earnings:read nằm trong token, API kiểm tra quyền ở từng endpoint.', 'Permissions (e.g. order:read, earnings:read) are in the token; the API checks them on every endpoint.'),
-            tx('Thao tác nhạy cảm như đổi mật khẩu hay cấu hình cần đã đăng nhập trong 10 phút gần nhất.', 'Sensitive actions (changing the password, configuration) require a sign-in within the last 10 minutes.'),
+            'Một tài khoản có thể vừa là khách vừa là người bán; mỗi token mang đúng một vai trò.',
+            'Quyền như order:read, earnings:read nằm trong token, API kiểm tra quyền ở từng endpoint.',
+            'Thao tác nhạy cảm như đổi mật khẩu hay cấu hình cần đã đăng nhập trong 10 phút gần nhất.',
           ]}
         />
       ),
@@ -101,67 +88,61 @@ const authentication: ResourceDoc = {
 }
 
 const makingRequests: ResourceDoc = {
-  summary: tx(
-    'Cách gửi yêu cầu tới API: định dạng dữ liệu, các header bonbon đọc, cách gửi lại an toàn và cách phân trang.',
-    'How to send requests to the API: data formats, the headers bonbon reads, safe retries and paging.',
-  ),
+  summary: 'Cách gửi yêu cầu tới API: định dạng dữ liệu, các header bonbon đọc, cách gửi lại an toàn và cách phân trang.',
   sections: [
     {
       id: 'format',
-      title: tx('Định dạng dữ liệu', 'Data format'),
+      title: 'Định dạng dữ liệu',
       body: (
         <List
           items={[
-            tx('Gửi và nhận JSON, mã hoá UTF-8.', 'Send and receive JSON, UTF-8 encoded.'),
-            tx('Thời gian theo ISO 8601; tiền là số nguyên đồng, không số lẻ.', 'Times are ISO 8601; money is whole dong, no decimals.'),
+            'Gửi và nhận JSON, mã hoá UTF-8.',
+            'Thời gian theo ISO 8601; tiền là số nguyên đồng, không số lẻ.',
           ]}
         />
       ),
     },
     {
       id: 'headers',
-      title: tx('Header bonbon đọc', 'Headers bonbon reads'),
+      title: 'Header bonbon đọc',
       body: (
         <DataTable
-          head={['Header', tx('Dùng để', 'Purpose')]}
+          head={['Header', 'Dùng để']}
           rows={[
-            [<C>Authorization</C>, tx('Access token của người gọi', 'The caller\'s access token')],
-            [<C>Accept-Language</C>, tx('vi hoặc en: ngôn ngữ của câu lỗi trả về, đang triển khai', 'vi or en: the language of returned error messages (rolling out)')],
-            [<C>X-Client-Channel</C>, tx('WEB hoặc MOBILE, để ghi nhận nguồn gọi', 'WEB or MOBILE, to record where calls come from')],
-            [<C>X-App-Platform</C>, tx('ANDROID hoặc IOS; web không gửi', 'ANDROID or IOS; the web does not send it')],
-            [<C>X-App-Version</C>, tx('Phiên bản ứng dụng điện thoại; thấp hơn bản tối thiểu thì nhận 426 APP_UPDATE_REQUIRED', 'The phone app version; below the minimum, calls get 426 APP_UPDATE_REQUIRED')],
-            [<C>Idempotency-Key</C>, tx('Bắt buộc khi đặt đơn và ghi nhận tiền', 'Required when placing orders and recording money')],
+            [<C>Authorization</C>, 'Access token của người gọi'],
+            [<C>Accept-Language</C>, 'vi hoặc en: ngôn ngữ của câu lỗi trả về, đang triển khai'],
+            [<C>X-Client-Channel</C>, 'WEB hoặc MOBILE, để ghi nhận nguồn gọi'],
+            [<C>X-App-Platform</C>, 'ANDROID hoặc IOS; web không gửi'],
+            [<C>X-App-Version</C>, 'Phiên bản ứng dụng điện thoại; thấp hơn bản tối thiểu thì nhận 426 APP_UPDATE_REQUIRED'],
+            [<C>Idempotency-Key</C>, 'Bắt buộc khi đặt đơn và ghi nhận tiền'],
           ]}
         />
       ),
     },
     {
       id: 'idempotency',
-      title: tx('Gửi lại an toàn', 'Retry safely'),
+      title: 'Gửi lại an toàn',
       body: (
         <>
           <P>
-            {tx(
-              'Đặt đơn và ghi nhận tiền cần header Idempotency-Key. Gửi lại cùng khoá trả lại đúng kết quả cũ, không tạo bản thứ hai.',
-              'Placing orders and recording money need an Idempotency-Key header. Resending the same key returns the earlier result instead of creating a second one.',
-            )}
+            {'Đặt đơn và ghi nhận tiền cần header Idempotency-Key. Gửi lại cùng khoá trả lại đúng kết quả cũ, không tạo bản thứ hai.'}
           </P>
-          <Principle>{tx('Tạo khoá mới cho mỗi lần người dùng bấm, không cho mỗi lần thử lại.', 'Create a new key for each user action, not for each retry.')}</Principle>
+          <Principle>{'Tạo khoá mới cho mỗi lần người dùng bấm, không cho mỗi lần thử lại.'}</Principle>
         </>
       ),
     },
     {
       id: 'paging',
-      title: tx('Phân trang', 'Paging'),
+      title: 'Phân trang',
       body: (
         <P>
-          {tx('Danh sách nhận ', 'Lists take ')}
+          {'Danh sách nhận '}
           <C>page</C>
-          {tx(' từ 0 và ', ' from 0 and ')}
+          {' từ 0 và '}
           <C>size</C>
-          {tx(' từ 1 đến 100, kết quả có ', ' from 1 to 100; results include ')}
+          {' từ 1 đến 100, kết quả có '}
           <C>total</C>
-          {tx(' để tính số trang.', ' to work out the number of pages.')}
+          {' để tính số trang.'}
         </P>
       ),
     },
@@ -169,14 +150,11 @@ const makingRequests: ResourceDoc = {
 }
 
 const errors: ResourceDoc = {
-  summary: tx(
-    'Mọi lỗi theo chuẩn Problem Details RFC 9457, gồm một mã ổn định cho chương trình và một câu cho người đọc.',
-    'Every error follows Problem Details (RFC 9457): a stable code for programs and a sentence for people.',
-  ),
+  summary: 'Mọi lỗi theo chuẩn Problem Details RFC 9457, gồm một mã ổn định cho chương trình và một câu cho người đọc.',
   sections: [
     {
       id: 'shape',
-      title: tx('Hình dạng một lỗi', 'The shape of an error'),
+      title: 'Hình dạng một lỗi',
       body: (
         <>
           <Code>{`{
@@ -186,14 +164,14 @@ const errors: ResourceDoc = {
   "errors": [{ "field": "addressId", "message": "…" }]
 }`}</Code>
           <DataTable
-            head={[tx('Trường', 'Field'), tx('Ý nghĩa', 'Meaning')]}
+            head={['Trường', 'Ý nghĩa']}
             rows={[
-              [<C>code</C>, tx('Mã ổn định để chương trình xử lý, không đổi giữa các phiên bản', 'A stable code for programs, unchanged across versions')],
-              [<C>detail</C>, tx('Câu hiển thị được cho người dùng', 'A sentence that can be shown to users')],
-              [<C>errors</C>, tx('Lỗi theo từng trường của biểu mẫu, nếu có', 'Per-field form errors, when there are any')],
+              [<C>code</C>, 'Mã ổn định để chương trình xử lý, không đổi giữa các phiên bản'],
+              [<C>detail</C>, 'Câu hiển thị được cho người dùng'],
+              [<C>errors</C>, 'Lỗi theo từng trường của biểu mẫu, nếu có'],
             ]}
           />
-          <Principle>{tx('Chương trình rẽ nhánh theo code, không theo chữ trong detail.', 'Programs branch on code, never on the words in detail.')}</Principle>
+          <Principle>{'Chương trình rẽ nhánh theo code, không theo chữ trong detail.'}</Principle>
         </>
       ),
     },
@@ -201,24 +179,21 @@ const errors: ResourceDoc = {
 }
 
 const rateLimits: ResourceDoc = {
-  summary: tx(
-    'Đăng nhập, đăng ký, gửi liên hệ và tải ảnh có giới hạn theo địa chỉ IP hoặc theo tài khoản để chặn lạm dụng.',
-    'Sign-in, sign-up, contact forms and image uploads are limited by IP address or account to stop abuse.',
-  ),
+  summary: 'Đăng nhập, đăng ký, gửi liên hệ và tải ảnh có giới hạn theo địa chỉ IP hoặc theo tài khoản để chặn lạm dụng.',
   sections: [
     {
       id: 'when-limited',
-      title: tx('Khi vượt giới hạn', 'When you hit a limit'),
+      title: 'Khi vượt giới hạn',
       body: (
         <>
           <P>
-            {tx('API trả về ', 'The API returns ')}
+            {'API trả về '}
             <C>429</C>
-            {tx(' kèm header ', ' with a ')}
+            {' kèm header '}
             <C>Retry-After</C>
-            {tx(', cho biết số giây nên chờ.', ' header, the seconds to wait.')}
+            {', cho biết số giây nên chờ.'}
           </P>
-          <Principle>{tx('Chờ đúng Retry-After rồi mới gửi lại; đừng thử lại liên tục.', 'Wait for Retry-After before resending; never retry in a tight loop.')}</Principle>
+          <Principle>{'Chờ đúng Retry-After rồi mới gửi lại; đừng thử lại liên tục.'}</Principle>
         </>
       ),
     },
@@ -226,34 +201,31 @@ const rateLimits: ResourceDoc = {
 }
 
 const realtimeOrders: ResourceDoc = {
-  summary: tx(
-    'Kênh WebSocket đẩy thay đổi trạng thái đơn tới khách và quán ngay khi xảy ra, để không phải hỏi lại liên tục.',
-    'A WebSocket channel pushes order status changes to customers and shops as they happen, so nobody has to poll.',
-  ),
+  summary: 'Kênh WebSocket đẩy thay đổi trạng thái đơn tới khách và quán ngay khi xảy ra, để không phải hỏi lại liên tục.',
   sections: [
     {
       id: 'connect',
-      title: tx('Kết nối', 'Connect'),
+      title: 'Kết nối',
       body: (
         <List
           ordered
           items={[
             <>
-              {tx('Mở kết nối tới ', 'Open a connection to ')}
+              {'Mở kết nối tới '}
               <C>/ws/orders</C>.
             </>,
-            tx('Tin nhắn đầu tiên mang access token.', 'The first message carries the access token.'),
-            tx('Mỗi tin sau đó là một thay đổi trạng thái của một đơn bạn được xem.', 'Each following message is a status change of an order you may see.'),
+            'Tin nhắn đầu tiên mang access token.',
+            'Mỗi tin sau đó là một thay đổi trạng thái của một đơn bạn được xem.',
           ]}
         />
       ),
     },
     {
       id: 'reconnect',
-      title: tx('Khi mất kết nối', 'When the connection drops'),
+      title: 'Khi mất kết nối',
       body: (
         <Principle>
-          {tx('Tải lại danh sách đơn rồi mới kết nối lại, để không bỏ sót thay đổi trong lúc mất kết nối.', 'Reload the order list before reconnecting, so no change made while disconnected is missed.')}
+          {'Tải lại danh sách đơn rồi mới kết nối lại, để không bỏ sót thay đổi trong lúc mất kết nối.'}
         </Principle>
       ),
     },
@@ -261,24 +233,21 @@ const realtimeOrders: ResourceDoc = {
 }
 
 const apiReference: ResourceDoc = {
-  summary: tx(
-    'Tài liệu đầy đủ của từng endpoint, sinh từ chính mã nguồn backend nên luôn khớp với API đang chạy.',
-    'The full reference of every endpoint, generated from the backend source so it always matches the running API.',
-  ),
+  summary: 'Tài liệu đầy đủ của từng endpoint, sinh từ chính mã nguồn backend nên luôn khớp với API đang chạy.',
   sections: [
     {
       id: 'interactive',
-      title: tx('Tài liệu tương tác và OpenAPI', 'Interactive reference and OpenAPI'),
+      title: 'Tài liệu tương tác và OpenAPI',
       body: (
         <>
           <List
             items={[
-              tx('Tài liệu tương tác: xem và thử gọi từng endpoint ngay trên trình duyệt.', 'Interactive reference: browse and try every endpoint right in the browser.'),
-              tx('Tài liệu OpenAPI 3 dạng JSON, dùng để sinh mã client cho ngôn ngữ của bạn.', 'OpenAPI 3 document (JSON): use it to generate a client for your language.'),
+              'Tài liệu tương tác: xem và thử gọi từng endpoint ngay trên trình duyệt.',
+              'Tài liệu OpenAPI 3 dạng JSON, dùng để sinh mã client cho ngôn ngữ của bạn.',
             ]}
           />
           {referenceLinks}
-          <P>{tx('Cần hỗ trợ tích hợp? Gửi yêu cầu ở trang Liên hệ hỗ trợ và chọn chủ đề Khác.', 'Need help integrating? Send a request on the Contact support page and choose the topic Other.')}</P>
+          <P>{'Cần hỗ trợ tích hợp? Gửi yêu cầu ở trang Liên hệ hỗ trợ và chọn chủ đề Khác.'}</P>
         </>
       ),
     },

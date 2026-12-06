@@ -10,7 +10,7 @@ import { ActionGroup, StatRow, StatsPanel, StatTile } from '@/shared/ui/section'
 import { Textarea } from '@/shared/ui/textarea'
 import { V5_COMPONENTS } from './registry-v5'
 import { ChartDemo, PaginationDemo, SampleTable, SegmentedDemo, TabsDemo } from './demos'
-import { t, tx } from '@/shared/i18n'
+import { t } from '@/shared/i18n'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card'
 import { EmptyState } from '@/shared/ui/empty-state'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/shared/ui/sheet'
@@ -139,11 +139,11 @@ export const COMPONENTS: ComponentDoc[] = [
     example: {
       demo: (
         <p className="text-body">
-          {tx('Một', 'A')}{' '}
+          {'Một'}{' '}
           <a href="#example" className="text-link">
-            {tx('liên kết', 'link')}
+            {'liên kết'}
           </a>{' '}
-          {tx('trong câu', 'in a sentence')}
+          {'trong câu'}
         </p>
       ),
       code: `<a href="…" className="text-link">link</a>`,
@@ -195,8 +195,8 @@ export const COMPONENTS: ComponentDoc[] = [
     example: {
       demo: (
         <div className={field}>
-          <Label htmlFor="ex-shop">{tx('Nhãn', 'Label')}</Label>
-          <Input id="ex-shop" placeholder={tx('Chữ gợi ý', 'Placeholder')} />
+          <Label htmlFor="ex-shop">{'Nhãn'}</Label>
+          <Input id="ex-shop" placeholder={'Chữ gợi ý'} />
         </div>
       ),
       code: `import { Input } from '@/shared/ui/input'
@@ -211,8 +211,8 @@ import { Label } from '@/shared/ui/label'
         text: t('Cho tên, số, email. Có thể hiện số ký tự đã gõ ở góc phải bằng showCount.'),
         demo: (
           <div className={field}>
-            <Label htmlFor="ex-1">{tx('Nhãn', 'Label')}</Label>
-            <Input id="ex-1" showCount maxLength={60} value={tx('Giá trị', 'Value')} readOnly />
+            <Label htmlFor="ex-1">{'Nhãn'}</Label>
+            <Input id="ex-1" showCount maxLength={60} value={'Giá trị'} readOnly />
           </div>
         ),
       },
@@ -221,8 +221,8 @@ import { Label } from '@/shared/ui/label'
         text: t('Cho ghi chú, mô tả, nội dung phản hồi.'),
         demo: (
           <div className={field}>
-            <Label htmlFor="ex-2">{tx('Nhãn', 'Label')}</Label>
-            <Textarea id="ex-2" rows={3} placeholder={tx('Chữ gợi ý', 'Placeholder')} />
+            <Label htmlFor="ex-2">{'Nhãn'}</Label>
+            <Textarea id="ex-2" rows={3} placeholder={'Chữ gợi ý'} />
           </div>
         ),
       },
@@ -232,7 +232,7 @@ import { Label } from '@/shared/ui/label'
         demo: (
           <div className="relative w-full max-w-sm">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input className="rounded-full pl-9" placeholder={tx('Tìm kiếm', 'Search')} aria-label={tx('Tìm kiếm', 'Search')} />
+            <Input className="rounded-full pl-9" placeholder={'Tìm kiếm'} aria-label={'Tìm kiếm'} />
           </div>
         ),
       },
@@ -243,10 +243,10 @@ import { Label } from '@/shared/ui/label'
         text: t('Kiểm tra khi người dùng rời ô hoặc bấm gửi, không phải khi đang gõ. Lỗi hiện ngay dưới ô, bằng một câu nói cách sửa.'),
         demo: (
           <div className={field}>
-            <Label htmlFor="ex-3">{tx('Nhãn', 'Label')}</Label>
-            <Input id="ex-3" defaultValue={tx('Giá trị', 'Value')} aria-invalid aria-describedby="ex-3-err" />
+            <Label htmlFor="ex-3">{'Nhãn'}</Label>
+            <Input id="ex-3" defaultValue={'Giá trị'} aria-invalid aria-describedby="ex-3-err" />
             <p id="ex-3-err" className="text-small text-destructive">
-              {tx('Câu báo lỗi', 'Error message')}
+              {'Câu báo lỗi'}
             </p>
           </div>
         ),
@@ -260,8 +260,8 @@ import { Label } from '@/shared/ui/label'
           caption: t('Đánh dấu ô bắt buộc bằng * đỏ trước nhãn'),
           demo: (
             <div className={field}>
-              <Label htmlFor="ex-4">{star} {tx('Nhãn', 'Label')}</Label>
-              <Input id="ex-4" placeholder={tx('Chữ gợi ý', 'Placeholder')} />
+              <Label htmlFor="ex-4">{star} {'Nhãn'}</Label>
+              <Input id="ex-4" placeholder={'Chữ gợi ý'} />
             </div>
           ),
         },
@@ -270,7 +270,7 @@ import { Label } from '@/shared/ui/label'
           caption: t('Không dùng chữ mờ trong ô thay cho nhãn'),
           demo: (
             <div className={field}>
-              <Input placeholder={tx('Nhãn bắt buộc', 'Label (required)')} aria-label={tx('Nhãn', 'Label')} />
+              <Input placeholder={'Nhãn bắt buộc'} aria-label={'Nhãn'} />
             </div>
           ),
         },
@@ -305,7 +305,7 @@ import { Label } from '@/shared/ui/label'
           caption: t('Không nhồi nhiều lựa chọn dài'),
           demo: (
             <div className="inline-flex flex-wrap gap-0.5 rounded-full bg-grey-100 p-0.5 text-small">
-              {[1, 2, 3, 4, 5, 6].map((n) => tx(`Một lựa chọn dài ${n}`, `A long option ${n}`)).map((tItem) => (
+              {[1, 2, 3, 4, 5, 6].map((n) => `Một lựa chọn dài ${n}`).map((tItem) => (
                 <span key={tItem} className="rounded-full px-3 py-1 text-muted-foreground">
                   {tItem}
                 </span>
@@ -340,7 +340,7 @@ import { Label } from '@/shared/ui/label'
           caption: t('Không dùng tab cho từng bước của một quy trình'),
           demo: (
             <div className="flex gap-1 rounded-lg bg-white px-2 text-ui text-muted-foreground">
-              {[tx('Bước 1', 'Step 1'), tx('Bước 2', 'Step 2'), tx('Bước 3', 'Step 3')].map((tItem, i) => (
+              {['Bước 1', 'Bước 2', 'Bước 3'].map((tItem, i) => (
                 <span key={tItem} className={cn('border-b-2 px-4 py-3', i === 0 ? 'border-primary text-primary-ink' : 'border-transparent')}>
                   {tItem}
                 </span>
@@ -447,9 +447,9 @@ import { Label } from '@/shared/ui/label'
       demo: (
         <StatsPanel className="w-full">
           <StatRow>
-            <StatTile label={tx('Nhãn', 'Label')} value="1,234" hint={tx('Ghi chú', 'Hint')} />
-            <StatTile label={tx('Nhãn', 'Label')} value="56%" hint={tx('Ghi chú', 'Hint')} />
-            <StatTile label={tx('Nhãn', 'Label')} value="7,890" />
+            <StatTile label={'Nhãn'} value="1,234" hint={'Ghi chú'} />
+            <StatTile label={'Nhãn'} value="56%" hint={'Ghi chú'} />
+            <StatTile label={'Nhãn'} value="7,890" />
           </StatRow>
         </StatsPanel>
       ),
@@ -457,7 +457,7 @@ import { Label } from '@/shared/ui/label'
 
 <StatsPanel>
   <StatRow>
-    <StatTile label={tx('Nhãn', 'Label')} value="1,234" hint={tx('Ghi chú', 'Hint')} />
+    <StatTile label={'Nhãn'} value="1,234" hint={'Ghi chú'} />
   </StatRow>
 </StatsPanel>`,
     },
@@ -506,17 +506,14 @@ import { Label } from '@/shared/ui/label'
   {
     slug: 'card',
     name: 'Card',
-    summary: tx('Card gom một mục nội dung và các hành động của nó trên một bề mặt.', 'A Card groups one item of content and its actions on one surface.'),
-    when: tx(
-      'Dùng cho một mục đứng riêng: một đơn, một cài đặt, một biểu mẫu nhỏ. Nhiều mục cùng loại cần so sánh thì dùng Table; một con số quan trọng thì dùng StatTile.',
-      'Use it for one standalone item: an order, a setting, a small form. Many items of the same kind to compare need a Table; one important number needs a StatTile.',
-    ),
+    summary: 'Card gom một mục nội dung và các hành động của nó trên một bề mặt.',
+    when: 'Dùng cho một mục đứng riêng: một đơn, một cài đặt, một biểu mẫu nhỏ. Nhiều mục cùng loại cần so sánh thì dùng Table; một con số quan trọng thì dùng StatTile.',
     example: {
       demo: (
         <Card className="w-full max-w-sm">
           <CardHeader>
-            <CardTitle>{tx('Tiêu đề thẻ', 'Card title')}</CardTitle>
-            <CardDescription>{tx('Mô tả', 'Description')}</CardDescription>
+            <CardTitle>{'Tiêu đề thẻ'}</CardTitle>
+            <CardDescription>{'Mô tả'}</CardDescription>
           </CardHeader>
           <CardContent>
             <Button variant="secondary">Button</Button>
@@ -534,28 +531,25 @@ import { Label } from '@/shared/ui/label'
 </Card>`,
     },
     layout: {
-      text: [tx('Card bo 12 px, không bóng. Các card trong một trang cách nhau 24–48 px; đừng lồng card trong card.', 'Cards are rounded 12 px with no shadow. Cards on a page are 24–48 px apart; never nest a card inside a card.')],
+      text: ['Card bo 12 px, không bóng. Các card trong một trang cách nhau 24–48 px; đừng lồng card trong card.'],
       rules: [],
     },
-    accessibility: [{ title: tx('Tiêu đề thật', 'A real title'), text: tx('CardTitle là tiêu đề của mục; trang có nhiều card thì mỗi card một tiêu đề để người dùng trình đọc màn hình nhảy giữa chúng.', 'CardTitle titles the item; on a page with many cards, give each one a title so screen reader users can jump between them.') }],
+    accessibility: [{ title: 'Tiêu đề thật', text: 'CardTitle là tiêu đề của mục; trang có nhiều card thì mỗi card một tiêu đề để người dùng trình đọc màn hình nhảy giữa chúng.' }],
   },
   {
     slug: 'sheet',
     name: 'Sheet',
-    summary: tx('Sheet là một lớp trượt ra từ cạnh màn hình để xem hoặc sửa một mục mà không rời trang.', 'A Sheet is a layer that slides in from the edge to view or edit one item without leaving the page.'),
-    when: tx(
-      'Dùng để mở chi tiết một đơn hay sửa một món ngay trên danh sách. Câu hỏi xác nhận ngắn dùng Dialog; việc nhiều bước dùng một trang riêng.',
-      "Use it to open an order's details or edit a dish right on the list. Short confirmation questions use a Dialog; multi-step work gets its own page.",
-    ),
+    summary: 'Sheet là một lớp trượt ra từ cạnh màn hình để xem hoặc sửa một mục mà không rời trang.',
+    when: 'Dùng để mở chi tiết một đơn hay sửa một món ngay trên danh sách. Câu hỏi xác nhận ngắn dùng Dialog; việc nhiều bước dùng một trang riêng.',
     example: {
       demo: (
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="secondary">{tx('Mở Sheet', 'Open sheet')}</Button>
+            <Button variant="secondary">{'Mở Sheet'}</Button>
           </SheetTrigger>
           <SheetContent>
             <SheetHeader>
-              <SheetTitle>{tx('Tiêu đề Sheet', 'Sheet title')}</SheetTitle>
+              <SheetTitle>{'Tiêu đề Sheet'}</SheetTitle>
             </SheetHeader>
           </SheetContent>
         </Sheet>
@@ -571,38 +565,26 @@ import { Label } from '@/shared/ui/label'
     },
     behavior: [
       {
-        title: tx('Mở và đóng', 'Opening and closing'),
-        text: tx(
-          'Trên web sheet trượt từ phải, có nút đóng ở góc; Esc hoặc bấm ra ngoài cũng đóng. Trên điện thoại sheet trượt từ dưới lên.',
-          'On the web the sheet slides in from the right with a close button in the corner; Esc or clicking outside also closes it. On phones it slides up from the bottom.',
-        ),
+        title: 'Mở và đóng',
+        text: 'Trên web sheet trượt từ phải, có nút đóng ở góc; Esc hoặc bấm ra ngoài cũng đóng. Trên điện thoại sheet trượt từ dưới lên.',
       },
     ],
     accessibility: [
       {
-        title: tx('Giữ tiêu điểm', 'Focus is kept'),
-        text: tx(
-          'Khi mở, tiêu điểm vào trong sheet và không thoát ra trang phía sau; khi đóng, tiêu điểm trở về nút đã mở nó.',
-          'When open, focus moves into the sheet and cannot leave to the page behind; when closed, it returns to the button that opened it.',
-        ),
+        title: 'Giữ tiêu điểm',
+        text: 'Khi mở, tiêu điểm vào trong sheet và không thoát ra trang phía sau; khi đóng, tiêu điểm trở về nút đã mở nó.',
       },
     ],
   },
   {
     slug: 'empty-state',
     name: 'EmptyState',
-    summary: tx(
-      'EmptyState là thứ một danh sách hiện khi chưa có gì: một hình, một câu nói vì sao, và việc nên làm tiếp.',
-      'An EmptyState is what a list shows when it has nothing: a picture, a sentence saying why, and what to do next.',
-    ),
-    when: tx(
-      'Dùng thay cho một danh sách hoặc bảng trống. Kết quả tìm kiếm không có gì thì dùng hình no-result và gợi ý đổi bộ lọc.',
-      'Use it in place of an empty list or table. When a search finds nothing, use the no-result picture and suggest changing filters.',
-    ),
+    summary: 'EmptyState là thứ một danh sách hiện khi chưa có gì: một hình, một câu nói vì sao, và việc nên làm tiếp.',
+    when: 'Dùng thay cho một danh sách hoặc bảng trống. Kết quả tìm kiếm không có gì thì dùng hình no-result và gợi ý đổi bộ lọc.',
     example: {
       demo: (
-        <EmptyState title={tx('Tiêu đề', 'Title')} className="w-full max-w-md">
-          {tx('Mô tả', 'Description')}
+        <EmptyState title={'Tiêu đề'} className="w-full max-w-md">
+          {'Mô tả'}
         </EmptyState>
       ),
       code: `import { EmptyState } from '@/shared/ui/empty-state'
@@ -610,13 +592,13 @@ import { Label } from '@/shared/ui/label'
 <EmptyState illustration="empty" title="…">…</EmptyState>`,
     },
     types: [
-      { name: 'empty', text: tx('Chưa có gì, và đó là bình thường.', 'Nothing yet, and that is normal.'), demo: <EmptyState title={tx('Tiêu đề', 'Title')} className="w-full" /> },
-      { name: 'no-result', text: tx('Có dữ liệu nhưng bộ lọc không khớp.', 'There is data but the filters match none of it.'), demo: <EmptyState illustration="no-result" title={tx('Tiêu đề', 'Title')} className="w-full" /> },
+      { name: 'empty', text: 'Chưa có gì, và đó là bình thường.', demo: <EmptyState title={'Tiêu đề'} className="w-full" /> },
+      { name: 'no-result', text: 'Có dữ liệu nhưng bộ lọc không khớp.', demo: <EmptyState illustration="no-result" title={'Tiêu đề'} className="w-full" /> },
     ],
     content: [
       {
-        title: tx('Nói vì sao và làm gì', 'Say why and what to do'),
-        text: tx('Tiêu đề nói tình trạng; câu phụ nói việc tiếp theo. Đừng chỉ viết "Không có dữ liệu".', 'The title states the situation; the second line says the next step. Never just write "No data".'),
+        title: 'Nói vì sao và làm gì',
+        text: 'Tiêu đề nói tình trạng; câu phụ nói việc tiếp theo. Đừng chỉ viết "Không có dữ liệu".',
       },
     ],
   },

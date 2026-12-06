@@ -1,7 +1,6 @@
 import { CheckIcon, ChevronsUpDownIcon, CircleHelpIcon, EllipsisIcon, HomeIcon, InboxIcon, MenuIcon, PanelRightIcon } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { useNotifications } from '@/entities/notification'
 import { useSession } from '@/entities/session'
 import { useMediaQuery } from '@/shared/lib/use-media-query'
@@ -161,9 +160,8 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
                   </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />
-                <div className="flex items-center justify-between gap-2 px-2 py-1.5 text-caption text-text-tertiary">
+                <div className="px-2 py-1.5 text-caption text-text-tertiary">
                   <span>{t('bonbon · phiên bản ')}{__APP_VERSION__}</span>
-                  <LanguageSwitch className="[&_button]:h-6 [&_button]:min-w-6" />
                 </div>
               </DropdownMenuContent>
             </DropdownMenu>

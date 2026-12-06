@@ -1,5 +1,4 @@
 import { CodeIcon, PaletteIcon, type LucideIcon } from 'lucide-react'
-import { tx } from '@/shared/i18n'
 
 export const RESOURCES_PATH = '/resources'
 
@@ -14,73 +13,73 @@ export type Section = { key: string; title: string; pages: { slug: string; title
 export const TABS: { key: TabKey; title: string; icon: LucideIcon; sections: Section[] }[] = [
   {
     key: 'design',
-    title: tx('Thiết kế', 'Design'),
+    title: 'Thiết kế',
     icon: PaletteIcon,
     sections: [
       {
         key: 'get-started',
-        title: tx('Bắt đầu', 'Get started'),
+        title: 'Bắt đầu',
         pages: [
-          { slug: 'whats-new', title: tx('Có gì mới', "What's new") },
-          { slug: 'design', title: tx('Thiết kế', 'Design') },
-          { slug: 'develop', title: tx('Lập trình', 'Develop') },
+          { slug: 'whats-new', title: 'Có gì mới' },
+          { slug: 'design', title: 'Thiết kế' },
+          { slug: 'develop', title: 'Lập trình' },
         ],
       },
       {
         key: 'design-language',
-        title: tx('Ngôn ngữ thiết kế', 'Design language'),
+        title: 'Ngôn ngữ thiết kế',
         pages: [
-          { slug: 'design-principles', title: tx('Nguyên tắc thiết kế', 'Design principles') },
-          { slug: 'logo', title: tx('Logo', 'Logo') },
-          { slug: 'color', title: tx('Màu sắc', 'Color') },
-          { slug: 'elevation', title: tx('Độ nổi', 'Elevation') },
-          { slug: 'iconography', title: tx('Biểu tượng', 'Iconography') },
-          { slug: 'layout', title: tx('Bố cục', 'Layout') },
-          { slug: 'material', title: tx('Chất liệu', 'Material') },
-          { slug: 'motion', title: tx('Chuyển động', 'Motion') },
-          { slug: 'shapes', title: tx('Hình dạng', 'Shapes') },
-          { slug: 'typography', title: tx('Kiểu chữ', 'Typography') },
+          { slug: 'design-principles', title: 'Nguyên tắc thiết kế' },
+          { slug: 'logo', title: 'Logo' },
+          { slug: 'color', title: 'Màu sắc' },
+          { slug: 'elevation', title: 'Độ nổi' },
+          { slug: 'iconography', title: 'Biểu tượng' },
+          { slug: 'layout', title: 'Bố cục' },
+          { slug: 'material', title: 'Chất liệu' },
+          { slug: 'motion', title: 'Chuyển động' },
+          { slug: 'shapes', title: 'Hình dạng' },
+          { slug: 'typography', title: 'Kiểu chữ' },
         ],
       },
       {
         key: 'ux',
-        title: tx('Khung và hướng dẫn UX', 'UX frameworks and guidelines'),
+        title: 'Khung và hướng dẫn UX',
         pages: [
-          { slug: 'content-design', title: tx('Thiết kế nội dung', 'Content design') },
-          { slug: 'design-tokens', title: tx('Design token', 'Design tokens') },
-          { slug: 'handoffs', title: tx('Bàn giao', 'Handoffs') },
-          { slug: 'onboarding', title: tx('Làm quen', 'Onboarding') },
-          { slug: 'wait-ux', title: tx('Trải nghiệm chờ', 'Wait UX') },
+          { slug: 'content-design', title: 'Thiết kế nội dung' },
+          { slug: 'design-tokens', title: 'Design token' },
+          { slug: 'handoffs', title: 'Bàn giao' },
+          { slug: 'onboarding', title: 'Làm quen' },
+          { slug: 'wait-ux', title: 'Trải nghiệm chờ' },
         ],
       },
-      { key: 'web-tokens', title: tx('Token cho web', 'Web tokens'), pages: [{ slug: 'color-tokens', title: tx('Token màu', 'Color tokens') }] },
-      { key: 'components', title: tx('Thành phần', 'Components'), pages: [] },
+      { key: 'web-tokens', title: 'Token cho web', pages: [{ slug: 'color-tokens', title: 'Token màu' }] },
+      { key: 'components', title: 'Thành phần', pages: [] },
     ],
   },
   {
     key: 'developers',
-    title: tx('Nhà phát triển', 'Developers'),
+    title: 'Nhà phát triển',
     icon: CodeIcon,
     sections: [
       {
         key: 'get-started',
-        title: tx('Bắt đầu', 'Get started'),
+        title: 'Bắt đầu',
         pages: [
-          { slug: 'overview', title: tx('Tổng quan', 'Overview') },
-          { slug: 'authentication', title: tx('Xác thực', 'Authentication') },
-          { slug: 'making-requests', title: tx('Gửi yêu cầu', 'Making requests') },
+          { slug: 'overview', title: 'Tổng quan' },
+          { slug: 'authentication', title: 'Xác thực' },
+          { slug: 'making-requests', title: 'Gửi yêu cầu' },
         ],
       },
       {
         key: 'api',
-        title: tx('API', 'API'),
+        title: 'API',
         pages: [
-          { slug: 'errors', title: tx('Lỗi', 'Errors') },
-          { slug: 'rate-limits', title: tx('Giới hạn tần suất', 'Rate limits') },
-          { slug: 'realtime-orders', title: tx('Đơn hàng thời gian thực', 'Realtime orders') },
+          { slug: 'errors', title: 'Lỗi' },
+          { slug: 'rate-limits', title: 'Giới hạn tần suất' },
+          { slug: 'realtime-orders', title: 'Đơn hàng thời gian thực' },
         ],
       },
-      { key: 'reference', title: tx('Tra cứu', 'Reference'), pages: [{ slug: 'api-reference', title: tx('Tài liệu API', 'API reference') }] },
+      { key: 'reference', title: 'Tra cứu', pages: [{ slug: 'api-reference', title: 'Tài liệu API' }] },
     ],
   },
 ]

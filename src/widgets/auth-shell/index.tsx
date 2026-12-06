@@ -7,7 +7,6 @@ import { siteUrl } from '@/shared/config/sites'
 import { Lockup } from '@/shared/ui/brand'
 import { MascotArt } from '@/shared/ui/illustrations'
 import { Stepper, type StepperStep } from '@/shared/ui/stepper'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { t } from '@/shared/i18n'
 
 const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL
@@ -51,7 +50,6 @@ function AuthFrame({ children, footer }: { children: ReactNode; footer?: ReactNo
           <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')} className="flex items-center">
             <Lockup className="h-9" />
           </a>
-          <LanguageSwitch compact />
         </header>
         {/* 400 px: the widest the Google button can be drawn, so it lines up with the other buttons */}
         <main className="flex w-full max-w-[25rem] flex-1 flex-col justify-center gap-6 py-10">{children}</main>
