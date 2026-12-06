@@ -26,6 +26,13 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:g
 ```
 - `ORDER`: số đơn, ví dụ `1024`; bỏ trống thì lấy đơn đầu tiên ở mục Đang làm.
 
+## Quán trả lời đánh giá (nối tiếp khách đánh giá)
+```powershell
+$env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:tra-loi-danh-gia
+```
+- `ORDER`: số đơn của đánh giá; bỏ trống thì lấy đánh giá chưa phản hồi mới nhất.
+- `REPLY`: nội dung phản hồi, có sẵn một câu cảm ơn mặc định.
+
 ## Chuỗi demo đầy đủ
 1. `npm run demo:duyet-quan` (quản trị duyệt quán)
 2. `mobile/demo/dat-mon.yaml` (khách đặt món)
@@ -33,3 +40,4 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:g
 4. `npm run demo:giao-don` (quán làm món và giao đi)
 5. `mobile/demo/nhan-hang.yaml` (khách xác nhận đã nhận món)
 6. `mobile/demo/danh-gia.yaml` (khách đánh giá quán)
+7. `npm run demo:tra-loi-danh-gia` (quán trả lời đánh giá)
