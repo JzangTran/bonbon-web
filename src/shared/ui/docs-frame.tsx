@@ -88,7 +88,7 @@ export function DocsFrame({ label, tabs, tab, sidebar, aside, wide = false, sear
             <a href={siteUrl('public')} className="hidden rounded-md px-2.5 py-1.5 text-ui text-muted-foreground transition-colors hover:bg-grey-100 hover:text-ink sm:inline">
               {t('Về bonbon')}
             </a>
-            <a href={siteUrl('public') + '#get-app'} className={buttonClass()}>
+            <a href={siteUrl('public', '/about') + '#get-app'} className={buttonClass()}>
               {t('Tải app')}
             </a>
           </div>
