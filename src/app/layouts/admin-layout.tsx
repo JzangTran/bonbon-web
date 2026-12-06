@@ -1,4 +1,4 @@
-import { BookOpenIcon, BookOpenTextIcon, DatabaseIcon, FileCheckIcon, FlagIcon, GaugeIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, LifeBuoyIcon, MailIcon, MapPinnedIcon, MessageSquareWarningIcon, NetworkIcon, PercentIcon, ScaleIcon, ScrollTextIcon, SearchIcon, SettingsIcon, ShieldCheckIcon, StarIcon, StoreIcon, TagIcon, Undo2Icon, UsersIcon, WalletIcon, WorkflowIcon } from 'lucide-react'
+import { BanknoteIcon, BookOpenIcon, BookOpenTextIcon, DatabaseIcon, FileCheckIcon, FlagIcon, GaugeIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, LifeBuoyIcon, MailIcon, MapPinnedIcon, MessageSquareWarningIcon, NetworkIcon, PercentIcon, ScaleIcon, ScrollTextIcon, SearchIcon, SettingsIcon, ShieldCheckIcon, StarIcon, StoreIcon, TagIcon, Undo2Icon, UsersIcon, WalletIcon, WorkflowIcon } from 'lucide-react'
 import { useAdminNavCounts } from './nav-counts'
 import { WorkspaceShell, type ExtraPage, type FooterLink, type NavParent, type Space } from './workspace'
 import { consolePath, siteUrl } from '@/shared/config/sites'
@@ -21,6 +21,7 @@ const OPERATIONS: NavParent[] = [
     icon: WalletIcon,
     children: [
       { to: consolePath('/settlement'), icon: ScaleIcon, label: t('Đối soát') },
+      { to: consolePath('/payouts'), icon: BanknoteIcon, label: t('Chi trả cho quán') },
       { to: consolePath('/commission'), icon: PercentIcon, label: t('Hoa hồng') },
       { to: consolePath('/refunds'), icon: Undo2Icon, label: t('Hoàn tiền') },
     ],

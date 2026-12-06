@@ -104,7 +104,7 @@ export interface paths {
         get?: never;
         /**
          * Nhập tài khoản nhận hoàn tiền
-         * @description Khi hoàn tiền qua MoMo không thực hiện được, bonbon hoàn bằng chuyển khoản và cần số tài khoản của khách (`refund.needsDestination` trên đơn). Tài khoản chỉ lưu cho khoản hoàn này, số đầy đủ chỉ quản trị viên xử lý hoàn tiền xem được. Sau lần chuyển khoản thất bại, nhập lại được tài khoản khác.
+         * @description Khi cần hoàn tiền cho khách, bonbon hoàn bằng chuyển khoản và cần số tài khoản của khách (`refund.needsDestination` trên đơn). Tài khoản chỉ lưu cho khoản hoàn này, số đầy đủ chỉ quản trị viên xử lý hoàn tiền xem được. Sau lần chuyển khoản thất bại, nhập lại được tài khoản khác.
          *
          *     **Cần đăng nhập**, quyền `order:create`.
          */
@@ -416,28 +416,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/merchant/payments/sepay/sub-account": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * Đặt mã tài khoản ảo SePay
-         * @description Với ngân hàng mà SePay chỉ báo giao dịch có nội dung bắt đầu bằng `SEVQR TKP<mã VA>` (ví dụ VietinBank cá nhân), quán nhập mã VA SePay cấp; từ đó nội dung VietQR của đơn là `SEVQR TKP<mã> BONBON<số đơn>`. Để trống để bỏ.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:write`.
-         */
-        put: operations["setSepaySubAccount"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/merchant/option-groups/{id}": {
         parameters: {
             query?: never;
@@ -553,6 +531,34 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `vendor:write`.
          */
         put: operations["setMenuItemOptionGroups"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchant/earnings/payout-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cách nhận tiền
+         * @description Chế độ rút (tự bấm, mỗi ngày hoặc mỗi tuần) và tài khoản nhận tiền.
+         *
+         *     **Cần đăng nhập**, quyền `earnings:read`.
+         */
+        get: operations["getMyPayoutSettings"];
+        /**
+         * Đặt cách nhận tiền
+         * @description `ON_REQUEST` quán tự bấm rút; `DAILY` mỗi ngày và `WEEKLY` mỗi thứ Hai Bonbon tự tạo yêu cầu rút toàn bộ số có thể rút.
+         *
+         *     **Cần đăng nhập**, quyền `vendor:write`.
+         */
+        put: operations["setMyPayoutSettings"];
         post?: never;
         delete?: never;
         options?: never;
@@ -703,34 +709,6 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `app-config:write`.
          */
         put: operations["setMaintenance"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/account/payment-pin": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Đã có mã PIN thanh toán chưa
-         * @description Chỉ cho biết đã đặt hay chưa, không bao giờ trả mã.
-         *
-         *     **Cần đăng nhập**, quyền `order:create`.
-         */
-        get: operations["getPaymentPin"];
-        /**
-         * Tạo hoặc đổi mã PIN thanh toán
-         * @description Mã 6 chữ số. Đã có mã thì phải gửi kèm `currentPin`; sai 5 lần thì khoá đổi mã 15 phút.
-         *
-         *     **Cần đăng nhập**, quyền `order:create`.
-         */
-        put: operations["changePaymentPin"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1014,6 +992,28 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `settlement:write`.
          */
         post: operations["extendCommissionStatement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settlement/payout-requests/{id}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đã chuyển tiền cho quán
+         * @description Ghi nhận khoản chuyển khoản (mã giao dịch ngân hàng): sổ cái của quán ghi khoản chi trả và yêu cầu chuyển sang `PAID`.
+         *
+         *     **Cần đăng nhập**, quyền `settlement:write`.
+         */
+        post: operations["payPayoutRequest"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1340,7 +1340,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/payments/sepay/{vendorId}": {
+    "/api/payments/sepay": {
         parameters: {
             query?: never;
             header?: never;
@@ -1351,33 +1351,11 @@ export interface paths {
         put?: never;
         /**
          * SePay báo có giao dịch
-         * @description SePay gọi máy chủ với máy chủ, header `Authorization: Apikey <khoá>`. Nội dung có `BONBON<số đơn>` và đủ tiền thì đơn chuyển khoản đó thành đã thanh toán. Cùng một `id` chỉ xử lý một lần; giao dịch không khớp đơn vẫn trả `success: true` để SePay thôi gửi lại.
+         * @description SePay gọi máy chủ với máy chủ, header `Authorization: Apikey <khoá>`. Nội dung có `BONBON<số đơn>` và đủ tiền thì đơn đó được ghi nhận đã thanh toán và chuyển sang chờ quán; Bonbon giữ tiền cho đến khi đơn xong và hết hạn khiếu nại.
          *
          *     **Không cần đăng nhập.**
          */
         post: operations["sepayWebhook"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payments/momo/ipn": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Nhận thông báo thanh toán MoMo (IPN)
-         * @description MoMo gọi sau khi khách thanh toán. Máy chủ kiểm tra chữ ký HMAC-SHA256, mã đối tác và số tiền so với đơn của mình rồi mới ghi nhận; thông báo trùng không làm gì thêm. Thanh toán thành công thì đơn từ `PENDING_PAYMENT` sang `PLACED`; nếu đơn đã bị huỷ (thanh toán đến muộn) thì tạo yêu cầu hoàn tiền. Trả 204 trong 15 giây.
-         *
-         *     **Không cần đăng nhập.**
-         */
-        post: operations["receiveMomoIpn"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1401,33 +1379,11 @@ export interface paths {
         put?: never;
         /**
          * Đặt đơn
-         * @description Thanh toán khi nhận hàng (`COD`) hoặc trực tuyến bằng MoMo (`ONLINE`, đơn từ 1.000 ₫ đến 50.000.000 ₫). Đơn `ONLINE` được tạo ở trạng thái `PENDING_PAYMENT` kèm `payment` (`deeplink`, `payUrl`, `qrCodeUrl`, `expiresAt`): mở `deeplink` để vào ứng dụng MoMo, hoặc `payUrl` khi chưa cài MoMo; quán chỉ thấy đơn sau khi đã thanh toán. Không gửi giá: máy chủ tính lại toàn bộ (giá món, lựa chọn, phí giao, ngưỡng miễn phí) và chụp lại vào đơn. Header `Idempotency-Key` (8–100 ký tự) bắt buộc: cùng khoá luôn trả về cùng một đơn (201 lần đầu, 200 khi lặp lại), nên thử lại hay bấm hai lần không tạo đơn thứ hai. Lỗi theo từng món có thêm `menuItemId`.
+         * @description Thanh toán khi nhận hàng (`COD`) hoặc chuyển khoản vào tài khoản của Bonbon (`ONLINE`, đơn từ 1.000 ₫ đến 50.000.000 ₫). Đơn `ONLINE` được tạo ở trạng thái `PENDING_PAYMENT` kèm `payment` (ngân hàng, số tài khoản, số tiền, nội dung chuyển khoản, `qrPayload` VietQR và `expiresAt`): khách chuyển đúng số tiền và nội dung trong thời hạn, hệ thống tự nhận tiền (SePay) rồi đơn chuyển sang `PLACED`; quá hạn đơn tự huỷ. Bonbon giữ tiền và chỉ chuyển cho quán sau khi đơn giao xong và hết thời hạn khiếu nại. Chỉ gửi lại cùng `Idempotency-Key` khi retry.
          *
          *     **Cần đăng nhập**, quyền `order:create`.
          */
         post: operations["placeOrder"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/orders/{id}/transfer-received": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Quán xác nhận đã nhận chuyển khoản
-         * @description Dành cho quán. Chỉ với đơn `BANK_TRANSFER` chưa thanh toán.
-         *
-         *     **Cần đăng nhập**, quyền `order:write`.
-         */
-        post: operations["markTransferReceived"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1533,7 +1489,7 @@ export interface paths {
         put?: never;
         /**
          * Thanh toán lại
-         * @description Tạo lần thanh toán MoMo mới cho đơn `ONLINE` còn chờ thanh toán (lần trước thất bại, hết hạn hoặc khách bỏ dở). Trả về đơn kèm `payment` mới. Chỉ trạng thái đơn từ máy chủ mới cho biết đã thanh toán, không tin việc quay lại từ MoMo.
+         * @description Lấy lại thông tin chuyển khoản của đơn `ONLINE` còn chờ thanh toán (mở lần chuyển khoản mới nếu lần trước đã hết hạn). Trả về đơn kèm `payment`.
          *
          *     **Cần đăng nhập**, quyền `order:create`.
          */
@@ -1709,7 +1665,7 @@ export interface paths {
         put?: never;
         /**
          * Quyết một khiếu nại
-         * @description `UPHELD`: khách được hoàn tiền (MoMo cho đơn online, chuyển khoản cho đơn tiền mặt), sổ cái của quán ghi tiền hoàn và hoàn lại hoa hồng phần đó; có thể chỉ chấp nhận một số dòng hoặc số phần (`lines`), tiền tính lại theo tỷ lệ từ số đã lưu. `DISMISSED`: tiền không đổi. Cả hai trường hợp nhả phần tiền đang giữ và cả hai bên được báo kèm lý do. Hai quản trị viên không quyết được cùng một khiếu nại.
+         * @description `UPHELD`: khách được hoàn tiền (chuyển khoản), sổ cái của quán ghi tiền hoàn và hoàn lại hoa hồng phần đó; có thể chỉ chấp nhận một số dòng hoặc số phần (`lines`), tiền tính lại theo tỷ lệ từ số đã lưu. `DISMISSED`: tiền không đổi. Cả hai trường hợp nhả phần tiền đang giữ và cả hai bên được báo kèm lý do. Hai quản trị viên không quyết được cùng một khiếu nại.
          *
          *     **Cần đăng nhập**, quyền `order-case:decide`.
          */
@@ -2052,63 +2008,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/merchant/payments/sepay": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Trạng thái xác nhận chuyển khoản tự động
-         * @description Đã kết nối SePay chưa, địa chỉ webhook để dán vào SePay, lần cuối SePay gọi và mười giao dịch gần nhất kèm kết quả khớp đơn.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:read`.
-         */
-        get: operations["getSepayConnection"];
-        put?: never;
-        /**
-         * Tạo khoá webhook SePay
-         * @description Tạo mới hoặc đổi khoá; khoá cũ hết hiệu lực ngay. Khoá chỉ hiện một lần. Trong SePay chọn kiểu chứng thực API Key và dán khoá này.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:write`.
-         */
-        post: operations["connectSepay"];
-        /**
-         * Ngắt xác nhận chuyển khoản tự động
-         * @description Webhook bị từ chối từ lúc này; quán vẫn tự xác nhận được từng đơn.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:write`.
-         */
-        delete: operations["disconnectSepay"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/merchant/orders/{id}/transfer-received": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đã nhận tiền chuyển khoản
-         * @deprecated
-         * @description Quán xác nhận khoản chuyển khoản của khách đã vào tài khoản: đơn chuyển sang đã thanh toán.
-         *
-         *     **Cần đăng nhập**, quyền `order:write`.
-         */
-        post: operations["markShopOrderTransferReceived"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/merchant/orders/{id}/status": {
         parameters: {
             query?: never;
@@ -2278,7 +2177,7 @@ export interface paths {
         put?: never;
         /**
          * Chấp nhận khiếu nại
-         * @description Khách được hoàn tiền ngay (qua MoMo cho đơn online, chuyển khoản cho đơn tiền mặt) và quán chịu khoản đó trong sổ cái: tiền hoàn ghi nợ, phần hoa hồng của số tiền này được hoàn lại cho quán. Phần tiền đang giữ được nhả. Không hoàn tác được.
+         * @description Khách được hoàn tiền ngay (chuyển khoản) và quán chịu khoản đó trong sổ cái: tiền hoàn ghi nợ, phần hoa hồng của số tiền này được hoàn lại cho quán. Phần tiền đang giữ được nhả. Không hoàn tác được.
          *
          *     **Cần đăng nhập**, quyền `order:write`.
          */
@@ -2355,6 +2254,34 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `vendor:write`.
          */
         post: operations["createMenuItem"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchant/earnings/payout-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Các lần rút tiền
+         * @description Mới nhất trước.
+         *
+         *     **Cần đăng nhập**, quyền `earnings:read`.
+         */
+        get: operations["listMyPayoutRequests"];
+        put?: never;
+        /**
+         * Rút tiền
+         * @description Yêu cầu Bonbon chuyển khoản số tiền đã hết hạn khiếu nại; bỏ trống `amount` để rút hết. Mỗi lúc chỉ có một yêu cầu chờ xử lý.
+         *
+         *     **Cần đăng nhập**, quyền `vendor:write`.
+         */
+        post: operations["requestPayout"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3515,34 +3442,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/account/payment-methods": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Phương thức thanh toán đã liên kết
-         * @description Phương thức chính trước. `linkable` là các phương thức còn liên kết được.
-         *
-         *     **Cần đăng nhập**, quyền `order:create`.
-         */
-        get: operations["listPaymentMethods"];
-        put?: never;
-        /**
-         * Liên kết phương thức thanh toán
-         * @description Chỉ lưu 4 số cuối của tài khoản. Phương thức đầu tiên tự thành phương thức chính. Tiền vẫn trả qua cổng của nhà cung cấp khi đặt đơn.
-         *
-         *     **Cần đăng nhập**, quyền `order:create`.
-         */
-        post: operations["linkPaymentMethod"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/account/change-password": {
         parameters: {
             query?: never;
@@ -3927,34 +3826,6 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `category:write`.
          */
         patch: operations["updateCategory"];
-        trace?: never;
-    };
-    "/api/account/payment-methods/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Gỡ liên kết phương thức thanh toán
-         * @description Xoá hẳn phương thức khỏi tài khoản.
-         *
-         *     **Cần đăng nhập**, quyền `order:create`.
-         */
-        delete: operations["unlinkPaymentMethod"];
-        options?: never;
-        head?: never;
-        /**
-         * Đặt làm phương thức thanh toán chính
-         * @description Bật cho một phương thức thì tắt ở các phương thức khác.
-         *
-         *     **Cần đăng nhập**, quyền `order:create`.
-         */
-        patch: operations["setPrimaryPaymentMethod"];
         trace?: never;
     };
     "/api/account/me": {
@@ -4431,6 +4302,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/settlement/payout-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hàng đợi rút tiền
+         * @description Mặc định các yêu cầu chờ xử lý (`REQUESTED`), cũ nhất trước; `status=PAID`, `CANCELLED` hoặc `ALL` xem các nhóm khác.
+         *
+         *     **Cần đăng nhập**, quyền `settlement:read`.
+         */
+        get: operations["listPayoutRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/settlement/overview": {
         parameters: {
             query?: never;
@@ -4506,7 +4399,7 @@ export interface paths {
         };
         /**
          * Hàng đợi hoàn tiền
-         * @description Mặc định là hàng đợi chuyển khoản đang mở (`REQUESTED` chờ quản trị chuyển, `NEEDS_DESTINATION` chờ khách nhập tài khoản), cũ nhất trước. `status=COMPLETED` xem khoản đã xong, `ALL` xem mọi khoản hoàn kể cả hoàn qua MoMo (để đối soát cuối tháng). Mỗi dòng có số tiền, mã đơn, lý do, mã kết quả MoMo và tài khoản khách nhập (số đầy đủ). Lọc thêm theo số đơn hoặc tên chủ tài khoản (`q`), cách hoàn, lý do, khoảng tiền và khoảng ngày tạo.
+         * @description Mặc định là hàng đợi chuyển khoản đang mở (`REQUESTED` chờ quản trị chuyển, `NEEDS_DESTINATION` chờ khách nhập tài khoản), cũ nhất trước. `status=COMPLETED` xem khoản đã xong, `ALL` xem mọi khoản hoàn (để đối soát cuối tháng). Mỗi dòng có số tiền, mã đơn, lý do, và tài khoản khách nhập (số đầy đủ). Lọc thêm theo số đơn hoặc tên chủ tài khoản (`q`), cách hoàn, lý do, khoảng tiền và khoảng ngày tạo.
          *
          *     **Cần đăng nhập**, quyền `refund:process`.
          */
@@ -4643,28 +4536,6 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `order:report`.
          */
         get: operations["getOrderCase"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/orders/{id}/bank-transfer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Thông tin chuyển khoản
-         * @description Tài khoản ngân hàng của quán, số tiền, nội dung chuyển khoản và mã VietQR để khách quét bằng ứng dụng ngân hàng. Tiền đi thẳng vào tài khoản quán; `received` thành true khi quán xác nhận đã nhận tiền.
-         *
-         *     **Cần đăng nhập**, quyền `order:create`.
-         */
-        get: operations["getOrderBankTransfer"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6083,6 +5954,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/merchant/earnings/payout-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Huỷ yêu cầu rút tiền
+         * @description Chỉ khi còn chờ xử lý.
+         *
+         *     **Cần đăng nhập**, quyền `vendor:write`.
+         */
+        delete: operations["cancelMyPayoutRequest"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -6537,55 +6430,6 @@ export interface components {
             shortcut?: string;
             text?: string;
         };
-        /** @description Mã tài khoản ảo (VA) SePay cấp cho tài khoản ngân hàng của quán; để trống để bỏ. */
-        SepaySubAccountRequest: {
-            /**
-             * @description 1–10 chữ cái hoặc chữ số, ví dụ `2BO`; không gồm tiền tố `TKP`.
-             * @example 2BO
-             */
-            code?: string;
-        };
-        SepayEvent: {
-            /**
-             * Format: int64
-             * @description UUID.
-             */
-            sepayId?: number;
-            /**
-             * Format: int64
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            amount?: number;
-            content?: string;
-            /** Format: int64 */
-            orderNumber?: number;
-            /** @description `PAID` đã ghi nhận; `NOT_FOUND` không có đơn; `NOT_A_BANK_TRANSFER`; `ALREADY_PAID`; `AMOUNT_SHORT` thiếu tiền; `NO_CODE` nội dung không có mã đơn; `OUTGOING` tiền ra. */
-            outcome?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            receivedAt?: string;
-        };
-        SepayStatus: {
-            connected?: boolean;
-            /** @description Địa chỉ nhận webhook để dán vào SePay. */
-            webhookUrl?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            connectedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            lastEventAt?: string;
-            /** @description Mã tài khoản ảo (VA) SePay của quán, ví dụ `2BO`; có thì nội dung chuyển khoản bắt đầu bằng `SEVQR TKP<mã>`. */
-            subAccount?: string;
-            /** @description Mười giao dịch gần nhất SePay báo về. */
-            recent?: components["schemas"]["SepayEvent"][];
-        };
         OptionGroupRequest: {
             name: string;
             /** Format: int32 */
@@ -6706,6 +6550,21 @@ export interface components {
         };
         MenuItemOptionGroupsRequest: {
             groupIds: string[];
+        };
+        SetPayoutSettingsRequest: {
+            mode: string;
+        };
+        PayoutAccount: {
+            bankName?: string;
+            accountNumber?: string;
+            holderName?: string;
+        };
+        /** @description Cách quán nhận tiền từ Bonbon. */
+        PayoutSettings: {
+            /** @description ON_REQUEST: quán tự bấm rút; DAILY: Bonbon tự tạo yêu cầu rút mỗi ngày; WEEKLY: mỗi thứ Hai. */
+            mode?: string;
+            /** @description Tài khoản ngân hàng nhận tiền (đặt ở thông tin cửa hàng); vắng mặt khi chưa có, lúc đó chưa rút được. */
+            account?: components["schemas"]["PayoutAccount"];
         };
         /** @description Gửi `start` và `end` để đặt giờ yên lặng, bỏ trống cả hai để xoá. */
         SetQuietHoursRequest: {
@@ -6835,11 +6694,6 @@ export interface components {
             endsAt?: string;
             /** @description Lý do thay đổi, được ghi lại. */
             reason: string;
-        };
-        /** @description `currentPin` is required when a PIN is already set. */
-        PaymentPinRequest: {
-            currentPin?: string;
-            newPin: string;
         };
         HiddenShop: {
             /**
@@ -7199,6 +7053,43 @@ export interface components {
             /** @description Lý do gia hạn. */
             extensionReason?: string;
         };
+        PayPayoutRequest: {
+            /** @description Mã giao dịch ngân hàng của lần chuyển khoản, để đối chiếu sao kê. */
+            bankReference: string;
+        };
+        /** @description Một yêu cầu rút tiền trong hàng đợi của quản trị, kèm tài khoản để chuyển. */
+        PayoutQueueRow: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            vendorId?: string;
+            shopName?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            amount?: number;
+            status?: string;
+            source?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            requestedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            paidAt?: string;
+            bankReference?: string;
+            account?: components["schemas"]["PayoutAccount"];
+        };
         ReviewModerationRequest: {
             /** @description Lý do ẩn, bắt buộc (ghi vào nhật ký kiểm toán). */
             reason: string;
@@ -7347,11 +7238,11 @@ export interface components {
             reason?: string;
             /** @description REQUESTED (chờ quản trị chuyển khoản), NEEDS_DESTINATION (chờ khách nhập tài khoản), PROCESSING, COMPLETED, FAILED. */
             status?: string;
-            /** @description GATEWAY (hoàn qua MoMo) hoặc MANUAL (chuyển khoản). */
+            /** @description Luôn là MANUAL (admin chuyển khoản). */
             mode?: string;
             /**
              * Format: int32
-             * @description Mã kết quả MoMo cuối cùng, vì sao hoàn qua MoMo không được.
+             * @description Không còn dùng (trước đây là mã kết quả của cổng thanh toán).
              */
             gatewayResultCode?: number;
             destination?: components["schemas"]["RefundDestination"];
@@ -7505,34 +7396,6 @@ export interface components {
         SepayAck: {
             success?: boolean;
         };
-        /** @description Thông báo thanh toán (IPN) do MoMo gửi từ máy chủ tới máy chủ, ký bằng HMAC-SHA256. */
-        MomoIpn: {
-            partnerCode?: string;
-            /** @description UUID. */
-            orderId?: string;
-            /** @description UUID. */
-            requestId?: string;
-            /**
-             * Format: int64
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            amount?: number;
-            orderInfo?: string;
-            orderType?: string;
-            /**
-             * Format: int64
-             * @description UUID.
-             */
-            transId?: number;
-            /** Format: int32 */
-            resultCode?: number;
-            message?: string;
-            payType?: string;
-            /** Format: int64 */
-            responseTime?: number;
-            extraData?: string;
-            signature?: string;
-        };
         PlaceOrderLine: {
             /**
              * Format: uuid
@@ -7588,7 +7451,7 @@ export interface components {
              */
             placedAt?: string;
             timeline?: components["schemas"]["OrderStep"][];
-            /** @description Thanh toán MoMo đang chờ của đơn `PENDING_PAYMENT`; vắng mặt ở các đơn khác. */
+            /** @description Thông tin chuyển khoản của đơn `PENDING_PAYMENT`; vắng mặt ở các đơn khác. */
             payment?: components["schemas"]["OrderPayment"];
             /** @description Hoàn tiền của đơn online đã thanh toán rồi bị huỷ hoặc từ chối; vắng mặt ở các đơn khác. */
             refund?: components["schemas"]["OrderRefund"];
@@ -7646,16 +7509,23 @@ export interface components {
         OrderPayment: {
             /**
              * Format: int32
-             * @description Số lần thử thanh toán, bắt đầu từ 1.
+             * @description Số lần mở thanh toán, bắt đầu từ 1.
              */
             attempt?: number;
             attemptStatus?: string;
-            /** @description Trang thanh toán MoMo (mở trong trình duyệt). */
-            payUrl?: string;
-            /** @description Liên kết mở thẳng ứng dụng MoMo. */
-            deeplink?: string;
-            /** @description Ảnh mã QR để quét bằng MoMo. */
-            qrCodeUrl?: string;
+            bankName?: string;
+            bankBin?: string;
+            accountNumber?: string;
+            accountName?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            amount?: number;
+            /** @description Nội dung chuyển khoản phải giữ nguyên để hệ thống nhận ra đơn. */
+            message?: string;
+            /** @description Chuỗi VietQR để vẽ mã QR. */
+            qrPayload?: string;
             /**
              * Format: date-time
              * @description Hạn thanh toán; quá hạn đơn tự huỷ.
@@ -8061,11 +7931,6 @@ export interface components {
             /** @description Vì sao quán cho rằng điểm này không đúng. */
             reason: string;
         };
-        /** @description Khoá chỉ hiện một lần; dán vào mục API Key của webhook trong SePay. */
-        SepayConnection: {
-            webhookUrl?: string;
-            apiKey?: string;
-        };
         Line: {
             name?: string;
             /** Format: int32 */
@@ -8203,6 +8068,41 @@ export interface components {
              * @description Giá trước giảm, phải lớn hơn `price`; bỏ trống nếu món không giảm giá.
              */
             originalPrice?: number;
+        };
+        /** @description Số tiền muốn rút; bỏ trống để rút toàn bộ số có thể rút. */
+        RequestPayoutRequest: {
+            /**
+             * Format: int64
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            amount?: number;
+        };
+        PayoutRequest: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            amount?: number;
+            /** @description REQUESTED (chờ Bonbon chuyển khoản), PAID hoặc CANCELLED. */
+            status?: string;
+            /** @description REQUEST (quán bấm rút) hoặc SCHEDULE (Bonbon tự tạo theo lịch). */
+            source?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            requestedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            paidAt?: string;
+            bankReference?: string;
         };
         ResolveDishCategoryRequest: {
             /**
@@ -8828,23 +8728,6 @@ export interface components {
              */
             role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
         };
-        /** @description MoMo: the phone number of the MoMo wallet. */
-        LinkPaymentMethodRequest: {
-            provider: string;
-            account: string;
-        };
-        /** @description `maskedAccount` hides all but the last four digits, as the provider shows it. */
-        LinkedPaymentMethod: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            provider?: string;
-            name?: string;
-            maskedAccount?: string;
-            primary?: boolean;
-        };
         ChangePasswordRequest: {
             currentPassword: string;
             newPassword: string;
@@ -9043,9 +8926,6 @@ export interface components {
              * @description UUID.
              */
             parentId?: string;
-        };
-        PaymentMethodPrimaryRequest: {
-            primary: boolean;
         };
         UpdateProfileRequest: {
             name?: string;
@@ -9460,6 +9340,11 @@ export interface components {
             heldForCases?: number;
             /** Format: int64 */
             owed?: number;
+            /**
+             * Format: int64
+             * @description Tiền đơn online chưa hết hạn khiếu nại: Bonbon còn giữ, chưa chi trả được.
+             */
+            pending?: number;
         };
         SettlementPeriod: {
             /**
@@ -9577,6 +9462,15 @@ export interface components {
         CommissionStatementList: {
             standing?: components["schemas"]["CommissionStanding"];
             items?: components["schemas"]["CommissionStatement"][];
+        };
+        PayoutQueuePage: {
+            items?: components["schemas"]["PayoutQueueRow"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
         };
         /** @description Tổng quan đối soát: số liệu toàn nền tảng và bảng các quán. */
         SettlementOverview: {
@@ -9884,20 +9778,6 @@ export interface components {
              * @description Chỉ khi người xem là quán: hạn giao đơn cho khách.
              */
             handoverDeadline?: string;
-        };
-        OrderBankTransfer: {
-            bankName?: string;
-            bankBin?: string;
-            accountNumber?: string;
-            accountName?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            amount?: number;
-            message?: string;
-            qrPayload?: string;
-            received?: boolean;
         };
         AdminOrderCasePage: {
             items?: components["schemas"]["AdminOrderCaseSummary"][];
@@ -10666,7 +10546,7 @@ export interface components {
             balance?: number;
             /**
              * Format: int64
-             * @description Số tiền nền tảng có thể chuyển cho quán ngay: số dư dương trừ phần giữ cho khiếu nại.
+             * @description Số tiền quán có thể rút ngay: số dư dương trừ phần chưa hết hạn khiếu nại và phần giữ cho khiếu nại đang mở.
              */
             payable?: number;
             /**
@@ -10681,6 +10561,11 @@ export interface components {
             owed?: number;
             /**
              * Format: int64
+             * @description Tiền đơn online chưa hết hạn khiếu nại (24 giờ sau khi đơn xong): Bonbon còn giữ, chưa rút được.
+             */
+            pending?: number;
+            /**
+             * Format: int64
              * @description Số tiền lần chi trả gần nhất.
              */
             lastPayoutAmount?: number;
@@ -10689,6 +10574,15 @@ export interface components {
              * @description Thời điểm lần chi trả gần nhất.
              */
             lastPayoutAt?: string;
+        };
+        PayoutRequestPage: {
+            items?: components["schemas"]["PayoutRequest"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
         };
         EarningsEntry: {
             /**
@@ -11457,14 +11351,6 @@ export interface components {
             updateAvailable?: boolean;
             maintenance?: components["schemas"]["MaintenanceStatus"];
         };
-        PaymentPinStatus: {
-            set?: boolean;
-        };
-        /** @description `linkable` lists the providers not linked yet; empty when every one is. */
-        PaymentMethods: {
-            methods?: components["schemas"]["LinkedPaymentMethod"][];
-            linkable?: string[];
-        };
     };
     responses: never;
     parameters: never;
@@ -12041,7 +11927,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `REFUND_NOT_ACCEPTING_DESTINATION`: Khoản hoàn này không cần nhập tài khoản (đã nhập, đang hoàn qua MoMo hoặc đã xong). */
+            /** @description - `REFUND_NOT_ACCEPTING_DESTINATION`: Khoản hoàn này không cần nhập tài khoản (đã nhập, hoặc đã xong). */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -13435,81 +13321,6 @@ export interface operations {
             };
         };
     };
-    setSepaySubAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SepaySubAccountRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SepayStatus"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `SEPAY_NOT_CONNECTED`: Quán chưa kết nối SePay.
-             *     - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     replaceOptionGroup: {
         parameters: {
             query?: never;
@@ -14088,6 +13899,134 @@ export interface operations {
                 };
             };
             /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt; `status` cho biết trạng thái hồ sơ. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMyPayoutSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutSettings"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `earnings:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setMyPayoutSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPayoutSettingsRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutSettings"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -14723,133 +14662,6 @@ export interface operations {
              *     - `REAUTH_REQUIRED`: Đăng nhập đã quá 10 phút.
              */
             403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getPaymentPin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaymentPinStatus"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    changePaymentPin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PaymentPinRequest"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `VALIDATION_ERROR`: Mã PIN không đủ 6 chữ số.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PIN_INCORRECT`: Mã PIN hiện tại không đúng. */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PIN_LOCKED`: Nhập sai mã PIN quá 5 lần; thử lại sau 15 phút. */
-            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16062,6 +15874,92 @@ export interface operations {
             };
         };
     };
+    payPayoutRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayPayoutRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutQueueRow"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `PAYOUT_NOT_FOUND`: Không có yêu cầu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `PAYOUT_NOT_OPEN`: Yêu cầu đã được xử lý hoặc đã huỷ.
+             *     - `PAYOUT_EXCEEDS_PAYABLE`: Số tiền của yêu cầu vượt quá số có thể trả hiện giờ (ví dụ có khiếu nại mới mở).
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     unhideReview: {
         parameters: {
             query?: never;
@@ -16861,7 +16759,7 @@ export interface operations {
                 };
             };
             /**
-             * @description - `REFUND_NOT_PAYABLE`: Khoản hoàn không ở trạng thái chờ chuyển khoản (đã xử lý, chờ khách nhập tài khoản hoặc đang hoàn qua MoMo).
+             * @description - `REFUND_NOT_PAYABLE`: Khoản hoàn không ở trạng thái chờ chuyển khoản (đã xử lý, chờ khách nhập tài khoản).
              *     - `DUPLICATE_BANK_REFERENCE`: Mã giao dịch này đã dùng cho một khoản hoàn khác (nghi nhập trùng).
              */
             409: {
@@ -17252,9 +17150,7 @@ export interface operations {
             header?: {
                 Authorization?: string;
             };
-            path: {
-                vendorId: string;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: {
@@ -17285,7 +17181,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `SEPAY_UNAUTHORIZED`: Thiếu hoặc sai khoá, hoặc quán chưa kết nối. */
+            /** @description - `SEPAY_UNAUTHORIZED`: Thiếu hoặc sai khoá. */
             401: {
                 headers: {
                     [name: string]: unknown;
@@ -17303,54 +17199,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-        };
-    };
-    receiveMomoIpn: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MomoIpn"];
-            };
-        };
-        responses: {
-            /** @description Đã nhận. */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_SIGNATURE`: Chữ ký không khớp.
-             *     - `INVALID_PARTNER`: Mã đối tác không phải của bonbon.
-             *     - `PAYMENT_NOT_FOUND`: Không có giao dịch với `orderId` này.
-             *     - `AMOUNT_MISMATCH`: Số tiền trong thông báo khác số tiền của đơn.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PAYMENTS_NOT_CONFIGURED`: Máy chủ chưa có khoá MoMo. */
+            /** @description - `PAYMENTS_NOT_CONFIGURED`: Máy chủ chưa đặt khoá webhook. */
             503: {
                 headers: {
                     [name: string]: unknown;
@@ -17523,76 +17372,6 @@ export interface operations {
              *     - `INSUFFICIENT_STOCK`: Món không còn đủ số phần.
              */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    markTransferReceived: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrderDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ORDER_NOT_FOUND`: Đơn không tồn tại hoặc không phải của quán người gọi. */
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20038,255 +19817,6 @@ export interface operations {
             };
         };
     };
-    getSepayConnection: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SepayStatus"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    connectSepay: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SepayConnection"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    disconnectSepay: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    markShopOrderTransferReceived: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopOrderDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ORDER_NOT_FOUND`: Đơn không tồn tại hoặc không phải của người gọi (không tiết lộ đơn của người khác). */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt; `status` cho biết trạng thái hồ sơ.
-             *     - `NOT_A_BANK_TRANSFER`: Đơn không thanh toán bằng chuyển khoản.
-             *     - `ALREADY_PAID`: Đơn đã được ghi nhận thanh toán.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     advanceShopOrder: {
         parameters: {
             query?: never;
@@ -21277,6 +20807,155 @@ export interface operations {
                 };
             };
             /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt; `status` cho biết trạng thái hồ sơ. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMyPayoutRequests: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutRequestPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `earnings:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    requestPayout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RequestPayoutRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutRequest"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt.
+             *     - `NO_RECEIVING_ACCOUNT`: Quán chưa nhập tài khoản ngân hàng nhận tiền.
+             *     - `PAYOUT_ALREADY_REQUESTED`: Đang có một yêu cầu rút tiền chờ xử lý.
+             *     - `PAYOUT_EXCEEDS_PAYABLE`: Số tiền vượt quá số có thể rút (`payable`) hoặc không có gì để rút.
+             */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -25326,127 +25005,6 @@ export interface operations {
             };
         };
     };
-    listPaymentMethods: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaymentMethods"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    linkPaymentMethod: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["LinkPaymentMethodRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LinkedPaymentMethod"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `UNSUPPORTED_PAYMENT_PROVIDER`: Nhà cung cấp chưa được hỗ trợ (hiện có MOMO).
-             *     - `VALIDATION_ERROR`: Số điện thoại ví không hợp lệ.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PAYMENT_METHOD_ALREADY_LINKED`: Đã liên kết phương thức này. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     changeMyPassword: {
         parameters: {
             query?: never;
@@ -27347,146 +26905,6 @@ export interface operations {
             };
         };
     };
-    unlinkPaymentMethod: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PAYMENT_METHOD_NOT_FOUND`: Không có phương thức này trong tài khoản. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    setPrimaryPaymentMethod: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PaymentMethodPrimaryRequest"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PAYMENT_METHOD_NOT_FOUND`: Không có phương thức này trong tài khoản. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     getMyProfile: {
         parameters: {
             query?: never;
@@ -29010,6 +28428,70 @@ export interface operations {
             };
         };
     };
+    listPayoutRequests: {
+        parameters: {
+            query?: {
+                status?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PayoutQueuePage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getSettlementOverview: {
         parameters: {
             query?: {
@@ -29668,88 +29150,6 @@ export interface operations {
              *     - `CASE_NOT_FOUND`: Đơn này chưa có khiếu nại.
              */
             404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getOrderBankTransfer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrderBankTransfer"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ORDER_NOT_FOUND`: Đơn không tồn tại hoặc không phải của người gọi (không tiết lộ đơn của người khác). */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `NOT_A_BANK_TRANSFER`: Đơn không thanh toán bằng chuyển khoản.
-             *     - `BANK_TRANSFER_UNAVAILABLE`: Quán không còn tài khoản nhận chuyển khoản.
-             */
-            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33774,6 +33174,83 @@ export interface operations {
             };
             /** @description - `DEVICE_NOT_FOUND`: Không có thiết bị đang hoạt động này trong tài khoản của người gọi. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelMyPayoutRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `PAYOUT_NOT_FOUND`: Không có yêu cầu này của quán. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `PAYOUT_NOT_OPEN`: Yêu cầu đã được xử lý hoặc đã huỷ. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
