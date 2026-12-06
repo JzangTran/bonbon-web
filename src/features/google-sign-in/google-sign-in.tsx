@@ -81,7 +81,7 @@ export function GoogleSignIn({ role = 'SELLER', then, consent }: { role?: 'SELLE
     }
     const code = problemCode(problem)
     const linkMethod = isApiProblem(problem) ? (problem as { linkMethod?: string }).linkMethod : undefined
-    if (consent && code === 'OAUTH_SIGNUP_REQUIRED' && !extras.acceptedDocumentIds) {
+    if (consent && (code === 'OAUTH_SIGNUP_REQUIRED' || code === 'CONSENT_REQUIRED') && !extras.acceptedDocumentIds) {
       if (!consent.accepted) return setError(t('Hãy tích đồng ý Điều khoản và Chính sách ở trên, rồi bấm lại nút Google.'))
       const ids = await Promise.all(([termsType, 'PRIVACY_POLICY'] as const).map(async (type) => (await api.GET('/api/legal/documents/{type}', { params: { path: { type } } })).data?.id))
       if (ids.some((id) => !id)) return setError(t('Chưa tải được điều khoản. Hãy thử lại sau ít phút.'))
