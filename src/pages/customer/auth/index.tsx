@@ -26,7 +26,7 @@ type LoginResponse = components['schemas']['LoginResponse']
 function useAfter() {
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from
-  return from && from.startsWith(appPath()) ? from : appPath()
+  return from && from.startsWith('/') && !from.startsWith('//') ? from : appPath()
 }
 
 /** A customer signs in with the email and password of their customer account (the seller account of the same email is separate). */

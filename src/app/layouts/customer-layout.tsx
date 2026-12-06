@@ -29,6 +29,7 @@ export function CustomerLayout() {
           <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             <a href={siteUrl('help', '/')} className="hover:text-ink hover:underline">{t('Trợ giúp')}</a>
             <a href={siteUrl('help', '/contact')} className="hover:text-ink hover:underline">{t('Liên hệ')}</a>
+            <Link to="/gioi-thieu" className="hover:text-ink hover:underline">{t('Giới thiệu')}</Link>
             <a href={siteUrl('merchant', '/register')} className="hover:text-ink hover:underline">{t('Bán hàng cùng bonbon')}</a>
           </nav>
           <p>{t('bonbon · Đặt món từ quán trong khu của bạn')}</p>

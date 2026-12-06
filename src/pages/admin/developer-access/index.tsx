@@ -42,7 +42,7 @@ export function AdminDeveloperAccessPage() {
     queryKey: ['admin', 'developer-access', status, paging.page, paging.size, v],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/developer-access-requests', {
+      const { data, error } = await api.GET('/api/developer-access-requests', {
         params: { query: { status, page: paging.page, size: paging.size, q: text(v.q), createdFrom: text(v.createdFrom), createdTo: text(v.createdTo) } },
       })
       if (error || !data) throw error
@@ -51,7 +51,7 @@ export function AdminDeveloperAccessPage() {
   })
   const approve = useMutation({
     mutationFn: async (id: string) => {
-      const { error, response } = await api.POST('/api/admin/developer-access-requests/{id}/approve', { params: { path: { id } } })
+      const { error, response } = await api.POST('/api/developer-access-requests/{id}/approve', { params: { path: { id } } })
       if (!response.ok) throw error
     },
     onSuccess: () => {
@@ -164,7 +164,7 @@ function ReasonDialog({ request, action, onClose }: { request: Request; action: 
   const [error, setError] = useState<string | null>(null)
   const save = useMutation({
     mutationFn: async () => {
-      const path = action === 'reject' ? '/api/admin/developer-access-requests/{id}/reject' : '/api/admin/developer-access-requests/{id}/revoke'
+      const path = action === 'reject' ? '/api/developer-access-requests/{id}/reject' : '/api/developer-access-requests/{id}/revoke'
       const { error: problem, response } = await api.POST(path, { params: { path: { id: request.id ?? '' } }, body: { reason: reason.trim() } })
       if (!response.ok) throw problem
     },

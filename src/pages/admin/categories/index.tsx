@@ -36,7 +36,7 @@ export function AdminCategoriesPage() {
   const tree = useQuery({
     queryKey: QUERY_KEY,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/categories')
+      const { data, error } = await api.GET('/api/categories/all')
       if (error || !data) throw error
       return data
     },
@@ -162,7 +162,7 @@ function useCategoryMutation<T>(fn: (input: T) => Promise<unknown>, success: str
 }
 
 async function patchCategory(id: string, body: components['schemas']['CategoryUpdateRequest']) {
-  const { data, error } = await api.PATCH('/api/admin/categories/{id}', { params: { path: { id } }, body })
+  const { data, error } = await api.PATCH('/api/categories/{id}', { params: { path: { id } }, body })
   if (error) throw error
   return data
 }
@@ -192,7 +192,7 @@ function EditCategory({ node, all, onDeleted }: { node: Node; all: Node[]; onDel
     await patchCategory(other.id!, { sortOrder: node.sortOrder })
   }, t('Đã đổi thứ tự. Thứ tự mới hiện ngay ở danh sách chọn ngành.'))
   const remove = useCategoryMutation(async () => {
-    const { error } = await api.DELETE('/api/admin/categories/{id}', { params: { path: { id: node.id! } } })
+    const { error } = await api.DELETE('/api/categories/{id}', { params: { path: { id: node.id! } } })
     if (error) throw error
     onDeleted()
   }, t('Đã xoá ngành. Ngành không còn trong cây ngành hàng.'))
@@ -302,7 +302,7 @@ function CreateCategory({ parent, root, onCreated }: { parent: Node | null; root
   const [error, setError] = useState<string | null>(null)
   const create = useMutation({
     mutationFn: async () => {
-      const { data, error: problem } = await api.POST('/api/admin/categories', {
+      const { data, error: problem } = await api.POST('/api/categories', {
         body: { parentId: target!.id!, name: name.trim() },
       })
       if (problem || !data) throw problem

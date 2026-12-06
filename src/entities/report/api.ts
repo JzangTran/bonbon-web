@@ -46,7 +46,7 @@ export const ACTION_LABEL: Record<string, { label: string; hint: string }> = {
 
 /** The moderation queue (review-reports.md): open reports first, contested ones on top, oldest first. */
 /** The optional filters of the list (see the endpoint's documentation). */
-export type ReportFilters = ListFilters<'/api/admin/reports', 'status' | 'targetType'>
+export type ReportFilters = ListFilters<'/api/reports', 'status' | 'targetType'>
 
 export function useReports(status: ReportStatus, targetType: string | undefined, page: number, enabled: boolean, size = 20, filters: ReportFilters = {}) {
   return useQuery({
@@ -55,7 +55,7 @@ export function useReports(status: ReportStatus, targetType: string | undefined,
     placeholderData: keepPreviousData,
     refetchInterval: 60_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/reports', { params: { query: { status, targetType, page, size, ...filters } } })
+      const { data, error } = await api.GET('/api/reports', { params: { query: { status, targetType, page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },
@@ -67,7 +67,7 @@ export function useReport(id: string | undefined) {
     queryKey: [...REPORTS_KEY, 'detail', id],
     enabled: !!id,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/reports/{id}', { params: { path: { id: id ?? '' } } })
+      const { data, error } = await api.GET('/api/reports/{id}', { params: { path: { id: id ?? '' } } })
       if (error || !data) throw error
       return data
     },
@@ -79,7 +79,7 @@ export function useDecideReport(id: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (body: components['schemas']['ReportDecisionRequest']) => {
-      const { data, error } = await api.POST('/api/admin/reports/{id}/decide', { params: { path: { id } }, body })
+      const { data, error } = await api.POST('/api/reports/{id}/decide', { params: { path: { id } }, body })
       if (error || !data) throw error
       return data
     },
@@ -96,7 +96,7 @@ export function useModerationTerms(enabled: boolean) {
     queryKey: TERMS_KEY,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/moderation-terms')
+      const { data, error } = await api.GET('/api/moderation-terms')
       if (error || !data) throw error
       return data
     },
@@ -110,7 +110,7 @@ export function useTermActions() {
   const onError = (error: unknown) => feedback.error(error)
   const add = useMutation({
     mutationFn: async (term: string) => {
-      const { data, error } = await api.POST('/api/admin/moderation-terms', { body: { term } })
+      const { data, error } = await api.POST('/api/moderation-terms', { body: { term } })
       if (error || !data) throw error
       return data
     },
@@ -119,7 +119,7 @@ export function useTermActions() {
   })
   const toggle = useMutation({
     mutationFn: async ({ id, active }: { id: string; active: boolean }) => {
-      const { error } = await api.PATCH('/api/admin/moderation-terms/{id}', { params: { path: { id } }, body: { active } })
+      const { error } = await api.PATCH('/api/moderation-terms/{id}', { params: { path: { id } }, body: { active } })
       if (error) throw error
     },
     onSuccess: done,
@@ -127,7 +127,7 @@ export function useTermActions() {
   })
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await api.DELETE('/api/admin/moderation-terms/{id}', { params: { path: { id } } })
+      const { error } = await api.DELETE('/api/moderation-terms/{id}', { params: { path: { id } } })
       if (error) throw error
     },
     onSuccess: done,
@@ -142,7 +142,7 @@ export function useUnansweredQuestions(enabled: boolean) {
     queryKey: ['admin', 'help-chat', 'unanswered'],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/help-articles/unanswered-questions', { params: { query: { days: 30, limit: 50 } } })
+      const { data, error } = await api.GET('/api/help-center/articles/unanswered-questions', { params: { query: { days: 30, limit: 50 } } })
       if (error || !data) throw error
       return data
     },

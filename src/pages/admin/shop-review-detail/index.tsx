@@ -35,7 +35,7 @@ export function ShopReviewDetailPage() {
   const application = useQuery({
     queryKey: ['admin', 'shop-review', 'detail', vendorId],
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchant-approval/requests/{vendorId}', {
+      const { data, error } = await api.GET('/api/merchant-approvals/{vendorId}', {
         params: { path: { vendorId } },
       })
       if (error || !data) throw error
@@ -106,7 +106,7 @@ function DecisionPanel({ shop }: { shop: Detail }) {
   }
   const approve = useMutation({
     mutationFn: async () => {
-      const { error: problem } = await api.POST('/api/admin/merchant-approval/requests/{vendorId}/approve', {
+      const { error: problem } = await api.POST('/api/merchant-approvals/{vendorId}/approve', {
         params: { path: { vendorId: shop.vendorId! } },
       })
       if (problem) throw problem
@@ -116,7 +116,7 @@ function DecisionPanel({ shop }: { shop: Detail }) {
   })
   const reject = useMutation({
     mutationFn: async () => {
-      const { error: problem } = await api.POST('/api/admin/merchant-approval/requests/{vendorId}/reject', {
+      const { error: problem } = await api.POST('/api/merchant-approvals/{vendorId}/reject', {
         params: { path: { vendorId: shop.vendorId! } },
         body: { reason: reason.trim() },
       })

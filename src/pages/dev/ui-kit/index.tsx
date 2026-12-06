@@ -93,7 +93,7 @@ export function UiKitPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="cod">{t('Thanh toán khi nhận hàng')}</SelectItem>
-                  <SelectItem value="online">{t('Ví MoMo')}</SelectItem>
+                  <SelectItem value="online">{t('Chuyển khoản')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>

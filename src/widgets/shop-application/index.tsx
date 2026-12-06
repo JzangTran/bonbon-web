@@ -94,7 +94,7 @@ function IdentitySection({ shop, canView }: { shop: Detail; canView: boolean }) 
   const feedback = useFeedback()
   const reveal = useMutation({
     mutationFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchant-approval/requests/{vendorId}/identity', {
+      const { data, error } = await api.GET('/api/merchant-approvals/{vendorId}/identity', {
         params: { path: { vendorId: shop.vendorId! } },
       })
       if (error || !data) throw error

@@ -17,7 +17,7 @@ export const CASES_KEY = ['order-cases'] as const
 // --- the administrators' queue
 
 /** The optional filters of the list (see the endpoint's documentation). */
-export type AdminCaseFilters = ListFilters<'/api/admin/order-cases', 'status'>
+export type AdminCaseFilters = ListFilters<'/api/order-cases', 'status'>
 
 export function useAdminCases(status: CaseStatus, page: number, enabled: boolean, size = 25, filters: AdminCaseFilters = {}) {
   return useQuery({
@@ -26,7 +26,7 @@ export function useAdminCases(status: CaseStatus, page: number, enabled: boolean
     placeholderData: keepPreviousData,
     refetchInterval: 30_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/order-cases', { params: { query: { status, page, size, ...filters } } })
+      const { data, error } = await api.GET('/api/order-cases', { params: { query: { status, page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },
@@ -38,7 +38,7 @@ export function useAdminCase(id: string, enabled: boolean) {
     queryKey: [...CASES_KEY, 'admin', 'detail', id],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/order-cases/{id}', { params: { path: { id } } })
+      const { data, error } = await api.GET('/api/order-cases/{id}', { params: { path: { id } } })
       if (error || !data) throw error
       return data
     },
@@ -51,7 +51,7 @@ export function useDecideCase() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (input: { id: string; outcome: 'UPHELD' | 'DISMISSED'; reason: string; lines?: { orderItemId: string; quantity: number }[]; noShowOutcome?: 'CUSTOMER_AT_FAULT' | 'CUSTOMER_RECEIVED' | 'SHOP_NEVER_CAME' }) => {
-      const { data, error } = await api.POST('/api/admin/order-cases/{id}/decide', {
+      const { data, error } = await api.POST('/api/order-cases/{id}/decide', {
         params: { path: { id: input.id } },
         body: {
           outcome: input.outcome,
@@ -79,7 +79,7 @@ export function useReopenCase() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
-      const { data, error } = await api.POST('/api/admin/order-cases/{id}/reopen', { params: { path: { id } }, body: { reason: reason.trim() } })
+      const { data, error } = await api.POST('/api/order-cases/{id}/reopen', { params: { path: { id } }, body: { reason: reason.trim() } })
       if (error || !data) throw error
       return data
     },

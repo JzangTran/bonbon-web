@@ -31,7 +31,7 @@ const overview: ResourceDoc = {
             [tx('Chung', 'Common'), tx('Mọi người, kể cả chưa đăng nhập', 'Everyone, signed in or not'), <C>/api/auth/login</C>],
             [tx('Khách', 'Customer'), tx('Ứng dụng điện thoại', 'The phone app'), <C>/api/orders</C>],
             [tx('Người bán', 'Seller'), tx('Kênh người bán, web và điện thoại', 'The seller channel, web and phone'), <C>/api/merchant/orders</C>],
-            [tx('Quản trị', 'Admin'), tx('Trang quản trị', 'The admin site'), <C>/api/admin/merchants</C>],
+            [tx('Quản trị', 'Admin'), tx('Trang quản trị', 'The admin site'), <C>/api/merchants</C>],
           ]}
         />
       ),

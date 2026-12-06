@@ -10,7 +10,7 @@ export type MerchantStatus = 'APPROVED' | 'PENDING' | 'SUSPENDED' | 'REJECTED' |
 export const MERCHANT_DIRECTORY_KEY = ['admin', 'merchants'] as const
 
 /** The optional filters of the list (see the endpoint's documentation). */
-export type MerchantFilters = ListFilters<'/api/admin/merchants', 'status' | 'q'>
+export type MerchantFilters = ListFilters<'/api/merchants', 'status' | 'q'>
 
 export function useMerchants(status: MerchantStatus, q: string, page: number, enabled: boolean, size = 25, filters: MerchantFilters = {}) {
   return useQuery({
@@ -18,7 +18,7 @@ export function useMerchants(status: MerchantStatus, q: string, page: number, en
     placeholderData: keepPreviousData,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchants', { params: { query: { status, q: q.trim() || undefined, page, size, ...filters } } })
+      const { data, error } = await api.GET('/api/merchants', { params: { query: { status, q: q.trim() || undefined, page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },
@@ -32,7 +32,7 @@ export function useAreaCoverage(province: string, ward: string, enabled: boolean
     placeholderData: keepPreviousData,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchants/coverage', { params: { query: { province: province || undefined, ward: ward || undefined } } })
+      const { data, error } = await api.GET('/api/merchants/coverage', { params: { query: { province: province || undefined, ward: ward || undefined } } })
       if (error || !data) throw error
       return data
     },
@@ -44,7 +44,7 @@ export function useMerchantDetail(vendorId: string, enabled: boolean) {
     queryKey: [...MERCHANT_DIRECTORY_KEY, 'detail', vendorId],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchants/{vendorId}', { params: { path: { vendorId } } })
+      const { data, error } = await api.GET('/api/merchants/{vendorId}', { params: { path: { vendorId } } })
       if (error || !data) throw error
       return data
     },
@@ -57,7 +57,7 @@ export function useMerchantSummary(enabled: boolean) {
     queryKey: [...MERCHANT_DIRECTORY_KEY, 'summary'],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchants/summary')
+      const { data, error } = await api.GET('/api/merchants/summary')
       if (error || !data) throw error
       return data
     },

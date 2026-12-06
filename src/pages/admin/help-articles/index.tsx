@@ -184,7 +184,7 @@ export function AdminHelpArticleEditPage() {
     queryKey: [...HELP_KEY, 'admin', 'one', id],
     enabled: !!id,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/help-articles/{id}', { params: { path: { id: id! } } })
+      const { data, error } = await api.GET('/api/help-center/articles/{id}', { params: { path: { id: id! } } })
       if (error || !data) throw error
       return data
     },

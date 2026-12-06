@@ -27,20 +27,22 @@ export function AdminLoginPage({ area }: { area: 'console' | 'ops' }) {
     e.preventDefault()
     setError(null)
     setSubmitting(true)
-    const { data, error: problem } = await api.POST('/api/admin/auth/login', {
-      body: { email, password, captchaToken: captchaToken ?? undefined },
+    const { data, error: problem } = await api.POST('/api/auth/login', {
+      body: { email, password, role: 'ADMIN', captchaToken: captchaToken ?? undefined },
     })
     setSubmitting(false)
-    if (problem || !data?.accessToken || !data.userId) {
+    const tokens = data?.tokens
+    const user = data?.user
+    if (problem || !tokens?.accessToken || !user?.id) {
       if (problemCode(problem) === 'CAPTCHA_REQUIRED') setNeedsCaptcha(true)
       setError(problemMessage(problem))
       return
     }
     signIn({
-      accessToken: data.accessToken,
-      userId: data.userId,
-      email: data.email ?? email,
-      name: data.name ?? '',
+      accessToken: tokens.accessToken,
+      userId: user.id,
+      email: user.email ?? email,
+      name: user.name ?? '',
       role: 'ADMIN',
     })
     const from = (location.state as { from?: string } | null)?.from

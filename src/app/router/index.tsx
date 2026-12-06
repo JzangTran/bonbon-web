@@ -26,12 +26,21 @@ function ToSubdomain({ site, keepPrefix = false }: { site: 'merchant' | 'help' |
   return null
 }
 
+/** /app/orders?x=1 → /orders?x=1: the address the ordering pages had before they became the home of the public host. */
+function OldAppAddress() {
+  const { pathname, search, hash } = window.location
+  return <Navigate to={(pathname.replace(/^\/app/, '') || '/') + search + hash} replace />
+}
+
 const routes: RouteObject[] = [
   ...(showLanding ? [
   {
-    path: '/',
+    path: '/gioi-thieu',
     lazy: () => import('@/pages/landing').then((m) => ({ Component: m.LandingPage })),
   },
+  // the ordering pages used to live under /app
+  { path: '/app/*', element: <OldAppAddress /> },
+  { path: '/app', element: <OldAppAddress /> },
   ] : []),
   // Guides, blog and brand kit: pages of the public site only.
   ...(showLanding ? [
@@ -137,14 +146,6 @@ const routes: RouteObject[] = [
   {
     path: '/set-password',
     lazy: () => import('@/pages/auth/reset-password').then((m) => ({ Component: () => <m.SetPasswordPage mode="initial" /> })),
-  },
-  {
-    path: '/shops/:id',
-    lazy: () => import('@/pages/shop-link').then((m) => ({ Component: m.ShopLinkPage })),
-  },
-  {
-    path: '/payment/return',
-    lazy: () => import('@/pages/payment-return').then((m) => ({ Component: m.PaymentReturnPage })),
   },
   {
     path: '/captcha-bridge',
@@ -381,6 +382,10 @@ const routes: RouteObject[] = [
           {
             path: 'settlement/:vendorId',
             lazy: () => import('@/pages/admin/settlement-shop').then((m) => ({ Component: m.AdminSettlementShopPage })),
+          },
+          {
+            path: 'payouts',
+            lazy: () => import('@/pages/admin/payouts').then((m) => ({ Component: m.AdminPayoutsPage })),
           },
           {
             path: 'commission',

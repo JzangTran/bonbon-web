@@ -28,7 +28,6 @@ type Tab = (typeof TABS)[number]['id']
 const STATUS: Record<string, { label: string; className: string }> = {
   REQUESTED: { label: t('Chờ chuyển khoản'), className: 'bg-warning-subtle text-warning-fg' },
   NEEDS_DESTINATION: { label: t('Chờ khách nhập tài khoản'), className: 'bg-info-subtle text-info-fg' },
-  PROCESSING: { label: t('Đang hoàn qua MoMo'), className: 'bg-info-subtle text-info-fg' },
   COMPLETED: { label: t('Đã hoàn'), className: 'bg-success-subtle text-success-fg' },
   FAILED: { label: t('Thất bại'), className: 'bg-danger-subtle text-danger-fg' },
 }
@@ -38,19 +37,15 @@ const REASON: Record<string, string> = {
   CASE_UPHELD: t('Khiếu nại được chấp nhận'),
 }
 
-const FILTERS = ['q', 'mode', 'reason', 'minAmount', 'maxAmount', 'createdFrom', 'createdTo'] as const
+const FILTERS = ['q', 'reason', 'minAmount', 'maxAmount', 'createdFrom', 'createdTo'] as const
 const EMPTY = Object.fromEntries(FILTERS.map((k) => [k, '']))
-const MODE_OPTIONS = [
-  { value: 'MANUAL', label: t('Chuyển khoản tay') },
-  { value: 'GATEWAY', label: t('Qua cổng thanh toán') },
-]
 const REASON_OPTIONS = [
   { value: 'ORDER_CLOSED', label: t('Đơn không thành') },
   { value: 'LATE_PAYMENT', label: t('Tiền đến sau khi đơn đóng') },
   { value: 'CASE_UPHELD', label: t('Khiếu nại được chấp nhận') },
 ]
 
-/** Refunds MoMo could not send back, waiting for a bank transfer (process-refund.md); also the month-end sheet. */
+/** Refunds waiting for a bank transfer by an admin (process-refund.md); also the month-end sheet. */
 export function AdminRefundsPage() {
   const { session } = useSession()
   const allowed = !!session?.permissions.has('refund:process')
@@ -60,7 +55,6 @@ export function AdminRefundsPage() {
   const v = f.values
   const refunds = useRefunds(tab, paging.page, allowed, paging.size, {
     q: text(v.q),
-    mode: text(v.mode),
     reason: text(v.reason),
     minAmount: num(v.minAmount),
     maxAmount: num(v.maxAmount),
@@ -92,7 +86,6 @@ export function AdminRefundsPage() {
         search={<ListSearch value={v.q} onChange={(x) => f.set('q', x)} placeholder={t('Số đơn, chủ tài khoản')} />}
         filters={
           <FilterPanel active={f.active - (v.q ? 1 : 0)} onReset={() => f.setMany({ ...EMPTY, q: v.q })}>
-            <FilterChoice label={t('Cách hoàn')} options={MODE_OPTIONS} value={v.mode} onChange={(x) => f.set('mode', x)} />
             <FilterChoice label={t('Lý do')} options={REASON_OPTIONS} value={v.reason} onChange={(x) => f.set('reason', x)} />
             <FilterRange label={t('Số tiền')} unit="đ" step={1000} min={v.minAmount} max={v.maxAmount} onChange={(a, b) => f.setMany({ minAmount: a, maxAmount: b })} />
             <FilterDates label={t('Ngày tạo')} from={v.createdFrom} to={v.createdTo} onChange={(a, b) => f.setMany({ createdFrom: a, createdTo: b })} />
@@ -135,8 +128,7 @@ export function AdminRefundsPage() {
                     ) : null}
                   </TableCell>
                   <TableCell className="text-muted-foreground">
-                    {refund.mode === 'GATEWAY' ? 'MoMo' : t('Chuyển khoản')}
-                    {refund.gatewayResultCode ? <span className="text-caption"> · {refund.gatewayResultCode}</span> : null}
+                    {t('Chuyển khoản')}
                   </TableCell>
                   <TableCell className="max-w-56 truncate" title={REASON[refund.reason ?? ''] ?? refund.reason}>
                     {REASON[refund.reason ?? ''] ?? refund.reason}
