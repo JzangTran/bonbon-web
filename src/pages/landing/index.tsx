@@ -4,10 +4,10 @@ import { cn } from '@/shared/lib/utils'
 import { SiteFooter, SiteHeader } from '@/widgets/site-chrome'
 import { siteButton, siteButtonSolid } from '@/widgets/site-chrome/buttons'
 import { siteUrl } from '@/shared/config/sites'
-import { OrangeKnot, OrangeRibbon } from '@/shared/ui/orange-ribbon'
+import { OrangeRibbon } from '@/shared/ui/orange-ribbon'
 import { Reveal } from '@/shared/ui/reveal'
 import { BearScene, type BearKind } from './bear-scene'
-import { HeroPoster } from './hero-poster'
+import heroImage from './hero.webp'
 import { Mascot } from './mascot'
 import { pictureOf } from '@/shared/assets/mascot-pictures'
 import { t } from '@/shared/i18n'
@@ -89,9 +89,13 @@ function Hero() {
         </Reveal>
 
         <Reveal delay={120} className="relative mt-10 w-full max-w-5xl sm:mt-14">
-          {/* the one 3D ribbon of the page, sweeping across behind the bear */}
-          <OrangeKnot className="absolute top-[58%] left-1/2 w-[100%] max-w-none -translate-x-1/2 -translate-y-1/2" />
-          <HeroPoster />
+          <img
+            src={heroImage}
+            width={1672}
+            height={941}
+            alt={t('Minh hoạ: chú shiba bánh bao ngồi sau quầy quán, nhận đơn trên máy tính')}
+            className="w-full rounded-2xl [mask-image:linear-gradient(to_bottom,transparent,black_18%)]"
+          />
         </Reveal>
       </Wrap>
     </section>
