@@ -12,6 +12,7 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:x
 ```
 - `DEMO_URL`: gốc trang người bán, mặc định `http://localhost:5173/merchant` (bản demo: `https://merchant.<tên miền>`).
 - `DEMO_SLOWMO`: số mili giây chờ giữa các thao tác, mặc định 600.
+- Cửa sổ trình duyệt mở phóng to hết màn hình làm việc. `DEMO_FULLSCREEN=1` thì mở toàn màn hình như bấm F11, không còn thanh địa chỉ và thanh tác vụ.
 
 ## Duyệt quán (quản trị viên)
 Cần ít nhất một hồ sơ mở quán đang chờ duyệt.
