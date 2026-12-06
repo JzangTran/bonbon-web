@@ -50,3 +50,4 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:t
 6. `mobile/demo/danh-gia.yaml` (khách đánh giá quán)
 7. `npm run demo:tra-loi-danh-gia` (quán trả lời đánh giá)
 8. `mobile/demo/chat-voi-quan.yaml` cùng lúc với `npm run demo:tra-loi-chat` (khách chat với quán)
+9. `mobile/demo/huy-don.yaml` (khách huỷ đơn khi quán chưa chuẩn bị)
