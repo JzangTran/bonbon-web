@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { z } from 'zod'
-import { teamOf, useSession, type Role } from '@/entities/session'
+import { useSession, type Role } from '@/entities/session'
 import { GoogleSignIn } from '@/features/google-sign-in'
 import { api, problemCode, problemMessage, type components } from '@/shared/api'
 import { Button } from '@/shared/ui/button'
@@ -19,18 +19,11 @@ import { merchantPath } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
 import { CornerSwitch, QrPanel } from './qr-login'
 
-/**
- * A main account signs in as `name:main`, a member as `name:code` (seller-team); everyone else with an email. The team sign-in still
- * works here but is not advertised on the form (owner 2026-12-02: hidden from the UI).
- */
-const TEAM_LOGIN = /^[a-z0-9._-]{2,40}:[a-z0-9._-]{2,40}$/
-const isTeamLogin = (v: string) => TEAM_LOGIN.test(v.trim().toLowerCase())
-
 const schema = z.object({
   email: z
     .string()
     .trim()
-    .refine((v) => isTeamLogin(v) || z.email().safeParse(v).success, t('Email không hợp lệ')),
+    .refine((v) => z.email().safeParse(v).success, t('Email không hợp lệ')),
   password: z.string().min(1, t('Vui lòng nhập mật khẩu')).max(100, t('Mật khẩu tối đa 100 ký tự')),
 })
 type Values = z.infer<typeof schema>
@@ -64,7 +57,6 @@ export function SellerLoginPage() {
       name: user.name ?? '',
       role: 'SELLER',
       availableRoles: (user.availableRoles ?? []) as Role[],
-      team: teamOf((user as { team?: unknown }).team),
     })
     const from = (location.state as { from?: string } | null)?.from
     navigate(from && from.startsWith(merchantPath()) ? from : merchantPath(), { replace: true })
@@ -73,18 +65,6 @@ export function SellerLoginPage() {
   const onSubmit = form.handleSubmit(async (values) => {
     setError(null)
     setUnverifiedEmail(null)
-    if (isTeamLogin(values.email)) {
-      const { data: team, error: teamProblem } = await api.POST('/api/seller-team/login', {
-        body: { login: values.email.trim().toLowerCase(), password: values.password, captchaToken: captchaToken ?? undefined },
-      })
-      if (teamProblem || !team) {
-        if (problemCode(teamProblem) === 'CAPTCHA_REQUIRED') setNeedsCaptcha(true)
-        setError(problemMessage(teamProblem))
-        return
-      }
-      finish(team)
-      return
-    }
     // the web signs in to the seller account of the email; a customer account of the same email has its own password
     const { data, error: problem } = await api.POST('/api/auth/login', {
       body: { ...values, role: 'SELLER', captchaToken: captchaToken ?? undefined },

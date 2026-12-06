@@ -71,7 +71,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
   const allNav = spaces.flatMap((s) => s.nav)
   const allExtras = spaces.flatMap((s) => s.extras ?? [])
   const { setPanelHost, setTabsHost, setTitleHost, setActionsHost, custom } = useSlotHosts()
-  const notifications = useNotifications(20, !session?.team)
+  const notifications = useNotifications(20, true)
   const unread = notifications.data?.unread ?? 0
   const inboxPath = `${homePath.replace(/\/$/, '')}/notifications`
 
@@ -137,7 +137,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
             counts={counts}
             homePath={space === spaces[0] && !focus ? homePath : undefined}
             top={
-              !focus && !session?.team ? (
+              !focus ? (
                 <li>
                   <NavLink to={inboxPath} onClick={close} className={({ isActive }) => navRowClass(isActive)}>
                     <NavRowBody icon={InboxIcon} label={t('Hộp thư')} count={unread} />
