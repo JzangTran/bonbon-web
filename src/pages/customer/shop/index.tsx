@@ -5,12 +5,13 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { lineTotal, useCart, type CartLine, type CartShop } from '@/entities/cart'
 import { useDeliveryPoint } from '@/entities/delivery'
+import { ShopReply, Stars, useShopReviews } from '@/entities/review'
 import { useSession } from '@/entities/session'
 import { deliveryText, formatDistance, useFavoriteShops, useFavoriteToggle, useShopMenu, useShopVouchers, voucherCondition, voucherTitle, type ShopDish } from '@/entities/storefront'
 import { problemMessage } from '@/shared/api'
 import { appPath } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
-import { formatVnd } from '@/shared/lib/format'
+import { formatRelative, formatVnd } from '@/shared/lib/format'
 import { cn } from '@/shared/lib/utils'
 import { Button, buttonClass } from '@/shared/ui/button'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -198,6 +199,8 @@ export function CustomerShopPage() {
         </aside>
       </div>
 
+      <ShopReviews vendorId={shop.id} />
+
       {mine ? (
         <Link to={appPath('/cart')} className={cn(buttonClass({ size: 'lg' }), 'fixed inset-x-4 bottom-4 z-20 justify-between shadow-float lg:hidden')}>
           <span className="flex items-center gap-2">
@@ -209,6 +212,45 @@ export function CustomerShopPage() {
       ) : null}
       <DishDialog dish={dish} canOrder={orderable} why={why} onAdd={addToCart} onClose={() => setDish(null)} />
     </div>
+  )
+}
+
+/** What customers wrote about the shop, newest first, each with the shop's reply; ten at a time. */
+function ShopReviews({ vendorId }: { vendorId: string | undefined }) {
+  const [page, setPage] = useState(0)
+  const reviews = useShopReviews(vendorId, page)
+  const items = reviews.data?.items ?? []
+  if (!reviews.data || (reviews.data.total ?? 0) === 0) return null
+  const total = reviews.data.total ?? 0
+  return (
+    <section aria-labelledby="shop-reviews" className="max-w-3xl">
+      <h2 id="shop-reviews" className="mb-3 text-title-3 font-semibold">
+        {t('Đánh giá')} <span className="text-body-sm font-normal text-text-tertiary">({total})</span>
+      </h2>
+      <ul className="flex flex-col divide-y divide-grey-100 rounded-lg border border-grey-200">
+        {items.map((r, i) => (
+          <li key={r.id ?? i} className="px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Stars value={r.rating ?? 0} />
+              <span className="text-ui font-medium">{r.reviewerName}</span>
+              <span className="text-caption text-text-tertiary">{formatRelative(r.createdAt)}</span>
+            </div>
+            {r.comment ? <p className="mt-1 text-body-sm whitespace-pre-line">{r.comment}</p> : null}
+            <ShopReply reply={r.reply} />
+          </li>
+        ))}
+      </ul>
+      {total > items.length || page > 0 ? (
+        <div className="mt-3 flex items-center justify-between">
+          <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
+            {t('Trước')}
+          </Button>
+          <Button variant="outline" size="sm" disabled={!reviews.data.total || (page + 1) * 10 >= total} onClick={() => setPage((p) => p + 1)}>
+            {t('Sau')}
+          </Button>
+        </div>
+      ) : null}
+    </section>
   )
 }
 
