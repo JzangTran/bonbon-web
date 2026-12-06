@@ -59,7 +59,7 @@ export function FilterPanel({ active, onReset, children, note }: { active: numbe
           <Button variant="outline" size="sm" aria-label={active ? t('Lọc, {v0} bộ lọc đang bật', { v0: active }) : t('Lọc')}>
             <ListFilterIcon aria-hidden="true" />
             {t('Lọc')}
-            {active ? <span className="rounded-full bg-primary px-1.5 text-caption font-semibold text-primary-foreground tabular-nums">{active}</span> : null}
+            {active ? <span className="rounded-full bg-primary px-1.5 text-caption font-medium text-primary-foreground tabular-nums">{active}</span> : null}
           </Button>
         </PopoverPrimitive.Trigger>
         <PopoverPrimitive.Portal forceMount>
@@ -70,7 +70,7 @@ export function FilterPanel({ active, onReset, children, note }: { active: numbe
             className="z-50 flex max-h-[min(36rem,var(--radix-popover-content-available-height))] w-80 flex-col rounded-xl bg-popover text-popover-foreground shadow-float outline-none data-[state=closed]:hidden"
           >
             <div className="flex items-center justify-between gap-2 border-b border-grey-100 px-4 py-2.5">
-              <p className="text-ui font-semibold text-ink">{t('Bộ lọc')}</p>
+              <p className="text-ui font-medium text-ink">{t('Bộ lọc')}</p>
               {active ? (
                 <Button variant="ghost" size="sm" onClick={onReset}>
                   {t('Xoá tất cả')}
@@ -124,7 +124,7 @@ function PortalInto({ host, children }: { host: HTMLElement; children: ReactNode
 function Group({ label, id, children }: { label: string; id?: string; children: ReactNode }) {
   return (
     <div role="group" aria-labelledby={id} className="flex flex-col gap-1.5">
-      <p id={id} className="text-caption font-semibold text-muted-foreground">
+      <p id={id} className="text-caption font-medium text-muted-foreground">
         {label}
       </p>
       {children}
@@ -135,7 +135,7 @@ function Group({ label, id, children }: { label: string; id?: string; children: 
 const pill = (on: boolean) =>
   cn(
     'h-7 rounded-sm px-2.5 text-caption whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
-    on ? 'bg-primary font-semibold text-primary-foreground' : 'bg-ws-fill text-foreground hover:bg-muted',
+    on ? 'bg-primary font-medium text-primary-foreground' : 'bg-ws-fill text-foreground hover:bg-muted',
   )
 
 export type FilterOption = { value: string; label: string }
@@ -195,7 +195,7 @@ export function FilterSelect({
   useChip(chip && value ? `${label}: ${chosen?.label ?? value}` : null, () => onChange(''))
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-caption font-semibold text-muted-foreground">
+      <label htmlFor={id} className="text-caption font-medium text-muted-foreground">
         {label}
       </label>
       <select
@@ -228,7 +228,7 @@ export function FilterText({ label, placeholder, value, onChange }: { label: str
   }, [draft, value, onChange])
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-caption font-semibold text-muted-foreground">
+      <label htmlFor={id} className="text-caption font-medium text-muted-foreground">
         {label}
       </label>
       <Input id={id} type="search" className="h-8" placeholder={placeholder} value={shown} onChange={(e) => setDraft(e.target.value)}

@@ -91,7 +91,7 @@ export function Rules({ items }: { items: { ok: boolean; caption: string; demo: 
 export function Say({ ok, children }: { ok: boolean; children: ReactNode }) {
   return (
     <p className={cn('text-body', ok ? 'text-success-fg' : 'text-danger-fg')}>
-      <span className="font-semibold">{ok ? tx('Nên: ', 'Do: ') : tx('Không nên: ', "Don't: ")}</span>
+      <span className="font-medium">{ok ? tx('Nên: ', 'Do: ') : tx('Không nên: ', "Don't: ")}</span>
       <span className="text-ink">{children}</span>
     </p>
   )

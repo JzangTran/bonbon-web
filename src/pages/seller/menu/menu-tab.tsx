@@ -44,7 +44,7 @@ export function MenuTab({ menu, groups, startNewDish = false, quick = false }: {
     <div className="flex flex-col gap-6">
       {sections.length === 0 && !adding && !quick ? (
         <Card className="items-start gap-3 p-6">
-          <p className="font-semibold">{t('Thực đơn đang trống')}</p>
+          <p className="font-medium">{t('Thực đơn đang trống')}</p>
           <p className="text-body-sm text-muted-foreground">{t('Bắt đầu bằng một mục như “Cơm”, “Nước uống”, rồi thêm món vào đó.')}</p>
           <Button onClick={() => setAdding(true)}>
             <PlusIcon />{t(' Thêm mục thực đơn')}
@@ -260,7 +260,7 @@ function DishRow({
       )}
       <div className="min-w-0 flex-1 basis-48">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={cn('font-semibold', item.soldOut && 'text-muted-foreground')}>{item.name}</span>
+          <span className={cn('font-medium', item.soldOut && 'text-muted-foreground')}>{item.name}</span>
           {outOfStock ? <Badge variant="secondary">{t('Hết tồn kho')}</Badge> : null}
           {blockedByOptions ? <Badge className="bg-warning-subtle text-warning-fg">{t('Thiếu lựa chọn bắt buộc')}</Badge> : null}
         </div>
@@ -269,7 +269,7 @@ function DishRow({
           <p className="text-caption text-muted-foreground">{t('Còn ')}{item.stockQuantity}{t(' phần')}</p>
         ) : null}
       </div>
-      <span className="w-28 text-right font-semibold tabular-nums">{formatVnd(item.price)}</span>
+      <span className="w-28 text-right font-medium tabular-nums">{formatVnd(item.price)}</span>
       {switchedOff ? (
         <Button variant="secondary" size="sm" aria-pressed={false} disabled={toggle.isPending} onClick={() => toggle.mutate({ status: 'AVAILABLE' })}
           title={t('Bấm để bán lại')}>

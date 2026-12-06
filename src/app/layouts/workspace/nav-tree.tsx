@@ -10,7 +10,7 @@ const rowClass = (current: boolean) =>
   cn(
     'relative flex min-h-8 items-center rounded-control py-1.5 pr-2 pl-3 text-body-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
     current
-      ? 'bg-background font-semibold text-ink before:absolute before:top-1/2 before:left-0 before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-primary'
+      ? 'bg-background font-medium text-ink before:absolute before:top-1/2 before:left-0 before:h-4 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-brand-500'
       : 'text-text-secondary hover:bg-surface-strong hover:text-ink',
   )
 

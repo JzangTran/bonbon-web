@@ -107,7 +107,7 @@ export function UnitPicker({
               }}
               className={cn(
                 'h-10 flex-1 border-b-2 border-transparent px-3 text-body-sm outline-none focus-visible:bg-ws-fill disabled:cursor-not-allowed disabled:text-muted-foreground',
-                tab === value && 'border-primary font-semibold',
+                tab === value && 'border-primary font-medium',
               )}
             >
               {text}

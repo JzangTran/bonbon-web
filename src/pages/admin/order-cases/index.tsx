@@ -78,7 +78,7 @@ export function AdminOrderCasesPage() {
         }
       />
       {cases.isError ? <FormError message={problemMessage(cases.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -100,7 +100,7 @@ export function AdminOrderCasesPage() {
               return (
                 <TableRow key={item.id} className="cursor-pointer" onClick={() => navigate(to)}>
                   <TableCell>
-                    <Link to={to} className="font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                    <Link to={to} className="font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                       #{item.orderNumber}
                     </Link>
                   </TableCell>
@@ -113,7 +113,7 @@ export function AdminOrderCasesPage() {
                   </TableCell>
                   <TableCell className="max-w-48 truncate">{item.vendorName}</TableCell>
                   <TableCell className="max-w-40 truncate text-muted-foreground">{item.customerName}</TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">{formatVnd(item.refundAmount)}</TableCell>
+                  <TableCell className="text-right font-medium tabular-nums">{formatVnd(item.refundAmount)}</TableCell>
                   <TableCell className="text-right text-muted-foreground tabular-nums">{item.status === 'OPEN' ? formatRelative(item.openedAt) : formatDateTime(item.openedAt)}</TableCell>
                 </TableRow>
               )

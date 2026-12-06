@@ -92,7 +92,7 @@ export function AdminHelpArticlesPage() {
         }
       />
       {articles.isError ? <FormError message={problemMessage(articles.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -113,7 +113,7 @@ export function AdminHelpArticlesPage() {
               return (
                 <TableRow key={a.id} className="cursor-pointer" onClick={() => navigate(to)}>
                   <TableCell className="max-w-0">
-                    <Link to={to} className="block truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                    <Link to={to} className="block truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                       {a.title}
                     </Link>
                     <span className="block truncate text-caption text-muted-foreground">{a.body}</span>

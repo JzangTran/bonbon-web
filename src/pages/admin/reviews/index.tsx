@@ -80,7 +80,7 @@ export function AdminReviewsPage() {
         }
       />
       {reviews.isError ? <FormError message={problemMessage(reviews.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -170,7 +170,7 @@ function ReviewRow({ review, busy, onHide, onUnhide }: {
           {reply ? (
             <div className="mt-1 flex items-start justify-between gap-3 border-l-2 border-grey-200 pl-3 text-muted-foreground">
               <p>
-                <span className="text-caption font-semibold">{t('Quán: ')}</span>
+                <span className="text-caption font-medium">{t('Quán: ')}</span>
                 {reply.hidden ? <StatusPill className="mr-1.5 bg-warning-subtle text-warning-fg">{t('Đã ẩn')}</StatusPill> : null}
                 {reply.text}
                 {reply.hidden && reply.hiddenReason ? <span className="block text-caption text-warning-fg">{t('Lý do ẩn: ')}{reply.hiddenReason}</span> : null}

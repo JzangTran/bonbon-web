@@ -70,7 +70,7 @@ export function LegalGate() {
         <ul className="flex flex-col gap-3">
           {items.map((d) => (
             <li key={d.id} className="flex flex-col gap-1 rounded-sm border p-3 text-body-sm">
-              <p className="font-semibold">
+              <p className="font-medium">
                 {d.title} <span className="font-normal text-muted-foreground">{t('· phiên bản ')}{d.version}</span>
               </p>
               <p className="text-caption text-muted-foreground">{t('Có hiệu lực từ ')}{formatDateTime(d.effectiveAt)}</p>

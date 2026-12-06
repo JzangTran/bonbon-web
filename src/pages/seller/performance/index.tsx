@@ -46,7 +46,7 @@ export function SellerPerformancePage() {
 
       {suspension.data && suspension.data.status !== 'NONE' ? (
         <Card className="gap-1 border-danger p-4">
-          <p className="font-semibold text-danger-fg">{suspension.data.status === 'SUSPENDED' ? t('Quán đang bị đình chỉ') : t('Quán sắp bị đình chỉ')}</p>
+          <p className="font-medium text-danger-fg">{suspension.data.status === 'SUSPENDED' ? t('Quán đang bị đình chỉ') : t('Quán sắp bị đình chỉ')}</p>
           <p className="text-body-sm">
             {suspension.data.status === 'SUSPENDED'
               ? t('Khách không tìm thấy quán và không đặt thêm được. Bạn vẫn hoàn tất các đơn đang làm và xem được thu nhập.')
@@ -169,7 +169,7 @@ export function SellerPerformancePage() {
               <Card className="gap-1 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">{pen.points}{t(' điểm')}</span>
+                    <span className="font-medium">{pen.points}{t(' điểm')}</span>
                     <Badge variant="outline">{pen.source === 'MANUAL' ? t('Quản trị viên cộng') : t('Tuần {v0}', { v0: formatDay(pen.weekStart) })}</Badge>
                     {pen.status === 'WAIVED' ? <Badge className="bg-muted text-muted-foreground">{t('Đã miễn')}</Badge> : null}
                     {pen.appealStatus ? <Badge variant="outline">{APPEAL_LABEL[pen.appealStatus] ?? pen.appealStatus}</Badge> : null}

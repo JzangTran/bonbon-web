@@ -26,7 +26,7 @@ export function OptionsTab({ menu, groups, quick = false }: { menu: Menu; groups
         <p className="text-body-sm text-muted-foreground">{t('Chưa có nhóm lựa chọn')}</p>
       ) : list.length === 0 ? (
         <Card className="items-start gap-3 p-6">
-          <p className="font-semibold">{t('Chưa có nhóm lựa chọn')}</p>
+          <p className="font-medium">{t('Chưa có nhóm lựa chọn')}</p>
           <p className="text-body-sm text-muted-foreground">
             {t('Dùng cho cỡ ly, độ ngọt, topping… Tạo một lần, gắn cho nhiều món, khách chọn khi đặt.')}
           </p>

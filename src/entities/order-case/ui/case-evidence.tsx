@@ -45,7 +45,7 @@ export function CaseEvidence({ orderCase }: { orderCase: OrderCase }) {
           {!noShow ? (
             <>
               <dt className="text-muted-foreground">{t('Khách được hoàn')}</dt>
-              <dd className="font-semibold tabular-nums">
+              <dd className="font-medium tabular-nums">
                 {formatVnd(orderCase.refundAmount)}
               </dd>
             </>

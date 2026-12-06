@@ -84,7 +84,7 @@ export function AdminCategoriesPage() {
             onClick={() => setSelectedId(node.id!)}
             className={cn('flex min-h-10 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 py-1 text-left text-body-sm', hidden && 'text-muted-foreground')}
           >
-            <span className={cn(node.level === 1 && 'font-semibold')}>{node.name}</span>
+            <span className={cn(node.level === 1 && 'font-medium')}>{node.name}</span>
             <Badge variant="outline">{t('Cấp ')}{node.level}</Badge>
             {node.active === false ? (
               <Badge variant="secondary">

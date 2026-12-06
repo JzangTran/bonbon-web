@@ -69,7 +69,7 @@ export function AdminLegalDocumentsPage() {
                         <TableCell colSpan={6} className="py-1.5">
                           <span className="flex items-center justify-between gap-3">
                             <span>
-                              <span className="font-semibold text-ink">{type.label}</span>
+                              <span className="font-medium text-ink">{type.label}</span>
                               <span className="ml-2 text-caption text-muted-foreground">{t('Áp dụng cho: ')}{type.audience}</span>
                             </span>
                             {hasDraft ? (

@@ -109,7 +109,7 @@ export function SellerVouchersPage() {
               const st = STATE[state(v)]
               return (
                 <TableRow key={v.id}>
-                  <TableCell className="font-mono font-semibold text-ink">{v.code}</TableCell>
+                  <TableCell className="font-mono font-medium text-ink">{v.code}</TableCell>
                   <TableCell>
                     <StatusPill className={st.className}>{st.label}</StatusPill>
                   </TableCell>

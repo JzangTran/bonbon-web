@@ -279,7 +279,7 @@ function PublicFooter() {
                 <div className="grid gap-8 sm:grid-cols-3 sm:gap-0">
                   {group.columns.map((col, i) => (
                     <div key={col.label} className={cn('flex flex-col gap-3', i > 0 && 'sm:border-l sm:border-grey-200 sm:pl-8', i < group.columns.length - 1 && 'sm:pr-8')}>
-                      <h3 className="text-caption font-medium text-primary-ink">{col.label}</h3>
+                      <h3 className="text-caption font-semibold text-primary-ink">{col.label}</h3>
                       <ul className="flex flex-col gap-2.5">
                         {col.links.map((link) => (
                           <li key={link.label}>

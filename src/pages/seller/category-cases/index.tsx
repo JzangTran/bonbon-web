@@ -105,7 +105,7 @@ function CaseItem({ c, busy, acting, onDone, onResolve, onAppeal, onConfirm }: {
   return (
     <li className="flex flex-col gap-2 rounded-sm border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold">
+        <p className="font-medium">
           {c.dishName} <Badge className={cn('ml-2', status.className)}>{status.label}</Badge>
         </p>
         <p className="text-caption text-muted-foreground" title={formatDateTime(c.openedAt)}>

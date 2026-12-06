@@ -193,7 +193,7 @@ function OrderRow({ order, now, onOpen }: { order: ShopOrderSummary; now: number
   return (
     <TableRow className="cursor-pointer" onClick={onOpen}>
       <TableCell>
-        <button type="button" className="font-semibold text-ink tabular-nums hover:underline" aria-label={t('Mở đơn #{v0}', { v0: order.number })}>
+        <button type="button" className="font-medium text-ink tabular-nums hover:underline" aria-label={t('Mở đơn #{v0}', { v0: order.number })}>
           #{order.number}
         </button>
       </TableCell>
@@ -204,8 +204,8 @@ function OrderRow({ order, now, onOpen }: { order: ShopOrderSummary; now: number
       <TableCell className="max-w-0 truncate text-muted-foreground" title={order.itemsPreview}>
         {order.itemsPreview}
       </TableCell>
-      <TableCell className="text-right font-semibold tabular-nums">{formatVnd(order.grandTotal)}</TableCell>
-      <TableCell className={cn('text-right tabular-nums', due?.urgent ? 'font-semibold text-destructive' : 'text-muted-foreground')}>
+      <TableCell className="text-right font-medium tabular-nums">{formatVnd(order.grandTotal)}</TableCell>
+      <TableCell className={cn('text-right tabular-nums', due?.urgent ? 'font-medium text-destructive' : 'text-muted-foreground')}>
         {response ? t('nhận trong {v0}', { v0: response.text }) : handover ? t('giao trong {v0}', { v0: handover.text }) : '—'}
       </TableCell>
       <TableCell className="text-right text-muted-foreground tabular-nums">{formatRelative(order.placedAt)}</TableCell>

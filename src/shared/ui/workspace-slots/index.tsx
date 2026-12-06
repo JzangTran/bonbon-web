@@ -45,7 +45,7 @@ type Props = {
 
 const tabClass =
   'relative flex h-11 shrink-0 items-center gap-2 rounded-t-md px-4 text-ui text-muted-foreground outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset'
-const selectedClass = 'font-semibold text-ink shadow-[inset_0_-2px_0_0_var(--color-primary)]'
+const selectedClass = 'font-medium text-ink shadow-[inset_0_-2px_0_0_var(--color-primary)]'
 
 /**
  * The tab bar of a workspace page: a white block of its own above the content block. One tab per business concern; the thin
@@ -94,11 +94,11 @@ export function PageTabs({ label, tabs, value, onValueChange }: Props) {
 function TabLabel({ tab }: { tab: PageTab }) {
   return (
     <>
-      <span data-label={tab.label} className="before:invisible before:block before:h-0 before:overflow-hidden before:font-semibold before:content-[attr(data-label)]">
+      <span data-label={tab.label} className="before:invisible before:block before:h-0 before:overflow-hidden before:font-medium before:content-[attr(data-label)]">
         {tab.label}
       </span>
       {tab.count ? (
-        <span className={cn('rounded-full px-1.5 text-caption font-semibold tabular-nums', tab.alert ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground')}>{tab.count}</span>
+        <span className={cn('rounded-full px-1.5 text-caption font-medium tabular-nums', tab.alert ? 'bg-primary text-primary-foreground' : 'bg-muted text-foreground')}>{tab.count}</span>
       ) : null}
     </>
   )

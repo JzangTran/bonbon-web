@@ -37,7 +37,7 @@ export function SellerStatisticsPage() {
       <ListHeader title={t('Doanh thu')} hint={t('Chỉ tính đơn đã giao theo ngày giao, giờ Việt Nam: tiền khách đã trả, gồm phí giao, chưa trừ hoa hồng.')} />
       <RangePicker state={state} />
       {revenue.isError ? <FormError message={problemMessage(revenue.error)} /> : null}
-      <div className={revenue.isFetching ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
+      <div data-bleed="" className={revenue.isFetching ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
         <StatStrip
           loading={revenue.isPending}
           stats={[
@@ -62,9 +62,9 @@ export function SellerStatisticsPage() {
         />
       ) : null}
 
-      <ListHeader title={t('Món bán chạy')} hint={t('Mười món bán nhiều phần nhất trong khoảng đã chọn.')} />
+      <ListHeader level={2} title={t('Món bán chạy')} hint={t('Mười món bán nhiều phần nhất trong khoảng đã chọn.')} />
       {dishes.isError ? <FormError message={problemMessage(dishes.error)} /> : null}
-      <DenseTable>
+      <DenseTable numbered={false}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -79,7 +79,7 @@ export function SellerStatisticsPage() {
             {dishItems.map((d, i) => (
               <TableRow key={d.menuItemId}>
                 <TableCell className="text-muted-foreground tabular-nums">{i + 1}</TableCell>
-                <TableCell className="font-semibold text-ink">{d.name}</TableCell>
+                <TableCell className="font-medium text-ink">{d.name}</TableCell>
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-grey-200">

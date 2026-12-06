@@ -1,11 +1,6 @@
 @import "tailwindcss";
-/* Be Vietnam Pro, drawn for Vietnamese diacritics (design v5): 400 body, 500 captions, 600 labels and titles, 700 page titles,
-   800 the wordmark only */
-@import "@fontsource/be-vietnam-pro/400.css";
-@import "@fontsource/be-vietnam-pro/500.css";
-@import "@fontsource/be-vietnam-pro/600.css";
-@import "@fontsource/be-vietnam-pro/700.css";
-@import "@fontsource/be-vietnam-pro/800.css";
+/* Inter (owner 2026-12-06: tighter and less rounded than Be Vietnam Pro, full Vietnamese support), one variable file for every weight */
+@import "@fontsource-variable/inter";
 @import "./shared/ui/tokens.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -37,11 +32,13 @@
   svg.lucide {
     stroke-width: 1.5;
   }
-  /* never bold (owner 2026-11-19): semibold is the heaviest weight */
+  /* never bold; semibold only for titles (owner 2026-12-06): emphasis in text is medium, column names are regular */
   b,
-  strong,
+  strong {
+    font-weight: 500;
+  }
   th {
-    font-weight: 600;
+    font-weight: 400;
   }
   /* money and counts line up in columns */
   .tabular-nums,
@@ -250,4 +247,37 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .bb-wiggle { animation: none; }
+}
+
+/* Edge-to-edge list tables (shared/ui/list-page DenseTable): the first and last cells line up with the page's side margin, and
+   a numbered table shows a light row number before the first column. Unlayered, so it wins over the cells' own padding. */
+[data-list-table] tr > :first-child { padding-left: 1rem; }
+[data-list-table] tr > :last-child { padding-right: 1rem; }
+@media (min-width: 40rem) {
+  [data-list-table] tr > :first-child { padding-left: 2rem; }
+  [data-list-table] tr > :last-child { padding-right: 2rem; }
+}
+[data-numbered] tbody { counter-reset: bb-row var(--bb-row-start, 0); }
+[data-numbered] tr > :first-child:not([colspan]) { position: relative; padding-left: 3.25rem; }
+@media (min-width: 40rem) {
+  [data-numbered] tr > :first-child:not([colspan]) { padding-left: 4.25rem; }
+}
+[data-numbered] tbody > tr:has(> td:not([colspan])) { counter-increment: bb-row; }
+[data-numbered] tbody > tr > td:first-child:not([colspan])::before,
+[data-numbered] thead > tr > th:first-child:not([colspan])::before {
+  content: counter(bb-row);
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 1.75rem;
+  transform: translateY(-50%);
+  color: var(--bb-text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+[data-numbered] thead > tr > th:first-child:not([colspan])::before { content: '#'; }
+@media (min-width: 40rem) {
+  [data-numbered] tbody > tr > td:first-child:not([colspan])::before,
+  [data-numbered] thead > tr > th:first-child:not([colspan])::before { left: 2rem; }
 }

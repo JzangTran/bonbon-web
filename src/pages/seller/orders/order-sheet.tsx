@@ -61,12 +61,12 @@ export function OrderSheet({ id, onClose }: { id: string | null; onClose: () => 
             <div className="flex flex-wrap items-center gap-3">
               <OrderStatusBadge status={status} />
               {response ? (
-                <span className={response.urgent ? 'font-semibold text-destructive' : 'text-body-sm text-muted-foreground'}>
+                <span className={response.urgent ? 'font-medium text-destructive' : 'text-body-sm text-muted-foreground'}>
                   {t('Còn ')}{response.text}{t(' để trả lời')}
                 </span>
               ) : null}
               {handover ? (
-                <span className={handover.urgent ? 'font-semibold text-destructive' : 'text-body-sm text-muted-foreground'}>
+                <span className={handover.urgent ? 'font-medium text-destructive' : 'text-body-sm text-muted-foreground'}>
                   {t('Hạn giao đi: ')}{handover.text}
                 </span>
               ) : null}
@@ -96,7 +96,7 @@ export function OrderSheet({ id, onClose }: { id: string | null; onClose: () => 
               <ul className="divide-y rounded-sm border">
                 {(data.items ?? []).map((line, index) => (
                   <li key={index} className="flex gap-3 px-3 py-2">
-                    <span className="w-8 font-semibold tabular-nums">{line.quantity}×</span>
+                    <span className="w-8 font-medium tabular-nums">{line.quantity}×</span>
                     <div className="min-w-0 flex-1">
                       <p className="font-medium">{line.name}</p>
                       {(line.options ?? []).length > 0 ? (
@@ -116,8 +116,8 @@ export function OrderSheet({ id, onClose }: { id: string | null; onClose: () => 
                 <dd className="text-right tabular-nums">{formatVnd(data.totals?.itemsTotal)}</dd>
                 <dt className="text-muted-foreground">{t('Phí giao')}</dt>
                 <dd className="text-right tabular-nums">{formatVnd(data.totals?.deliveryFee)}</dd>
-                <dt className="font-semibold">{t('Khách trả')}</dt>
-                <dd className="text-right font-semibold tabular-nums">{formatVnd(data.totals?.grandTotal)}</dd>
+                <dt className="font-medium">{t('Khách trả')}</dt>
+                <dd className="text-right font-medium tabular-nums">{formatVnd(data.totals?.grandTotal)}</dd>
               </dl>
               <p className="text-body-sm text-muted-foreground">
                 {data.paymentMethod === 'COD'

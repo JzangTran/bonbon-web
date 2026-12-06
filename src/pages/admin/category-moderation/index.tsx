@@ -112,7 +112,7 @@ function CaseItem({ c, onDecide }: { c: CategoryCase; onDecide: (decision: 'ACCE
   return (
     <li className="flex flex-col gap-2 rounded-sm border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold">
+        <p className="font-medium">
           {c.dishName} <span className="font-normal text-muted-foreground">· </span>
           <Link to={consolePath(`/merchants/${c.vendorId}`)} className="text-link font-normal">
             {c.shopName}

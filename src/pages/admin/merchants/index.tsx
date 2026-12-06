@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArchiveIcon, BanIcon, CircleCheckIcon, ClockIcon, LayersIcon, StoreIcon, XCircleIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { useAreaCoverage, useMerchantSummary, useMerchants, type MerchantRow, type MerchantStatus } from '@/entities/merchant-directory'
 import { useSession } from '@/entities/session'
@@ -17,17 +18,17 @@ import { usePaging } from '@/shared/lib/use-paging'
 import { bool, num, text, useFilters } from '@/shared/lib/use-filters'
 import { FilterChoice, FilterDates, FilterPanel, FilterSelect, FilterSort, FilterYesNo } from '@/shared/ui/filter-panel'
 import { useProvinces } from '@/entities/geo'
-import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill } from '@/shared/ui/list-page'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill, type View } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { intlLocale, t } from '@/shared/i18n'
 
-const STATUS_TABS: { id: MerchantStatus; label: string }[] = [
-  { id: 'APPROVED', label: t('Đang hoạt động') },
-  { id: 'SUSPENDED', label: t('Bị đình chỉ') },
-  { id: 'PENDING', label: t('Chờ duyệt') },
-  { id: 'REJECTED', label: t('Bị từ chối') },
-  { id: 'CLOSED', label: t('Đã đóng') },
-  { id: 'ALL', label: t('Tất cả') },
+const STATUS_TABS: View[] = [
+  { id: 'APPROVED', label: t('Đang hoạt động'), icon: CircleCheckIcon },
+  { id: 'SUSPENDED', label: t('Bị đình chỉ'), icon: BanIcon },
+  { id: 'PENDING', label: t('Chờ duyệt'), icon: ClockIcon },
+  { id: 'REJECTED', label: t('Bị từ chối'), icon: XCircleIcon },
+  { id: 'CLOSED', label: t('Đã đóng'), icon: ArchiveIcon },
+  { id: 'ALL', label: t('Tất cả'), icon: LayersIcon },
 ]
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
   APPROVED: { label: t('Hoạt động'), className: 'bg-success-subtle text-success-fg' },
@@ -124,7 +125,7 @@ function Directory() {
 
   return (
     <>
-      <ListHeader title={t('Cửa hàng')} count={total} hint={t('Muốn xử lý hồ sơ chờ duyệt, vào mục Duyệt cửa hàng.')} />
+      <ListHeader icon={StoreIcon} title={t('Cửa hàng')} count={total} hint={t('Muốn xử lý hồ sơ chờ duyệt, vào mục Duyệt cửa hàng.')} />
       <StatStrip
         loading={summary.isPending}
         stats={[
@@ -210,7 +211,7 @@ function Directory() {
         }
       />
       {merchants.isError ? <FormError message={problemMessage(merchants.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -262,7 +263,7 @@ function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) 
   return (
     <TableRow className="cursor-pointer" onClick={onOpen}>
       <TableCell className="max-w-64">
-        <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+        <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
           {m.name ?? t('Chưa đặt tên')}
         </Link>
       </TableCell>
@@ -281,7 +282,7 @@ function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) 
         )}
       </TableCell>
       <TableCell className="text-right tabular-nums">{(m.deliveredOrders ?? 0).toLocaleString(intlLocale)}</TableCell>
-      <TableCell className={cn('text-right tabular-nums', m.activePoints ? 'font-semibold text-warning-fg' : 'text-muted-foreground')}>{m.activePoints || '—'}</TableCell>
+      <TableCell className={cn('text-right tabular-nums', m.activePoints ? 'font-medium text-warning-fg' : 'text-muted-foreground')}>{m.activePoints || '—'}</TableCell>
       <TableCell className="text-right tabular-nums text-muted-foreground">{m.deliveryRadiusKm !== undefined && m.deliveryRadiusKm !== null ? `${m.deliveryRadiusKm} km` : '—'}</TableCell>
       <TableCell>
         {flags.length ? (

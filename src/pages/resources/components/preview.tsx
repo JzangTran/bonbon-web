@@ -101,7 +101,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   ),
   card: (
     <div className="flex w-52 flex-col gap-2 rounded-xl bg-white p-4">
-      <span className="text-ui font-semibold">{tx('Tiêu đề thẻ', 'Card title')}</span>
+      <span className="text-ui font-medium">{tx('Tiêu đề thẻ', 'Card title')}</span>
       {line('w-full')}
       {line('w-2/3')}
     </div>
@@ -110,7 +110,7 @@ const PREVIEWS: Record<string, ReactNode> = {
     <div className="flex h-28 w-56 overflow-hidden rounded-lg bg-grey-300/60">
       <div className="flex-1" />
       <div className="flex w-24 flex-col gap-2 bg-white p-3">
-        <span className="text-small font-semibold">Sheet</span>
+        <span className="text-small font-medium">Sheet</span>
         {line('w-full')}
         {line('w-2/3')}
       </div>
@@ -119,7 +119,7 @@ const PREVIEWS: Record<string, ReactNode> = {
   'empty-state': (
     <div className="flex flex-col items-center gap-1">
       <Illustration name="empty" className="w-20" />
-      <span className="text-ui font-semibold">{tx('Tiêu đề', 'Title')}</span>
+      <span className="text-ui font-medium">{tx('Tiêu đề', 'Title')}</span>
     </div>
   ),
 }

@@ -207,7 +207,7 @@ function StepCarousel() {
             aria-label={t('Bước ') + (i + 1)}
             aria-current={active === i}
             onClick={() => go(i)}
-            className={cn('h-2 rounded-full transition-all', active === i ? 'w-6 bg-primary' : 'w-2 bg-grey-300')}
+            className={cn('h-2 rounded-full transition-all', active === i ? 'w-6 bg-brand-500' : 'w-2 bg-grey-300')}
           />
         ))}
       </div>
@@ -263,7 +263,7 @@ function SellerBand() {
             {SELLER_STEPS.map((step, i) => (
               <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0 sm:flex-col sm:gap-1 sm:pb-0">
                 {/* on a phone: a numbered timeline, a line joining one step to the next */}
-                {i < SELLER_STEPS.length - 1 ? <span className="absolute top-9 bottom-0 left-[17px] w-0.5 bg-primary/20 sm:hidden" aria-hidden="true" /> : null}
+                {i < SELLER_STEPS.length - 1 ? <span className="absolute top-9 bottom-0 left-[17px] w-0.5 bg-brand-500/20 sm:hidden" aria-hidden="true" /> : null}
                 <span className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-label text-primary-foreground sm:hidden" aria-hidden="true">
                   {i + 1}
                 </span>
@@ -294,7 +294,7 @@ function SellerBand() {
               <Mascot pose="wave" className="w-full" />
             </div>
           ) : (
-            <div className="relative w-full max-w-[460px] overflow-hidden rounded-2xl bg-primary px-8 pt-10">
+            <div className="relative w-full max-w-[460px] overflow-hidden rounded-2xl bg-brand-500 px-8 pt-10">
               <OrangeRibbon variant="sweep" className="absolute -top-1/4 -right-1/4 w-[90%] opacity-40" />
               <BearScene kind="shop" className="relative" />
             </div>

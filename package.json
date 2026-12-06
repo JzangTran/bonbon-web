@@ -23,6 +23,7 @@
     "demo:thong-ke-nen-tang": "playwright test --config demo/playwright.config.ts thong-ke-nen-tang"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/be-vietnam-pro": "^5.3.0",
     "@hookform/resolvers": "5.9.1",
     "@tailwindcss/vite": "4.3.3",

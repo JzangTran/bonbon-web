@@ -59,7 +59,7 @@ export function SellerReviewsPage() {
         }}
       />
       {reviews.isError ? <FormError message={problemMessage(reviews.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -87,7 +87,7 @@ export function SellerReviewsPage() {
                     <p className={cn(!review.comment && 'text-muted-foreground')}>{review.comment || t('Không có nhận xét.')}</p>
                     {reply ? (
                       <p className="mt-1 border-l-2 border-grey-200 pl-3 text-muted-foreground">
-                        <span className="text-caption font-semibold">{t('Quán: ')}</span>
+                        <span className="text-caption font-medium">{t('Quán: ')}</span>
                         {reply.text}
                         {reply.hidden ? (
                           <span className="block text-caption text-warning-fg">

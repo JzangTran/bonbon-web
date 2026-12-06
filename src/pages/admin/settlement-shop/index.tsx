@@ -134,7 +134,7 @@ export function AdminSettlementShopPage() {
                     {entry.note ? ` · ${entry.note}` : ''}
                   </p>
                 </div>
-                <p className={cn('font-semibold tabular-nums', (entry.amount ?? 0) < 0 ? 'text-danger-fg' : 'text-success-fg')}>{formatSigned(entry.amount)}</p>
+                <p className={cn('font-medium tabular-nums', (entry.amount ?? 0) < 0 ? 'text-danger-fg' : 'text-success-fg')}>{formatSigned(entry.amount)}</p>
               </li>
             ))}
           </ul>

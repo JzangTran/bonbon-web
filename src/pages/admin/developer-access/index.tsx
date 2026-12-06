@@ -88,7 +88,7 @@ export function AdminDeveloperAccessPage() {
         }
       />
       {queue.isError ? <FormError message={problemMessage(queue.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -107,7 +107,7 @@ export function AdminDeveloperAccessPage() {
             {items.map((r) => (
               <TableRow key={r.id}>
                 <TableCell className="max-w-64">
-                  <span className="block truncate font-semibold text-ink">{r.name}</span>
+                  <span className="block truncate font-medium text-ink">{r.name}</span>
                   <span className="block truncate text-caption text-muted-foreground">{r.email}</span>
                 </TableCell>
                 <TableCell className="max-w-48">

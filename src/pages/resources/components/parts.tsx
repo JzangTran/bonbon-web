@@ -39,7 +39,7 @@ export function Variant({ name, children, demo }: { name: string; children: Reac
   return (
     <div className="flex flex-col gap-3">
       <Stage className="min-h-36">{demo}</Stage>
-      <h3 className="text-body font-medium">{name}</h3>
+      <h3 className="text-body font-semibold">{name}</h3>
       <p className="text-body text-ink">{children}</p>
     </div>
   )
@@ -70,7 +70,7 @@ export function Rule({ ok, caption, children }: { ok: boolean; caption: string; 
 export function Point({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      {title ? <h3 className="text-h3 font-medium">{title}</h3> : null}
+      {title ? <h3 className="text-h3 font-semibold">{title}</h3> : null}
       <div className="flex flex-col gap-3 text-body text-ink">{children}</div>
     </div>
   )

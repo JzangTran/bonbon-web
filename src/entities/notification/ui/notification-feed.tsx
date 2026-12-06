@@ -58,9 +58,9 @@ export function NotificationFeed({
             const isUnread = !n.acknowledgedAt
             const body = (
               <>
-                <span aria-hidden="true" className={cn('mt-2 size-2 shrink-0 rounded-full', isUnread ? 'bg-primary' : 'bg-transparent')} />
+                <span aria-hidden="true" className={cn('mt-2 size-2 shrink-0 rounded-full', isUnread ? 'bg-info' : 'bg-transparent')} />
                 <span className="min-w-0">
-                  <span className={cn('block text-body-sm text-text', isUnread && 'font-semibold')}>
+                  <span className={cn('block text-body-sm text-text', isUnread && 'font-medium')}>
                     {isUnread ? <span className="sr-only">{t('Chưa đọc: ')}</span> : null}
                     {n.title}
                   </span>

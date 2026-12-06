@@ -1,4 +1,9 @@
 /*
+ * v6.2 (owner review 2026-12-06, Attio-like CRM lists): Inter on the web (Be Vietnam Pro read too round); primary actions and
+ * selection are neutral ink, links and focus are blue, and anything that states a status uses green, blue, amber or red. The brand
+ * orange is kept for the logo, the mascot and a few accents such as the active navigation mark, never for status or main buttons.
+ * Semibold only for titles; labels are medium; secondary lines are smaller and lighter than the line they explain.
+ *
  * v6.1 (owner review 2026-11-19): Fluent 2 as Microsoft Teams uses it. Three neutral layers: white content, a light grey pane
  * (navigation, lists), a grey frame (top bar, app rail). Blocks are made with thin light borders and space, never shadows; shadows
  * only for layers above the page. The Fluent blue is the only signal colour; orange only for the logo, the mascot and promo labels.
@@ -36,7 +41,7 @@
 
 :root {
   /* palettes the pages still name directly (prefer the roles below in new code) */
-  /* "brand-*" is the action colour: the brand orange again since 2026-12-02 (it was the Fluent blue in v6) */
+  /* "brand-*" is the brand orange: logo, mascot and a few accents only since v6.2 (actions are ink, status uses the status colours) */
   --orange-50: var(--bb-orange-50);
   --orange-100: var(--bb-orange-100);
   --orange-500: var(--bb-orange-500);

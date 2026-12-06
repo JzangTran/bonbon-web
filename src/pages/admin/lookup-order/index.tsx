@@ -111,8 +111,8 @@ export function AdminLookupOrderPage() {
               <dd className="tabular-nums">−{formatVnd(o.discount)}</dd>
               <dt className="text-muted-foreground">{t('Phí giao')}</dt>
               <dd className="tabular-nums">{formatVnd(o.deliveryFee)}</dd>
-              <dt className="font-semibold">{t('Tổng')}</dt>
-              <dd className="font-semibold tabular-nums">{formatVnd(o.grandTotal)}</dd>
+              <dt className="font-medium">{t('Tổng')}</dt>
+              <dd className="font-medium tabular-nums">{formatVnd(o.grandTotal)}</dd>
               <dt className="text-muted-foreground">{t('Hoa hồng nền tảng')}</dt>
               <dd className="tabular-nums">{formatVnd(o.commissionAmount)}</dd>
             </dl>

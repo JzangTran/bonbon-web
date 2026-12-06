@@ -8,7 +8,7 @@ export function Avatar({ name, src, size = 'md', className }: { name: string; sr
   const [failed, setFailed] = useState(false)
   const initial = (name.trim()[0] ?? '?').toUpperCase()
   return (
-    <span data-slot="avatar" className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-subtle font-semibold text-on-accent-subtle', SIZE[size], className)}>
+    <span data-slot="avatar" className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent-subtle font-medium text-on-accent-subtle', SIZE[size], className)}>
       {src && !failed ? <img src={src} alt={name} className="size-full object-cover" onError={() => setFailed(true)} /> : <span aria-label={name} role="img">{initial}</span>}
     </span>
   )

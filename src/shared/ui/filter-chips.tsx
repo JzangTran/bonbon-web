@@ -17,7 +17,7 @@ export function FilterChips<T extends string>({ label, chips, value, onChange }:
           onClick={() => onChange(c.id)}
           className={cn(
             'h-8 rounded-sm px-3.5 text-body-sm whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            value === c.id ? 'bg-primary font-semibold text-primary-foreground' : 'bg-ws-fill text-foreground hover:bg-muted',
+            value === c.id ? 'bg-primary font-medium text-primary-foreground' : 'bg-ws-fill text-foreground hover:bg-muted',
           )}
         >
           {c.label}

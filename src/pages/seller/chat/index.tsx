@@ -131,7 +131,7 @@ function ConversationRow({ conversation: c, active, onOpen }: { conversation: Co
     <button type="button" onClick={onOpen} className="block w-full rounded-sm text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
       <Card className={cn('gap-1 p-3 transition-colors hover:bg-accent', active && 'border-primary')}>
         <div className="flex items-center justify-between gap-2">
-          <span className={cn('truncate', c.unread ? 'font-semibold' : '')}>
+          <span className={cn('truncate', c.unread ? 'font-medium' : '')}>
             {c.customerName}
             {c.blockedByMe ? <span className="ml-2 text-caption font-normal text-muted-foreground">{t('· đã chặn')}</span> : null}
           </span>
@@ -142,7 +142,7 @@ function ConversationRow({ conversation: c, active, onOpen }: { conversation: Co
             {last?.sender === 'SHOP' ? t('Bạn: ') : ''}
             {last?.text || (last?.hasImage ? t('Đã gửi một ảnh') : '')}
           </span>
-          {c.unread ? <span aria-label={t('Chưa đọc')} className="size-2.5 shrink-0 rounded-full bg-primary" /> : null}
+          {c.unread ? <span aria-label={t('Chưa đọc')} className="size-2.5 shrink-0 rounded-full bg-info" /> : null}
         </div>
       </Card>
     </button>
@@ -197,7 +197,7 @@ function Thread({ conversationId, conversation, live, onBack }: { conversationId
         <Button variant="ghost" size="icon" className="md:hidden" onClick={onBack} aria-label={t('Quay lại danh sách')}>
           <ChevronLeftIcon />
         </Button>
-        <span className="flex-1 truncate font-semibold">{conversation?.customerName ?? t('Cuộc trò chuyện')}</span>
+        <span className="flex-1 truncate font-medium">{conversation?.customerName ?? t('Cuộc trò chuyện')}</span>
         <Button
           variant="outline"
           size="sm"
@@ -338,7 +338,7 @@ function AutoReplyCard() {
           onClick={() => save.mutate({ enabled: !current.data?.enabled })}
           className={cn(
             'relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50',
-            current.data.enabled ? 'bg-primary' : 'bg-grey-300',
+            current.data.enabled ? 'bg-success' : 'bg-grey-300',
           )}
         >
           <span className={cn('absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform', current.data.enabled && 'translate-x-5')} />
