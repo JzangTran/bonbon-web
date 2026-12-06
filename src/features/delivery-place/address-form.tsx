@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { MapPinIcon } from 'lucide-react'
 import { toast } from 'sonner'
-import { ADDRESSES_KEY, MAX_ADDRESSES, type DeliveryAddress } from '@/entities/delivery'
+import { ADDRESSES_KEY, MAX_ADDRESSES, usePickedPlace, type DeliveryAddress } from '@/entities/delivery'
 import { useSession } from '@/entities/session'
 import { api, problemMessage } from '@/shared/api'
 import { t } from '@/shared/i18n'
@@ -35,7 +35,11 @@ export function AddressFormDialog({
   const { session } = useSession()
   const queryClient = useQueryClient()
   const [label, setLabel] = useState(address?.label ?? LABELS[0])
-  const [place, setPlace] = useState<Suggestion | null>(null)
+  // a new address starts from the place already chosen on the home page, so it is not typed twice
+  const picked = usePickedPlace()
+  const [place, setPlace] = useState<Suggestion | null>(
+    !address && picked?.placeId && !picked.addressId ? { placeId: picked.placeId, name: picked.text, detail: picked.text } : null,
+  )
   const [detail, setDetail] = useState(address?.detail ?? '')
   const [name, setName] = useState(address?.recipientName ?? session?.name ?? '')
   const [phone, setPhone] = useState(address?.recipientPhone ?? '')
