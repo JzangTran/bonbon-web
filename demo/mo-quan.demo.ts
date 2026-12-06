@@ -8,9 +8,11 @@ import { caption } from './caption'
  *
  * Everything personal comes from the environment, never from this file:
  *   SELLER_EMAIL, SELLER_PASSWORD   the seller account
- *   OWNER_ID_NUMBER                 a 12-digit CCCD number for the demo owner
+ *   CCCD_IMAGE                      path to a front photo of a chip CCCD; its QR code fills the number and the name
+ *   OWNER_ID_NUMBER                 without CCCD_IMAGE: a 12-digit CCCD number for the demo owner (placeholder photo)
  *   TAX_CODE                        10 digits, or the same 12 digits as OWNER_ID_NUMBER
  *   BANK_ACCOUNT                    6–19 digits
+ * OWNER_NAME is also the bank account holder, so with CCCD_IMAGE it must match the name on the card.
  * Optional: SHOP_NAME, OWNER_NAME, SHOP_PHONE, PROVINCE, WARD, ADDRESS, BANK.
  */
 const fixture = (name: string) => path.join(__dirname, 'fixtures', name)
@@ -78,10 +80,19 @@ test('Người bán gửi hồ sơ mở quán', async ({ page }) => {
   await expect(page.getByRole('heading', { name: '4 · Định danh chủ cửa hàng' })).toBeVisible({ timeout: 15_000 })
   await caption(page, '5. Bước 4: giấy tờ tuỳ thân của chủ quán, lưu mã hoá')
   await page.getByRole('radio', { name: 'CCCD' }).check()
-  await page.getByLabel('Số giấy tờ').fill(need('OWNER_ID_NUMBER'))
-  await page.getByLabel('Họ tên như trên giấy tờ').fill(owner)
   const files = page.locator('input[type="file"]')
-  await files.nth(0).setInputFiles(fixture('giay-to-mau.png'))
+  const card = process.env.CCCD_IMAGE
+  if (card) {
+    // a real chip CCCD photo: the number and the name come from its QR code
+    await caption(page, 'Tải ảnh mặt trước CCCD, số và họ tên tự điền từ mã QR')
+    await files.nth(0).setInputFiles(card)
+    await expect(page.getByText(/Đã điền số và họ tên từ mã QR/)).toBeVisible({ timeout: 20_000 })
+    await page.waitForTimeout(2500)
+  } else {
+    await files.nth(0).setInputFiles(fixture('giay-to-mau.png'))
+    await page.getByLabel('Số giấy tờ').fill(need('OWNER_ID_NUMBER'))
+    await page.getByLabel('Họ tên như trên giấy tờ').fill(owner)
+  }
   await expect(page.getByText(/Đã tải tệp lên/).first()).toBeVisible({ timeout: 15_000 })
   await files.nth(1).setInputFiles(fixture('chan-dung-mau.png'))
   await page.waitForTimeout(1500)

@@ -55,7 +55,8 @@ $env:SELLER_EMAIL='quan-moi@example.com'; $env:SELLER_PASSWORD='...'; npm run de
 $env:OWNER_ID_NUMBER='...'; $env:TAX_CODE='...'; $env:BANK_ACCOUNT='...'; npm run demo:mo-quan
 ```
 - Tuỳ chọn: `SHOP_NAME`, `OWNER_NAME`, `SHOP_PHONE`, `PROVINCE`, `WARD`, `ADDRESS`, `BUSINESS_ADDRESS`, `BANK` (mã ngân hàng, mặc định VCB).
-- `TAX_CODE` gồm 10 số, hoặc 12 số trùng `OWNER_ID_NUMBER`.
+- `TAX_CODE` gồm 10 số, hoặc 12 số trùng số CCCD.
+- Có ảnh CCCD gắn chip thì đặt `CCCD_IMAGE` thay cho `OWNER_ID_NUMBER`: kịch bản tải ảnh lên và số, họ tên tự điền từ mã QR. Khi đó `OWNER_NAME` phải trùng họ tên trên thẻ vì nó cũng là tên chủ tài khoản ở bước 3.
 
 ## Thêm món (quán đã được duyệt)
 ```powershell
