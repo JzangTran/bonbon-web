@@ -34,9 +34,10 @@ function useDocument(type: 'SELLER_TERMS' | 'CUSTOMER_TERMS' | 'PRIVACY_POLICY',
 /**
  * "Continue with Google" for one side: sellers on the seller pages, customers on the ordering pages. Every request asks for that
  * role: a new Google identity is created with it after consent to that side's terms, and an existing email/password account is
- * linked once its password is given. `then` is where to go after signing in.
+ * linked once its password is given. `then` is where to go after signing in. `consent` is the terms tick of a register form on the
+ * same page: a new identity is then created with it, without a second set of checkboxes.
  */
-export function GoogleSignIn({ role = 'SELLER', then }: { role?: 'SELLER' | 'CUSTOMER'; then?: string } = {}) {
+export function GoogleSignIn({ role = 'SELLER', then, consent }: { role?: 'SELLER' | 'CUSTOMER'; then?: string; consent?: { accepted: boolean; marketing: boolean } } = {}) {
   const termsType = role === 'CUSTOMER' ? 'CUSTOMER_TERMS' : 'SELLER_TERMS'
   const { signIn } = useSession()
   const navigate = useNavigate()
@@ -80,6 +81,12 @@ export function GoogleSignIn({ role = 'SELLER', then }: { role?: 'SELLER' | 'CUS
     }
     const code = problemCode(problem)
     const linkMethod = isApiProblem(problem) ? (problem as { linkMethod?: string }).linkMethod : undefined
+    if (consent && code === 'OAUTH_SIGNUP_REQUIRED' && !extras.acceptedDocumentIds) {
+      if (!consent.accepted) return setError(t('Hãy tích đồng ý Điều khoản và Chính sách ở trên, rồi bấm lại nút Google.'))
+      const ids = await Promise.all(([termsType, 'PRIVACY_POLICY'] as const).map(async (type) => (await api.GET('/api/legal/documents/{type}', { params: { path: { type } } })).data?.id))
+      if (ids.some((id) => !id)) return setError(t('Chưa tải được điều khoản. Hãy thử lại sau ít phút.'))
+      return submit(token, { acceptedDocumentIds: ids as string[], marketingConsent: consent.marketing })
+    }
     if (code === 'OAUTH_SIGNUP_REQUIRED' || code === 'CONSENT_REQUIRED') {
       setStep({ kind: 'consent', email: isApiProblem(problem) ? (problem as { email?: string }).email : undefined })
       if (code === 'CONSENT_REQUIRED' && step.kind === 'consent') setError(problemMessage(problem))
