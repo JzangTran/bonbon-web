@@ -3493,7 +3493,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admins": {
+    "/api/accounts": {
         parameters: {
             query?: never;
             header?: never;
@@ -3503,12 +3503,12 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Tạo quản trị viên
+         * Tạo tài khoản (quản trị viên)
          * @description Người mới nhận email có liên kết để tự đặt mật khẩu lần đầu. Trả về id của tài khoản mới.
          *
          *     **Cần đăng nhập**, quyền `admin:write`.
          */
-        post: operations["createAdmin"];
+        post: operations["createAccount"];
         delete?: never;
         options?: never;
         head?: never;
@@ -8819,9 +8819,14 @@ export interface components {
             /** @enum {string} */
             status?: "NEW" | "SELLER";
         };
-        CreateAdminRequest: {
+        CreateAccountRequest: {
             email: string;
             name: string;
+            /**
+             * @description Loại tài khoản cần tạo; hiện chỉ ADMIN.
+             * @enum {string}
+             */
+            role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
         };
         /** @description MoMo: the phone number of the MoMo wallet. */
         LinkPaymentMethodRequest: {
@@ -25247,7 +25252,7 @@ export interface operations {
             };
         };
     };
-    createAdmin: {
+    createAccount: {
         parameters: {
             query?: never;
             header?: never;
@@ -25256,7 +25261,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CreateAdminRequest"];
+                "application/json": components["schemas"]["CreateAccountRequest"];
             };
         };
         responses: {
