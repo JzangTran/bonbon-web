@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { StarIcon } from 'lucide-react'
@@ -86,7 +87,7 @@ export function OrderFeedback({ order }: { order: OrderDetail }) {
             <Button variant="outline" size="sm" onClick={startEdit}>
               {t('Sửa')}
             </Button>
-            <Button variant="ghost" size="sm" disabled={remove.isPending} onClick={() => window.confirm(t('Xoá đánh giá này?')) && remove.mutate()}>
+            <Button variant="ghost" size="sm" disabled={remove.isPending} onClick={async () => await confirmDialog(t('Xoá đánh giá này?')) && remove.mutate()}>
               {t('Xoá')}
             </Button>
           </div>

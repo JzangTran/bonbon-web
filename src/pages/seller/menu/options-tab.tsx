@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { t } from '@/shared/i18n'
 import { PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import { useState } from 'react'
@@ -84,9 +85,9 @@ function GroupCard({ group, quick, dishNames, onEdit }: { group: OptionGroup; qu
             size="icon-sm"
             aria-label={t('Xoá nhóm {v0}', { v0: group.name })}
             disabled={remove.isPending}
-            onClick={() => {
+            onClick={async () => {
               const used = dishNames.length > 0 ? t(' Nhóm đang gắn với {v0} món và sẽ bị gỡ khỏi các món đó.', { v0: dishNames.length }) : ''
-              if (window.confirm(t('Xoá nhóm “{v0}”?{v1}', { v0: group.name, v1: used }))) remove.mutate(undefined)
+              if (await confirmDialog(t('Xoá nhóm “{v0}”?{v1}', { v0: group.name, v1: used }))) remove.mutate(undefined)
             }}
           >
             <Trash2Icon />

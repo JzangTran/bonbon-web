@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowDownIcon, ArrowUpIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import { useMemo, useState } from 'react'
@@ -172,8 +173,8 @@ export function AdminDisplayCategoriesPage() {
                   variant="ghost"
                   size="icon"
                   aria-label={t('Xoá {v0}', { v0: d.name })}
-                  onClick={() => {
-                    if (window.confirm(t('Xoá danh mục “{v0}” khỏi trang chủ?', { v0: d.name }))) remove.mutate(d.id!)
+                  onClick={async () => {
+                    if (await confirmDialog(t('Xoá danh mục “{v0}” khỏi trang chủ?', { v0: d.name }))) remove.mutate(d.id!)
                   }}
                 >
                   <Trash2Icon />

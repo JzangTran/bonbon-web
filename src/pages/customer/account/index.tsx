@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { MapPinIcon, PencilIcon, PlusIcon, StarIcon, Trash2Icon } from 'lucide-react'
@@ -116,8 +117,8 @@ function AddressesCard() {
                   aria-label={t('Xoá')}
                   title={t('Xoá')}
                   disabled={remove.isPending}
-                  onClick={() => {
-                    if (window.confirm(t('Xoá địa chỉ “{v0}”?', { v0: a.label || a.formattedAddress || '' }))) remove.mutate(a.id!)
+                  onClick={async () => {
+                    if (await confirmDialog(t('Xoá địa chỉ “{v0}”?', { v0: a.label || a.formattedAddress || '' }))) remove.mutate(a.id!)
                   }}
                 >
                   <Trash2Icon />

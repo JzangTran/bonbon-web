@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { intlLocale, t } from '@/shared/i18n'
 import { ArrowDownIcon, ArrowUpIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon, XIcon } from 'lucide-react'
 import { useState } from 'react'
@@ -198,8 +199,8 @@ function SectionCard({
             size="icon-sm"
             aria-label={t('Xoá mục')}
             disabled={remove.isPending}
-            onClick={() => {
-              if (window.confirm(t('Xoá mục “{v0}”? Mục còn món thì không xoá được.', { v0: section.name }))) remove.mutate(undefined)
+            onClick={async () => {
+              if (await confirmDialog(t('Xoá mục “{v0}”? Mục còn món thì không xoá được.', { v0: section.name }))) remove.mutate(undefined)
             }}
           >
             <Trash2Icon />
@@ -329,8 +330,8 @@ function DishRow({
           size="icon-sm"
           aria-label={t('Xoá {v0}', { v0: item.name })}
           disabled={remove.isPending}
-          onClick={() => {
-            if (window.confirm(t('Xoá món “{v0}”? Đơn cũ vẫn giữ nguyên thông tin món.', { v0: item.name }))) remove.mutate(undefined)
+          onClick={async () => {
+            if (await confirmDialog(t('Xoá món “{v0}”? Đơn cũ vẫn giữ nguyên thông tin món.', { v0: item.name }))) remove.mutate(undefined)
           }}
         >
           <Trash2Icon />

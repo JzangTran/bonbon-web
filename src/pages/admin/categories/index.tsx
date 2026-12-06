@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowDownIcon, ArrowUpIcon, ChevronDownIcon, ChevronRightIcon, EyeOffIcon, PlusIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
@@ -279,8 +280,8 @@ function EditCategory({ node, all, onDeleted }: { node: Node; all: Node[]; onDel
               variant="destructive"
               size="sm"
               disabled={remove.isPending}
-              onClick={() => {
-                if (window.confirm(t('Xoá ngành “{v0}”? Ngành đang có món sẽ không xoá được, hãy ẩn thay vì xoá.', { v0: node.name }))) {
+              onClick={async () => {
+                if (await confirmDialog(t('Xoá ngành “{v0}”? Ngành đang có món sẽ không xoá được, hãy ẩn thay vì xoá.', { v0: node.name }))) {
                   remove.mutate(undefined)
                 }
               }}
