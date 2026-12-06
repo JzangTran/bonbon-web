@@ -48,7 +48,7 @@ export const opsPath = (rest = ''): string => prefixed('ops', rest)
 /**
  * A route of the ordering pages for customers (shops near an address, a shop's menu, cart, orders, account). They are the home of the
  * public host: appPath('/cart') is /cart and appPath() is /. The old /app/... addresses redirect here. The introduction page of
- * bonbon is at /gioi-thieu.
+ * bonbon is at /about.
  */
 export const appPath = (rest = ''): string => (rest === '' ? '/' : rest)
 
