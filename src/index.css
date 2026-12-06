@@ -266,6 +266,8 @@
   [data-list-table] tr > :first-child { padding-left: 2rem; }
   [data-list-table] tr > :last-child { padding-right: 2rem; }
 }
+/* A faint line between columns, as in a CRM grid; none beside the leading checkbox cell or in a group's heading row. */
+[data-list-table] :is(th, td) + :is(th, td):not(.bb-rowhead + *):not([colspan]) { border-left: 1px solid var(--color-grey-100); }
 [data-list-table] .bb-rowhead { width: 1%; padding-right: 0.5rem; white-space: nowrap; }
 [data-list-table] .bb-rowhead > * { vertical-align: middle; }
 [data-list-table] .bb-rowhead + * { padding-left: 0.5rem; }

@@ -11650,6 +11650,8 @@ export interface components {
              */
             vendorId?: string;
             name?: string;
+            /** @description Đường dẫn logo của quán, rỗng khi quán chưa có logo. */
+            logoUrl?: string;
             ward?: string;
             province?: string;
             /** @description PENDING, APPROVED, REJECTED, SUSPENDED hoặc CLOSED. */
