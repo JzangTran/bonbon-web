@@ -10,7 +10,7 @@ export function useOpsStatus() {
     queryKey: ['ops', 'status'],
     refetchInterval: 15_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/ops/status')
+      const { data, error } = await api.GET('/api/ops/status')
       if (error || !data) throw error
       return data
     },

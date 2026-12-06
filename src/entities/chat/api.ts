@@ -89,7 +89,7 @@ export function useAdminConversation(id: string) {
   return useQuery({
     queryKey: [...CHAT_KEY, 'admin', id],
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/conversations/{id}', { params: { path: { id } } })
+      const { data, error } = await api.GET('/api/conversations/{id}', { params: { path: { id } } })
       if (error || !data) throw error
       return data
     },
@@ -104,7 +104,7 @@ export function useAdminThread(id: string) {
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
     queryFn: async ({ pageParam }) => {
-      const { data, error } = await api.GET('/api/admin/conversations/{id}/messages', {
+      const { data, error } = await api.GET('/api/conversations/{id}/messages', {
         params: { path: { id }, query: { before: pageParam, size: PAGE } },
       })
       if (error || !data) throw error

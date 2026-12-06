@@ -26,7 +26,7 @@ export function AdminsPage() {
     setError(null)
     setCreated(null)
     setSubmitting(true)
-    const { error: problem } = await api.POST('/api/admin/manage/admins', { body: { email, name } })
+    const { error: problem } = await api.POST('/api/admins', { body: { email, name } })
     setSubmitting(false)
     if (problem) {
       setError(problemMessage(problem))

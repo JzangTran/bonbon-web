@@ -14,7 +14,7 @@ export function useAdminAppConfig(enabled: boolean) {
     queryKey: APP_CONFIG_KEY,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/app-config')
+      const { data, error } = await api.GET('/api/app-config')
       if (error || !data) throw error
       return data
     },
@@ -27,7 +27,7 @@ export function useSetVersionPolicy() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ platform, ...body }: PolicyInput) => {
-      const { data, error } = await api.PUT('/api/admin/app-config/version-policy/{platform}', { params: { path: { platform } }, body })
+      const { data, error } = await api.PUT('/api/app-config/version-policy/{platform}', { params: { path: { platform } }, body })
       if (error || !data) throw error
       return data
     },
@@ -41,7 +41,7 @@ export function useSetMaintenance() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (body: MaintenanceInput) => {
-      const { data, error } = await api.PUT('/api/admin/app-config/maintenance', { body })
+      const { data, error } = await api.PUT('/api/app-config/maintenance', { body })
       if (error || !data) throw error
       return data
     },

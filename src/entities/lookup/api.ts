@@ -27,7 +27,7 @@ export function useOrderSearch(query: OrderQuery | null) {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/orders', { params: { query: { [query!.kind]: query!.value.trim() } } })
+      const { data, error } = await api.GET('/api/lookup/orders', { params: { query: { [query!.kind]: query!.value.trim() } } })
       if (error || !data) throw error
       return data
     },
@@ -41,7 +41,7 @@ export function useCustomerSearch(query: CustomerQuery | null) {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/customers', { params: { query: { [query!.kind]: query!.value.trim() } } })
+      const { data, error } = await api.GET('/api/lookup/customers', { params: { query: { [query!.kind]: query!.value.trim() } } })
       if (error || !data) throw error
       return data
     },
@@ -55,7 +55,7 @@ export function useAdminOrder(id: string) {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/orders/{id}', { params: { path: { id } } })
+      const { data, error } = await api.GET('/api/lookup/orders/{id}', { params: { path: { id } } })
       if (error || !data) throw error
       return data
     },
@@ -68,7 +68,7 @@ export function useAdminCustomer(id: string) {
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/customers/{id}', { params: { path: { id } } })
+      const { data, error } = await api.GET('/api/lookup/customers/{id}', { params: { path: { id } } })
       if (error || !data) throw error
       return data
     },
@@ -81,7 +81,7 @@ export function useRevealOrder(id: string) {
   const feedback = useFeedback()
   return useMutation({
     mutationFn: async (input: RevealInput) => {
-      const { data, error } = await api.POST('/api/admin/orders/{id}/reveal', { params: { path: { id } }, body: { reason: input.reason, note: input.note?.trim() || undefined } })
+      const { data, error } = await api.POST('/api/lookup/orders/{id}/reveal', { params: { path: { id } }, body: { reason: input.reason, note: input.note?.trim() || undefined } })
       if (error || !data) throw error
       return data
     },
@@ -93,7 +93,7 @@ export function useRevealCustomer(id: string) {
   const feedback = useFeedback()
   return useMutation({
     mutationFn: async (input: RevealInput) => {
-      const { data, error } = await api.POST('/api/admin/customers/{id}/reveal', { params: { path: { id } }, body: { reason: input.reason, note: input.note?.trim() || undefined } })
+      const { data, error } = await api.POST('/api/lookup/customers/{id}/reveal', { params: { path: { id } }, body: { reason: input.reason, note: input.note?.trim() || undefined } })
       if (error || !data) throw error
       return data
     },

@@ -15,7 +15,7 @@ export function RadiusCapForm() {
   const cap = useQuery({
     queryKey: ['admin', 'radius-cap'],
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/settings/delivery-radius-cap')
+      const { data, error } = await api.GET('/api/settings/delivery-radius-cap')
       if (error || !data) throw error
       return data
     },
@@ -23,7 +23,7 @@ export function RadiusCapForm() {
   const [value, setValue] = useState<string | null>(null)
   const save = useMutation({
     mutationFn: async (maxRadiusKm: number) => {
-      const { data, error } = await api.PUT('/api/admin/settings/delivery-radius-cap', { body: { maxRadiusKm } })
+      const { data, error } = await api.PUT('/api/settings/delivery-radius-cap', { body: { maxRadiusKm } })
       if (error || !data) throw error
       return data
     },

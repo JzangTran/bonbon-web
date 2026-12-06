@@ -54,7 +54,7 @@ export function AdminDataRequestsPage() {
     queryKey: ['admin', 'data-requests', status, paging.page, paging.size, v],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/data-requests', {
+      const { data, error } = await api.GET('/api/data-requests', {
         params: {
           query: {
             status,
@@ -201,7 +201,7 @@ function ActDialog({ request, action, onClose }: { request: Request; action: Act
   const text = ACTION_TEXT[action]
   const save = useMutation({
     mutationFn: async () => {
-      const { error: problem, response } = await api.PATCH('/api/admin/data-requests/{id}', {
+      const { error: problem, response } = await api.PATCH('/api/data-requests/{id}', {
         params: { path: { id: request.id ?? '' } },
         body: { action, note: note.trim() || undefined, extendDays: action === 'EXTEND' ? Number(days) : undefined },
       })

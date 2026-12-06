@@ -18,12 +18,6 @@ export function useReauthenticate() {
   return useCallback(
     async (password: string): Promise<string | null> => {
       if (!session) return t('Phiên đăng nhập đã hết.')
-      if (session.role === 'ADMIN') {
-        const { data, error } = await api.POST('/api/admin/auth/login', { body: { email: session.email, password } })
-        if (!data?.accessToken || !data.userId) return problemMessage(error, t('Mật khẩu không đúng.'))
-        signIn({ accessToken: data.accessToken, userId: data.userId, email: data.email ?? session.email, name: data.name ?? session.name, role: 'ADMIN' })
-        return null
-      }
       const { data, error } = await api.POST('/api/auth/login', { body: { email: session.email, password, role: session.role } })
       if (!data) return problemMessage(error, t('Mật khẩu không đúng.'))
       const login = data

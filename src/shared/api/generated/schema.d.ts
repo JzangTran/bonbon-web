@@ -4,35 +4,35 @@
  */
 
 export interface paths {
-    "/api/seller-team/roles/{id}": {
+    "/api/settings/delivery-radius-cap": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
         /**
-         * Sửa vai trò
-         * @description Bớt quyền thì thành viên đang dùng vai trò này mất quyền đó ngay.
+         * Xem bán kính giao tối đa
+         * @description Mức trần áp dụng cho bán kính giao riêng của mọi quán.
          *
-         *     **Cần đăng nhập**, quyền `team:manage`.
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
          */
-        put: operations["updateSellerRole"];
+        get: operations["getDeliveryRadiusCap"];
+        /**
+         * Đặt bán kính giao tối đa
+         * @description Áp dụng cho các lần lưu sau; quán đang vượt mức giữ nguyên đến khi tự sửa.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:write-settings`.
+         */
+        put: operations["setDeliveryRadiusCap"];
         post?: never;
-        /**
-         * Xoá vai trò
-         * @description Chỉ xoá được khi không còn ai dùng.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        delete: operations["deleteSellerRole"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/members/{id}/shops/{vendorId}": {
+    "/api/settings/commission-rate": {
         parameters: {
             query?: never;
             header?: never;
@@ -41,20 +41,14 @@ export interface paths {
         };
         get?: never;
         /**
-         * Giao hoặc đổi vai trò ở một cửa hàng
-         * @description Mỗi cửa hàng một vai trò; giao lại là đổi.
+         * Đặt tỷ lệ hoa hồng mặc định
+         * @description Áp dụng cho đơn đặt sau thời điểm này, cho mọi món có ngành (và ngành cha của nó) không có tỷ lệ riêng. Đơn đã đặt giữ tỷ lệ cũ. Từ 0 đến 30, tối đa hai chữ số thập phân. Đặt lại đúng tỷ lệ hiện tại không tạo dòng lịch sử.
          *
-         *     **Cần đăng nhập**, quyền `team:manage`.
+         *     **Cần đăng nhập**, quyền `commission:write`.
          */
-        put: operations["assignTeamMemberShop"];
+        put: operations["setDefaultCommissionRate"];
         post?: never;
-        /**
-         * Bỏ thành viên khỏi một cửa hàng
-         * @description Giữ lại lịch sử; các cửa hàng khác không đổi.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        delete: operations["unassignTeamMemberShop"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -616,57 +610,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/settings/delivery-radius-cap": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Xem bán kính giao tối đa
-         * @description Mức trần áp dụng cho bán kính giao riêng của mọi quán.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["getDeliveryRadiusCap"];
-        /**
-         * Đặt bán kính giao tối đa
-         * @description Áp dụng cho các lần lưu sau; quán đang vượt mức giữ nguyên đến khi tự sửa.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:write-settings`.
-         */
-        put: operations["setDeliveryRadiusCap"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settings/commission-rate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * Đặt tỷ lệ hoa hồng mặc định
-         * @description Áp dụng cho đơn đặt sau thời điểm này, cho mọi món có ngành (và ngành cha của nó) không có tỷ lệ riêng. Đơn đã đặt giữ tỷ lệ cũ. Từ 0 đến 30, tối đa hai chữ số thập phân. Đặt lại đúng tỷ lệ hiện tại không tạo dòng lịch sử.
-         *
-         *     **Cần đăng nhập**, quyền `commission:write`.
-         */
-        put: operations["setDefaultCommissionRate"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/display-categories/{id}/image": {
+    "/api/display-categories/{id}/image": {
         parameters: {
             query?: never;
             header?: never;
@@ -694,7 +638,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/categories/{id}/commission-rate": {
+    "/api/categories/{id}/commission-rate": {
         parameters: {
             query?: never;
             header?: never;
@@ -722,7 +666,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/app-config/version-policy/{platform}": {
+    "/api/app-config/version-policy/{platform}": {
         parameters: {
             query?: never;
             header?: never;
@@ -744,7 +688,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/app-config/maintenance": {
+    "/api/app-config/maintenance": {
         parameters: {
             query?: never;
             header?: never;
@@ -922,6 +866,72 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/support/inbox/{id}/reply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Trả lời phiếu
+         * @description Phiếu thành `ANSWERED`; người dùng nhận thông báo trong ứng dụng (và đẩy/email nếu họ để bật). Có thể trả lời thêm khi phiếu còn `ANSWERED`.
+         *
+         *     **Cần đăng nhập**, quyền `ticket:reply`.
+         */
+        post: operations["answerSupportTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/support/contact-requests/{id}/close": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đóng yêu cầu
+         * @description Khi không cần trả lời thêm (đã xong, thư rác, trùng lặp). Không gửi email.
+         *
+         *     **Cần đăng nhập**, quyền `ticket:reply`.
+         */
+        post: operations["closeContactRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/support/contact-requests/{id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Trả lời qua email
+         * @description Gửi câu trả lời tới email người gửi; yêu cầu thành `ANSWERED`. Trả lời thêm được khi chưa đóng.
+         *
+         *     **Cần đăng nhập**, quyền `ticket:reply`.
+         */
+        post: operations["answerContactRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/support/attachments": {
         parameters: {
             query?: never;
@@ -966,7 +976,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/switch-shop": {
+    "/api/settlement/vendors/{id}/entries": {
         parameters: {
             query?: never;
             header?: never;
@@ -976,19 +986,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Đổi cửa hàng đang làm việc
-         * @description Cấp cặp token mới cho cửa hàng đã chọn. Tài khoản chính gửi `vendorId` rỗng để về trang quản lý nhóm.
+         * Ghi nhận chi trả, thu hoặc điều chỉnh
+         * @description Sau khi chuyển tiền ngoài hệ thống, ghi lại vào sổ. `PAYOUT`: tiền chuyển cho quán, không được vượt số có thể chi trả; cần mã giao dịch ngân hàng; quán được báo. `COLLECTION`: tiền nhận từ quán đang nợ hoa hồng, không vượt số nợ; cần mã giao dịch. `ADJUSTMENT`: điều chỉnh có dấu và bắt buộc có lý do (cách sửa một bút toán sai là điều chỉnh ngược). Header `Idempotency-Key` (8–100 ký tự) chống bấm hai lần: cùng khoá trả lại đúng bút toán đầu (200), lần đầu là 201. Bút toán không sửa hay xoá được.
          *
-         *     **Cần đăng nhập**, quyền `isAuthenticated()`.
+         *     **Cần đăng nhập**, quyền `settlement:write`.
          */
-        post: operations["switchTeamShop"];
+        post: operations["recordSettlementEntry"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/session": {
+    "/api/settlement/statements/{id}/extend": {
         parameters: {
             query?: never;
             header?: never;
@@ -998,47 +1008,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Phiên nhóm hiện tại
-         * @description Cấp lại token với quyền và danh sách cửa hàng mới nhất.
+         * Gia hạn sao kê hoa hồng
+         * @description Dời hạn trả của một sao kê chưa trả đủ, bắt buộc có lý do (được ghi lại cùng quản trị viên). Hạn mới phải sau hạn hiện tại và không quá 30 ngày kể từ bây giờ. Đồng hồ quá hạn tính lại từ hạn mới, nên các hạn chế do quá hạn được gỡ nếu sao kê không còn quá hạn.
          *
-         *     **Cần đăng nhập**, quyền `isAuthenticated()`.
+         *     **Cần đăng nhập**, quyền `settlement:write`.
          */
-        post: operations["teamSession"];
+        post: operations["extendCommissionStatement"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Vai trò của nhóm
-         * @description Chỉ vai trò có tên; bộ quyền chọn riêng khi giao việc không hiện ở đây.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        get: operations["listSellerRoles"];
-        put?: never;
-        /**
-         * Tạo vai trò
-         * @description Không quyền nào được chọn sẵn.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        post: operations["createSellerRole"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/seller-team/recover": {
+    "/api/reviews/{id}/unhide": {
         parameters: {
             query?: never;
             header?: never;
@@ -1048,19 +1030,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Đặt lại mật khẩu tài khoản chính
-         * @description Mọi phiên cũ của tài khoản chính bị đăng xuất.
+         * Khôi phục đánh giá
+         * @description Đánh giá tính lại vào điểm trung bình của quán.
          *
-         *     **Không cần đăng nhập.**
+         *     **Cần đăng nhập**, quyền `review:moderate`.
          */
-        post: operations["recoverMainAccount"];
+        post: operations["unhideReview"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/recover/code": {
+    "/api/reviews/{id}/hide": {
         parameters: {
             query?: never;
             header?: never;
@@ -1070,47 +1052,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Gửi mã đặt lại mật khẩu tài khoản chính
-         * @description Luôn trả 202, không cho biết email có gắn với tài khoản chính hay không.
+         * Ẩn đánh giá
+         * @description Cần lý do. Đánh giá bị ẩn không còn tính vào điểm trung bình và số đánh giá của quán, và không hiện công khai; khách vẫn thấy đánh giá của mình kèm nhãn đã bị ẩn.
          *
-         *     **Không cần đăng nhập.**
+         *     **Cần đăng nhập**, quyền `review:moderate`.
          */
-        post: operations["sendTeamRecoverCode"];
+        post: operations["hideReview"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/members": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Thành viên
-         * @description Kèm cửa hàng và vai trò ở từng cửa hàng.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        get: operations["listTeamMembers"];
-        put?: never;
-        /**
-         * Tạo thành viên
-         * @description Một vai trò (hoặc bộ quyền chọn riêng) áp dụng cho mọi cửa hàng đã chọn; sau đó đổi được từng cửa hàng. Tối đa 50 thành viên.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        post: operations["createTeamMember"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/seller-team/members/{id}/password": {
+    "/api/review-responses/{id}/unhide": {
         parameters: {
             query?: never;
             header?: never;
@@ -1120,19 +1074,19 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Đặt lại mật khẩu thành viên
-         * @description Thành viên bị đăng xuất khỏi mọi thiết bị.
+         * Khôi phục phản hồi của quán
+         * @description `id` là id của phản hồi (`reply.id`).
          *
-         *     **Cần đăng nhập**, quyền `team:manage`.
+         *     **Cần đăng nhập**, quyền `review:moderate`.
          */
-        post: operations["resetTeamMemberPassword"];
+        post: operations["unhideReviewReply"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/main-accounts": {
+    "/api/review-responses/{id}/hide": {
         parameters: {
             query?: never;
             header?: never;
@@ -1142,100 +1096,12 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Tạo tài khoản chính
-         * @description Từ tài khoản cửa hàng: cần mã gửi tới email và mật khẩu tài khoản cửa hàng (bỏ qua nếu vừa đăng nhập trong 10 phút). Cửa hàng của tài khoản này được liên kết luôn.
+         * Ẩn phản hồi của quán
+         * @description Cần lý do. Phản hồi bị ẩn không hiện công khai và khách không thấy; quán vẫn thấy phản hồi của mình kèm nhãn đã bị ẩn. `id` là id của phản hồi (`reply.id`), không phải của đánh giá.
          *
-         *     **Cần đăng nhập**, quyền `vendor:create`.
+         *     **Cần đăng nhập**, quyền `review:moderate`.
          */
-        post: operations["registerMainAccount"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/seller-team/main-accounts/code": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Gửi mã xác nhận email tài khoản chính
-         * @description Từ tài khoản cửa hàng. Một phút một lần.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:create`.
-         */
-        post: operations["sendMainAccountCode"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/seller-team/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đăng nhập tài khoản chính hoặc thành viên
-         * @description `<tên>:main` là tài khoản chính, `<tên>:<mã>` là thành viên. Tài khoản chính vào trang quản lý nhóm; thành viên vào cửa hàng đầu tiên được giao. `user.team` có danh sách cửa hàng để đổi. Sai nhiều lần thì cần `captchaToken`.
-         *
-         *     **Không cần đăng nhập.**
-         */
-        post: operations["teamLogin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/seller-team/links": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Xin liên kết một cửa hàng
-         * @description Nhập email đăng nhập của tài khoản cửa hàng. Yêu cầu chờ chủ cửa hàng đồng ý trong 7 ngày; trước đó tài khoản chính chưa làm được gì.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        post: operations["requestShopLink"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/seller-team/links/code": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Gửi mã để liên kết cửa hàng
-         * @description Mã gửi tới email của tài khoản chính.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        post: operations["sendLinkCode"];
+        post: operations["hideReviewReply"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1249,7 +1115,13 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * Hàng đợi báo cáo
+         * @description Mặc định các báo cáo đang mở, báo cáo được khiếu nại lại lên trước, rồi cũ nhất trước. `overdue` là đã quá 24 giờ chưa quyết định. Lọc thêm theo lý do, phía người báo cáo, báo cáo quá hạn, báo cáo bị khiếu nại lại và khoảng ngày gửi.
+         *
+         *     **Cần đăng nhập**, quyền `report:read`.
+         */
+        get: operations["listReports"];
         put?: never;
         /**
          * Gửi báo cáo vi phạm
@@ -1258,6 +1130,28 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `isAuthenticated()`.
          */
         post: operations["fileReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quyết định một báo cáo
+         * @description Áp dụng cho mọi báo cáo đang mở về cùng nội dung; mỗi người báo cáo được báo kết quả, người bị xử lý được báo lý do và hạn khiếu nại. Ẩn đánh giá cần thêm quyền `review:moderate`, hạn chế nhắn tin cần `moderation:write`.
+         *
+         *     **Cần đăng nhập**, quyền `report:decide`.
+         */
+        post: operations["decideReport"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1280,6 +1174,50 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `isAuthenticated()`.
          */
         post: operations["contestReport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/{id}/fail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Báo chuyển khoản không thành công
+         * @description Tài khoản đóng hoặc sai số. Lý do được ghi lại, tài khoản đã nhập bị xoá và khách được yêu cầu nhập tài khoản khác (khoản hoàn quay về `NEEDS_DESTINATION`).
+         *
+         *     **Cần đăng nhập**, quyền `refund:process`.
+         */
+        post: operations["failRefund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Xác nhận đã chuyển khoản
+         * @description Sau khi chuyển `amount` tới tài khoản khách nhập. Ghi mã giao dịch ngân hàng (mỗi mã chỉ dùng một lần) và tuỳ chọn thời điểm chuyển. Khách được báo đã hoàn tiền. Hai quản trị viên không thể cùng xác nhận một khoản.
+         *
+         *     **Cần đăng nhập**, quyền `refund:process`.
+         */
+        post: operations["completeRefund"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1358,6 +1296,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/penalties/{id}/waive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Miễn một điểm phạt
+         * @description Cho điểm còn hiệu lực, kèm lý do (ví dụ nền tảng gặp sự cố làm đơn thất bại); quán được báo. Điểm của quán được tính lại ngay, nên có thể gỡ hạn chế hiển thị lập tức.
+         *
+         *     **Cần đăng nhập**, quyền `shop-penalty:write`.
+         */
+        post: operations["waiveShopPenalty"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/penalties/{id}/appeal-decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quyết kháng nghị điểm phạt
+         * @description `ACCEPT` miễn điểm (và tính lại hậu quả ngay), `REJECT` giữ nguyên. Cả hai đều cần lý do và quán được báo. Mỗi điểm chỉ kháng nghị một lần.
+         *
+         *     **Cần đăng nhập**, quyền `shop-penalty:write`.
+         */
+        post: operations["decideShopPenaltyAppeal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/payments/sepay/{vendorId}": {
         parameters: {
             query?: never;
@@ -1413,7 +1395,7 @@ export interface paths {
          * Danh sách đơn của tôi
          * @description Mới nhất trước; `status` lặp lại được, bỏ trống là mọi trạng thái. Mỗi đơn có tóm tắt món.
          *
-         *     **Cần đăng nhập**, quyền `order:create`.
+         *     **Cần đăng nhập**, quyền `hasAnyAuthority('order:create', 'order:read')`.
          */
         get: operations["listMyOrders"];
         put?: never;
@@ -1424,6 +1406,50 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `order:create`.
          */
         post: operations["placeOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}/transfer-received": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quán xác nhận đã nhận chuyển khoản
+         * @description Dành cho quán. Chỉ với đơn `BANK_TRANSFER` chưa thanh toán.
+         *
+         *     **Cần đăng nhập**, quyền `order:write`.
+         */
+        post: operations["markTransferReceived"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quán chuyển đơn sang bước tiếp theo
+         * @description Dành cho quán. Từng bước một: `CONFIRMED` sang `PREPARING`, rồi `OUT_FOR_DELIVERY`, rồi `DELIVERED`.
+         *
+         *     **Cần đăng nhập**, quyền `order:write`.
+         */
+        post: operations["moveOrder"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1446,6 +1472,28 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `order:report`.
          */
         post: operations["reportOrderNotReceived"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quán từ chối đơn
+         * @description Dành cho quán. Bắt buộc có lý do.
+         *
+         *     **Cần đăng nhập**, quyền `order:write`.
+         */
+        post: operations["rejectOrder"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1562,6 +1610,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/orders/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quán nhận đơn
+         * @description Dành cho quán. Đơn mới phải được trả lời trong 10 phút, nếu không hệ thống tự từ chối.
+         *
+         *     **Cần đăng nhập**, quyền `order:write`.
+         */
+        post: operations["confirmOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orders/{id}/case-photos": {
         parameters: {
             query?: never;
@@ -1597,9 +1667,53 @@ export interface paths {
          * Huỷ đơn
          * @description Miễn phí khi đơn còn `PENDING_PAYMENT` (bỏ thanh toán), `PLACED` hoặc `CONFIRMED`; quán đã bắt đầu chuẩn bị thì không huỷ được. Lý do không bắt buộc.
          *
-         *     **Cần đăng nhập**, quyền `order:cancel`.
+         *     **Cần đăng nhập**, quyền `hasAnyAuthority('order:cancel', 'order:write')`.
          */
         post: operations["cancelMyOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/order-cases/{id}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Mở lại khiếu nại đã quyết
+         * @description Đưa khiếu nại đã quyết về hàng đợi để quyết lại, một lần duy nhất, với lý do được ghi lại. Bút toán đã ghi không bị sửa: nếu khiếu nại đã được chấp nhận rồi bị bác bỏ ở lần quyết lại, sổ cái ghi một điều chỉnh ngược để trả lại cho quán (khoản đã hoàn cho khách thì không thu hồi được). Cả hai bên được báo.
+         *
+         *     **Cần đăng nhập**, quyền `order-case:decide`.
+         */
+        post: operations["reopenOrderCase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/order-cases/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quyết một khiếu nại
+         * @description `UPHELD`: khách được hoàn tiền (MoMo cho đơn online, chuyển khoản cho đơn tiền mặt), sổ cái của quán ghi tiền hoàn và hoàn lại hoa hồng phần đó; có thể chỉ chấp nhận một số dòng hoặc số phần (`lines`), tiền tính lại theo tỷ lệ từ số đã lưu. `DISMISSED`: tiền không đổi. Cả hai trường hợp nhả phần tiền đang giữ và cả hai bên được báo kèm lý do. Hai quản trị viên không quyết được cùng một khiếu nại.
+         *
+         *     **Cần đăng nhập**, quyền `order-case:decide`.
+         */
+        post: operations["decideOrderCase"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1644,6 +1758,150 @@ export interface paths {
          *     **Cần đăng nhập.**
          */
         post: operations["acknowledgeAllNotifications"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/moderation-terms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách từ bị che trong tin nhắn
+         * @description Từ hoặc cụm từ bị thay bằng *** trong tin nhắn người nhận đọc, so khớp cả khi gõ không dấu. Nội dung gốc vẫn được lưu.
+         *
+         *     **Cần đăng nhập**, quyền `moderation:write`.
+         */
+        get: operations["listModerationTerms"];
+        put?: never;
+        /**
+         * Thêm từ cần che
+         * @description Áp dụng cho tin nhắn đọc sau tối đa một phút.
+         *
+         *     **Cần đăng nhập**, quyền `moderation:write`.
+         */
+        post: operations["addModerationTerm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{vendorId}/finish-closing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đóng cửa hàng ngay
+         * @description Chuyển cửa hàng từ `CLOSING` sang `CLOSED` khi không còn gì chặn. Còn gì chặn thì từ chối và trả danh sách ở `blockers`.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:decide`.
+         */
+        post: operations["finishClosingShop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{id}/suspension/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Huỷ lịch đình chỉ
+         * @description Trong thời gian báo trước, với lý do được ghi lại (ví dụ quán đã trả nợ hoặc tranh chấp đã xong); quán được báo.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:suspend`.
+         */
+        post: operations["cancelShopSuspension"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{id}/suspend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đình chỉ cửa hàng
+         * @description Cần lý do. Mặc định đình chỉ có lịch, hiệu lực sau đúng 5 ngày (`legal.seller_restriction_notice_days`, mức tối thiểu theo luật): quán được báo ngay kèm lý do và ngày, vẫn hoạt động trong thời gian báo trước, rồi hệ thống tự đình chỉ khi tới hạn. Chỉ theo yêu cầu của cơ quan có thẩm quyền mới đình chỉ ngay (`immediate` kèm `authorityReference`). Quán bị đình chỉ vẫn đăng nhập, hoàn tất đơn đang làm và xem thu nhập, nhưng khách không tìm thấy và không đặt thêm được; menu và hồ sơ không sửa được.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:suspend`.
+         */
+        post: operations["suspendShop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{id}/reinstate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Khôi phục cửa hàng bị đình chỉ
+         * @description Đưa cửa hàng từ đình chỉ về hoạt động ngay, với lý do được ghi lại; quán được báo và hiện lại với khách.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:suspend`.
+         */
+        post: operations["reinstateShop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{id}/penalties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lịch sử điểm phạt của một quán
+         * @description Mọi điểm đã cấp (đánh giá hằng tuần hoặc cộng thủ công) kèm trạng thái, hạn, lý do, kháng nghị và quyết định; cùng hậu quả hiện tại.
+         *
+         *     **Cần đăng nhập**, quyền `shop-penalty:read`.
+         */
+        get: operations["getShopPenaltyHistory"];
+        put?: never;
+        /**
+         * Cộng điểm phạt thủ công
+         * @description 1 đến 3 điểm với lý do quán đọc được; hết hạn sau 90 ngày như mọi điểm khác. Điểm của quán được tính lại ngay, nên có thể kích hoạt thông báo hạn chế.
+         *
+         *     **Cần đăng nhập**, quyền `shop-penalty:write`.
+         */
+        post: operations["addShopPenalty"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1839,6 +2097,7 @@ export interface paths {
         put?: never;
         /**
          * Đã nhận tiền chuyển khoản
+         * @deprecated
          * @description Quán xác nhận khoản chuyển khoản của khách đã vào tài khoản: đơn chuyển sang đã thanh toán.
          *
          *     **Cần đăng nhập**, quyền `order:write`.
@@ -1861,6 +2120,7 @@ export interface paths {
         put?: never;
         /**
          * Chuyển bước tiếp theo
+         * @deprecated
          * @description Từng bước một: `PREPARING` → `OUT_FOR_DELIVERY` → `DELIVERED`. Phải giao đi trong 90 phút kể từ lúc nhận đơn. Đơn COD thành đã thu tiền khi đã giao.
          *
          *     **Cần đăng nhập**, quyền `order:write`.
@@ -1883,6 +2143,7 @@ export interface paths {
         put?: never;
         /**
          * Từ chối đơn
+         * @deprecated
          * @description Cần lý do (khách thấy). Tồn kho được trả lại; tính là lỗi của quán.
          *
          *     **Cần đăng nhập**, quyền `order:write`.
@@ -1949,6 +2210,7 @@ export interface paths {
         put?: never;
         /**
          * Nhận đơn
+         * @deprecated
          * @description Đơn mới phải được trả lời trong 10 phút, nếu không hệ thống tự từ chối.
          *
          *     **Cần đăng nhập**, quyền `order:write`.
@@ -1971,6 +2233,7 @@ export interface paths {
         put?: never;
         /**
          * Huỷ đơn đã nhận
+         * @deprecated
          * @description Khi đơn đã nhận hoặc đang chuẩn bị, cần lý do; tồn kho được trả lại và tính là lỗi của quán.
          *
          *     **Cần đăng nhập**, quyền `order:write`.
@@ -2098,48 +2361,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/merchant/link-requests/{id}/decline": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Từ chối yêu cầu liên kết
-         * @description **Cần đăng nhập**, quyền `vendor:create`.
-         */
-        post: operations["declineLink"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/merchant/link-requests/{id}/authorize": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đồng ý cho tài khoản chính quản lý cửa hàng
-         * @description Nếu lần đăng nhập thật gần nhất đã hơn 10 phút thì cần gửi kèm mật khẩu.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:create`.
-         */
-        post: operations["authorizeLink"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/merchant/category-cases/{id}/resolve": {
         parameters: {
             query?: never;
@@ -2206,6 +2427,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/merchant-approvals/{vendorId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Từ chối hồ sơ
+         * @description Cần lý do; chủ quán nhận email, sửa và gửi lại được.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:decide`.
+         */
+        post: operations["rejectShop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchant-approvals/{vendorId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Duyệt cửa hàng
+         * @description Quán được mở bán; chủ quán nhận email.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:decide`.
+         */
+        post: operations["approveShop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/me/data-requests": {
         parameters: {
             query?: never;
@@ -2256,6 +2521,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/lookup/orders/{id}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Xem đầy đủ liên hệ của đơn
+         * @description Trả email và số điện thoại tài khoản, số điện thoại và địa chỉ giao hàng đầy đủ. Bắt buộc chọn lý do; `OTHER` cần ghi chú. Lý do được ghi nhật ký cùng người xem.
+         *
+         *     **Cần đăng nhập**, quyền `admin-order:read`.
+         */
+        post: operations["revealAdminOrderContact"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/lookup/customers/{id}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Xem đầy đủ email và số điện thoại
+         * @description Bắt buộc chọn lý do; `OTHER` cần ghi chú. Được ghi nhật ký cùng lý do.
+         *
+         *     **Cần đăng nhập**, quyền `admin-customer:read`.
+         */
+        post: operations["revealAdminCustomerContact"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/legal/accept": {
         parameters: {
             query?: never;
@@ -2272,6 +2581,106 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `hasAnyAuthority('order:create', 'vendor:create')`.
          */
         post: operations["acceptLegalDocuments"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/legal-documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Các phiên bản văn bản
+         * @description Mọi phiên bản theo loại, mới nhất trước, kèm trạng thái hiển thị (DRAFT, SCHEDULED, EFFECTIVE, SUPERSEDED, CANCELLED), số tài khoản đã đồng ý và số còn chưa đồng ý.
+         *
+         *     **Cần đăng nhập**, quyền `legal-document:write`.
+         */
+        get: operations["listLegalDocumentVersions"];
+        put?: never;
+        /**
+         * Tạo bản nháp
+         * @description Phiên bản kế tiếp của một loại văn bản, chỉ quản trị viên thấy. Mỗi loại một bản nháp cùng lúc.
+         *
+         *     **Cần đăng nhập**, quyền `legal-document:write`.
+         */
+        post: operations["createLegalDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/legal-documents/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đăng phiên bản
+         * @description Từ lúc này nội dung bất biến. Thay đổi quan trọng: ngày hiệu lực cách bây giờ ít nhất `legal.min_notice_days` (15) ngày, bỏ trống là đúng số ngày đó; thay đổi nhỏ: có hiệu lực ngay nếu bỏ trống. Phiên bản trước hết hiệu lực khi phiên bản này bắt đầu có hiệu lực. Mọi người thuộc đối tượng được báo trong ứng dụng và qua email.
+         *
+         *     **Cần đăng nhập**, quyền `legal-document:write`.
+         */
+        post: operations["publishLegalDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/legal-documents/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Huỷ phiên bản
+         * @description Bản nháp được bỏ. Bản đã đăng nhưng chưa đến ngày hiệu lực được rút lại với lý do bắt buộc và mọi người được báo là thay đổi sẽ không áp dụng. Bản đã có hiệu lực không huỷ được, chỉ thay bằng phiên bản mới hơn.
+         *
+         *     **Cần đăng nhập**, quyền `legal-document:write`.
+         */
+        post: operations["cancelLegalDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/help-center/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách bài trợ giúp (kể cả nháp)
+         * @description Mới cập nhật trước. `status` lọc DRAFT hoặc PUBLISHED, `q` tìm như phía người dùng. `audience` lọc ALL, CUSTOMER hoặc SELLER; `updatedFrom` và `updatedTo` giữ các bài sửa lần cuối trong khoảng ngày đó, theo giờ Việt Nam.
+         *
+         *     **Cần đăng nhập**, quyền `help-center:write`.
+         */
+        get: operations["listAdminHelpArticles"];
+        put?: never;
+        /**
+         * Tạo bài trợ giúp
+         * @description Mặc định là nháp; đặt `status` là PUBLISHED để đăng ngay. Từ khoá được chuẩn hoá về chữ thường và bỏ trùng.
+         *
+         *     **Cần đăng nhập**, quyền `help-center:write`.
+         */
+        post: operations["createHelpArticle"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2322,6 +2731,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/display-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh mục ở trang chủ
+         * @description Dải ảnh danh mục (tên và ảnh) theo thứ tự quản trị viên đặt; chọn một danh mục để lọc quán bằng `displayCategoryId`. Không cần đăng nhập.
+         *
+         *     **Không cần đăng nhập.**
+         */
+        get: operations["listDisplayCategories"];
+        put?: never;
+        /**
+         * Thêm danh mục hiển thị
+         * @description Tên và các ngành cấp 3 được gom vào; thêm vào cuối dải. Ảnh đặt riêng sau khi tạo.
+         *
+         *     **Cần đăng nhập**, quyền `category:write`.
+         */
+        post: operations["createDisplayCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dishes/{id}/reclassify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đổi ngành món ngay
+         * @description Khi sai rõ ràng, không có hạn. Vụ đang chờ quán sửa hoặc đã tự sửa của món được đóng cùng (RESOLVED); quán được báo. Từ chối nếu quán đang kháng nghị: hãy quyết định kháng nghị. Trả về vụ đã đóng, hoặc rỗng nếu món không có vụ nào.
+         *
+         *     **Cần đăng nhập**, quyền `dish:moderate`.
+         */
+        post: operations["reclassifyDish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dishes/{id}/flag": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Đánh dấu món sai ngành
+         * @description Bắt buộc có lý do và ngành gợi ý (ngành lá). Hạn sửa mặc định 24 giờ (`category.fix_deadline_hours`), tối đa 7 ngày. Món bị ẩn khỏi tìm kiếm và lọc ngành ngay; quán được báo ngay. Mỗi món một vụ chưa đóng.
+         *
+         *     **Cần đăng nhập**, quyền `dish:moderate`.
+         */
+        post: operations["flagDishCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/developer/auth/login": {
         parameters: {
             query?: never;
@@ -2366,6 +2847,72 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/developer-access-requests/{id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Thu hồi quyền truy cập API
+         * @description Bỏ vai trò lập trình viên và đăng xuất mọi phiên của tài khoản; vai trò khách hoặc người bán vẫn giữ.
+         *
+         *     **Cần đăng nhập**, quyền `developer-access:decide`.
+         */
+        post: operations["revokeDeveloperAccess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/developer-access-requests/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Từ chối yêu cầu truy cập API
+         * @description Người gửi nhận email kèm lý do.
+         *
+         *     **Cần đăng nhập**, quyền `developer-access:decide`.
+         */
+        post: operations["rejectDeveloperAccess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/developer-access-requests/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Duyệt yêu cầu truy cập API
+         * @description Email mới thì tạo tài khoản và gửi liên kết đặt mật khẩu; email đã có tài khoản khách hoặc người bán thì thêm vai trò lập trình viên. Người gửi nhận email báo kết quả.
+         *
+         *     **Cần đăng nhập**, quyền `developer-access:decide`.
+         */
+        post: operations["approveDeveloperAccess"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/conversations/{id}/read": {
         parameters: {
             query?: never;
@@ -2399,7 +2946,7 @@ export interface paths {
          * Lịch sử tin nhắn
          * @description Tin nhắn mới nhất trước. Để lấy trang cũ hơn, truyền `nextBefore` của lần trước vào `before`. Ảnh là liên kết ngắn hạn (15 phút). `mine` cho biết tin do phía của người gọi gửi.
          *
-         *     **Cần đăng nhập**, quyền `conversation:read`.
+         *     **Cần đăng nhập**, quyền `hasAnyAuthority('conversation:read','admin-conversation:read')`.
          */
         get: operations["listConversationMessages"];
         put?: never;
@@ -2460,6 +3007,56 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `conversation:write`.
          */
         post: operations["uploadChatImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/category-cases/{id}/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Quyết định kháng nghị
+         * @description `ACCEPT`: món chuyển sang ngành quán xin (hoặc ngành khác nếu gửi `categoryId`, giải thích trong lý do); `REJECT`: ngành do hệ thống đặt giữ nguyên. Cần lý do; quán được báo. Chỉ áp dụng cho đơn đặt sau đó.
+         *
+         *     **Cần đăng nhập**, quyền `dish:moderate`.
+         */
+        post: operations["decideCategoryAppeal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cây ngành hàng
+         * @description Chỉ các ngành đang hiện; ngành ẩn biến mất cùng cả nhánh con. Được phép cache ngắn.
+         *
+         *     **Không cần đăng nhập.**
+         */
+        get: operations["listCategories"];
+        put?: never;
+        /**
+         * Thêm ngành
+         * @description Thêm ngành con dưới một ngành cấp 1 hoặc 2.
+         *
+         *     **Cần đăng nhập**, quyền `category:write`.
+         */
+        post: operations["createCategory"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2785,7 +3382,7 @@ export interface paths {
         put?: never;
         /**
          * Đăng nhập bằng email
-         * @description Gửi `role` để chọn tài khoản khách hàng (CUSTOMER) hay tài khoản bán hàng (SELLER) của email. Không gửi `role` thì mật khẩu quyết định tài khoản; nếu mật khẩu mở được cả hai thì trả ROLE_REQUIRED. Sai mật khẩu nhiều lần thì phải kèm `captchaToken`.
+         * @description Gửi `role` để chọn tài khoản khách hàng (CUSTOMER), tài khoản bán hàng (SELLER) hay tài khoản quản trị (ADMIN, tách riêng, không dùng chung email với hai loại kia) của email. Không gửi `role` thì mật khẩu quyết định tài khoản; nếu mật khẩu mở được cả hai thì trả ROLE_REQUIRED. Sai mật khẩu nhiều lần thì phải kèm `captchaToken`.
          *
          *     **Không cần đăng nhập.**
          */
@@ -2896,569 +3493,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/support/tickets/{id}/reply": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Trả lời phiếu
-         * @description Phiếu thành `ANSWERED`; người dùng nhận thông báo trong ứng dụng (và đẩy/email nếu họ để bật). Có thể trả lời thêm khi phiếu còn `ANSWERED`.
-         *
-         *     **Cần đăng nhập**, quyền `ticket:reply`.
-         */
-        post: operations["answerSupportTicket"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/support/contact-requests/{id}/close": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đóng yêu cầu
-         * @description Khi không cần trả lời thêm (đã xong, thư rác, trùng lặp). Không gửi email.
-         *
-         *     **Cần đăng nhập**, quyền `ticket:reply`.
-         */
-        post: operations["closeContactRequest"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/support/contact-requests/{id}/answer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Trả lời qua email
-         * @description Gửi câu trả lời tới email người gửi; yêu cầu thành `ANSWERED`. Trả lời thêm được khi chưa đóng.
-         *
-         *     **Cần đăng nhập**, quyền `ticket:reply`.
-         */
-        post: operations["answerContactRequest"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/shops/{id}/penalties": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lịch sử điểm phạt của một quán
-         * @description Mọi điểm đã cấp (đánh giá hằng tuần hoặc cộng thủ công) kèm trạng thái, hạn, lý do, kháng nghị và quyết định; cùng hậu quả hiện tại.
-         *
-         *     **Cần đăng nhập**, quyền `shop-penalty:read`.
-         */
-        get: operations["getShopPenaltyHistory"];
-        put?: never;
-        /**
-         * Cộng điểm phạt thủ công
-         * @description 1 đến 3 điểm với lý do quán đọc được; hết hạn sau 90 ngày như mọi điểm khác. Điểm của quán được tính lại ngay, nên có thể kích hoạt thông báo hạn chế.
-         *
-         *     **Cần đăng nhập**, quyền `shop-penalty:write`.
-         */
-        post: operations["addShopPenalty"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/shop-penalties/{id}/waive": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Miễn một điểm phạt
-         * @description Cho điểm còn hiệu lực, kèm lý do (ví dụ nền tảng gặp sự cố làm đơn thất bại); quán được báo. Điểm của quán được tính lại ngay, nên có thể gỡ hạn chế hiển thị lập tức.
-         *
-         *     **Cần đăng nhập**, quyền `shop-penalty:write`.
-         */
-        post: operations["waiveShopPenalty"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/shop-penalties/{id}/appeal-decision": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Quyết kháng nghị điểm phạt
-         * @description `ACCEPT` miễn điểm (và tính lại hậu quả ngay), `REJECT` giữ nguyên. Cả hai đều cần lý do và quán được báo. Mỗi điểm chỉ kháng nghị một lần.
-         *
-         *     **Cần đăng nhập**, quyền `shop-penalty:write`.
-         */
-        post: operations["decideShopPenaltyAppeal"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settlement/vendors/{id}/entries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Ghi nhận chi trả, thu hoặc điều chỉnh
-         * @description Sau khi chuyển tiền ngoài hệ thống, ghi lại vào sổ. `PAYOUT`: tiền chuyển cho quán, không được vượt số có thể chi trả; cần mã giao dịch ngân hàng; quán được báo. `COLLECTION`: tiền nhận từ quán đang nợ hoa hồng, không vượt số nợ; cần mã giao dịch. `ADJUSTMENT`: điều chỉnh có dấu và bắt buộc có lý do (cách sửa một bút toán sai là điều chỉnh ngược). Header `Idempotency-Key` (8–100 ký tự) chống bấm hai lần: cùng khoá trả lại đúng bút toán đầu (200), lần đầu là 201. Bút toán không sửa hay xoá được.
-         *
-         *     **Cần đăng nhập**, quyền `settlement:write`.
-         */
-        post: operations["recordSettlementEntry"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settlement/statements/{id}/extend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Gia hạn sao kê hoa hồng
-         * @description Dời hạn trả của một sao kê chưa trả đủ, bắt buộc có lý do (được ghi lại cùng quản trị viên). Hạn mới phải sau hạn hiện tại và không quá 30 ngày kể từ bây giờ. Đồng hồ quá hạn tính lại từ hạn mới, nên các hạn chế do quá hạn được gỡ nếu sao kê không còn quá hạn.
-         *
-         *     **Cần đăng nhập**, quyền `settlement:write`.
-         */
-        post: operations["extendCommissionStatement"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reviews/{id}/unhide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Khôi phục đánh giá
-         * @description Đánh giá tính lại vào điểm trung bình của quán.
-         *
-         *     **Cần đăng nhập**, quyền `review:moderate`.
-         */
-        post: operations["unhideReview"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reviews/{id}/hide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Ẩn đánh giá
-         * @description Cần lý do. Đánh giá bị ẩn không còn tính vào điểm trung bình và số đánh giá của quán, và không hiện công khai; khách vẫn thấy đánh giá của mình kèm nhãn đã bị ẩn.
-         *
-         *     **Cần đăng nhập**, quyền `review:moderate`.
-         */
-        post: operations["hideReview"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/review-responses/{id}/unhide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Khôi phục phản hồi của quán
-         * @description `id` là id của phản hồi (`reply.id`).
-         *
-         *     **Cần đăng nhập**, quyền `review:moderate`.
-         */
-        post: operations["unhideReviewReply"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/review-responses/{id}/hide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Ẩn phản hồi của quán
-         * @description Cần lý do. Phản hồi bị ẩn không hiện công khai và khách không thấy; quán vẫn thấy phản hồi của mình kèm nhãn đã bị ẩn. `id` là id của phản hồi (`reply.id`), không phải của đánh giá.
-         *
-         *     **Cần đăng nhập**, quyền `review:moderate`.
-         */
-        post: operations["hideReviewReply"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reports/{id}/decide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Quyết định một báo cáo
-         * @description Áp dụng cho mọi báo cáo đang mở về cùng nội dung; mỗi người báo cáo được báo kết quả, người bị xử lý được báo lý do và hạn khiếu nại. Ẩn đánh giá cần thêm quyền `review:moderate`, hạn chế nhắn tin cần `moderation:write`.
-         *
-         *     **Cần đăng nhập**, quyền `report:decide`.
-         */
-        post: operations["decideReport"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/refunds/{id}/fail": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Báo chuyển khoản không thành công
-         * @description Tài khoản đóng hoặc sai số. Lý do được ghi lại, tài khoản đã nhập bị xoá và khách được yêu cầu nhập tài khoản khác (khoản hoàn quay về `NEEDS_DESTINATION`).
-         *
-         *     **Cần đăng nhập**, quyền `refund:process`.
-         */
-        post: operations["failRefund"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/refunds/{id}/complete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Xác nhận đã chuyển khoản
-         * @description Sau khi chuyển `amount` tới tài khoản khách nhập. Ghi mã giao dịch ngân hàng (mỗi mã chỉ dùng một lần) và tuỳ chọn thời điểm chuyển. Khách được báo đã hoàn tiền. Hai quản trị viên không thể cùng xác nhận một khoản.
-         *
-         *     **Cần đăng nhập**, quyền `refund:process`.
-         */
-        post: operations["completeRefund"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/orders/{id}/reveal": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Xem đầy đủ liên hệ của đơn
-         * @description Trả email và số điện thoại tài khoản, số điện thoại và địa chỉ giao hàng đầy đủ. Bắt buộc chọn lý do; `OTHER` cần ghi chú. Lý do được ghi nhật ký cùng người xem.
-         *
-         *     **Cần đăng nhập**, quyền `admin-order:read`.
-         */
-        post: operations["revealAdminOrderContact"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/order-cases/{id}/reopen": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Mở lại khiếu nại đã quyết
-         * @description Đưa khiếu nại đã quyết về hàng đợi để quyết lại, một lần duy nhất, với lý do được ghi lại. Bút toán đã ghi không bị sửa: nếu khiếu nại đã được chấp nhận rồi bị bác bỏ ở lần quyết lại, sổ cái ghi một điều chỉnh ngược để trả lại cho quán (khoản đã hoàn cho khách thì không thu hồi được). Cả hai bên được báo.
-         *
-         *     **Cần đăng nhập**, quyền `order-case:decide`.
-         */
-        post: operations["reopenOrderCase"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/order-cases/{id}/decide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Quyết một khiếu nại
-         * @description `UPHELD`: khách được hoàn tiền (MoMo cho đơn online, chuyển khoản cho đơn tiền mặt), sổ cái của quán ghi tiền hoàn và hoàn lại hoa hồng phần đó; có thể chỉ chấp nhận một số dòng hoặc số phần (`lines`), tiền tính lại theo tỷ lệ từ số đã lưu. `DISMISSED`: tiền không đổi. Cả hai trường hợp nhả phần tiền đang giữ và cả hai bên được báo kèm lý do. Hai quản trị viên không quyết được cùng một khiếu nại.
-         *
-         *     **Cần đăng nhập**, quyền `order-case:decide`.
-         */
-        post: operations["decideOrderCase"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/moderation-terms": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách từ bị che trong tin nhắn
-         * @description Từ hoặc cụm từ bị thay bằng *** trong tin nhắn người nhận đọc, so khớp cả khi gõ không dấu. Nội dung gốc vẫn được lưu.
-         *
-         *     **Cần đăng nhập**, quyền `moderation:write`.
-         */
-        get: operations["listModerationTerms"];
-        put?: never;
-        /**
-         * Thêm từ cần che
-         * @description Áp dụng cho tin nhắn đọc sau tối đa một phút.
-         *
-         *     **Cần đăng nhập**, quyền `moderation:write`.
-         */
-        post: operations["addModerationTerm"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/{vendorId}/finish-closing": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đóng cửa hàng ngay
-         * @description Chuyển cửa hàng từ `CLOSING` sang `CLOSED` khi không còn gì chặn. Còn gì chặn thì từ chối và trả danh sách ở `blockers`.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:decide`.
-         */
-        post: operations["finishClosingShop"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/{id}/suspension/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Huỷ lịch đình chỉ
-         * @description Trong thời gian báo trước, với lý do được ghi lại (ví dụ quán đã trả nợ hoặc tranh chấp đã xong); quán được báo.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:suspend`.
-         */
-        post: operations["cancelShopSuspension"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/{id}/suspend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đình chỉ cửa hàng
-         * @description Cần lý do. Mặc định đình chỉ có lịch, hiệu lực sau đúng 5 ngày (`legal.seller_restriction_notice_days`, mức tối thiểu theo luật): quán được báo ngay kèm lý do và ngày, vẫn hoạt động trong thời gian báo trước, rồi hệ thống tự đình chỉ khi tới hạn. Chỉ theo yêu cầu của cơ quan có thẩm quyền mới đình chỉ ngay (`immediate` kèm `authorityReference`). Quán bị đình chỉ vẫn đăng nhập, hoàn tất đơn đang làm và xem thu nhập, nhưng khách không tìm thấy và không đặt thêm được; menu và hồ sơ không sửa được.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:suspend`.
-         */
-        post: operations["suspendShop"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/{id}/reinstate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Khôi phục cửa hàng bị đình chỉ
-         * @description Đưa cửa hàng từ đình chỉ về hoạt động ngay, với lý do được ghi lại; quán được báo và hiện lại với khách.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:suspend`.
-         */
-        post: operations["reinstateShop"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchant-approval/requests/{vendorId}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Từ chối hồ sơ
-         * @description Cần lý do; chủ quán nhận email, sửa và gửi lại được.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:decide`.
-         */
-        post: operations["rejectShop"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchant-approval/requests/{vendorId}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Duyệt cửa hàng
-         * @description Quán được mở bán; chủ quán nhận email.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:decide`.
-         */
-        post: operations["approveShop"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/manage/admins": {
+    "/api/admins": {
         parameters: {
             query?: never;
             header?: never;
@@ -3474,360 +3509,6 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `admin:write`.
          */
         post: operations["createAdmin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/legal-documents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Các phiên bản văn bản
-         * @description Mọi phiên bản theo loại, mới nhất trước, kèm trạng thái hiển thị (DRAFT, SCHEDULED, EFFECTIVE, SUPERSEDED, CANCELLED), số tài khoản đã đồng ý và số còn chưa đồng ý.
-         *
-         *     **Cần đăng nhập**, quyền `legal-document:write`.
-         */
-        get: operations["listLegalDocumentVersions"];
-        put?: never;
-        /**
-         * Tạo bản nháp
-         * @description Phiên bản kế tiếp của một loại văn bản, chỉ quản trị viên thấy. Mỗi loại một bản nháp cùng lúc.
-         *
-         *     **Cần đăng nhập**, quyền `legal-document:write`.
-         */
-        post: operations["createLegalDraft"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/legal-documents/{id}/publish": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đăng phiên bản
-         * @description Từ lúc này nội dung bất biến. Thay đổi quan trọng: ngày hiệu lực cách bây giờ ít nhất `legal.min_notice_days` (15) ngày, bỏ trống là đúng số ngày đó; thay đổi nhỏ: có hiệu lực ngay nếu bỏ trống. Phiên bản trước hết hiệu lực khi phiên bản này bắt đầu có hiệu lực. Mọi người thuộc đối tượng được báo trong ứng dụng và qua email.
-         *
-         *     **Cần đăng nhập**, quyền `legal-document:write`.
-         */
-        post: operations["publishLegalDocument"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/legal-documents/{id}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Huỷ phiên bản
-         * @description Bản nháp được bỏ. Bản đã đăng nhưng chưa đến ngày hiệu lực được rút lại với lý do bắt buộc và mọi người được báo là thay đổi sẽ không áp dụng. Bản đã có hiệu lực không huỷ được, chỉ thay bằng phiên bản mới hơn.
-         *
-         *     **Cần đăng nhập**, quyền `legal-document:write`.
-         */
-        post: operations["cancelLegalDocument"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/help-articles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách bài trợ giúp (kể cả nháp)
-         * @description Mới cập nhật trước. `status` lọc DRAFT hoặc PUBLISHED, `q` tìm như phía người dùng. `audience` lọc ALL, CUSTOMER hoặc SELLER; `updatedFrom` và `updatedTo` giữ các bài sửa lần cuối trong khoảng ngày đó, theo giờ Việt Nam.
-         *
-         *     **Cần đăng nhập**, quyền `help-center:write`.
-         */
-        get: operations["listAdminHelpArticles"];
-        put?: never;
-        /**
-         * Tạo bài trợ giúp
-         * @description Mặc định là nháp; đặt `status` là PUBLISHED để đăng ngay. Từ khoá được chuẩn hoá về chữ thường và bỏ trùng.
-         *
-         *     **Cần đăng nhập**, quyền `help-center:write`.
-         */
-        post: operations["createHelpArticle"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/display-categories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh mục hiển thị (gồm danh mục ẩn)
-         * @description Dải ảnh danh mục ở trang chủ ứng dụng khách, theo thứ tự hiển thị, kèm các ngành cấp 3 mỗi danh mục gom lại.
-         *
-         *     **Cần đăng nhập**, quyền `category:write`.
-         */
-        get: operations["listDisplayCategoriesForAdmin"];
-        put?: never;
-        /**
-         * Thêm danh mục hiển thị
-         * @description Tên và các ngành cấp 3 được gom vào; thêm vào cuối dải. Ảnh đặt riêng sau khi tạo.
-         *
-         *     **Cần đăng nhập**, quyền `category:write`.
-         */
-        post: operations["createDisplayCategory"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/dishes/{id}/reclassify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đổi ngành món ngay
-         * @description Khi sai rõ ràng, không có hạn. Vụ đang chờ quán sửa hoặc đã tự sửa của món được đóng cùng (RESOLVED); quán được báo. Từ chối nếu quán đang kháng nghị: hãy quyết định kháng nghị. Trả về vụ đã đóng, hoặc rỗng nếu món không có vụ nào.
-         *
-         *     **Cần đăng nhập**, quyền `dish:moderate`.
-         */
-        post: operations["reclassifyDish"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/dishes/{id}/flag": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đánh dấu món sai ngành
-         * @description Bắt buộc có lý do và ngành gợi ý (ngành lá). Hạn sửa mặc định 24 giờ (`category.fix_deadline_hours`), tối đa 7 ngày. Món bị ẩn khỏi tìm kiếm và lọc ngành ngay; quán được báo ngay. Mỗi món một vụ chưa đóng.
-         *
-         *     **Cần đăng nhập**, quyền `dish:moderate`.
-         */
-        post: operations["flagDishCategory"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/developer-access-requests/{id}/revoke": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Thu hồi quyền truy cập API
-         * @description Bỏ vai trò lập trình viên và đăng xuất mọi phiên của tài khoản; vai trò khách hoặc người bán vẫn giữ.
-         *
-         *     **Cần đăng nhập**, quyền `developer-access:decide`.
-         */
-        post: operations["revokeDeveloperAccess"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/developer-access-requests/{id}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Từ chối yêu cầu truy cập API
-         * @description Người gửi nhận email kèm lý do.
-         *
-         *     **Cần đăng nhập**, quyền `developer-access:decide`.
-         */
-        post: operations["rejectDeveloperAccess"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/developer-access-requests/{id}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Duyệt yêu cầu truy cập API
-         * @description Email mới thì tạo tài khoản và gửi liên kết đặt mật khẩu; email đã có tài khoản khách hoặc người bán thì thêm vai trò lập trình viên. Người gửi nhận email báo kết quả.
-         *
-         *     **Cần đăng nhập**, quyền `developer-access:decide`.
-         */
-        post: operations["approveDeveloperAccess"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/customers/{id}/reveal": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Xem đầy đủ email và số điện thoại
-         * @description Bắt buộc chọn lý do; `OTHER` cần ghi chú. Được ghi nhật ký cùng lý do.
-         *
-         *     **Cần đăng nhập**, quyền `admin-customer:read`.
-         */
-        post: operations["revealAdminCustomerContact"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/category-cases/{id}/decide": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Quyết định kháng nghị
-         * @description `ACCEPT`: món chuyển sang ngành quán xin (hoặc ngành khác nếu gửi `categoryId`, giải thích trong lý do); `REJECT`: ngành do hệ thống đặt giữ nguyên. Cần lý do; quán được báo. Chỉ áp dụng cho đơn đặt sau đó.
-         *
-         *     **Cần đăng nhập**, quyền `dish:moderate`.
-         */
-        post: operations["decideCategoryAppeal"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/categories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Cây ngành hàng (gồm ngành ẩn)
-         * @description Toàn bộ cây, có cả ngành đã ẩn và tỷ lệ hoa hồng hiệu lực của từng ngành.
-         *
-         *     **Cần đăng nhập**, quyền `category:write`.
-         */
-        get: operations["listCategoriesForAdmin"];
-        put?: never;
-        /**
-         * Thêm ngành
-         * @description Thêm ngành con dưới một ngành cấp 1 hoặc 2.
-         *
-         *     **Cần đăng nhập**, quyền `category:write`.
-         */
-        post: operations["createCategory"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/auth/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đăng xuất quản trị
-         * @description Thu hồi phiên hiện tại; gửi kèm `refreshToken` để thu hồi luôn token đó.
-         *
-         *     **Không cần đăng nhập.**
-         */
-        post: operations["adminLogout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/auth/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Đăng nhập quản trị
-         * @description Email và mật khẩu của quản trị viên. Sai nhiều lần thì phải kèm reCAPTCHA.
-         *
-         *     **Không cần đăng nhập.**
-         */
-        post: operations["adminLogin"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3912,7 +3593,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/members/{id}": {
+    "/api/moderation-terms/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -3922,16 +3603,18 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Xoá một từ
+         * @description **Cần đăng nhập**, quyền `moderation:write`.
+         */
+        delete: operations["deleteModerationTerm"];
         options?: never;
         head?: never;
         /**
-         * Sửa hoặc khoá/mở thành viên
-         * @description Khoá thì mọi phiên của thành viên bị đăng xuất ngay.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
+         * Bật hoặc tắt một từ
+         * @description **Cần đăng nhập**, quyền `moderation:write`.
          */
-        patch: operations["updateTeamMember"];
+        patch: operations["setModerationTermActive"];
         trace?: never;
     };
     "/api/merchant/vouchers/{id}": {
@@ -4106,31 +3789,7 @@ export interface paths {
         patch: operations["setMenuItemAvailability"];
         trace?: never;
     };
-    "/api/admin/moderation-terms/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Xoá một từ
-         * @description **Cần đăng nhập**, quyền `moderation:write`.
-         */
-        delete: operations["deleteModerationTerm"];
-        options?: never;
-        head?: never;
-        /**
-         * Bật hoặc tắt một từ
-         * @description **Cần đăng nhập**, quyền `moderation:write`.
-         */
-        patch: operations["setModerationTermActive"];
-        trace?: never;
-    };
-    "/api/admin/legal-documents/{id}": {
+    "/api/legal-documents/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -4158,7 +3817,7 @@ export interface paths {
         patch: operations["updateLegalDraft"];
         trace?: never;
     };
-    "/api/admin/help-articles/{id}": {
+    "/api/help-center/articles/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -4192,7 +3851,7 @@ export interface paths {
         patch: operations["updateHelpArticle"];
         trace?: never;
     };
-    "/api/admin/display-categories/{id}": {
+    "/api/display-categories/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -4220,7 +3879,7 @@ export interface paths {
         patch: operations["updateDisplayCategory"];
         trace?: never;
     };
-    "/api/admin/data-requests/{id}": {
+    "/api/data-requests/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -4242,7 +3901,7 @@ export interface paths {
         patch: operations["handleDataRequest"];
         trace?: never;
     };
-    "/api/admin/categories/{id}": {
+    "/api/categories/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -4508,6 +4167,160 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/support/inbox": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hộp thư phiếu hỗ trợ
+         * @description Theo `status` (mặc định OPEN). OPEN và ANSWERED xếp cũ nhất trước, CLOSED mới nhất trước. Lọc thêm theo tiêu đề hoặc số đơn (`q`), người gửi, phiếu có gắn đơn, số giờ chưa được cập nhật và khoảng ngày tạo.
+         *
+         *     **Cần đăng nhập**, quyền `ticket:read`.
+         */
+        get: operations["listAdminSupportTickets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/support/inbox/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết phiếu
+         * @description Toàn bộ tin nhắn kèm ảnh (liên kết ngắn hạn), người gửi (tên, phía khách hay cửa hàng) và đơn liên quan nếu có.
+         *
+         *     **Cần đăng nhập**, quyền `ticket:read`.
+         */
+        get: operations["getAdminSupportTicket"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/support/contact-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hộp thư liên hệ
+         * @description Theo `status` (mặc định OPEN). OPEN xếp cũ nhất trước, các trạng thái khác mới nhất trước. Lọc thêm theo họ tên, email hoặc nội dung (`q`), vai trò người gửi, chủ đề và khoảng ngày gửi.
+         *
+         *     **Cần đăng nhập**, quyền `ticket:read`.
+         */
+        get: operations["listContactRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/support/contact-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết yêu cầu liên hệ
+         * @description Nội dung người gửi viết và các câu trả lời đã gửi, kèm tên quản trị viên trả lời.
+         *
+         *     **Cần đăng nhập**, quyền `ticket:read`.
+         */
+        get: operations["getContactRequest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stats/user-growth": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Người dùng mới theo vai trò
+         * @description Số vai trò khách và người bán mới được thêm trong khoảng (theo ngày vai trò được thêm, không phải ngày tạo tài khoản), chia theo `granularity`. Mặc định 30 ngày gần nhất.
+         *
+         *     **Cần đăng nhập**, quyền `platform-stats:read`.
+         */
+        get: operations["getUserGrowth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stats/revenue-by-merchant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Doanh thu theo cửa hàng
+         * @description Mỗi cửa hàng có đơn đã giao trong khoảng một dòng: số đơn, doanh thu gộp, hoa hồng. `sort` là `revenue` (mặc định), `orders`, `commission` hoặc `name`; `q` tìm theo tên, không phân biệt hoa thường và dấu. Khớp với báo cáo doanh thu của chính cửa hàng trong cùng khoảng.
+         *
+         *     **Cần đăng nhập**, quyền `platform-stats:read`.
+         */
+        get: operations["getRevenueByMerchant"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/stats/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tổng quan hệ thống
+         * @description Số đơn đã giao, doanh thu gộp, hoa hồng, số cửa hàng và khách hoạt động trong khoảng `from`–`to` (mặc định 30 ngày gần nhất, gồm cả hai đầu), chia theo `granularity`: `day` (mặc định), `week` (từ thứ Hai) hoặc `month`. "Hoạt động" là có ít nhất một đơn đã giao trong khoảng. Trả mọi kỳ, kỳ không có đơn là 0.
+         *
+         *     **Cần đăng nhập**, quyền `platform-stats:read`.
+         */
+        get: operations["getPlatformOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/shops/{vendorId}/conversation": {
         parameters: {
             query?: never;
@@ -4530,7 +4343,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/permissions": {
+    "/api/settlement/vendors/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -4538,12 +4351,12 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Các quyền gán được cho thành viên
-         * @description Không gồm quản lý nhóm và mở cửa hàng mới.
+         * Số dư một quán
+         * @description Số dư, số có thể chi trả ngay, phần giữ cho khiếu nại đang mở (hiện luôn 0) và số quán đang nợ.
          *
-         *     **Cần đăng nhập**, quyền `team:manage`.
+         *     **Cần đăng nhập**, quyền `settlement:read`.
          */
-        get: operations["listTeamPermissions"];
+        get: operations["getSettlementVendor"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4552,7 +4365,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/me": {
+    "/api/settlement/vendors/{id}/statement": {
         parameters: {
             query?: never;
             header?: never;
@@ -4560,12 +4373,144 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Tài khoản chính và các liên kết
-         * @description Kể cả yêu cầu đang chờ, bị từ chối, đã huỷ.
+         * Sao kê theo kỳ của một quán
+         * @description Theo ngày, tuần (từ thứ Hai) hoặc tháng theo giờ Việt Nam, mặc định 90 ngày gần nhất theo tuần: số đơn, giá trị món, giảm giá, phí giao, hoa hồng (đã gồm VAT, tách phần ròng và VAT), tiền đã chi trả, đã thu, điều chỉnh và số dư cuối kỳ. Kỳ không có bút toán được bỏ qua.
          *
-         *     **Cần đăng nhập**, quyền `team:manage`.
+         *     **Cần đăng nhập**, quyền `settlement:read`.
          */
-        get: operations["getMainAccount"];
+        get: operations["getSettlementStatement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settlement/vendors/{id}/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sổ cái của một quán
+         * @description Mới nhất trước, kèm mã đơn hiển thị của khoản thuộc đơn và số dư hiện tại. `type` lọc theo loại bút toán.
+         *
+         *     **Cần đăng nhập**, quyền `settlement:read`.
+         */
+        get: operations["getSettlementLedger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settlement/vendors/{id}/commission-statements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Sao kê hoa hồng của một quán
+         * @description Các sao kê hoa hồng đã lập cho quán và tình trạng nợ hiện tại (giai đoạn `stage`, số quá hạn, các mốc hạn chế). Giai đoạn `REVIEW` nghĩa là nợ quá 30 ngày: nên xem xét khoá quán, nhưng hệ thống không bao giờ tự khoá.
+         *
+         *     **Cần đăng nhập**, quyền `settlement:read`.
+         */
+        get: operations["getVendorCommissionStatements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/settlement/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tổng quan đối soát
+         * @description Số liệu toàn nền tảng (hoa hồng đã tính gồm phần ròng và VAT, tiền đang nợ các quán, tiền các quán nợ) và bảng các quán với số dư, số có thể chi trả, lần chi trả gần nhất, tỷ lệ hoa hồng thực tế và cờ `lowRate` khi thấp hơn hẳn mức chung (dấu hiệu xếp món vào ngành rẻ hơn). `status` lọc quán nền tảng nợ (`OWED_TO_SHOP`) hoặc nợ nền tảng (`OWED_BY_SHOP`). Lọc bảng quán theo số dư tuyệt đối tối thiểu, số đơn tối thiểu và số ngày chưa được chi trả; `sort` nhận thêm orders_desc và last_payout_asc. Số liệu toàn nền tảng không đổi theo bộ lọc.
+         *
+         *     **Cần đăng nhập**, quyền `settlement:read`.
+         */
+        get: operations["getSettlementOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách đánh giá
+         * @description Mới nhất trước, gồm cả đánh giá đã ẩn (`hidden`). Lọc theo quán (`vendorId`), trạng thái ẩn (`hidden`) và số sao tối đa (`maxRating`, để tìm đánh giá thấp). Mỗi đánh giá kèm phản hồi của quán, kể cả khi phản hồi đang bị ẩn. Lọc thêm theo số sao thấp nhất, quán đã phản hồi hay chưa, có lời nhận xét hay không, nội dung (`q`) và khoảng ngày viết.
+         *
+         *     **Cần đăng nhập**, quyền `review:moderate`.
+         */
+        get: operations["listReviewsForModeration"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết một báo cáo
+         * @description Gồm bằng chứng lúc báo cáo và các hành động người gọi được chọn.
+         *
+         *     **Cần đăng nhập**, quyền `report:read`.
+         */
+        get: operations["getReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hàng đợi hoàn tiền
+         * @description Mặc định là hàng đợi chuyển khoản đang mở (`REQUESTED` chờ quản trị chuyển, `NEEDS_DESTINATION` chờ khách nhập tài khoản), cũ nhất trước. `status=COMPLETED` xem khoản đã xong, `ALL` xem mọi khoản hoàn kể cả hoàn qua MoMo (để đối soát cuối tháng). Mỗi dòng có số tiền, mã đơn, lý do, mã kết quả MoMo và tài khoản khách nhập (số đầy đủ). Lọc thêm theo số đơn hoặc tên chủ tài khoản (`q`), cách hoàn, lý do, khoảng tiền và khoảng ngày tạo.
+         *
+         *     **Cần đăng nhập**, quyền `refund:process`.
+         */
+        get: operations["listRefunds"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4596,6 +4541,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/penalties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Các quán đang có điểm phạt
+         * @description Quán có ít nhất `minPoints` điểm còn hiệu lực (mặc định 1), nhiều điểm nhất trước; quán có kháng nghị đang chờ luôn hiện. Kèm hậu quả hiện tại, ngày hạn chế bắt đầu và cờ xem xét đình chỉ (từ 6 điểm). `maxPoints` giới hạn điểm còn hiệu lực cao nhất; `appealPending` chỉ giữ quán có (true) hoặc không có (false) kháng nghị đang chờ.
+         *
+         *     **Cần đăng nhập**, quyền `shop-penalty:read`.
+         */
+        get: operations["listShopPenalties"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/penalties/appeals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Kháng nghị đang chờ quyết
+         * @description Cũ nhất trước, kèm số đơn và số đơn lỗi của tuần bị phạt để cân nhắc. Kháng nghị đang chờ không làm gỡ hạn chế.
+         *
+         *     **Cần đăng nhập**, quyền `shop-penalty:read`.
+         */
+        get: operations["listPenaltyAppeals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orders/{id}": {
         parameters: {
             query?: never;
@@ -4607,7 +4596,7 @@ export interface paths {
          * Chi tiết đơn
          * @description Bản chụp lúc đặt (tên, giá, lựa chọn, địa chỉ) và tiến trình; người thực hiện phía quán chỉ hiện là `SHOP`.
          *
-         *     **Cần đăng nhập**, quyền `order:create`.
+         *     **Cần đăng nhập**, quyền `hasAnyAuthority('order:create', 'order:read')`.
          */
         get: operations["getMyOrder"];
         put?: never;
@@ -4684,6 +4673,72 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/order-cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hàng đợi khiếu nại
+         * @description Mặc định là hàng đợi cần quyết (`OPEN`), cũ nhất trước; các trạng thái khác mới nhất trước. `type` lọc theo loại. `shopBears` là số quán phải chịu nếu được chấp nhận. Lọc thêm theo số đơn hoặc tên khách (`q`), khoảng ngày mở, khoảng tiền hoàn, câu trả lời của quán và khiếu nại quán trả lời trễ hạn.
+         *
+         *     **Cần đăng nhập**, quyền `order-case:read`.
+         */
+        get: operations["listOrderCases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/order-cases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết một khiếu nại
+         * @description Các dòng bị báo và số tiền hoàn, ảnh (liên kết ngắn hạn), ghi chú của khách, câu trả lời của quán hoặc dấu hiệu không trả lời, lịch sử khiếu nại của khách và của quán (số bị bác bỏ trong 90 ngày gần nhất), và nhật ký các bước đã xảy ra.
+         *
+         *     **Cần đăng nhập**, quyền `order-case:read`.
+         */
+        get: operations["getOrderCaseDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ops/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tình trạng hệ thống
+         * @description Ping cơ sở dữ liệu và Redis, kèm thời gian chạy, bộ nhớ và số lõi của phiên bản đang trả lời. `status` là `DEGRADED` nếu có kiểm tra không đạt.
+         *
+         *     **Cần đăng nhập**, quyền `ops:read`.
+         */
+        get: operations["getOpsStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/notifications": {
         parameters: {
             query?: never;
@@ -4698,6 +4753,160 @@ export interface paths {
          *     **Cần đăng nhập.**
          */
         get: operations["listNotifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách cửa hàng
+         * @description Mặc định là cửa hàng đang hoạt động (`APPROVED`), mới nhất trước. `status` là PENDING, APPROVED, REJECTED, SUSPENDED, CLOSED hoặc ALL; `q` tìm theo tên, phường, tỉnh, không phân biệt hoa thường và dấu. Mỗi dòng có điểm đánh giá, số đơn đã giao, điểm phạt còn hiệu lực, hạn chế hiển thị, giai đoạn nợ hoa hồng và lịch đình chỉ. Các bộ lọc còn lại (tỉnh, khoảng điểm đánh giá, điểm phạt, hạn chế hiển thị, nợ hoa hồng, đang nhận đơn, số đơn đã giao, ngày tạo) và `sort` là tuỳ chọn, kết hợp với nhau bằng AND.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["listMerchants"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{vendorId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết cửa hàng
+         * @description Hồ sơ của cửa hàng ở bất kỳ trạng thái nào đã gửi (không gồm bản nháp): thông tin quán, giao hàng, thuế, tài khoản nhận tiền dạng che, các quyết định duyệt, lịch sử đình chỉ và cảnh báo trùng (cùng mã số thuế, hoặc cùng họ tên và 4 số cuối giấy tờ). Cảnh báo chỉ để người duyệt xem, không tự từ chối. Giấy tờ định danh nằm ở endpoint riêng với quyền riêng và được ghi nhật ký mỗi lần xem.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["getMerchantDetail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{vendorId}/dishes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Món của một cửa hàng và ngành của chúng
+         * @description Các món đang bán, theo tên: ngành lá và đường đi của ngành, tỷ lệ hoa hồng của ngành (rỗng nếu áp dụng mức mặc định chung), món có đang bị ẩn không và vụ sai ngành chưa đóng nếu có. Chỗ quản trị viên tìm món xếp vào ngành rẻ hơn để đánh dấu.
+         *
+         *     **Cần đăng nhập**, quyền `dish:moderate`.
+         */
+        get: operations["listShopDishesForModeration"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/{id}/suspensions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lịch sử đình chỉ của một cửa hàng
+         * @description Mọi lần đình chỉ, mới nhất trước: loại, trạng thái, lý do, ngày báo, ngày hiệu lực và lý do kết thúc.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["listShopSuspensions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Số liệu tổng quan cửa hàng
+         * @description Các con số phía trên danh sách: quán đang hoạt động và số tạm ngưng nhận đơn, hồ sơ chờ duyệt và số đã chờ hơn 48 giờ, quán nợ hoa hồng quá hạn, quán bị đình chỉ, quán bị hạn chế hiển thị, quán mới được duyệt trong 30 ngày.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["getMerchantSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/coverage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Vùng phủ
+         * @description Các cửa hàng đang hoạt động với vị trí, bán kính giao, số đơn đã giao; lọc theo `province` và `ward`. Quán có bán kính lớn hơn `outlierFactor` lần trung vị của tỉnh (cài đặt `coverage.outlier_factor`, mặc định 2) được đánh dấu để xem kỹ, không bị hạn chế. Không có vùng do quản trị vẽ: đây chỉ là quan sát.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["getAreaCoverage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchants/closing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cửa hàng đang đóng
+         * @description Cửa hàng chủ quán đã xin đóng, yêu cầu cũ nhất trước, kèm lý do và những gì còn chặn: đơn đang làm, khiếu nại và kháng nghị chưa xong, tiền bị giữ, số dư sổ cái. Hệ thống tự đóng khi mọi thứ về 0. Số dương được xử lý bằng chi trả ở mục Đối soát; số âm được thu hoặc xoá bằng bút toán điều chỉnh kèm lý do (quyết định của nền tảng, không phải của quán).
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["listClosingShops"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4891,6 +5100,7 @@ export interface paths {
         };
         /**
          * Danh sách đơn của quán
+         * @deprecated
          * @description `status` lặp lại được, bỏ trống là mọi trạng thái. `from`/`to` là ngày theo giờ Việt Nam (gồm cả hai đầu). `sort=oldest` cho hàng chờ đơn mới. Đơn mới có `responseDeadline`, đơn đã nhận có `handoverDeadline`.
          *
          *     **Cần đăng nhập**, quyền `order:read`.
@@ -4913,6 +5123,7 @@ export interface paths {
         };
         /**
          * Chi tiết đơn
+         * @deprecated
          * @description Món, lựa chọn, ghi chú, liên hệ của khách (điện thoại và địa chỉ bị che sau khi hết thời hạn khiếu nại, trừ khi còn khiếu nại mở), tiến trình.
          *
          *     **Cần đăng nhập**, quyền `order:read`.
@@ -4984,48 +5195,6 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `vendor:read`.
          */
         get: operations["getMyMenu"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/merchant/link-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tài khoản chính xin quản lý cửa hàng
-         * @description Mới nhất trước, gồm cả đã đồng ý, từ chối, hết hạn.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:create`.
-         */
-        get: operations["listIncomingLinks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/merchant/link-requests/main-account": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tài khoản chính do tài khoản cửa hàng này tạo
-         * @description **Cần đăng nhập**, quyền `vendor:create`.
-         */
-        get: operations["getOwnMainAccount"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5166,6 +5335,160 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/merchant-approvals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hàng chờ duyệt
+         * @description Hồ sơ đã gửi, cũ nhất trước; bản nháp không bao giờ hiện. Lọc theo `status` (PENDING, APPROVED, REJECTED) và tìm theo tên, phường, tỉnh. Lọc thêm theo tỉnh, loại hình kinh doanh, hồ sơ gửi lại, chủ tài khoản nhận tiền khớp giấy tờ, khoảng ngày gửi; `sort` đổi thứ tự.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["listShopApplications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchant-approvals/{vendorId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Xem hồ sơ
+         * @description Thông tin quán, giao hàng, thuế, tài khoản nhận tiền (dạng che) và các quyết định trước. Không gồm giấy tờ định danh.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["getShopApplication"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchant-approvals/{vendorId}/identity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Xem giấy tờ định danh
+         * @description Quyền riêng, mỗi lần xem đều được ghi nhật ký. Liên kết ảnh hết hạn sau 5 phút.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read-identity`.
+         */
+        get: operations["getShopIdentityDocuments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/lookup/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tìm đơn theo mã
+         * @description Đúng một trong `code` (mã đơn, có thể có dấu #), `customerEmail` hoặc `customerPhone` (tài khoản khách, khớp chính xác). Tối đa 20 đơn, mới nhất trước. Không có tham số nào hoặc nhiều hơn một thì bị từ chối.
+         *
+         *     **Cần đăng nhập**, quyền `admin-order:read`.
+         */
+        get: operations["searchAdminOrders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/lookup/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết đơn
+         * @description Món như lúc đặt, số tiền, thanh toán và hoàn tiền, lịch sử trạng thái đầy đủ (kèm ai thực hiện, để phân biệt hệ thống tự hết hạn với thao tác của quán), các khiếu nại của đơn và id cuộc trò chuyện giữa khách với quán. Liên hệ của khách đã che. Mở đơn được ghi nhật ký.
+         *
+         *     **Cần đăng nhập**, quyền `admin-order:read`.
+         */
+        get: operations["getAdminOrder"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/lookup/customers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tìm tài khoản theo email hoặc số điện thoại
+         * @description Đúng một trong `email` hoặc `phone`, khớp chính xác. Tối đa 20 tài khoản (số điện thoại chưa được xác minh nên có thể trùng). Tài khoản quản trị không xuất hiện.
+         *
+         *     **Cần đăng nhập**, quyền `admin-customer:read`.
+         */
+        get: operations["searchAdminCustomers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/lookup/customers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết tài khoản
+         * @description Vai trò, ngày tạo, đã xác minh email chưa và 10 đơn gần nhất. Không bao giờ có mật khẩu, token hay thiết bị nhận thông báo. Email và số điện thoại đã che. Mở tài khoản được ghi nhật ký.
+         *
+         *     **Cần đăng nhập**, quyền `admin-customer:read`.
+         */
+        get: operations["getAdminCustomer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/legal/pending": {
         parameters: {
             query?: never;
@@ -5202,6 +5525,28 @@ export interface paths {
          *     **Không cần đăng nhập.**
          */
         get: operations["getLegalDocument"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/help-center/articles/unanswered-questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Câu hỏi trợ lý tự động chưa trả lời được
+         * @description Câu hỏi không khớp bài trợ giúp nào trong `days` ngày qua, gộp các câu giống nhau (không phân biệt dấu), hỏi nhiều nhất trước. Dùng để viết thêm bài hoặc thêm từ khoá.
+         *
+         *     **Cần đăng nhập**, quyền `help-center:write`.
+         */
+        get: operations["listUnansweredHelpQuestions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5408,7 +5753,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/display-categories": {
+    "/api/display-categories/all": {
         parameters: {
             query?: never;
             header?: never;
@@ -5416,12 +5761,56 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Danh mục ở trang chủ
-         * @description Dải ảnh danh mục (tên và ảnh) theo thứ tự quản trị viên đặt; chọn một danh mục để lọc quán bằng `displayCategoryId`. Không cần đăng nhập.
+         * Danh mục hiển thị (gồm danh mục ẩn)
+         * @description Dải ảnh danh mục ở trang chủ ứng dụng khách, theo thứ tự hiển thị, kèm các ngành cấp 3 mỗi danh mục gom lại.
          *
-         *     **Không cần đăng nhập.**
+         *     **Cần đăng nhập**, quyền `category:write`.
          */
-        get: operations["listDisplayCategories"];
+        get: operations["listDisplayCategoriesForAdmin"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/developer-access-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Yêu cầu truy cập API
+         * @description Mặc định các yêu cầu đang chờ, mới nhất trước. `q` tìm theo tên, email hoặc công ty, không phân biệt dấu; `createdFrom` và `createdTo` giữ các yêu cầu gửi trong khoảng ngày đó, theo giờ Việt Nam.
+         *
+         *     **Cần đăng nhập**, quyền `developer-access:decide`.
+         */
+        get: operations["listDeveloperAccessRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/data-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Hàng đợi yêu cầu về dữ liệu
+         * @description Mặc định các yêu cầu chưa xong, hạn gần nhất trước; `overdue` là đã quá hạn. Lọc thêm theo email hoặc tên (`q`), loại yêu cầu, phía tài khoản, yêu cầu quá hạn, yêu cầu đã gia hạn và khoảng ngày nhận.
+         *
+         *     **Cần đăng nhập**, quyền `data-request:handle`.
+         */
+        get: operations["listDataRequests"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5452,7 +5841,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/categories": {
+    "/api/conversations/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -5460,12 +5849,122 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Cây ngành hàng
-         * @description Chỉ các ngành đang hiện; ngành ẩn biến mất cùng cả nhánh con. Được phép cache ngắn.
+         * Thông tin một cuộc trò chuyện (quản trị)
+         * @description Khách, cửa hàng và thời điểm của cuộc trò chuyện, để điều tra tranh chấp; không kèm tin nhắn và không ghi nhật ký. Quyền riêng `admin-conversation:read`; id lấy từ chi tiết đơn.
          *
-         *     **Không cần đăng nhập.**
+         *     **Cần đăng nhập**, quyền `admin-conversation:read`.
          */
-        get: operations["listCategories"];
+        get: operations["getAdminConversation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commission-rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Tỷ lệ hoa hồng đang áp dụng
+         * @description Tỷ lệ mặc định, mức VAT nằm trong hoa hồng và từng ngành (cha trước con) với tỷ lệ riêng, tỷ lệ thực tế và nguồn của nó: `OWN`, `ANCESTOR` (kế thừa từ ngành cha, kèm tên) hoặc `DEFAULT`.
+         *
+         *     **Cần đăng nhập**, quyền `commission:write`.
+         */
+        get: operations["getCommissionRates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/commission-rates/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lịch sử đổi tỷ lệ hoa hồng
+         * @description Mới nhất trước: ai đổi, từ bao nhiêu sang bao nhiêu, từ lúc nào. Lọc theo `scope` (`DEFAULT` hoặc `CATEGORY`) hoặc `categoryId`. Dòng cũ không bao giờ bị sửa hay xoá.
+         *
+         *     **Cần đăng nhập**, quyền `commission:write`.
+         */
+        get: operations["getCommissionHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/category-cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách vụ sai ngành
+         * @description Lọc theo `status` và `vendorId` (lịch sử vi phạm của một quán). `status=APPEALED` là hàng chờ kháng nghị, cũ nhất trước (đích 3–5 ngày làm việc); còn lại mới nhất trước.
+         *
+         *     **Cần đăng nhập**, quyền `dish:moderate`.
+         */
+        get: operations["listDishCategoryCases"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/category-cases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chi tiết một vụ
+         * @description Ngành gốc, ngành gợi ý, ngành quán xin, ngành cuối và các mốc thời gian.
+         *
+         *     **Cần đăng nhập**, quyền `dish:moderate`.
+         */
+        get: operations["getDishCategoryCase"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/categories/all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Cây ngành hàng (gồm ngành ẩn)
+         * @description Toàn bộ cây, có cả ngành đã ẩn và tỷ lệ hoa hồng hiệu lực của từng ngành.
+         *
+         *     **Cần đăng nhập**, quyền `category:write`.
+         */
+        get: operations["listCategoriesForAdmin"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5518,975 +6017,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/support/tickets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Hộp thư phiếu hỗ trợ
-         * @description Theo `status` (mặc định OPEN). OPEN và ANSWERED xếp cũ nhất trước, CLOSED mới nhất trước. Lọc thêm theo tiêu đề hoặc số đơn (`q`), người gửi, phiếu có gắn đơn, số giờ chưa được cập nhật và khoảng ngày tạo.
-         *
-         *     **Cần đăng nhập**, quyền `ticket:read`.
-         */
-        get: operations["listAdminSupportTickets"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/support/tickets/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết phiếu
-         * @description Toàn bộ tin nhắn kèm ảnh (liên kết ngắn hạn), người gửi (tên, phía khách hay cửa hàng) và đơn liên quan nếu có.
-         *
-         *     **Cần đăng nhập**, quyền `ticket:read`.
-         */
-        get: operations["getAdminSupportTicket"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/support/contact-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Hộp thư liên hệ
-         * @description Theo `status` (mặc định OPEN). OPEN xếp cũ nhất trước, các trạng thái khác mới nhất trước. Lọc thêm theo họ tên, email hoặc nội dung (`q`), vai trò người gửi, chủ đề và khoảng ngày gửi.
-         *
-         *     **Cần đăng nhập**, quyền `ticket:read`.
-         */
-        get: operations["listContactRequests"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/support/contact-requests/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết yêu cầu liên hệ
-         * @description Nội dung người gửi viết và các câu trả lời đã gửi, kèm tên quản trị viên trả lời.
-         *
-         *     **Cần đăng nhập**, quyền `ticket:read`.
-         */
-        get: operations["getContactRequest"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stats/user-growth": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Người dùng mới theo vai trò
-         * @description Số vai trò khách và người bán mới được thêm trong khoảng (theo ngày vai trò được thêm, không phải ngày tạo tài khoản), chia theo `granularity`. Mặc định 30 ngày gần nhất.
-         *
-         *     **Cần đăng nhập**, quyền `platform-stats:read`.
-         */
-        get: operations["getUserGrowth"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stats/revenue-by-merchant": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Doanh thu theo cửa hàng
-         * @description Mỗi cửa hàng có đơn đã giao trong khoảng một dòng: số đơn, doanh thu gộp, hoa hồng. `sort` là `revenue` (mặc định), `orders`, `commission` hoặc `name`; `q` tìm theo tên, không phân biệt hoa thường và dấu. Khớp với báo cáo doanh thu của chính cửa hàng trong cùng khoảng.
-         *
-         *     **Cần đăng nhập**, quyền `platform-stats:read`.
-         */
-        get: operations["getRevenueByMerchant"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stats/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tổng quan hệ thống
-         * @description Số đơn đã giao, doanh thu gộp, hoa hồng, số cửa hàng và khách hoạt động trong khoảng `from`–`to` (mặc định 30 ngày gần nhất, gồm cả hai đầu), chia theo `granularity`: `day` (mặc định), `week` (từ thứ Hai) hoặc `month`. "Hoạt động" là có ít nhất một đơn đã giao trong khoảng. Trả mọi kỳ, kỳ không có đơn là 0.
-         *
-         *     **Cần đăng nhập**, quyền `platform-stats:read`.
-         */
-        get: operations["getPlatformOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/shop-penalties": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Các quán đang có điểm phạt
-         * @description Quán có ít nhất `minPoints` điểm còn hiệu lực (mặc định 1), nhiều điểm nhất trước; quán có kháng nghị đang chờ luôn hiện. Kèm hậu quả hiện tại, ngày hạn chế bắt đầu và cờ xem xét đình chỉ (từ 6 điểm). `maxPoints` giới hạn điểm còn hiệu lực cao nhất; `appealPending` chỉ giữ quán có (true) hoặc không có (false) kháng nghị đang chờ.
-         *
-         *     **Cần đăng nhập**, quyền `shop-penalty:read`.
-         */
-        get: operations["listShopPenalties"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/shop-penalties/appeals": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Kháng nghị đang chờ quyết
-         * @description Cũ nhất trước, kèm số đơn và số đơn lỗi của tuần bị phạt để cân nhắc. Kháng nghị đang chờ không làm gỡ hạn chế.
-         *
-         *     **Cần đăng nhập**, quyền `shop-penalty:read`.
-         */
-        get: operations["listPenaltyAppeals"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settlement/vendors/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Số dư một quán
-         * @description Số dư, số có thể chi trả ngay, phần giữ cho khiếu nại đang mở (hiện luôn 0) và số quán đang nợ.
-         *
-         *     **Cần đăng nhập**, quyền `settlement:read`.
-         */
-        get: operations["getSettlementVendor"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settlement/vendors/{id}/statement": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Sao kê theo kỳ của một quán
-         * @description Theo ngày, tuần (từ thứ Hai) hoặc tháng theo giờ Việt Nam, mặc định 90 ngày gần nhất theo tuần: số đơn, giá trị món, giảm giá, phí giao, hoa hồng (đã gồm VAT, tách phần ròng và VAT), tiền đã chi trả, đã thu, điều chỉnh và số dư cuối kỳ. Kỳ không có bút toán được bỏ qua.
-         *
-         *     **Cần đăng nhập**, quyền `settlement:read`.
-         */
-        get: operations["getSettlementStatement"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settlement/vendors/{id}/ledger": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Sổ cái của một quán
-         * @description Mới nhất trước, kèm mã đơn hiển thị của khoản thuộc đơn và số dư hiện tại. `type` lọc theo loại bút toán.
-         *
-         *     **Cần đăng nhập**, quyền `settlement:read`.
-         */
-        get: operations["getSettlementLedger"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settlement/vendors/{id}/commission-statements": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Sao kê hoa hồng của một quán
-         * @description Các sao kê hoa hồng đã lập cho quán và tình trạng nợ hiện tại (giai đoạn `stage`, số quá hạn, các mốc hạn chế). Giai đoạn `REVIEW` nghĩa là nợ quá 30 ngày: nên xem xét khoá quán, nhưng hệ thống không bao giờ tự khoá.
-         *
-         *     **Cần đăng nhập**, quyền `settlement:read`.
-         */
-        get: operations["getVendorCommissionStatements"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settlement/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tổng quan đối soát
-         * @description Số liệu toàn nền tảng (hoa hồng đã tính gồm phần ròng và VAT, tiền đang nợ các quán, tiền các quán nợ) và bảng các quán với số dư, số có thể chi trả, lần chi trả gần nhất, tỷ lệ hoa hồng thực tế và cờ `lowRate` khi thấp hơn hẳn mức chung (dấu hiệu xếp món vào ngành rẻ hơn). `status` lọc quán nền tảng nợ (`OWED_TO_SHOP`) hoặc nợ nền tảng (`OWED_BY_SHOP`). Lọc bảng quán theo số dư tuyệt đối tối thiểu, số đơn tối thiểu và số ngày chưa được chi trả; `sort` nhận thêm orders_desc và last_payout_asc. Số liệu toàn nền tảng không đổi theo bộ lọc.
-         *
-         *     **Cần đăng nhập**, quyền `settlement:read`.
-         */
-        get: operations["getSettlementOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách đánh giá
-         * @description Mới nhất trước, gồm cả đánh giá đã ẩn (`hidden`). Lọc theo quán (`vendorId`), trạng thái ẩn (`hidden`) và số sao tối đa (`maxRating`, để tìm đánh giá thấp). Mỗi đánh giá kèm phản hồi của quán, kể cả khi phản hồi đang bị ẩn. Lọc thêm theo số sao thấp nhất, quán đã phản hồi hay chưa, có lời nhận xét hay không, nội dung (`q`) và khoảng ngày viết.
-         *
-         *     **Cần đăng nhập**, quyền `review:moderate`.
-         */
-        get: operations["listReviewsForModeration"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Hàng đợi báo cáo
-         * @description Mặc định các báo cáo đang mở, báo cáo được khiếu nại lại lên trước, rồi cũ nhất trước. `overdue` là đã quá 24 giờ chưa quyết định. Lọc thêm theo lý do, phía người báo cáo, báo cáo quá hạn, báo cáo bị khiếu nại lại và khoảng ngày gửi.
-         *
-         *     **Cần đăng nhập**, quyền `report:read`.
-         */
-        get: operations["listReports"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/reports/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết một báo cáo
-         * @description Gồm bằng chứng lúc báo cáo và các hành động người gọi được chọn.
-         *
-         *     **Cần đăng nhập**, quyền `report:read`.
-         */
-        get: operations["getReport"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/refunds": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Hàng đợi hoàn tiền
-         * @description Mặc định là hàng đợi chuyển khoản đang mở (`REQUESTED` chờ quản trị chuyển, `NEEDS_DESTINATION` chờ khách nhập tài khoản), cũ nhất trước. `status=COMPLETED` xem khoản đã xong, `ALL` xem mọi khoản hoàn kể cả hoàn qua MoMo (để đối soát cuối tháng). Mỗi dòng có số tiền, mã đơn, lý do, mã kết quả MoMo và tài khoản khách nhập (số đầy đủ). Lọc thêm theo số đơn hoặc tên chủ tài khoản (`q`), cách hoàn, lý do, khoảng tiền và khoảng ngày tạo.
-         *
-         *     **Cần đăng nhập**, quyền `refund:process`.
-         */
-        get: operations["listRefunds"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/orders": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tìm đơn theo mã
-         * @description Đúng một trong `code` (mã đơn, có thể có dấu #), `customerEmail` hoặc `customerPhone` (tài khoản khách, khớp chính xác). Tối đa 20 đơn, mới nhất trước. Không có tham số nào hoặc nhiều hơn một thì bị từ chối.
-         *
-         *     **Cần đăng nhập**, quyền `admin-order:read`.
-         */
-        get: operations["searchAdminOrders"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/orders/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết đơn
-         * @description Món như lúc đặt, số tiền, thanh toán và hoàn tiền, lịch sử trạng thái đầy đủ (kèm ai thực hiện, để phân biệt hệ thống tự hết hạn với thao tác của quán), các khiếu nại của đơn và id cuộc trò chuyện giữa khách với quán. Liên hệ của khách đã che. Mở đơn được ghi nhật ký.
-         *
-         *     **Cần đăng nhập**, quyền `admin-order:read`.
-         */
-        get: operations["getAdminOrder"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/order-cases": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Hàng đợi khiếu nại
-         * @description Mặc định là hàng đợi cần quyết (`OPEN`), cũ nhất trước; các trạng thái khác mới nhất trước. `type` lọc theo loại. `shopBears` là số quán phải chịu nếu được chấp nhận. Lọc thêm theo số đơn hoặc tên khách (`q`), khoảng ngày mở, khoảng tiền hoàn, câu trả lời của quán và khiếu nại quán trả lời trễ hạn.
-         *
-         *     **Cần đăng nhập**, quyền `order-case:read`.
-         */
-        get: operations["listOrderCases"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/order-cases/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết một khiếu nại
-         * @description Các dòng bị báo và số tiền hoàn, ảnh (liên kết ngắn hạn), ghi chú của khách, câu trả lời của quán hoặc dấu hiệu không trả lời, lịch sử khiếu nại của khách và của quán (số bị bác bỏ trong 90 ngày gần nhất), và nhật ký các bước đã xảy ra.
-         *
-         *     **Cần đăng nhập**, quyền `order-case:read`.
-         */
-        get: operations["getOrderCaseDetail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/ops/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tình trạng hệ thống
-         * @description Ping cơ sở dữ liệu và Redis, kèm thời gian chạy, bộ nhớ và số lõi của phiên bản đang trả lời. `status` là `DEGRADED` nếu có kiểm tra không đạt.
-         *
-         *     **Cần đăng nhập**, quyền `ops:read`.
-         */
-        get: operations["getOpsStatus"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách cửa hàng
-         * @description Mặc định là cửa hàng đang hoạt động (`APPROVED`), mới nhất trước. `status` là PENDING, APPROVED, REJECTED, SUSPENDED, CLOSED hoặc ALL; `q` tìm theo tên, phường, tỉnh, không phân biệt hoa thường và dấu. Mỗi dòng có điểm đánh giá, số đơn đã giao, điểm phạt còn hiệu lực, hạn chế hiển thị, giai đoạn nợ hoa hồng và lịch đình chỉ. Các bộ lọc còn lại (tỉnh, khoảng điểm đánh giá, điểm phạt, hạn chế hiển thị, nợ hoa hồng, đang nhận đơn, số đơn đã giao, ngày tạo) và `sort` là tuỳ chọn, kết hợp với nhau bằng AND.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["listMerchants"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/{vendorId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết cửa hàng
-         * @description Hồ sơ của cửa hàng ở bất kỳ trạng thái nào đã gửi (không gồm bản nháp): thông tin quán, giao hàng, thuế, tài khoản nhận tiền dạng che, các quyết định duyệt, lịch sử đình chỉ và cảnh báo trùng (cùng mã số thuế, hoặc cùng họ tên và 4 số cuối giấy tờ). Cảnh báo chỉ để người duyệt xem, không tự từ chối. Giấy tờ định danh nằm ở endpoint riêng với quyền riêng và được ghi nhật ký mỗi lần xem.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["getMerchantDetail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/{vendorId}/dishes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Món của một cửa hàng và ngành của chúng
-         * @description Các món đang bán, theo tên: ngành lá và đường đi của ngành, tỷ lệ hoa hồng của ngành (rỗng nếu áp dụng mức mặc định chung), món có đang bị ẩn không và vụ sai ngành chưa đóng nếu có. Chỗ quản trị viên tìm món xếp vào ngành rẻ hơn để đánh dấu.
-         *
-         *     **Cần đăng nhập**, quyền `dish:moderate`.
-         */
-        get: operations["listShopDishesForModeration"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/{id}/suspensions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lịch sử đình chỉ của một cửa hàng
-         * @description Mọi lần đình chỉ, mới nhất trước: loại, trạng thái, lý do, ngày báo, ngày hiệu lực và lý do kết thúc.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["listShopSuspensions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/summary": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Số liệu tổng quan cửa hàng
-         * @description Các con số phía trên danh sách: quán đang hoạt động và số tạm ngưng nhận đơn, hồ sơ chờ duyệt và số đã chờ hơn 48 giờ, quán nợ hoa hồng quá hạn, quán bị đình chỉ, quán bị hạn chế hiển thị, quán mới được duyệt trong 30 ngày.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["getMerchantSummary"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/coverage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Vùng phủ
-         * @description Các cửa hàng đang hoạt động với vị trí, bán kính giao, số đơn đã giao; lọc theo `province` và `ward`. Quán có bán kính lớn hơn `outlierFactor` lần trung vị của tỉnh (cài đặt `coverage.outlier_factor`, mặc định 2) được đánh dấu để xem kỹ, không bị hạn chế. Không có vùng do quản trị vẽ: đây chỉ là quan sát.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["getAreaCoverage"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchants/closing": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Cửa hàng đang đóng
-         * @description Cửa hàng chủ quán đã xin đóng, yêu cầu cũ nhất trước, kèm lý do và những gì còn chặn: đơn đang làm, khiếu nại và kháng nghị chưa xong, tiền bị giữ, số dư sổ cái. Hệ thống tự đóng khi mọi thứ về 0. Số dương được xử lý bằng chi trả ở mục Đối soát; số âm được thu hoặc xoá bằng bút toán điều chỉnh kèm lý do (quyết định của nền tảng, không phải của quán).
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["listClosingShops"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchant-approval/requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Hàng chờ duyệt
-         * @description Hồ sơ đã gửi, cũ nhất trước; bản nháp không bao giờ hiện. Lọc theo `status` (PENDING, APPROVED, REJECTED) và tìm theo tên, phường, tỉnh. Lọc thêm theo tỉnh, loại hình kinh doanh, hồ sơ gửi lại, chủ tài khoản nhận tiền khớp giấy tờ, khoảng ngày gửi; `sort` đổi thứ tự.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["listShopApplications"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchant-approval/requests/{vendorId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Xem hồ sơ
-         * @description Thông tin quán, giao hàng, thuế, tài khoản nhận tiền (dạng che) và các quyết định trước. Không gồm giấy tờ định danh.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
-         */
-        get: operations["getShopApplication"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/merchant-approval/requests/{vendorId}/identity": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Xem giấy tờ định danh
-         * @description Quyền riêng, mỗi lần xem đều được ghi nhật ký. Liên kết ảnh hết hạn sau 5 phút.
-         *
-         *     **Cần đăng nhập**, quyền `merchant-approval:read-identity`.
-         */
-        get: operations["getShopIdentityDocuments"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/help-articles/unanswered-questions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Câu hỏi trợ lý tự động chưa trả lời được
-         * @description Câu hỏi không khớp bài trợ giúp nào trong `days` ngày qua, gộp các câu giống nhau (không phân biệt dấu), hỏi nhiều nhất trước. Dùng để viết thêm bài hoặc thêm từ khoá.
-         *
-         *     **Cần đăng nhập**, quyền `help-center:write`.
-         */
-        get: operations["listUnansweredHelpQuestions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/developer-access-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Yêu cầu truy cập API
-         * @description Mặc định các yêu cầu đang chờ, mới nhất trước. `q` tìm theo tên, email hoặc công ty, không phân biệt dấu; `createdFrom` và `createdTo` giữ các yêu cầu gửi trong khoảng ngày đó, theo giờ Việt Nam.
-         *
-         *     **Cần đăng nhập**, quyền `developer-access:decide`.
-         */
-        get: operations["listDeveloperAccessRequests"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/data-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Hàng đợi yêu cầu về dữ liệu
-         * @description Mặc định các yêu cầu chưa xong, hạn gần nhất trước; `overdue` là đã quá hạn. Lọc thêm theo email hoặc tên (`q`), loại yêu cầu, phía tài khoản, yêu cầu quá hạn, yêu cầu đã gia hạn và khoảng ngày nhận.
-         *
-         *     **Cần đăng nhập**, quyền `data-request:handle`.
-         */
-        get: operations["listDataRequests"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/customers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tìm tài khoản theo email hoặc số điện thoại
-         * @description Đúng một trong `email` hoặc `phone`, khớp chính xác. Tối đa 20 tài khoản (số điện thoại chưa được xác minh nên có thể trùng). Tài khoản quản trị không xuất hiện.
-         *
-         *     **Cần đăng nhập**, quyền `admin-customer:read`.
-         */
-        get: operations["searchAdminCustomers"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/customers/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết tài khoản
-         * @description Vai trò, ngày tạo, đã xác minh email chưa và 10 đơn gần nhất. Không bao giờ có mật khẩu, token hay thiết bị nhận thông báo. Email và số điện thoại đã che. Mở tài khoản được ghi nhật ký.
-         *
-         *     **Cần đăng nhập**, quyền `admin-customer:read`.
-         */
-        get: operations["getAdminCustomer"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/conversations/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Thông tin một cuộc trò chuyện
-         * @description Khách, cửa hàng và thời điểm của cuộc trò chuyện; không kèm tin nhắn và không ghi nhật ký.
-         *
-         *     **Cần đăng nhập**, quyền `admin-conversation:read`.
-         */
-        get: operations["getAdminConversation"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/conversations/{id}/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Đọc tin nhắn của một cuộc trò chuyện
-         * @description Tin mới nhất trước, trang cũ hơn qua `before` như phía người dùng. Mở trang đầu (không có `before`) được ghi vào nhật ký tra cứu cùng người mở và thời điểm. `mine` luôn là `false`.
-         *
-         *     **Cần đăng nhập**, quyền `admin-conversation:read`.
-         */
-        get: operations["listAdminConversationMessages"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/commission-rates": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Tỷ lệ hoa hồng đang áp dụng
-         * @description Tỷ lệ mặc định, mức VAT nằm trong hoa hồng và từng ngành (cha trước con) với tỷ lệ riêng, tỷ lệ thực tế và nguồn của nó: `OWN`, `ANCESTOR` (kế thừa từ ngành cha, kèm tên) hoặc `DEFAULT`.
-         *
-         *     **Cần đăng nhập**, quyền `commission:write`.
-         */
-        get: operations["getCommissionRates"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/commission-rates/history": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Lịch sử đổi tỷ lệ hoa hồng
-         * @description Mới nhất trước: ai đổi, từ bao nhiêu sang bao nhiêu, từ lúc nào. Lọc theo `scope` (`DEFAULT` hoặc `CATEGORY`) hoặc `categoryId`. Dòng cũ không bao giờ bị sửa hay xoá.
-         *
-         *     **Cần đăng nhập**, quyền `commission:write`.
-         */
-        get: operations["getCommissionHistory"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/category-cases": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Danh sách vụ sai ngành
-         * @description Lọc theo `status` và `vendorId` (lịch sử vi phạm của một quán). `status=APPEALED` là hàng chờ kháng nghị, cũ nhất trước (đích 3–5 ngày làm việc); còn lại mới nhất trước.
-         *
-         *     **Cần đăng nhập**, quyền `dish:moderate`.
-         */
-        get: operations["listDishCategoryCases"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/category-cases/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Chi tiết một vụ
-         * @description Ngành gốc, ngành gợi ý, ngành quán xin, ngành cuối và các mốc thời gian.
-         *
-         *     **Cần đăng nhập**, quyền `dish:moderate`.
-         */
-        get: operations["getDishCategoryCase"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/app-config": {
+    "/api/app-config": {
         parameters: {
             query?: never;
             header?: never;
@@ -6530,28 +6061,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/seller-team/links/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Huỷ yêu cầu hoặc rời cửa hàng
-         * @description Yêu cầu đang chờ thì huỷ; liên kết đang chạy thì kết thúc, thành viên ở cửa hàng đó mất quyền ngay.
-         *
-         *     **Cần đăng nhập**, quyền `team:manage`.
-         */
-        delete: operations["endShopLink"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/push-devices/{id}": {
         parameters: {
             query?: never;
@@ -6569,28 +6078,6 @@ export interface paths {
          *     **Cần đăng nhập.**
          */
         delete: operations["removePushDevice"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/merchant/link-requests/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Gỡ tài khoản chính khỏi cửa hàng
-         * @description Có hiệu lực ngay với tài khoản chính và các thành viên.
-         *
-         *     **Cần đăng nhập**, quyền `vendor:create`.
-         */
-        delete: operations["endLinkFromShop"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6640,67 +6127,49 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
-        SellerRoleRequest: {
-            name: string;
-            description?: string;
-            /** @description Tập con của các quyền chọn được (`GET /api/seller-team/permissions`). */
-            permissions: string[];
+        DeliveryRadiusCapSetting: {
+            maxRadiusKm: number;
         };
-        SellerRole: {
+        CommissionRateRequest: {
+            /**
+             * @description Tỷ lệ hoa hồng đã gồm VAT, từ 0 đến 30, tối đa hai chữ số thập phân.
+             * @example 10.5
+             */
+            ratePercent: number;
+        };
+        CategoryCommissionRate: {
             /**
              * Format: uuid
              * @description UUID.
              */
             id?: string;
-            name?: string;
-            description?: string;
-            permissions?: string[];
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            parentId?: string;
             /** Format: int32 */
-            memberCount?: number;
+            level?: number;
+            name?: string;
+            active?: boolean;
+            /** @description Tỷ lệ riêng của ngành; vắng mặt khi ngành kế thừa. */
+            ownRate?: number;
+            /** @description Tỷ lệ thực tế áp dụng cho món của ngành này. */
+            effectiveRate?: number;
+            /** @description OWN (tỷ lệ riêng), ANCESTOR (kế thừa từ ngành cha) hoặc DEFAULT (tỷ lệ mặc định). */
+            source?: string;
+            /** @description Tên ngành mà tỷ lệ được kế thừa từ đó; vắng mặt khi là OWN hoặc DEFAULT. */
+            sourceName?: string;
         };
-        /** @description Chọn đúng một trong `roleId` hoặc `permissions`. */
-        AssignmentRequest: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            roleId?: string;
-            permissions?: string[];
-        };
-        /** @description `roleName` rỗng là bộ quyền chọn riêng. */
-        ShopAssignment: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
-            shopName?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            roleId?: string;
-            roleName?: string;
-            permissions?: string[];
-        };
-        TeamMember: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            login?: string;
-            loginCode?: string;
-            memberName?: string;
-            phone?: string;
-            email?: string;
-            status?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            shops?: components["schemas"]["ShopAssignment"][];
+        /** @description Tỷ lệ hoa hồng đang áp dụng: mặc định toàn nền tảng và từng ngành. */
+        CommissionRates: {
+            /** @description Tỷ lệ mặc định, dùng cho ngành không có tỷ lệ riêng và không có ngành cha nào có. */
+            defaultRate?: number;
+            /** @description Mức tối đa cho phép khi đặt tỷ lệ. */
+            maxRate?: number;
+            /** @description VAT (phần trăm) nằm trong tỷ lệ hoa hồng; phần hoa hồng ròng là tỷ lệ chia cho 1 + VAT. */
+            vatPercent?: number;
+            categories?: components["schemas"]["CategoryCommissionRate"][];
         };
         ReviewRequest: {
             /**
@@ -7287,50 +6756,6 @@ export interface components {
         UpdateNotificationPreferencesRequest: {
             changes: components["schemas"]["NotificationPreferenceChange"][];
         };
-        DeliveryRadiusCapSetting: {
-            maxRadiusKm: number;
-        };
-        CommissionRateRequest: {
-            /**
-             * @description Tỷ lệ hoa hồng đã gồm VAT, từ 0 đến 30, tối đa hai chữ số thập phân.
-             * @example 10.5
-             */
-            ratePercent: number;
-        };
-        CategoryCommissionRate: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            parentId?: string;
-            /** Format: int32 */
-            level?: number;
-            name?: string;
-            active?: boolean;
-            /** @description Tỷ lệ riêng của ngành; vắng mặt khi ngành kế thừa. */
-            ownRate?: number;
-            /** @description Tỷ lệ thực tế áp dụng cho món của ngành này. */
-            effectiveRate?: number;
-            /** @description OWN (tỷ lệ riêng), ANCESTOR (kế thừa từ ngành cha) hoặc DEFAULT (tỷ lệ mặc định). */
-            source?: string;
-            /** @description Tên ngành mà tỷ lệ được kế thừa từ đó; vắng mặt khi là OWN hoặc DEFAULT. */
-            sourceName?: string;
-        };
-        /** @description Tỷ lệ hoa hồng đang áp dụng: mặc định toàn nền tảng và từng ngành. */
-        CommissionRates: {
-            /** @description Tỷ lệ mặc định, dùng cho ngành không có tỷ lệ riêng và không có ngành cha nào có. */
-            defaultRate?: number;
-            /** @description Mức tối đa cho phép khi đặt tỷ lệ. */
-            maxRate?: number;
-            /** @description VAT (phần trăm) nằm trong tỷ lệ hoa hồng; phần hoa hồng ròng là tỷ lệ chia cho 1 + VAT. */
-            vatPercent?: number;
-            categories?: components["schemas"]["CategoryCommissionRate"][];
-        };
         DisplayCategoryAdmin: {
             /**
              * Format: uuid
@@ -7498,6 +6923,123 @@ export interface components {
             /** @description Khoá ảnh đã tải lên; tối đa 3. */
             attachmentKeys?: string[];
         };
+        AdminTicketReplyRequest: {
+            /** @description Câu trả lời, tối đa 2.000 ký tự. */
+            body: string;
+        };
+        /** @description Phiếu kèm toàn bộ tin nhắn. Không kèm thông tin liên hệ: dùng tra cứu khách theo `userId` và tra cứu đơn theo `orderId` (cần quyền riêng). */
+        AdminSupportTicketDetail: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            subject?: string;
+            status?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            userId?: string;
+            userName?: string;
+            audience?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            orderId?: string;
+            /** Format: int64 */
+            orderNumber?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            updatedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            closedAt?: string;
+            closedBy?: string;
+            messages?: components["schemas"]["AdminSupportTicketMessage"][];
+        };
+        AdminSupportTicketMessage: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            author?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            authorId?: string;
+            body?: string;
+            attachments?: components["schemas"]["SupportAttachment"][];
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+        };
+        ContactRequestAnswer: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            adminId?: string;
+            adminName?: string;
+            body?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+        };
+        ContactRequestDetail: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            fullName?: string;
+            email?: string;
+            role?: string;
+            topic?: string;
+            status?: string;
+            message?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            updatedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            closedAt?: string;
+            answers?: components["schemas"]["ContactRequestAnswer"][];
+        };
+        AnswerContactRequest: {
+            /** @description Câu trả lời gửi tới email của người hỏi, tối đa 2.000 ký tự. */
+            body: string;
+        };
         SupportAttachmentUpload: {
             attachmentKey?: string;
             url?: string;
@@ -7555,185 +7097,111 @@ export interface components {
             /** @description `CUSTOMER` hoặc `SHOP`. */
             sender?: string;
         };
-        /** @description `vendorId` rỗng là về trang quản lý nhóm, không mở cửa hàng nào. */
-        TeamSwitchShop: {
+        /** @description Một khoản tiền đã chuyển ngoài hệ thống, ghi lại vào sổ. */
+        RecordLedgerEntryRequest: {
+            /** @description PAYOUT (chuyển cho quán), COLLECTION (nhận từ quán nợ hoa hồng) hoặc ADJUSTMENT (điều chỉnh có lý do). */
+            type: string;
             /**
-             * Format: uuid
-             * @description UUID.
+             * Format: int64
+             * @description Số tiền VND. PAYOUT và COLLECTION: số dương, hệ thống tự gán dấu. ADJUSTMENT: có dấu (dương cộng cho quán, âm trừ của quán), khác 0.
              */
-            vendorId?: string;
+            amount: number;
+            /** @description Mã giao dịch ngân hàng để đối chiếu sao kê; bắt buộc với PAYOUT và COLLECTION. */
+            reference?: string;
+            /** @description Ghi chú; ADJUSTMENT bắt buộc có lý do. */
+            note?: string;
         };
-        ShopChoice: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
-            name?: string;
-            status?: string;
-        };
-        TeamSession: {
-            kind?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            principalId?: string;
-            login?: string;
-            displayName?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            shopId?: string;
-            shopName?: string;
-            shops?: components["schemas"]["ShopChoice"][];
-            permissions?: string[];
-        };
-        TokenResponse: {
-            accessToken?: string;
-            refreshToken?: string;
-            tokenType?: string;
-            /** Format: int64 */
-            expiresIn?: number;
-            /** @enum {string} */
-            role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
-            user?: components["schemas"]["UserSummary"];
-        };
-        UserSummary: {
+        LedgerEntry: {
             /**
              * Format: uuid
              * @description UUID.
              */
             id?: string;
-            email?: string;
-            name?: string;
-            /** @enum {string} */
-            activeRole?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
-            availableRoles?: ("CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER")[];
-            /** @description Chỉ có với phiên của tài khoản chính hoặc thành viên: ai đăng nhập, cửa hàng đang làm việc và các cửa hàng được chọn. */
-            team?: components["schemas"]["TeamSession"];
-        };
-        TeamRecover: {
-            email: string;
-            code: string;
-            newPassword: string;
-        };
-        TeamEmail: {
-            email: string;
-        };
-        /** @description Chọn đúng một trong `roleId` hoặc `permissions`; áp dụng cho mọi cửa hàng trong `vendorIds`. */
-        MemberCreate: {
-            memberName: string;
-            phone?: string;
-            /** @description 2–40 ký tự a-z, 0-9, . _ -; không đổi được; `main` đã dành riêng. */
-            loginCode: string;
-            password: string;
-            confirmPassword: string;
-            email?: string;
+            /** @description ONLINE_EARNING, COD_COMMISSION, PAYOUT, COLLECTION, ADJUSTMENT, CASE_REFUND, CASE_COMMISSION_REVERSAL hoặc TAX_WITHHOLDING. */
+            type?: string;
+            /**
+             * Format: int32
+             * @description Có dấu: dương là nền tảng nợ quán thêm, âm là quán nợ thêm.
+             */
+            amount?: number;
             /**
              * Format: uuid
              * @description UUID.
              */
-            roleId?: string;
-            permissions?: string[];
-            vendorIds: string[];
-        };
-        /** @description `login` là tên đăng nhập đầy đủ để giao cho thành viên; mật khẩu không bao giờ được trả lại. */
-        MemberCreated: {
-            member?: components["schemas"]["TeamMember"];
-            login?: string;
-        };
-        MemberPassword: {
-            password: string;
-            confirmPassword: string;
-        };
-        MainAccountRegister: {
-            /** @description Tên hiển thị của tài khoản chính. */
-            accountName: string;
-            region?: string;
-            email: string;
-            phone?: string;
-            /** @description 3–40 ký tự a-z, 0-9, dấu chấm, gạch dưới, gạch ngang. Không đổi được; hệ thống thêm `:main` khi đăng nhập. */
-            username: string;
-            password: string;
-            confirmPassword: string;
-            nickname?: string;
-            code: string;
-            /** @description Mật khẩu của tài khoản cửa hàng đang đăng nhập. Không cần nếu vừa đăng nhập trong 10 phút. */
-            currentPassword?: string;
-        };
-        MainAccount: {
+            orderId?: string;
+            /**
+             * Format: int64
+             * @description Mã đơn hiển thị.
+             */
+            orderNumber?: number;
+            /** @description Mã giao dịch ngân hàng của khoản chi trả hoặc thu. */
+            reference?: string;
+            note?: string;
+            actedByType?: string;
             /**
              * Format: uuid
              * @description UUID.
              */
-            id?: string;
-            login?: string;
-            accountName?: string;
-            region?: string;
-            email?: string;
-            phone?: string;
-            nickname?: string;
+            actedById?: string;
             /**
              * Format: date-time
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
             createdAt?: string;
-            links?: components["schemas"]["ShopLink"][];
         };
-        /** @description `status`: PENDING_AUTHORIZATION, AUTHORIZED, DECLINED, CANCELLED, EXPIRED, UNLINKED. */
-        ShopLink: {
+        ExtendStatementRequest: {
+            /**
+             * Format: date-time
+             * @description Hạn mới: sau hạn hiện tại và không quá 30 ngày kể từ bây giờ.
+             */
+            dueAt: string;
+            /** @description Lý do gia hạn, được ghi lại. */
+            reason: string;
+        };
+        /** @description Một sao kê hoa hồng quán phải trả. */
+        CommissionStatement: {
             /**
              * Format: uuid
              * @description UUID.
              */
             id?: string;
+            /** @description WEEKLY (chốt hằng tuần) hoặc LIMIT (lập ngay khi nợ vượt hạn mức). */
+            kind?: string;
             /**
-             * Format: uuid
-             * @description UUID.
+             * Format: date
+             * @description Ngày bắt đầu kỳ, giờ Việt Nam.
              */
-            vendorId?: string;
-            shopName?: string;
+            periodStart?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm chốt: số dư tại đây là số tiền sao kê.
+             */
+            periodEnd?: string;
+            /**
+             * Format: int64
+             * @description Số tiền sao kê yêu cầu quán trả (đã gồm các khoản nợ trước đó).
+             */
+            amountDue?: number;
+            /**
+             * Format: int64
+             * @description Phần còn thiếu sau các khoản có vào sổ sau thời điểm chốt (trả nợ cũ nhất trước).
+             */
+            unpaid?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            dueAt?: string;
+            /** @description OPEN, OVERDUE hoặc PAID. */
             status?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            requestedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            expiresAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            decidedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            endedAt?: string;
+            /** @description Quản trị viên đã gia hạn. */
+            extended?: boolean;
+            /** @description Lý do gia hạn. */
+            extensionReason?: string;
         };
-        /** @description `<tên>:main` cho tài khoản chính, `<tên>:<mã>` cho thành viên. */
-        TeamLogin: {
-            login: string;
-            password: string;
-            captchaToken?: string;
-        };
-        LoginResponse: {
-            availableRoles?: ("CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER")[];
-            tokens?: components["schemas"]["TokenResponse"];
-            user?: components["schemas"]["UserSummary"];
-            /** @description true khi tài khoản đang chờ xoá và lần đăng nhập này đã huỷ việc xoá; rỗng trong các trường hợp khác. */
-            deletionCancelled?: boolean;
-        };
-        /** @description Email đăng nhập của tài khoản cửa hàng muốn liên kết, kèm mã gửi tới email tài khoản chính. */
-        ShopLinkRequest: {
-            shopEmail: string;
-            code: string;
+        ReviewModerationRequest: {
+            /** @description Lý do ẩn, bắt buộc (ghi vào nhật ký kiểm toán). */
+            reason: string;
         };
         /** @description Báo cáo một cửa hàng, một tin nhắn, một đánh giá hoặc phản hồi của quán. */
         ReportRequest: {
@@ -7765,9 +7233,155 @@ export interface components {
             /** @description true nếu người gọi đã có báo cáo đang mở cho nội dung này; khi đó trả về báo cáo cũ, không tạo thêm. */
             alreadyReported?: boolean;
         };
+        ReportDecisionRequest: {
+            /** @description `DISMISS` (không vi phạm), `DUPLICATE` (trùng báo cáo đã xử lý), `HIDE` (gỡ tin nhắn, ẩn đánh giá hoặc phản hồi), `RESTRICT` (gỡ tin và hạn chế người gửi nhắn tin `restrictDays` ngày, chỉ với tin nhắn), `ESCALATE` (chuyển sang đình chỉ hoặc điểm phạt; báo cáo không tự đình chỉ quán). */
+            action: string;
+            reason: string;
+            /**
+             * Format: int32
+             * @description Số ngày hạn chế nhắn tin, 1–30; chỉ dùng với `RESTRICT`.
+             */
+            restrictDays?: number;
+        };
+        ReportDetail: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            targetType?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            targetId?: string;
+            targetLabel?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            targetVendorId?: string;
+            reasonCode?: string;
+            note?: string;
+            /** @description `CUSTOMER` hoặc `SELLER`. */
+            reporterSide?: string;
+            /**
+             * Format: int64
+             * @description Báo cáo của người báo cáo trong 90 ngày: tổng số và số bị bác.
+             */
+            reporterReports90d?: number;
+            /** Format: int64 */
+            reporterDismissed90d?: number;
+            /**
+             * Format: int64
+             * @description Số báo cáo trước đây về cùng người hoặc quán đã bị xử lý.
+             */
+            targetActionedBefore?: number;
+            /** @description Nội dung tại lúc báo cáo. Tin nhắn có 10 tin trước và sau; ảnh là liên kết ngắn hạn. */
+            evidence?: {
+                [key: string]: unknown;
+            };
+            status?: string;
+            decisionCode?: string;
+            decisionReason?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            decidedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            contestedAt?: string;
+            contestNote?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+            /** @description Hành động quản trị viên này được chọn cho loại nội dung và quyền đang có. */
+            allowedActions?: string[];
+        };
         /** @description Người bị xử lý khiếu nại quyết định, một lần, trong 7 ngày. */
         ReportContestRequest: {
             note: string;
+        };
+        FailRefundRequest: {
+            /** @description Vì sao chuyển không được (tài khoản đóng, sai số...). Khách sẽ được yêu cầu nhập tài khoản khác. */
+            reason: string;
+        };
+        /** @description Tài khoản khách nhập để nhận hoàn tiền; số đầy đủ chỉ người có quyền `refund:process` thấy. */
+        RefundDestination: {
+            bankName?: string;
+            accountNumber?: string;
+            accountName?: string;
+        };
+        RefundRow: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            orderId?: string;
+            /**
+             * Format: int64
+             * @description Mã đơn hiển thị.
+             */
+            orderNumber?: number;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            customerId?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            amount?: number;
+            /** @description ORDER_CLOSED (đơn đã trả tiền bị huỷ/từ chối), LATE_PAYMENT (tiền đến sau khi đơn đã đóng), CASE_UPHELD. */
+            reason?: string;
+            /** @description REQUESTED (chờ quản trị chuyển khoản), NEEDS_DESTINATION (chờ khách nhập tài khoản), PROCESSING, COMPLETED, FAILED. */
+            status?: string;
+            /** @description GATEWAY (hoàn qua MoMo) hoặc MANUAL (chuyển khoản). */
+            mode?: string;
+            /**
+             * Format: int32
+             * @description Mã kết quả MoMo cuối cùng, vì sao hoàn qua MoMo không được.
+             */
+            gatewayResultCode?: number;
+            destination?: components["schemas"]["RefundDestination"];
+            /** @description Lý do lần chuyển khoản trước thất bại. */
+            failureReason?: string;
+            bankReference?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            transferredAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            completedAt?: string;
+        };
+        CompleteRefundRequest: {
+            /** @description Mã giao dịch của ngân hàng; mỗi mã chỉ dùng cho một khoản hoàn. */
+            bankReference: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm chuyển khoản; bỏ trống là lúc bấm xác nhận.
+             */
+            transferredAt?: string;
         };
         PushDeviceRequest: {
             token: string;
@@ -7802,6 +7416,75 @@ export interface components {
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
             createdAt?: string;
+        };
+        WaivePenaltyRequest: {
+            /** @description Lý do miễn điểm (ví dụ sự cố của nền tảng làm đơn thất bại); quán thấy lý do này. */
+            reason: string;
+        };
+        PenaltyRecord: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** Format: int32 */
+            points?: number;
+            source?: string;
+            /** Format: date */
+            weekStart?: string;
+            /** Format: int32 */
+            finishedOrders?: number;
+            /** Format: int32 */
+            faultOrders?: number;
+            reason?: string;
+            /** @description ACTIVE hoặc WAIVED. */
+            status?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            issuedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            expiresAt?: string;
+            /** @description Đã hết hạn 90 ngày (không còn tính điểm). */
+            expired?: boolean;
+            /** @description PENDING, ACCEPTED hoặc REJECTED; vắng mặt khi chưa kháng nghị. */
+            appealStatus?: string;
+            appealReason?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            appealedAt?: string;
+            appealDecisionReason?: string;
+            decisionReason?: string;
+        };
+        ShopPenaltyHistory: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            vendorId?: string;
+            name?: string;
+            /** Format: int32 */
+            activePoints?: number;
+            consequence?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            restrictionStartsAt?: string;
+            reviewFlagged?: boolean;
+            penalties?: components["schemas"]["PenaltyRecord"][];
+        };
+        DecidePenaltyAppealRequest: {
+            /** @description ACCEPT (miễn điểm) hoặc REJECT (giữ nguyên). */
+            decision: string;
+            /** @description Lý do quyết định; quán thấy lý do này. */
+            reason: string;
         };
         Webhook: {
             /**
@@ -7911,6 +7594,18 @@ export interface components {
             refund?: components["schemas"]["OrderRefund"];
             /** @description Đánh giá của khách cho đơn này; vắng mặt khi chưa đánh giá. */
             review?: components["schemas"]["OrderReviewed"];
+            /**
+             * Format: date-time
+             * @description Chỉ khi người xem là quán: hạn quán phải trả lời đơn mới; đếm ngược khi đơn còn mới.
+             */
+            responseDeadline?: string;
+            /**
+             * Format: date-time
+             * @description Chỉ khi người xem là quán: hạn giao đơn cho khách, từ lúc nhận đơn đến lúc rời bếp.
+             */
+            handoverDeadline?: string;
+            /** @description Chỉ khi người xem là quán: điện thoại và địa chỉ của khách đã bị che vì đơn đã xong và hết thời hạn khiếu nại. */
+            contactMasked?: boolean;
         };
         OrderLine: {
             /**
@@ -8031,6 +7726,10 @@ export interface components {
              */
             grandTotal?: number;
         };
+        OrderStepRequest: {
+            /** @enum {string} */
+            to: "PENDING_PAYMENT" | "PLACED" | "CONFIRMED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "REJECTED" | "CANCELLED" | "NOT_DELIVERED";
+        };
         ReportNotReceivedRequest: {
             /** @description Ghi chú thêm (không bắt buộc). */
             note?: string;
@@ -8127,6 +7826,9 @@ export interface components {
             /** @description Liên kết xem ảnh, hết hạn sau ít phút. */
             url?: string;
         };
+        OrderReasonRequest: {
+            reason?: string;
+        };
         AnswerNoShowRequest: {
             /** @description UNABLE (tôi không nhận được hoặc không muốn nhận: đơn kết thúc, tính vào bộ đếm lạm dụng), RECEIVED (tôi đã nhận: đơn thành đã giao) hoặc SHOP_NEVER_CAME (quán không đến hoặc không gọi: quản trị viên quyết, cần ghi chú). */
             answer: string;
@@ -8171,6 +7873,133 @@ export interface components {
         };
         CancelOrderRequest: {
             reason?: string;
+        };
+        ReopenOrderCaseRequest: {
+            /** @description Lý do mở lại, được ghi lại. */
+            reason: string;
+        };
+        DecideOrderCaseRequest: {
+            /** @description UPHELD (khách được hoàn tiền, quán chịu) hoặc DISMISSED (không có gì thay đổi về tiền). */
+            outcome: string;
+            /** @description Lý do; cả khách và quán đều thấy. */
+            reason: string;
+            /** @description Chấp nhận ít hơn đã báo: chỉ các dòng này, mỗi dòng số phần từ 1 đến số khách báo; tiền tính lại theo tỷ lệ từ số đã lưu. Chỉ với UPHELD và các loại thiếu món, sai món, chất lượng. */
+            lines?: components["schemas"]["CaseLineRequest"][];
+            /** @description Chỉ với báo cáo khách vắng mặt, bắt buộc: CUSTOMER_AT_FAULT (UPHELD, đơn kết thúc NOT_DELIVERED), CUSTOMER_RECEIVED (DISMISSED, đơn thành DELIVERED) hoặc SHOP_NEVER_CAME (DISMISSED, đơn bị huỷ, hoàn tiền đầy đủ nếu đã trả online, quán bị ghi lỗi). */
+            noShowOutcome?: string;
+        };
+        ModerationTermRequest: {
+            term: string;
+        };
+        /** @description Một từ hoặc cụm từ bị che bằng *** trong tin nhắn người nhận đọc. */
+        ModerationTerm: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            term?: string;
+            active?: boolean;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+        };
+        /** @description Những gì còn chặn việc đóng. Cửa hàng chỉ thành CLOSED khi tất cả đều bằng 0. */
+        ClosureBlockers: {
+            /**
+             * Format: int64
+             * @description Đơn đang làm: chờ quán nhận, đã nhận, đang chuẩn bị, đang giao.
+             */
+            ordersInProgress?: number;
+            /**
+             * Format: int64
+             * @description Khiếu nại còn chờ quán, khách hoặc quản trị viên.
+             */
+            openCases?: number;
+            /**
+             * Format: int64
+             * @description Kháng nghị điểm phạt còn chờ quản trị viên.
+             */
+            pendingAppeals?: number;
+            /**
+             * Format: int64
+             * @description Tiền đang bị giữ cho các khiếu nại chưa quyết.
+             */
+            heldForCases?: number;
+            /**
+             * Format: int64
+             * @description Số dư sổ cái: dương là nền tảng nợ quán (chi trả), âm là quán nợ nền tảng (thu hoặc xoá bằng bút toán điều chỉnh kèm lý do).
+             */
+            balance?: number;
+            /** @description Không còn gì chặn. */
+            ready?: boolean;
+        };
+        EndSuspensionRequest: {
+            /** @description Lý do huỷ đình chỉ hoặc khôi phục quán, được ghi lại; quán thấy lý do này. */
+            reason: string;
+        };
+        ShopSuspension: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** @description SCHEDULED (có báo trước) hoặc IMMEDIATE (theo yêu cầu của cơ quan có thẩm quyền). */
+            kind?: string;
+            /** @description SCHEDULED (đang trong thời gian báo trước, quán vẫn hoạt động), APPLIED (đang bị đình chỉ), CANCELLED hoặc LIFTED. */
+            status?: string;
+            reason?: string;
+            authorityReference?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            noticeSentAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            effectiveAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            appliedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            endedAt?: string;
+            endReason?: string;
+        };
+        SuspendShopRequest: {
+            /** @description Lý do đình chỉ; quán thấy lý do này ngay khi được báo. */
+            reason: string;
+            /**
+             * Format: date-time
+             * @description Ngày hiệu lực, cách bây giờ ít nhất 5 ngày (`legal.seller_restriction_notice_days`); bỏ trống là đúng 5 ngày.
+             */
+            effectiveAt?: string;
+            /** @description Chỉ đình chỉ ngay khi có yêu cầu của cơ quan có thẩm quyền: đặt true và ghi số hiệu, ngày của yêu cầu ở `authorityReference`. Khi đó không có `effectiveAt`. */
+            immediate?: boolean;
+            /** @description Số hiệu và ngày của yêu cầu từ cơ quan có thẩm quyền; bắt buộc khi `immediate`. */
+            authorityReference?: string;
+        };
+        AddPenaltyRequest: {
+            /**
+             * Format: int32
+             * @description Số điểm cộng, từ 1 đến 3.
+             */
+            points: number;
+            /** @description Lý do cộng điểm; quán thấy lý do này. */
+            reason: string;
         };
         VoucherCreateRequest: {
             code: string;
@@ -8336,13 +8165,6 @@ export interface components {
              */
             grandTotal?: number;
         };
-        OrderStepRequest: {
-            /** @enum {string} */
-            to: "PENDING_PAYMENT" | "PLACED" | "CONFIRMED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "REJECTED" | "CANCELLED" | "NOT_DELIVERED";
-        };
-        OrderReasonRequest: {
-            reason?: string;
-        };
         ReportNoShowRequest: {
             /** @description Đã làm gì để liên lạc: gọi, gõ cửa, chờ bao lâu. */
             note: string;
@@ -8381,10 +8203,6 @@ export interface components {
              * @description Giá trước giảm, phải lớn hơn `price`; bỏ trống nếu món không giảm giá.
              */
             originalPrice?: number;
-        };
-        /** @description Cần mật khẩu khi lần đăng nhập thật gần nhất đã hơn 10 phút. */
-        AuthorizeLink: {
-            password?: string;
         };
         ResolveDishCategoryRequest: {
             /**
@@ -8466,6 +8284,24 @@ export interface components {
             categoryId: string;
             note: string;
         };
+        ShopRejectRequest: {
+            reason: string;
+        };
+        ShopDecision: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            vendorId?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            ownerUserId?: string;
+            shopName?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED" | "CLOSING" | "CLOSED";
+        };
         /** @description Yêu cầu cần người xử lý. Tải dữ liệu dùng `POST /api/me/data-export`, xoá tài khoản dùng luồng xoá tài khoản. */
         DataRequestCreate: {
             /** @description `CORRECT` (sửa dữ liệu không tự sửa được), `WITHDRAW` (rút lại đồng ý), `RESTRICT` (hạn chế xử lý), `OBJECT` (phản đối xử lý). */
@@ -8508,706 +8344,6 @@ export interface components {
             /** @description Liên kết tải tệp dữ liệu (15 phút), chỉ với yêu cầu tải dữ liệu đã xong trong 7 ngày. */
             downloadUrl?: string;
         };
-        AcceptLegalDocumentsRequest: {
-            /** @description Id của các văn bản đang chờ đồng ý, đúng như `GET /api/legal/pending`. */
-            documentIds: string[];
-        };
-        HelpChatQuestion: {
-            question: string;
-            /** @description `CUSTOMER` hoặc `SELLER` khi chưa đăng nhập; đã đăng nhập thì lấy theo vai trò đang dùng. */
-            audience?: string;
-        };
-        /** @description Câu trả lời lấy nguyên văn từ một bài trợ giúp do quản trị viên viết; không có mô hình sinh văn bản. */
-        HelpChatAnswer: {
-            /** @description Có bài trợ giúp phù hợp. */
-            matched?: boolean;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            articleId?: string;
-            title?: string;
-            /** @description Nội dung bài trợ giúp, hoặc lời gợi ý xem trung tâm trợ giúp khi không tìm thấy. */
-            answer?: string;
-            suggestions?: components["schemas"]["HelpChatSuggestion"][];
-        };
-        /** @description Bài trợ giúp khác cũng liên quan. */
-        HelpChatSuggestion: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            articleId?: string;
-            title?: string;
-        };
-        GeoPoint: {
-            /** Format: double */
-            lat?: number;
-            /** Format: double */
-            lng?: number;
-        };
-        GeoTourRequest: {
-            stops: components["schemas"]["GeoPoint"][];
-        };
-        GeoTour: {
-            order?: number[];
-            /** Format: double */
-            distanceKm?: number;
-            /** Format: double */
-            durationMinutes?: number;
-        };
-        DeveloperLogin: {
-            email: string;
-            password: string;
-            captchaToken?: string;
-        };
-        /** @description Gửi đội ngũ phát triển; quản trị viên duyệt rồi mới vào được trang tài liệu API. */
-        DeveloperAccessRequestCreate: {
-            name: string;
-            email: string;
-            /** @description Công ty hoặc nhóm, không bắt buộc. */
-            company?: string;
-            /** @description Trang web hoặc kho mã, không bắt buộc; phải bắt đầu bằng https://. */
-            website?: string;
-            /** @description Bạn định dùng API để làm gì, 20–1000 ký tự. */
-            purpose: string;
-            captchaToken?: string;
-        };
-        DeveloperAccessRequestReceived: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            status?: string;
-        };
-        /** @description Tin nhắn mới nhất của cuộc trò chuyện, để hiện xem trước. */
-        ConversationLastMessage: {
-            /** @description Chữ của tin nhắn; rỗng nếu chỉ có ảnh. */
-            text?: string;
-            hasImage?: boolean;
-            /** @description `CUSTOMER` hoặc `SHOP`. */
-            sender?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            sentAt?: string;
-        };
-        ConversationSummary: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
-            shopName?: string;
-            /** @description Tên tài khoản của khách. */
-            customerName?: string;
-            lastMessage?: components["schemas"]["ConversationLastMessage"];
-            /** @description Có tin của bên kia mới hơn lần đọc gần nhất của phía người gọi (khách, hoặc cả cửa hàng). */
-            unread?: boolean;
-            /** @description Phía người gọi đã chặn bên kia; gửi tin bị từ chối cho tới khi bỏ chặn. */
-            blockedByMe?: boolean;
-            /** @description Bên kia đã đóng cuộc trò chuyện; người gọi không gửi được, lịch sử vẫn đọc được. */
-            blockedByOther?: boolean;
-        };
-        ChatImageUpload: {
-            /** @description Gửi trong `imageKey` của tin nhắn. */
-            imageKey?: string;
-            imageUrl?: string;
-        };
-        RoleRequest: {
-            /** @enum {string} */
-            role: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
-        };
-        SetPassword: {
-            token: string;
-            newPassword: string;
-        };
-        EmailRequest: {
-            email: string;
-            captchaToken?: string;
-        };
-        StatusResponse: {
-            status?: string;
-        };
-        RegisterRequest: {
-            email: string;
-            password?: string;
-            name?: string;
-            /** @enum {string} */
-            role: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
-            acceptedDocumentIds?: string[];
-            marketingConsent?: boolean;
-            captchaToken?: string;
-        };
-        RegisterResponse: {
-            /** @enum {string} */
-            status?: "VERIFICATION_SENT" | "ACCOUNT_LINKED";
-            tokens?: components["schemas"]["TokenResponse"];
-        };
-        RefreshRequest: {
-            refreshToken?: string;
-        };
-        /** @description Trình duyệt hỏi trạng thái hoặc đổi phiên đã xác nhận lấy token. */
-        Poll: {
-            /** @description UUID. */
-            sessionId: string;
-            pollToken: string;
-        };
-        /** @description Trạng thái phiên mà trình duyệt thấy. */
-        Status: {
-            /** @enum {string} */
-            state?: "PENDING" | "SCANNED" | "CONFIRMED" | "REJECTED" | "EXPIRED";
-        };
-        /** @description Phiên đăng nhập bằng mã QR vừa tạo trên web. */
-        Started: {
-            /** @description Mã của phiên, nằm trong mã QR. */
-            sessionId?: string;
-            /** @description Bí mật chỉ trình duyệt giữ, dùng để hỏi trạng thái và lấy token; không nằm trong mã QR. */
-            pollToken?: string;
-            /**
-             * @description Nội dung cần vẽ thành mã QR.
-             * @example bonbon://qr-login?s=...
-             */
-            qrContent?: string;
-            /**
-             * Format: int64
-             * @description Số giây còn hiệu lực.
-             */
-            expiresInSeconds?: number;
-        };
-        /** @description Điện thoại gửi mã phiên đọc được từ mã QR. */
-        Scan: {
-            /** @description UUID. */
-            sessionId: string;
-        };
-        /** @description Thông tin của trình duyệt đang chờ đăng nhập, cho người bán đối chiếu trước khi xác nhận. */
-        Inspect: {
-            /**
-             * @description Trình duyệt và hệ điều hành, đọc từ User-Agent.
-             * @example Chrome trên Windows
-             */
-            device?: string;
-            /** @description Địa chỉ IP của trình duyệt. */
-            ip?: string;
-            /**
-             * Format: date-time
-             * @description Lúc trình duyệt tạo mã.
-             */
-            requestedAt?: string;
-            /**
-             * Format: date-time
-             * @description Lúc mã hết hạn.
-             */
-            expiresAt?: string;
-        };
-        Logout: {
-            refreshToken?: string;
-        };
-        LogoutAll: {
-            password?: string;
-        };
-        LoginRequest: {
-            email: string;
-            password: string;
-            captchaToken?: string;
-            /**
-             * @description CUSTOMER hoặc SELLER: tài khoản nào của email này. Ứng dụng khách gửi CUSTOMER, trang người bán gửi SELLER.
-             * @enum {string}
-             */
-            role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
-        };
-        OAuthLoginRequest: {
-            /** @enum {string} */
-            provider: "GOOGLE";
-            token: string;
-            /** @enum {string} */
-            role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
-            acceptedDocumentIds?: string[];
-            marketingConsent?: boolean;
-            password?: string;
-            captchaToken?: string;
-        };
-        AccountLinkRequest: {
-            /** @description Mật khẩu của tài khoản kia (cùng email). Bỏ trống khi dùng `googleToken`. */
-            password?: string;
-            /** @description ID token Google đã dùng để đăng nhập tài khoản kia. */
-            googleToken?: string;
-            captchaToken?: string;
-        };
-        AccountLinkStatus: {
-            /** @description Đã liên kết với tài khoản kia hay chưa. */
-            linked?: boolean;
-            /**
-             * @description Loại tài khoản kia: CUSTOMER khi đang ở tài khoản bán hàng và ngược lại.
-             * @enum {string}
-             */
-            otherRole?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
-            /** @description Email đang có tài khoản loại kia, đã liên kết hay chưa. */
-            otherAccountExists?: boolean;
-            /** @description Email của tài khoản đã liên kết; rỗng khi chưa liên kết. */
-            linkedEmail?: string;
-        };
-        EmailStatusRequest: {
-            email: string;
-        };
-        EmailStatusResponse: {
-            /** @enum {string} */
-            status?: "NEW" | "SELLER";
-        };
-        AdminTicketReplyRequest: {
-            /** @description Câu trả lời, tối đa 2.000 ký tự. */
-            body: string;
-        };
-        /** @description Phiếu kèm toàn bộ tin nhắn. Không kèm thông tin liên hệ: dùng tra cứu khách theo `userId` và tra cứu đơn theo `orderId` (cần quyền riêng). */
-        AdminSupportTicketDetail: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            subject?: string;
-            status?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            userId?: string;
-            userName?: string;
-            audience?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            orderId?: string;
-            /** Format: int64 */
-            orderNumber?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            updatedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            closedAt?: string;
-            closedBy?: string;
-            messages?: components["schemas"]["AdminSupportTicketMessage"][];
-        };
-        AdminSupportTicketMessage: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            author?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            authorId?: string;
-            body?: string;
-            attachments?: components["schemas"]["SupportAttachment"][];
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-        };
-        ContactRequestAnswer: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            adminId?: string;
-            adminName?: string;
-            body?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-        };
-        ContactRequestDetail: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            fullName?: string;
-            email?: string;
-            role?: string;
-            topic?: string;
-            status?: string;
-            message?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            updatedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            closedAt?: string;
-            answers?: components["schemas"]["ContactRequestAnswer"][];
-        };
-        AnswerContactRequest: {
-            /** @description Câu trả lời gửi tới email của người hỏi, tối đa 2.000 ký tự. */
-            body: string;
-        };
-        AddPenaltyRequest: {
-            /**
-             * Format: int32
-             * @description Số điểm cộng, từ 1 đến 3.
-             */
-            points: number;
-            /** @description Lý do cộng điểm; quán thấy lý do này. */
-            reason: string;
-        };
-        PenaltyRecord: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** Format: int32 */
-            points?: number;
-            source?: string;
-            /** Format: date */
-            weekStart?: string;
-            /** Format: int32 */
-            finishedOrders?: number;
-            /** Format: int32 */
-            faultOrders?: number;
-            reason?: string;
-            /** @description ACTIVE hoặc WAIVED. */
-            status?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            issuedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            expiresAt?: string;
-            /** @description Đã hết hạn 90 ngày (không còn tính điểm). */
-            expired?: boolean;
-            /** @description PENDING, ACCEPTED hoặc REJECTED; vắng mặt khi chưa kháng nghị. */
-            appealStatus?: string;
-            appealReason?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            appealedAt?: string;
-            appealDecisionReason?: string;
-            decisionReason?: string;
-        };
-        ShopPenaltyHistory: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
-            name?: string;
-            /** Format: int32 */
-            activePoints?: number;
-            consequence?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            restrictionStartsAt?: string;
-            reviewFlagged?: boolean;
-            penalties?: components["schemas"]["PenaltyRecord"][];
-        };
-        WaivePenaltyRequest: {
-            /** @description Lý do miễn điểm (ví dụ sự cố của nền tảng làm đơn thất bại); quán thấy lý do này. */
-            reason: string;
-        };
-        DecidePenaltyAppealRequest: {
-            /** @description ACCEPT (miễn điểm) hoặc REJECT (giữ nguyên). */
-            decision: string;
-            /** @description Lý do quyết định; quán thấy lý do này. */
-            reason: string;
-        };
-        /** @description Một khoản tiền đã chuyển ngoài hệ thống, ghi lại vào sổ. */
-        RecordLedgerEntryRequest: {
-            /** @description PAYOUT (chuyển cho quán), COLLECTION (nhận từ quán nợ hoa hồng) hoặc ADJUSTMENT (điều chỉnh có lý do). */
-            type: string;
-            /**
-             * Format: int64
-             * @description Số tiền VND. PAYOUT và COLLECTION: số dương, hệ thống tự gán dấu. ADJUSTMENT: có dấu (dương cộng cho quán, âm trừ của quán), khác 0.
-             */
-            amount: number;
-            /** @description Mã giao dịch ngân hàng để đối chiếu sao kê; bắt buộc với PAYOUT và COLLECTION. */
-            reference?: string;
-            /** @description Ghi chú; ADJUSTMENT bắt buộc có lý do. */
-            note?: string;
-        };
-        LedgerEntry: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** @description ONLINE_EARNING, COD_COMMISSION, PAYOUT, COLLECTION, ADJUSTMENT, CASE_REFUND, CASE_COMMISSION_REVERSAL hoặc TAX_WITHHOLDING. */
-            type?: string;
-            /**
-             * Format: int32
-             * @description Có dấu: dương là nền tảng nợ quán thêm, âm là quán nợ thêm.
-             */
-            amount?: number;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            orderId?: string;
-            /**
-             * Format: int64
-             * @description Mã đơn hiển thị.
-             */
-            orderNumber?: number;
-            /** @description Mã giao dịch ngân hàng của khoản chi trả hoặc thu. */
-            reference?: string;
-            note?: string;
-            actedByType?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            actedById?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-        };
-        ExtendStatementRequest: {
-            /**
-             * Format: date-time
-             * @description Hạn mới: sau hạn hiện tại và không quá 30 ngày kể từ bây giờ.
-             */
-            dueAt: string;
-            /** @description Lý do gia hạn, được ghi lại. */
-            reason: string;
-        };
-        /** @description Một sao kê hoa hồng quán phải trả. */
-        CommissionStatement: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** @description WEEKLY (chốt hằng tuần) hoặc LIMIT (lập ngay khi nợ vượt hạn mức). */
-            kind?: string;
-            /**
-             * Format: date
-             * @description Ngày bắt đầu kỳ, giờ Việt Nam.
-             */
-            periodStart?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm chốt: số dư tại đây là số tiền sao kê.
-             */
-            periodEnd?: string;
-            /**
-             * Format: int64
-             * @description Số tiền sao kê yêu cầu quán trả (đã gồm các khoản nợ trước đó).
-             */
-            amountDue?: number;
-            /**
-             * Format: int64
-             * @description Phần còn thiếu sau các khoản có vào sổ sau thời điểm chốt (trả nợ cũ nhất trước).
-             */
-            unpaid?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            dueAt?: string;
-            /** @description OPEN, OVERDUE hoặc PAID. */
-            status?: string;
-            /** @description Quản trị viên đã gia hạn. */
-            extended?: boolean;
-            /** @description Lý do gia hạn. */
-            extensionReason?: string;
-        };
-        ReviewModerationRequest: {
-            /** @description Lý do ẩn, bắt buộc (ghi vào nhật ký kiểm toán). */
-            reason: string;
-        };
-        ReportDecisionRequest: {
-            /** @description `DISMISS` (không vi phạm), `DUPLICATE` (trùng báo cáo đã xử lý), `HIDE` (gỡ tin nhắn, ẩn đánh giá hoặc phản hồi), `RESTRICT` (gỡ tin và hạn chế người gửi nhắn tin `restrictDays` ngày, chỉ với tin nhắn), `ESCALATE` (chuyển sang đình chỉ hoặc điểm phạt; báo cáo không tự đình chỉ quán). */
-            action: string;
-            reason: string;
-            /**
-             * Format: int32
-             * @description Số ngày hạn chế nhắn tin, 1–30; chỉ dùng với `RESTRICT`.
-             */
-            restrictDays?: number;
-        };
-        ReportDetail: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            targetType?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            targetId?: string;
-            targetLabel?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            targetVendorId?: string;
-            reasonCode?: string;
-            note?: string;
-            /** @description `CUSTOMER` hoặc `SELLER`. */
-            reporterSide?: string;
-            /**
-             * Format: int64
-             * @description Báo cáo của người báo cáo trong 90 ngày: tổng số và số bị bác.
-             */
-            reporterReports90d?: number;
-            /** Format: int64 */
-            reporterDismissed90d?: number;
-            /**
-             * Format: int64
-             * @description Số báo cáo trước đây về cùng người hoặc quán đã bị xử lý.
-             */
-            targetActionedBefore?: number;
-            /** @description Nội dung tại lúc báo cáo. Tin nhắn có 10 tin trước và sau; ảnh là liên kết ngắn hạn. */
-            evidence?: {
-                [key: string]: unknown;
-            };
-            status?: string;
-            decisionCode?: string;
-            decisionReason?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            decidedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            contestedAt?: string;
-            contestNote?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            /** @description Hành động quản trị viên này được chọn cho loại nội dung và quyền đang có. */
-            allowedActions?: string[];
-        };
-        FailRefundRequest: {
-            /** @description Vì sao chuyển không được (tài khoản đóng, sai số...). Khách sẽ được yêu cầu nhập tài khoản khác. */
-            reason: string;
-        };
-        /** @description Tài khoản khách nhập để nhận hoàn tiền; số đầy đủ chỉ người có quyền `refund:process` thấy. */
-        RefundDestination: {
-            bankName?: string;
-            accountNumber?: string;
-            accountName?: string;
-        };
-        RefundRow: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            orderId?: string;
-            /**
-             * Format: int64
-             * @description Mã đơn hiển thị.
-             */
-            orderNumber?: number;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            customerId?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            amount?: number;
-            /** @description ORDER_CLOSED (đơn đã trả tiền bị huỷ/từ chối), LATE_PAYMENT (tiền đến sau khi đơn đã đóng), CASE_UPHELD. */
-            reason?: string;
-            /** @description REQUESTED (chờ quản trị chuyển khoản), NEEDS_DESTINATION (chờ khách nhập tài khoản), PROCESSING, COMPLETED, FAILED. */
-            status?: string;
-            /** @description GATEWAY (hoàn qua MoMo) hoặc MANUAL (chuyển khoản). */
-            mode?: string;
-            /**
-             * Format: int32
-             * @description Mã kết quả MoMo cuối cùng, vì sao hoàn qua MoMo không được.
-             */
-            gatewayResultCode?: number;
-            destination?: components["schemas"]["RefundDestination"];
-            /** @description Lý do lần chuyển khoản trước thất bại. */
-            failureReason?: string;
-            bankReference?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            transferredAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            completedAt?: string;
-        };
-        CompleteRefundRequest: {
-            /** @description Mã giao dịch của ngân hàng; mỗi mã chỉ dùng cho một khoản hoàn. */
-            bankReference: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm chuyển khoản; bỏ trống là lúc bấm xác nhận.
-             */
-            transferredAt?: string;
-        };
         RevealContactRequest: {
             /** @description Lý do xem thông tin đầy đủ: DISPUTE (tranh chấp), DATA_REQUEST (yêu cầu về dữ liệu), SAFETY (an toàn) hoặc OTHER (khác, bắt buộc ghi chú). */
             reason: string;
@@ -9221,145 +8357,13 @@ export interface components {
             deliveryPhone?: string;
             deliveryAddress?: string;
         };
-        ReopenOrderCaseRequest: {
-            /** @description Lý do mở lại, được ghi lại. */
-            reason: string;
+        RevealedCustomerContact: {
+            email?: string;
+            phone?: string;
         };
-        DecideOrderCaseRequest: {
-            /** @description UPHELD (khách được hoàn tiền, quán chịu) hoặc DISMISSED (không có gì thay đổi về tiền). */
-            outcome: string;
-            /** @description Lý do; cả khách và quán đều thấy. */
-            reason: string;
-            /** @description Chấp nhận ít hơn đã báo: chỉ các dòng này, mỗi dòng số phần từ 1 đến số khách báo; tiền tính lại theo tỷ lệ từ số đã lưu. Chỉ với UPHELD và các loại thiếu món, sai món, chất lượng. */
-            lines?: components["schemas"]["CaseLineRequest"][];
-            /** @description Chỉ với báo cáo khách vắng mặt, bắt buộc: CUSTOMER_AT_FAULT (UPHELD, đơn kết thúc NOT_DELIVERED), CUSTOMER_RECEIVED (DISMISSED, đơn thành DELIVERED) hoặc SHOP_NEVER_CAME (DISMISSED, đơn bị huỷ, hoàn tiền đầy đủ nếu đã trả online, quán bị ghi lỗi). */
-            noShowOutcome?: string;
-        };
-        ModerationTermRequest: {
-            term: string;
-        };
-        /** @description Một từ hoặc cụm từ bị che bằng *** trong tin nhắn người nhận đọc. */
-        ModerationTerm: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            term?: string;
-            active?: boolean;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-        };
-        /** @description Những gì còn chặn việc đóng. Cửa hàng chỉ thành CLOSED khi tất cả đều bằng 0. */
-        ClosureBlockers: {
-            /**
-             * Format: int64
-             * @description Đơn đang làm: chờ quán nhận, đã nhận, đang chuẩn bị, đang giao.
-             */
-            ordersInProgress?: number;
-            /**
-             * Format: int64
-             * @description Khiếu nại còn chờ quán, khách hoặc quản trị viên.
-             */
-            openCases?: number;
-            /**
-             * Format: int64
-             * @description Kháng nghị điểm phạt còn chờ quản trị viên.
-             */
-            pendingAppeals?: number;
-            /**
-             * Format: int64
-             * @description Tiền đang bị giữ cho các khiếu nại chưa quyết.
-             */
-            heldForCases?: number;
-            /**
-             * Format: int64
-             * @description Số dư sổ cái: dương là nền tảng nợ quán (chi trả), âm là quán nợ nền tảng (thu hoặc xoá bằng bút toán điều chỉnh kèm lý do).
-             */
-            balance?: number;
-            /** @description Không còn gì chặn. */
-            ready?: boolean;
-        };
-        EndSuspensionRequest: {
-            /** @description Lý do huỷ đình chỉ hoặc khôi phục quán, được ghi lại; quán thấy lý do này. */
-            reason: string;
-        };
-        ShopSuspension: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** @description SCHEDULED (có báo trước) hoặc IMMEDIATE (theo yêu cầu của cơ quan có thẩm quyền). */
-            kind?: string;
-            /** @description SCHEDULED (đang trong thời gian báo trước, quán vẫn hoạt động), APPLIED (đang bị đình chỉ), CANCELLED hoặc LIFTED. */
-            status?: string;
-            reason?: string;
-            authorityReference?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            noticeSentAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            effectiveAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            appliedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            endedAt?: string;
-            endReason?: string;
-        };
-        SuspendShopRequest: {
-            /** @description Lý do đình chỉ; quán thấy lý do này ngay khi được báo. */
-            reason: string;
-            /**
-             * Format: date-time
-             * @description Ngày hiệu lực, cách bây giờ ít nhất 5 ngày (`legal.seller_restriction_notice_days`); bỏ trống là đúng 5 ngày.
-             */
-            effectiveAt?: string;
-            /** @description Chỉ đình chỉ ngay khi có yêu cầu của cơ quan có thẩm quyền: đặt true và ghi số hiệu, ngày của yêu cầu ở `authorityReference`. Khi đó không có `effectiveAt`. */
-            immediate?: boolean;
-            /** @description Số hiệu và ngày của yêu cầu từ cơ quan có thẩm quyền; bắt buộc khi `immediate`. */
-            authorityReference?: string;
-        };
-        ShopRejectRequest: {
-            reason: string;
-        };
-        ShopDecision: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            ownerUserId?: string;
-            shopName?: string;
-            /** @enum {string} */
-            status?: "DRAFT" | "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED" | "CLOSING" | "CLOSED";
-        };
-        CreateAdminRequest: {
-            email: string;
-            name: string;
+        AcceptLegalDocumentsRequest: {
+            /** @description Id của các văn bản đang chờ đồng ý, đúng như `GET /api/legal/pending`. */
+            documentIds: string[];
         };
         /** @description Tạo bản nháp phiên bản mới của một loại văn bản. Mỗi loại chỉ có một bản nháp cùng lúc. */
         CreateLegalDraftRequest: {
@@ -9465,6 +8469,50 @@ export interface components {
              */
             updatedAt?: string;
         };
+        HelpChatQuestion: {
+            question: string;
+            /** @description `CUSTOMER` hoặc `SELLER` khi chưa đăng nhập; đã đăng nhập thì lấy theo vai trò đang dùng. */
+            audience?: string;
+        };
+        /** @description Câu trả lời lấy nguyên văn từ một bài trợ giúp do quản trị viên viết; không có mô hình sinh văn bản. */
+        HelpChatAnswer: {
+            /** @description Có bài trợ giúp phù hợp. */
+            matched?: boolean;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            articleId?: string;
+            title?: string;
+            /** @description Nội dung bài trợ giúp, hoặc lời gợi ý xem trung tâm trợ giúp khi không tìm thấy. */
+            answer?: string;
+            suggestions?: components["schemas"]["HelpChatSuggestion"][];
+        };
+        /** @description Bài trợ giúp khác cũng liên quan. */
+        HelpChatSuggestion: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            articleId?: string;
+            title?: string;
+        };
+        GeoPoint: {
+            /** Format: double */
+            lat?: number;
+            /** Format: double */
+            lng?: number;
+        };
+        GeoTourRequest: {
+            stops: components["schemas"]["GeoPoint"][];
+        };
+        GeoTour: {
+            order?: number[];
+            /** Format: double */
+            distanceKm?: number;
+            /** Format: double */
+            durationMinutes?: number;
+        };
         DisplayCategoryCreateRequest: {
             name: string;
             /** @description Ngành cấp 3 được gom vào danh mục này. */
@@ -9493,13 +8541,103 @@ export interface components {
              */
             deadlineAt?: string;
         };
+        DeveloperLogin: {
+            email: string;
+            password: string;
+            captchaToken?: string;
+        };
+        LoginResponse: {
+            availableRoles?: ("CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER")[];
+            tokens?: components["schemas"]["TokenResponse"];
+            user?: components["schemas"]["UserSummary"];
+            /** @description true khi tài khoản đang chờ xoá và lần đăng nhập này đã huỷ việc xoá; rỗng trong các trường hợp khác. */
+            deletionCancelled?: boolean;
+        };
+        TokenResponse: {
+            accessToken?: string;
+            refreshToken?: string;
+            tokenType?: string;
+            /** Format: int64 */
+            expiresIn?: number;
+            /** @enum {string} */
+            role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
+            user?: components["schemas"]["UserSummary"];
+        };
+        UserSummary: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            email?: string;
+            name?: string;
+            /** @enum {string} */
+            activeRole?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
+            availableRoles?: ("CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER")[];
+        };
+        /** @description Gửi đội ngũ phát triển; quản trị viên duyệt rồi mới vào được trang tài liệu API. */
+        DeveloperAccessRequestCreate: {
+            name: string;
+            email: string;
+            /** @description Công ty hoặc nhóm, không bắt buộc. */
+            company?: string;
+            /** @description Trang web hoặc kho mã, không bắt buộc; phải bắt đầu bằng https://. */
+            website?: string;
+            /** @description Bạn định dùng API để làm gì, 20–1000 ký tự. */
+            purpose: string;
+            captchaToken?: string;
+        };
+        DeveloperAccessRequestReceived: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            status?: string;
+        };
         DeveloperAccessReject: {
             /** @description Người gửi đọc được lý do, 1–500 ký tự. */
             reason: string;
         };
-        RevealedCustomerContact: {
-            email?: string;
-            phone?: string;
+        /** @description Tin nhắn mới nhất của cuộc trò chuyện, để hiện xem trước. */
+        ConversationLastMessage: {
+            /** @description Chữ của tin nhắn; rỗng nếu chỉ có ảnh. */
+            text?: string;
+            hasImage?: boolean;
+            /** @description `CUSTOMER` hoặc `SHOP`. */
+            sender?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            sentAt?: string;
+        };
+        ConversationSummary: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            vendorId?: string;
+            shopName?: string;
+            /** @description Tên tài khoản của khách. */
+            customerName?: string;
+            lastMessage?: components["schemas"]["ConversationLastMessage"];
+            /** @description Có tin của bên kia mới hơn lần đọc gần nhất của phía người gọi (khách, hoặc cả cửa hàng). */
+            unread?: boolean;
+            /** @description Phía người gọi đã chặn bên kia; gửi tin bị từ chối cho tới khi bỏ chặn. */
+            blockedByMe?: boolean;
+            /** @description Bên kia đã đóng cuộc trò chuyện; người gọi không gửi được, lịch sử vẫn đọc được. */
+            blockedByOther?: boolean;
+        };
+        ChatImageUpload: {
+            /** @description Gửi trong `imageKey` của tin nhắn. */
+            imageKey?: string;
+            imageUrl?: string;
         };
         DecideCategoryAppealRequest: {
             /** @description ACCEPT: món chuyển sang ngành quán xin (hoặc `categoryId` nếu khác). REJECT: ngành do hệ thống đặt giữ nguyên. */
@@ -9541,28 +8679,149 @@ export interface components {
             effectiveCommissionRate?: number;
             children?: components["schemas"]["CategoryNode"][];
         };
-        AdminLogoutRequest: {
+        RoleRequest: {
+            /** @enum {string} */
+            role: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
+        };
+        SetPassword: {
+            token: string;
+            newPassword: string;
+        };
+        EmailRequest: {
+            email: string;
+            captchaToken?: string;
+        };
+        StatusResponse: {
+            status?: string;
+        };
+        RegisterRequest: {
+            email: string;
+            password?: string;
+            name?: string;
+            /** @enum {string} */
+            role: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
+            acceptedDocumentIds?: string[];
+            marketingConsent?: boolean;
+            captchaToken?: string;
+        };
+        RegisterResponse: {
+            /** @enum {string} */
+            status?: "VERIFICATION_SENT" | "ACCOUNT_LINKED";
+            tokens?: components["schemas"]["TokenResponse"];
+        };
+        RefreshRequest: {
             refreshToken?: string;
         };
-        AdminLoginRequest: {
+        /** @description Trình duyệt hỏi trạng thái hoặc đổi phiên đã xác nhận lấy token. */
+        Poll: {
+            /** @description UUID. */
+            sessionId: string;
+            pollToken: string;
+        };
+        /** @description Trạng thái phiên mà trình duyệt thấy. */
+        Status: {
+            /** @enum {string} */
+            state?: "PENDING" | "SCANNED" | "CONFIRMED" | "REJECTED" | "EXPIRED";
+        };
+        /** @description Phiên đăng nhập bằng mã QR vừa tạo trên web. */
+        Started: {
+            /** @description Mã của phiên, nằm trong mã QR. */
+            sessionId?: string;
+            /** @description Bí mật chỉ trình duyệt giữ, dùng để hỏi trạng thái và lấy token; không nằm trong mã QR. */
+            pollToken?: string;
+            /**
+             * @description Nội dung cần vẽ thành mã QR.
+             * @example bonbon://qr-login?s=...
+             */
+            qrContent?: string;
+            /**
+             * Format: int64
+             * @description Số giây còn hiệu lực.
+             */
+            expiresInSeconds?: number;
+        };
+        /** @description Điện thoại gửi mã phiên đọc được từ mã QR. */
+        Scan: {
+            /** @description UUID. */
+            sessionId: string;
+        };
+        /** @description Thông tin của trình duyệt đang chờ đăng nhập, cho người bán đối chiếu trước khi xác nhận. */
+        Inspect: {
+            /**
+             * @description Trình duyệt và hệ điều hành, đọc từ User-Agent.
+             * @example Chrome trên Windows
+             */
+            device?: string;
+            /** @description Địa chỉ IP của trình duyệt. */
+            ip?: string;
+            /**
+             * Format: date-time
+             * @description Lúc trình duyệt tạo mã.
+             */
+            requestedAt?: string;
+            /**
+             * Format: date-time
+             * @description Lúc mã hết hạn.
+             */
+            expiresAt?: string;
+        };
+        Logout: {
+            refreshToken?: string;
+        };
+        LogoutAll: {
+            password?: string;
+        };
+        LoginRequest: {
             email: string;
             password: string;
             captchaToken?: string;
-        };
-        IssuedSession: {
-            accessToken?: string;
-            refreshToken?: string;
-            /** Format: int64 */
-            expiresIn?: number;
             /**
-             * Format: uuid
-             * @description UUID.
+             * @description CUSTOMER, SELLER hoặc ADMIN: tài khoản nào của email này. Ứng dụng khách gửi CUSTOMER, trang người bán gửi SELLER, trang quản trị gửi ADMIN.
+             * @enum {string}
              */
-            userId?: string;
-            email?: string;
-            name?: string;
+            role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
+        };
+        OAuthLoginRequest: {
+            /** @enum {string} */
+            provider: "GOOGLE";
+            token: string;
             /** @enum {string} */
             role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
+            acceptedDocumentIds?: string[];
+            marketingConsent?: boolean;
+            password?: string;
+            captchaToken?: string;
+        };
+        AccountLinkRequest: {
+            /** @description Mật khẩu của tài khoản kia (cùng email). Bỏ trống khi dùng `googleToken`. */
+            password?: string;
+            /** @description ID token Google đã dùng để đăng nhập tài khoản kia. */
+            googleToken?: string;
+            captchaToken?: string;
+        };
+        AccountLinkStatus: {
+            /** @description Đã liên kết với tài khoản kia hay chưa. */
+            linked?: boolean;
+            /**
+             * @description Loại tài khoản kia: CUSTOMER khi đang ở tài khoản bán hàng và ngược lại.
+             * @enum {string}
+             */
+            otherRole?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
+            /** @description Email đang có tài khoản loại kia, đã liên kết hay chưa. */
+            otherAccountExists?: boolean;
+            /** @description Email của tài khoản đã liên kết; rỗng khi chưa liên kết. */
+            linkedEmail?: string;
+        };
+        EmailStatusRequest: {
+            email: string;
+        };
+        EmailStatusResponse: {
+            /** @enum {string} */
+            status?: "NEW" | "SELLER";
+        };
+        CreateAdminRequest: {
+            email: string;
+            name: string;
         };
         /** @description MoMo: the phone number of the MoMo wallet. */
         LinkPaymentMethodRequest: {
@@ -9584,6 +8843,21 @@ export interface components {
         ChangePasswordRequest: {
             currentPassword: string;
             newPassword: string;
+        };
+        IssuedSession: {
+            accessToken?: string;
+            refreshToken?: string;
+            /** Format: int64 */
+            expiresIn?: number;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            userId?: string;
+            email?: string;
+            name?: string;
+            /** @enum {string} */
+            role?: "CUSTOMER" | "SELLER" | "ADMIN" | "DEVELOPER";
         };
         AddressCreateRequest: {
             label: string;
@@ -9617,12 +8891,8 @@ export interface components {
             isDefault?: boolean;
             note?: string;
         };
-        /** @description Chỉ gửi trường cần đổi. `status`: ACTIVE hoặc DISABLED. */
-        MemberUpdate: {
-            memberName?: string;
-            phone?: string;
-            email?: string;
-            status?: string;
+        ModerationTermActive: {
+            active: boolean;
         };
         VoucherUpdateRequest: {
             discountType?: string;
@@ -9722,9 +8992,6 @@ export interface components {
             status: "AVAILABLE" | "SOLD_OUT";
             /** @description Với `SOLD_OUT`: `TODAY` là hết đến 4 giờ sáng mai rồi tự bán lại; bỏ trống là hết đến khi bật lại. */
             until?: string;
-        };
-        ModerationTermActive: {
-            active: boolean;
         };
         /** @description Chỉ các trường được gửi mới đổi; chỉ sửa được bản nháp. */
         UpdateLegalDraftRequest: {
@@ -9994,906 +9261,6 @@ export interface components {
              */
             updatedAt?: string;
         };
-        SellerPermission: {
-            code?: string;
-            label?: string;
-            group?: string;
-        };
-        /** @description Thiết bị đang nhận thông báo đẩy của tài khoản. */
-        PushDeviceList: {
-            items?: components["schemas"]["PushDeviceView"][];
-        };
-        PushDeviceView: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            platform?: string;
-            appVersion?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            lastSeenAt?: string;
-        };
-        /** @description Ngân hàng trong danh sách Napas mà VietQR dùng. */
-        BankView: {
-            /**
-             * @description Mã BIN 6 số.
-             * @example 970436
-             */
-            bin?: string;
-            /**
-             * @description Mã viết tắt.
-             * @example VCB
-             */
-            code?: string;
-            /**
-             * @description Tên ngắn, dùng để lưu và hiển thị.
-             * @example Vietcombank
-             */
-            shortName?: string;
-            /**
-             * @description Tên đầy đủ.
-             * @example Ngân hàng TMCP Ngoại Thương Việt Nam
-             */
-            name?: string;
-        };
-        OrderPage: {
-            items?: components["schemas"]["OrderSummary"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        OrderSummary: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** Format: int64 */
-            number?: number;
-            /** @enum {string} */
-            status?: "PENDING_PAYMENT" | "PLACED" | "CONFIRMED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "REJECTED" | "CANCELLED" | "NOT_DELIVERED";
-            shopName?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            grandTotal?: number;
-            /** Format: int32 */
-            itemCount?: number;
-            itemsPreview?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            placedAt?: string;
-            paymentMethod?: string;
-            paymentStatus?: string;
-        };
-        OrderBankTransfer: {
-            bankName?: string;
-            bankBin?: string;
-            accountNumber?: string;
-            accountName?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            amount?: number;
-            message?: string;
-            qrPayload?: string;
-            received?: boolean;
-        };
-        NotificationItem: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            type?: string;
-            title?: string;
-            body?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            orderId?: string;
-            /** Format: int64 */
-            orderNumber?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            acknowledgedAt?: string;
-        };
-        NotificationPage: {
-            items?: components["schemas"]["NotificationItem"][];
-            /** Format: int64 */
-            unread?: number;
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        /** @description Tình trạng đình chỉ của chính quán. */
-        MyShopSuspension: {
-            /** @description NONE, SCHEDULED (sắp bị đình chỉ, vẫn hoạt động đến `effectiveAt`) hoặc SUSPENDED (đang bị đình chỉ). */
-            status?: string;
-            reason?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            effectiveAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            noticeSentAt?: string;
-        };
-        RevenueBucket: {
-            /**
-             * Format: date
-             * @description Ngày đầu kỳ.
-             */
-            start?: string;
-            /** Format: int64 */
-            orders?: number;
-            /** Format: int64 */
-            revenue?: number;
-            /** Format: int64 */
-            averageOrderValue?: number;
-        };
-        /** @description Doanh thu gộp của các đơn đã giao trong khoảng thời gian, theo từng ngày, tuần hoặc tháng. */
-        RevenueReport: {
-            /** Format: date */
-            from?: string;
-            /** Format: date */
-            to?: string;
-            /** @description day, week (bắt đầu từ thứ Hai) hoặc month, theo giờ Việt Nam. */
-            granularity?: string;
-            totals?: components["schemas"]["RevenueTotals"];
-            /** @description Mọi kỳ trong khoảng, kể cả kỳ không có đơn nào (0), cũ nhất trước: sẵn để vẽ biểu đồ. */
-            buckets?: components["schemas"]["RevenueBucket"][];
-        };
-        RevenueTotals: {
-            /**
-             * Format: int64
-             * @description Số đơn đã giao.
-             */
-            orders?: number;
-            /**
-             * Format: int64
-             * @description Tổng khách đã trả, gồm phí giao hàng, chưa trừ hoa hồng.
-             */
-            revenue?: number;
-            /**
-             * Format: int64
-             * @description Giá trị đơn trung bình; 0 khi chưa có đơn.
-             */
-            averageOrderValue?: number;
-        };
-        DishTrend: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            menuItemId?: string;
-            /** @description Số phần đã bán (đơn đã giao) trong từng tuần, tuần cũ nhất trước; mỗi tuần là 7 ngày tính lùi từ lúc xem. */
-            weeklyQuantity?: number[];
-        };
-        /** @description Số phần bán của từng món theo tuần, các tuần gần nhất; món không bán được phần nào trong khoảng này không có trong danh sách. */
-        DishTrends: {
-            /**
-             * Format: int32
-             * @description Số tuần của mỗi dãy.
-             */
-            weeks?: number;
-            items?: components["schemas"]["DishTrend"][];
-        };
-        BestSellingDish: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            menuItemId?: string;
-            /** @description Tên món lúc khách đặt (món đã đổi tên hoặc xoá vẫn hiện tên cũ). */
-            name?: string;
-            /**
-             * Format: int64
-             * @description Số phần đã bán.
-             */
-            quantity?: number;
-            /**
-             * Format: int64
-             * @description Tiền món của các phần đó (gồm lựa chọn thêm, không gồm phí giao).
-             */
-            revenue?: number;
-        };
-        /** @description Món bán chạy: xếp theo số lượng bán của các đơn đã giao. */
-        TopDishes: {
-            /** Format: date */
-            from?: string;
-            /** Format: date */
-            to?: string;
-            items?: components["schemas"]["BestSellingDish"][];
-        };
-        /** @description Tình trạng nợ hoa hồng của quán. Số tiền quá hạn luôn tính từ sổ cái. */
-        CommissionStanding: {
-            /** @description NONE, OVERDUE (đã báo trước), RESTRICTED (hạn chế hiển thị), PAUSED (tạm ngưng nhận đơn) hoặc REVIEW (chờ quản trị viên xem xét; quán vẫn tạm ngưng). */
-            stage?: string;
-            /**
-             * Format: int64
-             * @description Số quán đang nợ nền tảng (số dư âm đổi dấu), kể cả phần chưa đến hạn.
-             */
-            owed?: number;
-            /**
-             * Format: int64
-             * @description Phần đã quá hạn; 0 nghĩa là không có gì bị hạn chế.
-             */
-            overdue?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm bắt đầu quá hạn của đợt hiện tại.
-             */
-            overdueSince?: string;
-            /**
-             * Format: date-time
-             * @description Sớm nhất khi quán bị hạn chế hiển thị, luôn sau thông báo ít nhất 5 ngày.
-             */
-            restrictAt?: string;
-            /**
-             * Format: date-time
-             * @description Sớm nhất khi quán bị tạm ngưng nhận đơn.
-             */
-            pauseAt?: string;
-            /**
-             * Format: date-time
-             * @description Khi quán được chuyển cho quản trị viên xem xét (không bao giờ tự khoá).
-             */
-            reviewAt?: string;
-        };
-        CommissionStatementList: {
-            standing?: components["schemas"]["CommissionStanding"];
-            items?: components["schemas"]["CommissionStatement"][];
-        };
-        PerformanceStanding: {
-            /**
-             * Format: int32
-             * @description Điểm phạt còn hiệu lực (cấp trong 90 ngày gần nhất, chưa được miễn).
-             */
-            activePoints?: number;
-            /** @description NONE, WARNING (1–2 điểm: chỉ cảnh báo), RESTRICTION_SCHEDULED (từ 3 điểm: đã báo, chưa áp dụng) hoặc RESTRICTED (đang hạn chế hiển thị). */
-            consequence?: string;
-            /**
-             * Format: date-time
-             * @description Khi hạn chế hiển thị bắt đầu; luôn cách thông báo ít nhất 5 ngày.
-             */
-            restrictionStartsAt?: string;
-            /** @description Lý do hạn chế: PERFORMANCE (điểm phạt). Nợ hoa hồng quá hạn là một lý do khác, xem mục Thu nhập. */
-            reason?: string;
-        };
-        PerformanceWeek: {
-            /**
-             * Format: date
-             * @description Thứ Hai đầu tuần, giờ Việt Nam.
-             */
-            start?: string;
-            /**
-             * Format: date
-             * @description Chủ nhật cuối tuần.
-             */
-            end?: string;
-            /**
-             * Format: int64
-             * @description Số đơn đã đến bước quán nhận và kết thúc trong tuần.
-             */
-            finishedOrders?: number;
-            /**
-             * Format: int64
-             * @description Số đơn thất bại do quán.
-             */
-            faultOrders?: number;
-            /** @description Tỷ lệ phần trăm; luôn có, nhưng chỉ tính điểm phạt khi `counted` là true. */
-            ratePercent?: number;
-            /** @description Đủ số đơn tối thiểu (10) để tuần này được đánh giá. */
-            counted?: boolean;
-            /** @description Tuần này đã bị cộng điểm phạt. */
-            penalised?: boolean;
-            /** @description Tuần đang diễn ra: số liệu tạm tính, chưa đánh giá. */
-            current?: boolean;
-        };
-        ShopPenalty: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** Format: int32 */
-            points?: number;
-            /** @description WEEKLY (đánh giá hằng tuần) hoặc MANUAL (quản trị viên cộng). */
-            source?: string;
-            /** Format: date */
-            weekStart?: string;
-            reason?: string;
-            /** @description ACTIVE hoặc WAIVED (đã được miễn). */
-            status?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            issuedAt?: string;
-            /**
-             * Format: date-time
-             * @description Hết hiệu lực sau 90 ngày kể từ khi cấp.
-             */
-            expiresAt?: string;
-            /** @description Còn kháng nghị được: điểm đang hiệu lực, chưa kháng nghị, trong thời hạn 7 ngày. */
-            canAppeal?: boolean;
-            /**
-             * Format: date-time
-             * @description Hạn kháng nghị.
-             */
-            appealDeadline?: string;
-            /** @description PENDING, ACCEPTED hoặc REJECTED; vắng mặt khi chưa kháng nghị. */
-            appealStatus?: string;
-            /** @description Lý do quản trị viên quyết định kháng nghị hoặc miễn điểm. */
-            decisionReason?: string;
-        };
-        ShopPerformance: {
-            standing?: components["schemas"]["PerformanceStanding"];
-            /** @description Tuần hiện tại (tạm tính) rồi 8 tuần đã đóng gần nhất, mới nhất trước. */
-            weeks?: components["schemas"]["PerformanceWeek"][];
-            penalties?: components["schemas"]["ShopPenalty"][];
-            /**
-             * Format: int32
-             * @description Ngưỡng tỷ lệ lỗi (phần trăm); vượt ngưỡng một tuần đủ đơn thì bị cộng 1 điểm.
-             */
-            thresholdPercent?: number;
-            /**
-             * Format: int32
-             * @description Số đơn tối thiểu để một tuần được đánh giá.
-             */
-            minOrders?: number;
-        };
-        ShopFault: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            orderId?: string;
-            /** Format: int64 */
-            orderNumber?: number;
-            /** @description SHOP_REJECTED (quán từ chối), NO_RESPONSE (không trả lời kịp), HANDOVER_TIMEOUT (không giao đi kịp), SHOP_CANCELLED (huỷ sau khi nhận), INCIDENT_FULL_REFUND (khiếu nại hoàn cả đơn) hoặc NO_SHOW_SHOP_AT_FAULT (quán không đến). */
-            type?: string;
-            /** Format: date-time */
-            at?: string;
-        };
-        ShopOrderPage: {
-            items?: components["schemas"]["ShopOrderSummary"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        ShopOrderSummary: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** Format: int64 */
-            number?: number;
-            /** @enum {string} */
-            status?: "PENDING_PAYMENT" | "PLACED" | "CONFIRMED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "REJECTED" | "CANCELLED" | "NOT_DELIVERED";
-            customerName?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            grandTotal?: number;
-            /** Format: int32 */
-            itemCount?: number;
-            itemsPreview?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            placedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            responseDeadline?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            handoverDeadline?: string;
-        };
-        OrderCasePage: {
-            items?: components["schemas"]["OrderCaseSummary"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        OrderCaseSummary: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            orderId?: string;
-            /** Format: int64 */
-            orderNumber?: number;
-            type?: string;
-            status?: string;
-            /** Format: int32 */
-            refundAmount?: number;
-            /**
-             * Format: int32
-             * @description Số tiền quán phải chịu nếu được chấp nhận.
-             */
-            shopBears?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            shopResponseDueAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            openedAt?: string;
-        };
-        /** @description Một tài khoản chính xin quản lý cửa hàng này. */
-        IncomingLinkRequest: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            mainLogin?: string;
-            mainAccountName?: string;
-            status?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            requestedAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            expiresAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            decidedAt?: string;
-        };
-        /** @description Số dư hiện tại của quán với nền tảng. */
-        EarningsSummary: {
-            /**
-             * Format: int64
-             * @description Dương: nền tảng nợ quán (tiền khách trả online chưa chuyển cho quán). Âm: quán nợ nền tảng (hoa hồng đơn tiền mặt).
-             */
-            balance?: number;
-            /**
-             * Format: int64
-             * @description Số tiền nền tảng có thể chuyển cho quán ngay: số dư dương trừ phần giữ cho khiếu nại.
-             */
-            payable?: number;
-            /**
-             * Format: int64
-             * @description Tiền đang giữ lại vì khách khiếu nại đơn chưa có quyết định (hiện luôn 0).
-             */
-            heldForCases?: number;
-            /**
-             * Format: int64
-             * @description Số quán đang nợ nền tảng; 0 nếu không nợ.
-             */
-            owed?: number;
-            /**
-             * Format: int64
-             * @description Số tiền lần chi trả gần nhất.
-             */
-            lastPayoutAmount?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm lần chi trả gần nhất.
-             */
-            lastPayoutAt?: string;
-        };
-        SettlementPeriod: {
-            /**
-             * Format: date
-             * @description Ngày đầu kỳ, giờ Việt Nam (thứ Hai với kỳ tuần).
-             */
-            start?: string;
-            /**
-             * Format: int64
-             * @description Số đơn ghi sổ trong kỳ.
-             */
-            orders?: number;
-            /** Format: int64 */
-            onlineOrders?: number;
-            /** Format: int64 */
-            cashOrders?: number;
-            /**
-             * Format: int64
-             * @description Tiền món trước giảm giá.
-             */
-            foodValue?: number;
-            /** Format: int64 */
-            discounts?: number;
-            /** Format: int64 */
-            deliveryFees?: number;
-            /**
-             * Format: int64
-             * @description Hoa hồng đã gồm VAT.
-             */
-            commission?: number;
-            /** Format: int64 */
-            commissionNet?: number;
-            /** Format: int64 */
-            commissionVat?: number;
-            /**
-             * Format: int64
-             * @description Quán đã nhận (chi trả).
-             */
-            payouts?: number;
-            /**
-             * Format: int64
-             * @description Quán đã trả nền tảng (thu hoa hồng).
-             */
-            collections?: number;
-            /** Format: int64 */
-            adjustments?: number;
-            /**
-             * Format: int64
-             * @description Hoàn tiền, hoàn hoa hồng theo khiếu nại và khấu trừ thuế.
-             */
-            otherEntries?: number;
-            /**
-             * Format: int64
-             * @description Tổng thay đổi số dư trong kỳ.
-             */
-            change?: number;
-            /** Format: int64 */
-            closingBalance?: number;
-        };
-        /** @description Sao kê theo kỳ, tính từ sổ cái nên khớp với tổng quan. */
-        SettlementStatement: {
-            granularity?: string;
-            /** Format: int64 */
-            openingBalance?: number;
-            /** Format: int64 */
-            closingBalance?: number;
-            periods?: components["schemas"]["SettlementPeriod"][];
-        };
-        EarningsEntry: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** @description ONLINE_EARNING, COD_COMMISSION, PAYOUT, COLLECTION, ADJUSTMENT, CASE_REFUND, CASE_COMMISSION_REVERSAL hoặc TAX_WITHHOLDING. */
-            type?: string;
-            /**
-             * Format: int32
-             * @description Có dấu: dương là tăng số tiền nền tảng nợ quán, âm là giảm.
-             */
-            amount?: number;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            orderId?: string;
-            /**
-             * Format: int64
-             * @description Mã đơn hiển thị.
-             */
-            orderNumber?: number;
-            /**
-             * Format: int32
-             * @description Tiền món của đơn trước giảm giá (khoản thuộc đơn).
-             */
-            itemsTotal?: number;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            discount?: number;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            deliveryFee?: number;
-            /**
-             * Format: int32
-             * @description Hoa hồng của đơn, đã gồm VAT.
-             */
-            commission?: number;
-            /** @description Mã giao dịch ngân hàng của khoản chi trả hoặc thu. */
-            reference?: string;
-            note?: string;
-            /** @description SYSTEM (tự ghi khi đơn kết thúc) hoặc PLATFORM (quản trị viên ghi tay). */
-            source?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-        };
-        EarningsLedgerPage: {
-            items?: components["schemas"]["EarningsEntry"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        /** @description Cửa hàng của người gọi đang đóng: lý do đã chọn và những gì còn chặn. */
-        MyClosureStatus: {
-            name?: string;
-            reason?: string;
-            reasonText?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            requestedAt?: string;
-            blockers?: components["schemas"]["ClosureBlockers"];
-        };
-        DishCategoryCasePage: {
-            items?: components["schemas"]["DishCategoryCase"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        /** @description Một văn bản người dùng phải đồng ý lại. */
-        PendingLegalDocument: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** @enum {string} */
-            type?: "CUSTOMER_TERMS" | "SELLER_TERMS" | "PRIVACY_POLICY";
-            /** Format: int32 */
-            version?: number;
-            title?: string;
-            summary?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            effectiveAt?: string;
-        };
-        PendingLegalDocuments: {
-            items?: components["schemas"]["PendingLegalDocument"][];
-        };
-        LegalDocumentView: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            /** @enum {string} */
-            type?: "CUSTOMER_TERMS" | "SELLER_TERMS" | "PRIVACY_POLICY";
-            /** Format: int32 */
-            version?: number;
-            title?: string;
-            summary?: string;
-            content?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            effectiveAt?: string;
-        };
-        HelpArticleList: {
-            items?: components["schemas"]["HelpArticleSummary"][];
-        };
-        /** @description Bài trợ giúp trong danh sách, kèm nội dung đầy đủ vì bài ngắn. */
-        HelpArticleSummary: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            title?: string;
-            body?: string;
-            audience?: string;
-            keywords?: string[];
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            updatedAt?: string;
-        };
-        GeoRoute: {
-            /** Format: double */
-            distanceKm?: number;
-            /** Format: double */
-            durationMinutes?: number;
-        };
-        /** @description Một điểm trên bản đồ, đã đổi ra địa chỉ. */
-        GeoPlace: {
-            /** @description Mã địa điểm của Goong; trống khi điểm lấy từ vị trí ghim. */
-            placeId?: string;
-            /** @description Địa chỉ đầy đủ theo Goong. */
-            formattedAddress?: string;
-            /** @description Phần số nhà và đường (đã bỏ phường/xã và tỉnh), để điền sẵn ô địa chỉ chi tiết; có thể trống. */
-            street?: string;
-            /** Format: double */
-            lat?: number;
-            /** Format: double */
-            lng?: number;
-            /** @description Tên tỉnh theo Goong. */
-            province?: string;
-            /** @description Tên phường/xã theo Goong. */
-            ward?: string;
-            /**
-             * Format: int32
-             * @description Mã tỉnh khớp với danh sách; trống khi không khớp được.
-             */
-            provinceCode?: number;
-            /**
-             * Format: int32
-             * @description Mã phường/xã khớp với danh sách; trống khi không khớp được.
-             */
-            wardCode?: number;
-        };
-        /** @description Tỉnh hoặc thành phố trực thuộc trung ương (34 đơn vị sau sáp nhập 2025). */
-        GeoProvince: {
-            /**
-             * Format: int32
-             * @description Mã đơn vị hành chính; dùng để gửi kèm biểu mẫu.
-             * @example 1
-             */
-            code?: number;
-            /** @example Thành phố Hà Nội */
-            name?: string;
-            /** @description tỉnh hoặc thành phố trung ương. */
-            type?: string;
-        };
-        /** @description Phường, xã hoặc đặc khu (không còn cấp quận/huyện). */
-        GeoWard: {
-            /**
-             * Format: int32
-             * @description Mã đơn vị hành chính; duy nhất trên cả nước.
-             * @example 10101
-             */
-            code?: number;
-            /** @example Phường Tây Mỗ */
-            name?: string;
-            /** @description phường, xã hoặc đặc khu. */
-            type?: string;
-        };
-        PlaceSuggestion: {
-            /** @description UUID. */
-            placeId?: string;
-            description?: string;
-            mainText?: string;
-            secondaryText?: string;
-            ward?: string;
-            province?: string;
-        };
-        FeedCard: {
-            shop?: components["schemas"]["Shop"];
-            dishes?: components["schemas"]["FeedDish"][];
-        };
-        FeedDish: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            name?: string;
-            photoUrl?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            price?: number;
-            /** Format: int32 */
-            originalPrice?: number;
-            /** Format: int32 */
-            discountPercent?: number;
-        };
-        HomeFeedPage: {
-            items?: components["schemas"]["FeedCard"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            hasMore?: boolean;
-            /** Format: int32 */
-            total?: number;
-            /** Format: int32 */
-            dealMaxPercent?: number;
-            outOfArea?: boolean;
-        };
-        DisplayCategory: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            name?: string;
-            imageUrl?: string;
-        };
-        ConversationPage: {
-            items?: components["schemas"]["ConversationSummary"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-            /**
-             * Format: int64
-             * @description Số cuộc trò chuyện còn tin chưa đọc, để hiện số trên biểu tượng.
-             */
-            unreadConversations?: number;
-        };
-        /** @description Tin nhắn mới nhất trước. */
-        ChatMessagePage: {
-            items?: components["schemas"]["ChatMessage"][];
-            /** @description Còn tin cũ hơn nữa. */
-            hasMore?: boolean;
-            /**
-             * Format: date-time
-             * @description Truyền vào `before` để lấy trang cũ hơn; rỗng khi hết.
-             */
-            nextBefore?: string;
-        };
-        /** @description Những gì app cần biết lúc khởi động và khi quay lại từ nền. */
-        AppConfig: {
-            /** Format: date-time */
-            serverTime?: string;
-            /** @description ANDROID, IOS, hoặc rỗng khi client không gửi `X-App-Platform` (web). */
-            platform?: string;
-            /** @description Bản thấp nhất còn được hỗ trợ cho nền tảng này; rỗng khi không có nền tảng. */
-            minSupportedVersion?: string;
-            latestVersion?: string;
-            storeUrl?: string;
-            /** @description Lời nhắn kèm yêu cầu cập nhật. */
-            updateMessage?: string;
-            /** @description Bản đang chạy thấp hơn bản tối thiểu: app phải chặn và dẫn tới cửa hàng ứng dụng. */
-            updateRequired?: boolean;
-            /** @description Có bản mới hơn nhưng bản đang chạy vẫn dùng được: app nhắc một lần mỗi ngày. */
-            updateAvailable?: boolean;
-            maintenance?: components["schemas"]["MaintenanceStatus"];
-        };
         AdminSupportTicketPage: {
             items?: components["schemas"]["AdminSupportTicketRow"][];
             /** Format: int32 */
@@ -11073,80 +9440,6 @@ export interface components {
              */
             activeSellers?: number;
         };
-        PenaltyShopPage: {
-            items?: components["schemas"]["PenaltyShopRow"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        PenaltyShopRow: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
-            name?: string;
-            /** Format: int32 */
-            activePoints?: number;
-            /** @description NONE, WARNING, RESTRICTION_SCHEDULED hoặc RESTRICTED. */
-            consequence?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            restrictionStartsAt?: string;
-            /** @description Từ 6 điểm: nên xem xét đình chỉ (không bao giờ tự động). */
-            reviewFlagged?: boolean;
-            /**
-             * Format: int64
-             * @description Số kháng nghị đang chờ quyết.
-             */
-            pendingAppeals?: number;
-        };
-        PenaltyAppealPage: {
-            items?: components["schemas"]["PenaltyAppealRow"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int64 */
-            total?: number;
-        };
-        PenaltyAppealRow: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            penaltyId?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
-            vendorName?: string;
-            /** Format: int32 */
-            points?: number;
-            /** Format: date */
-            weekStart?: string;
-            /** Format: int32 */
-            finishedOrders?: number;
-            /** Format: int32 */
-            faultOrders?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            issuedAt?: string;
-            appealReason?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            appealedAt?: string;
-        };
         SettlementVendor: {
             /**
              * Format: uuid
@@ -11163,6 +9456,73 @@ export interface components {
             /** Format: int64 */
             owed?: number;
         };
+        SettlementPeriod: {
+            /**
+             * Format: date
+             * @description Ngày đầu kỳ, giờ Việt Nam (thứ Hai với kỳ tuần).
+             */
+            start?: string;
+            /**
+             * Format: int64
+             * @description Số đơn ghi sổ trong kỳ.
+             */
+            orders?: number;
+            /** Format: int64 */
+            onlineOrders?: number;
+            /** Format: int64 */
+            cashOrders?: number;
+            /**
+             * Format: int64
+             * @description Tiền món trước giảm giá.
+             */
+            foodValue?: number;
+            /** Format: int64 */
+            discounts?: number;
+            /** Format: int64 */
+            deliveryFees?: number;
+            /**
+             * Format: int64
+             * @description Hoa hồng đã gồm VAT.
+             */
+            commission?: number;
+            /** Format: int64 */
+            commissionNet?: number;
+            /** Format: int64 */
+            commissionVat?: number;
+            /**
+             * Format: int64
+             * @description Quán đã nhận (chi trả).
+             */
+            payouts?: number;
+            /**
+             * Format: int64
+             * @description Quán đã trả nền tảng (thu hoa hồng).
+             */
+            collections?: number;
+            /** Format: int64 */
+            adjustments?: number;
+            /**
+             * Format: int64
+             * @description Hoàn tiền, hoàn hoa hồng theo khiếu nại và khấu trừ thuế.
+             */
+            otherEntries?: number;
+            /**
+             * Format: int64
+             * @description Tổng thay đổi số dư trong kỳ.
+             */
+            change?: number;
+            /** Format: int64 */
+            closingBalance?: number;
+        };
+        /** @description Sao kê theo kỳ, tính từ sổ cái nên khớp với tổng quan. */
+        SettlementStatement: {
+            granularity?: string;
+            /** Format: int64 */
+            openingBalance?: number;
+            /** Format: int64 */
+            closingBalance?: number;
+            periods?: components["schemas"]["SettlementPeriod"][];
+        };
         LedgerPage: {
             items?: components["schemas"]["LedgerEntry"][];
             /** Format: int32 */
@@ -11173,6 +9533,45 @@ export interface components {
             total?: number;
             /** Format: int64 */
             balance?: number;
+        };
+        /** @description Tình trạng nợ hoa hồng của quán. Số tiền quá hạn luôn tính từ sổ cái. */
+        CommissionStanding: {
+            /** @description NONE, OVERDUE (đã báo trước), RESTRICTED (hạn chế hiển thị), PAUSED (tạm ngưng nhận đơn) hoặc REVIEW (chờ quản trị viên xem xét; quán vẫn tạm ngưng). */
+            stage?: string;
+            /**
+             * Format: int64
+             * @description Số quán đang nợ nền tảng (số dư âm đổi dấu), kể cả phần chưa đến hạn.
+             */
+            owed?: number;
+            /**
+             * Format: int64
+             * @description Phần đã quá hạn; 0 nghĩa là không có gì bị hạn chế.
+             */
+            overdue?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm bắt đầu quá hạn của đợt hiện tại.
+             */
+            overdueSince?: string;
+            /**
+             * Format: date-time
+             * @description Sớm nhất khi quán bị hạn chế hiển thị, luôn sau thông báo ít nhất 5 ngày.
+             */
+            restrictAt?: string;
+            /**
+             * Format: date-time
+             * @description Sớm nhất khi quán bị tạm ngưng nhận đơn.
+             */
+            pauseAt?: string;
+            /**
+             * Format: date-time
+             * @description Khi quán được chuyển cho quản trị viên xem xét (không bao giờ tự khoá).
+             */
+            reviewAt?: string;
+        };
+        CommissionStatementList: {
+            standing?: components["schemas"]["CommissionStanding"];
+            items?: components["schemas"]["CommissionStatement"][];
         };
         /** @description Tổng quan đối soát: số liệu toàn nền tảng và bảng các quán. */
         SettlementOverview: {
@@ -11317,52 +9716,131 @@ export interface components {
             /** Format: int64 */
             total?: number;
         };
-        AdminOrderRow: {
+        /** @description Thiết bị đang nhận thông báo đẩy của tài khoản. */
+        PushDeviceList: {
+            items?: components["schemas"]["PushDeviceView"][];
+        };
+        PushDeviceView: {
             /**
              * Format: uuid
              * @description UUID.
              */
             id?: string;
+            platform?: string;
+            appVersion?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            lastSeenAt?: string;
+        };
+        /** @description Ngân hàng trong danh sách Napas mà VietQR dùng. */
+        BankView: {
+            /**
+             * @description Mã BIN 6 số.
+             * @example 970436
+             */
+            bin?: string;
+            /**
+             * @description Mã viết tắt.
+             * @example VCB
+             */
+            code?: string;
+            /**
+             * @description Tên ngắn, dùng để lưu và hiển thị.
+             * @example Vietcombank
+             */
+            shortName?: string;
+            /**
+             * @description Tên đầy đủ.
+             * @example Ngân hàng TMCP Ngoại Thương Việt Nam
+             */
+            name?: string;
+        };
+        PenaltyShopPage: {
+            items?: components["schemas"]["PenaltyShopRow"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
+        };
+        PenaltyShopRow: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            vendorId?: string;
+            name?: string;
+            /** Format: int32 */
+            activePoints?: number;
+            /** @description NONE, WARNING, RESTRICTION_SCHEDULED hoặc RESTRICTED. */
+            consequence?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            restrictionStartsAt?: string;
+            /** @description Từ 6 điểm: nên xem xét đình chỉ (không bao giờ tự động). */
+            reviewFlagged?: boolean;
             /**
              * Format: int64
-             * @description Mã đơn.
+             * @description Số kháng nghị đang chờ quyết.
              */
-            number?: number;
-            status?: string;
-            shopName?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            grandTotal?: number;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            placedAt?: string;
+            pendingAppeals?: number;
         };
-        /** @description Tối đa 20 đơn, mới nhất trước. */
-        AdminOrderSearchResult: {
-            items?: components["schemas"]["AdminOrderRow"][];
+        PenaltyAppealPage: {
+            items?: components["schemas"]["PenaltyAppealRow"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
         };
-        /** @description Khiếu nại hoặc báo cáo khách vắng mặt của đơn. */
-        AdminOrderCaseRef: {
+        PenaltyAppealRow: {
             /**
              * Format: uuid
              * @description UUID.
              */
-            id?: string;
-            type?: string;
-            status?: string;
+            penaltyId?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            vendorId?: string;
+            vendorName?: string;
             /** Format: int32 */
-            refundAmount?: number;
+            points?: number;
+            /** Format: date */
+            weekStart?: string;
+            /** Format: int32 */
+            finishedOrders?: number;
+            /** Format: int32 */
+            faultOrders?: number;
             /**
              * Format: date-time
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
-            openedAt?: string;
+            issuedAt?: string;
+            appealReason?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            appealedAt?: string;
         };
-        AdminOrderDetail: {
+        OrderPage: {
+            items?: components["schemas"]["OrderSummary"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
+        };
+        OrderSummary: {
             /**
              * Format: uuid
              * @description UUID.
@@ -11370,152 +9848,51 @@ export interface components {
             id?: string;
             /** Format: int64 */
             number?: number;
-            status?: string;
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            vendorId?: string;
+            /** @enum {string} */
+            status?: "PENDING_PAYMENT" | "PLACED" | "CONFIRMED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "REJECTED" | "CANCELLED" | "NOT_DELIVERED";
+            /** @description Tên quán; có khi người xem là khách. */
             shopName?: string;
-            customer?: components["schemas"]["AdminOrderPerson"];
-            /** @description Tên người nhận. */
-            deliveryName?: string;
-            /** @description Số điện thoại người nhận, đã che. */
-            deliveryPhone?: string;
-            /** @description Địa chỉ giao đến cấp phường, phần chi tiết đã che. */
-            deliveryAddress?: string;
-            note?: string;
-            paymentMethod?: string;
-            paymentStatus?: string;
-            items?: components["schemas"]["AdminOrderItem"][];
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            itemsTotal?: number;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            discount?: number;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            deliveryFee?: number;
             /**
              * Format: int32
              * @description Số tiền, số nguyên VND (không có phần thập phân).
              */
             grandTotal?: number;
-            /**
-             * Format: int32
-             * @description Hoa hồng nền tảng thu trên đơn này.
-             */
-            commissionAmount?: number;
+            /** Format: int32 */
+            itemCount?: number;
+            itemsPreview?: string;
             /**
              * Format: date-time
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
             placedAt?: string;
+            paymentMethod?: string;
+            paymentStatus?: string;
+            /** @description Tên khách; có khi người xem là quán. */
+            customerName?: string;
             /**
              * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             * @description Chỉ khi người xem là quán: hạn quán phải trả lời đơn mới.
              */
-            confirmedAt?: string;
+            responseDeadline?: string;
             /**
              * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             * @description Chỉ khi người xem là quán: hạn giao đơn cho khách.
              */
-            outForDeliveryAt?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            finishedAt?: string;
-            timeline?: components["schemas"]["AdminOrderStep"][];
-            payment?: components["schemas"]["AdminOrderPayment"];
-            cases?: components["schemas"]["AdminOrderCaseRef"][];
-            /**
-             * Format: uuid
-             * @description Id cuộc trò chuyện giữa khách và quán nếu có; đọc cần quyền `admin-conversation:read`.
-             */
-            conversationId?: string;
+            handoverDeadline?: string;
         };
-        /** @description Món như lúc đặt (tên và giá được chốt). */
-        AdminOrderItem: {
-            name?: string;
-            /** Format: int32 */
-            quantity?: number;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            unitPrice?: number;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            lineTotal?: number;
-            note?: string;
-            options?: components["schemas"]["AdminOrderItemOption"][];
-        };
-        AdminOrderItemOption: {
-            group?: string;
-            name?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            priceDelta?: number;
-        };
-        AdminOrderPayment: {
-            method?: string;
-            provider?: string;
-            status?: string;
+        OrderBankTransfer: {
+            bankName?: string;
+            bankBin?: string;
+            accountNumber?: string;
+            accountName?: string;
             /**
              * Format: int32
              * @description Số tiền, số nguyên VND (không có phần thập phân).
              */
             amount?: number;
-            /** Format: int32 */
-            refundedAmount?: number;
-            refunds?: components["schemas"]["AdminOrderRefund"][];
-        };
-        /** @description Người đặt, đã che bớt. Dùng `reveal` để xem đầy đủ. */
-        AdminOrderPerson: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            name?: string;
-            email?: string;
-            phone?: string;
-        };
-        AdminOrderRefund: {
-            reason?: string;
-            /**
-             * Format: int32
-             * @description Số tiền, số nguyên VND (không có phần thập phân).
-             */
-            amount?: number;
-            status?: string;
-            mode?: string;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            requestedAt?: string;
-        };
-        /** @description `by` là CUSTOMER, SHOP, SYSTEM hoặc ADMIN. */
-        AdminOrderStep: {
-            from?: string;
-            to?: string;
-            by?: string;
-            reason?: string;
-            /** Format: date-time */
-            at?: string;
+            message?: string;
+            qrPayload?: string;
+            received?: boolean;
         };
         AdminOrderCasePage: {
             items?: components["schemas"]["AdminOrderCaseSummary"][];
@@ -11633,6 +10010,44 @@ export interface components {
             /** Format: int64 */
             heapMaxMb?: number;
             checks?: components["schemas"]["OpsCheck"][];
+        };
+        NotificationItem: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            type?: string;
+            title?: string;
+            body?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            orderId?: string;
+            /** Format: int64 */
+            orderNumber?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            acknowledgedAt?: string;
+        };
+        NotificationPage: {
+            items?: components["schemas"]["NotificationItem"][];
+            /** Format: int64 */
+            unread?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
         };
         MerchantDirectoryPage: {
             items?: components["schemas"]["MerchantDirectoryRow"][];
@@ -11936,6 +10351,424 @@ export interface components {
             requestedAt?: string;
             blockers?: components["schemas"]["ClosureBlockers"];
         };
+        /** @description Tình trạng đình chỉ của chính quán. */
+        MyShopSuspension: {
+            /** @description NONE, SCHEDULED (sắp bị đình chỉ, vẫn hoạt động đến `effectiveAt`) hoặc SUSPENDED (đang bị đình chỉ). */
+            status?: string;
+            reason?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            effectiveAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            noticeSentAt?: string;
+        };
+        RevenueBucket: {
+            /**
+             * Format: date
+             * @description Ngày đầu kỳ.
+             */
+            start?: string;
+            /** Format: int64 */
+            orders?: number;
+            /** Format: int64 */
+            revenue?: number;
+            /** Format: int64 */
+            averageOrderValue?: number;
+        };
+        /** @description Doanh thu gộp của các đơn đã giao trong khoảng thời gian, theo từng ngày, tuần hoặc tháng. */
+        RevenueReport: {
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            /** @description day, week (bắt đầu từ thứ Hai) hoặc month, theo giờ Việt Nam. */
+            granularity?: string;
+            totals?: components["schemas"]["RevenueTotals"];
+            /** @description Mọi kỳ trong khoảng, kể cả kỳ không có đơn nào (0), cũ nhất trước: sẵn để vẽ biểu đồ. */
+            buckets?: components["schemas"]["RevenueBucket"][];
+        };
+        RevenueTotals: {
+            /**
+             * Format: int64
+             * @description Số đơn đã giao.
+             */
+            orders?: number;
+            /**
+             * Format: int64
+             * @description Tổng khách đã trả, gồm phí giao hàng, chưa trừ hoa hồng.
+             */
+            revenue?: number;
+            /**
+             * Format: int64
+             * @description Giá trị đơn trung bình; 0 khi chưa có đơn.
+             */
+            averageOrderValue?: number;
+        };
+        DishTrend: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            menuItemId?: string;
+            /** @description Số phần đã bán (đơn đã giao) trong từng tuần, tuần cũ nhất trước; mỗi tuần là 7 ngày tính lùi từ lúc xem. */
+            weeklyQuantity?: number[];
+        };
+        /** @description Số phần bán của từng món theo tuần, các tuần gần nhất; món không bán được phần nào trong khoảng này không có trong danh sách. */
+        DishTrends: {
+            /**
+             * Format: int32
+             * @description Số tuần của mỗi dãy.
+             */
+            weeks?: number;
+            items?: components["schemas"]["DishTrend"][];
+        };
+        BestSellingDish: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            menuItemId?: string;
+            /** @description Tên món lúc khách đặt (món đã đổi tên hoặc xoá vẫn hiện tên cũ). */
+            name?: string;
+            /**
+             * Format: int64
+             * @description Số phần đã bán.
+             */
+            quantity?: number;
+            /**
+             * Format: int64
+             * @description Tiền món của các phần đó (gồm lựa chọn thêm, không gồm phí giao).
+             */
+            revenue?: number;
+        };
+        /** @description Món bán chạy: xếp theo số lượng bán của các đơn đã giao. */
+        TopDishes: {
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            items?: components["schemas"]["BestSellingDish"][];
+        };
+        PerformanceStanding: {
+            /**
+             * Format: int32
+             * @description Điểm phạt còn hiệu lực (cấp trong 90 ngày gần nhất, chưa được miễn).
+             */
+            activePoints?: number;
+            /** @description NONE, WARNING (1–2 điểm: chỉ cảnh báo), RESTRICTION_SCHEDULED (từ 3 điểm: đã báo, chưa áp dụng) hoặc RESTRICTED (đang hạn chế hiển thị). */
+            consequence?: string;
+            /**
+             * Format: date-time
+             * @description Khi hạn chế hiển thị bắt đầu; luôn cách thông báo ít nhất 5 ngày.
+             */
+            restrictionStartsAt?: string;
+            /** @description Lý do hạn chế: PERFORMANCE (điểm phạt). Nợ hoa hồng quá hạn là một lý do khác, xem mục Thu nhập. */
+            reason?: string;
+        };
+        PerformanceWeek: {
+            /**
+             * Format: date
+             * @description Thứ Hai đầu tuần, giờ Việt Nam.
+             */
+            start?: string;
+            /**
+             * Format: date
+             * @description Chủ nhật cuối tuần.
+             */
+            end?: string;
+            /**
+             * Format: int64
+             * @description Số đơn đã đến bước quán nhận và kết thúc trong tuần.
+             */
+            finishedOrders?: number;
+            /**
+             * Format: int64
+             * @description Số đơn thất bại do quán.
+             */
+            faultOrders?: number;
+            /** @description Tỷ lệ phần trăm; luôn có, nhưng chỉ tính điểm phạt khi `counted` là true. */
+            ratePercent?: number;
+            /** @description Đủ số đơn tối thiểu (10) để tuần này được đánh giá. */
+            counted?: boolean;
+            /** @description Tuần này đã bị cộng điểm phạt. */
+            penalised?: boolean;
+            /** @description Tuần đang diễn ra: số liệu tạm tính, chưa đánh giá. */
+            current?: boolean;
+        };
+        ShopPenalty: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** Format: int32 */
+            points?: number;
+            /** @description WEEKLY (đánh giá hằng tuần) hoặc MANUAL (quản trị viên cộng). */
+            source?: string;
+            /** Format: date */
+            weekStart?: string;
+            reason?: string;
+            /** @description ACTIVE hoặc WAIVED (đã được miễn). */
+            status?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            issuedAt?: string;
+            /**
+             * Format: date-time
+             * @description Hết hiệu lực sau 90 ngày kể từ khi cấp.
+             */
+            expiresAt?: string;
+            /** @description Còn kháng nghị được: điểm đang hiệu lực, chưa kháng nghị, trong thời hạn 7 ngày. */
+            canAppeal?: boolean;
+            /**
+             * Format: date-time
+             * @description Hạn kháng nghị.
+             */
+            appealDeadline?: string;
+            /** @description PENDING, ACCEPTED hoặc REJECTED; vắng mặt khi chưa kháng nghị. */
+            appealStatus?: string;
+            /** @description Lý do quản trị viên quyết định kháng nghị hoặc miễn điểm. */
+            decisionReason?: string;
+        };
+        ShopPerformance: {
+            standing?: components["schemas"]["PerformanceStanding"];
+            /** @description Tuần hiện tại (tạm tính) rồi 8 tuần đã đóng gần nhất, mới nhất trước. */
+            weeks?: components["schemas"]["PerformanceWeek"][];
+            penalties?: components["schemas"]["ShopPenalty"][];
+            /**
+             * Format: int32
+             * @description Ngưỡng tỷ lệ lỗi (phần trăm); vượt ngưỡng một tuần đủ đơn thì bị cộng 1 điểm.
+             */
+            thresholdPercent?: number;
+            /**
+             * Format: int32
+             * @description Số đơn tối thiểu để một tuần được đánh giá.
+             */
+            minOrders?: number;
+        };
+        ShopFault: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            orderId?: string;
+            /** Format: int64 */
+            orderNumber?: number;
+            /** @description SHOP_REJECTED (quán từ chối), NO_RESPONSE (không trả lời kịp), HANDOVER_TIMEOUT (không giao đi kịp), SHOP_CANCELLED (huỷ sau khi nhận), INCIDENT_FULL_REFUND (khiếu nại hoàn cả đơn) hoặc NO_SHOW_SHOP_AT_FAULT (quán không đến). */
+            type?: string;
+            /** Format: date-time */
+            at?: string;
+        };
+        ShopOrderPage: {
+            items?: components["schemas"]["ShopOrderSummary"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
+        };
+        ShopOrderSummary: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** Format: int64 */
+            number?: number;
+            /** @enum {string} */
+            status?: "PENDING_PAYMENT" | "PLACED" | "CONFIRMED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "REJECTED" | "CANCELLED" | "NOT_DELIVERED";
+            customerName?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            grandTotal?: number;
+            /** Format: int32 */
+            itemCount?: number;
+            itemsPreview?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            placedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            responseDeadline?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            handoverDeadline?: string;
+        };
+        OrderCasePage: {
+            items?: components["schemas"]["OrderCaseSummary"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
+        };
+        OrderCaseSummary: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            orderId?: string;
+            /** Format: int64 */
+            orderNumber?: number;
+            type?: string;
+            status?: string;
+            /** Format: int32 */
+            refundAmount?: number;
+            /**
+             * Format: int32
+             * @description Số tiền quán phải chịu nếu được chấp nhận.
+             */
+            shopBears?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            shopResponseDueAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            openedAt?: string;
+        };
+        /** @description Số dư hiện tại của quán với nền tảng. */
+        EarningsSummary: {
+            /**
+             * Format: int64
+             * @description Dương: nền tảng nợ quán (tiền khách trả online chưa chuyển cho quán). Âm: quán nợ nền tảng (hoa hồng đơn tiền mặt).
+             */
+            balance?: number;
+            /**
+             * Format: int64
+             * @description Số tiền nền tảng có thể chuyển cho quán ngay: số dư dương trừ phần giữ cho khiếu nại.
+             */
+            payable?: number;
+            /**
+             * Format: int64
+             * @description Tiền đang giữ lại vì khách khiếu nại đơn chưa có quyết định (hiện luôn 0).
+             */
+            heldForCases?: number;
+            /**
+             * Format: int64
+             * @description Số quán đang nợ nền tảng; 0 nếu không nợ.
+             */
+            owed?: number;
+            /**
+             * Format: int64
+             * @description Số tiền lần chi trả gần nhất.
+             */
+            lastPayoutAmount?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm lần chi trả gần nhất.
+             */
+            lastPayoutAt?: string;
+        };
+        EarningsEntry: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** @description ONLINE_EARNING, COD_COMMISSION, PAYOUT, COLLECTION, ADJUSTMENT, CASE_REFUND, CASE_COMMISSION_REVERSAL hoặc TAX_WITHHOLDING. */
+            type?: string;
+            /**
+             * Format: int32
+             * @description Có dấu: dương là tăng số tiền nền tảng nợ quán, âm là giảm.
+             */
+            amount?: number;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            orderId?: string;
+            /**
+             * Format: int64
+             * @description Mã đơn hiển thị.
+             */
+            orderNumber?: number;
+            /**
+             * Format: int32
+             * @description Tiền món của đơn trước giảm giá (khoản thuộc đơn).
+             */
+            itemsTotal?: number;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            discount?: number;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            deliveryFee?: number;
+            /**
+             * Format: int32
+             * @description Hoa hồng của đơn, đã gồm VAT.
+             */
+            commission?: number;
+            /** @description Mã giao dịch ngân hàng của khoản chi trả hoặc thu. */
+            reference?: string;
+            note?: string;
+            /** @description SYSTEM (tự ghi khi đơn kết thúc) hoặc PLATFORM (quản trị viên ghi tay). */
+            source?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+        };
+        EarningsLedgerPage: {
+            items?: components["schemas"]["EarningsEntry"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
+        };
+        /** @description Cửa hàng của người gọi đang đóng: lý do đã chọn và những gì còn chặn. */
+        MyClosureStatus: {
+            name?: string;
+            reason?: string;
+            reasonText?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            requestedAt?: string;
+            blockers?: components["schemas"]["ClosureBlockers"];
+        };
+        DishCategoryCasePage: {
+            items?: components["schemas"]["DishCategoryCase"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
+        };
         ShopApplicationSummary: {
             /**
              * Format: uuid
@@ -11975,6 +10808,287 @@ export interface components {
             frontPhotoUrl?: string;
             selfiePhotoUrl?: string;
         };
+        AdminOrderRow: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /**
+             * Format: int64
+             * @description Mã đơn.
+             */
+            number?: number;
+            status?: string;
+            shopName?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            grandTotal?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            placedAt?: string;
+        };
+        /** @description Tối đa 20 đơn, mới nhất trước. */
+        AdminOrderSearchResult: {
+            items?: components["schemas"]["AdminOrderRow"][];
+        };
+        /** @description Khiếu nại hoặc báo cáo khách vắng mặt của đơn. */
+        AdminOrderCaseRef: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            type?: string;
+            status?: string;
+            /** Format: int32 */
+            refundAmount?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            openedAt?: string;
+        };
+        AdminOrderDetail: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** Format: int64 */
+            number?: number;
+            status?: string;
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            vendorId?: string;
+            shopName?: string;
+            customer?: components["schemas"]["AdminOrderPerson"];
+            /** @description Tên người nhận. */
+            deliveryName?: string;
+            /** @description Số điện thoại người nhận, đã che. */
+            deliveryPhone?: string;
+            /** @description Địa chỉ giao đến cấp phường, phần chi tiết đã che. */
+            deliveryAddress?: string;
+            note?: string;
+            paymentMethod?: string;
+            paymentStatus?: string;
+            items?: components["schemas"]["AdminOrderItem"][];
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            itemsTotal?: number;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            discount?: number;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            deliveryFee?: number;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            grandTotal?: number;
+            /**
+             * Format: int32
+             * @description Hoa hồng nền tảng thu trên đơn này.
+             */
+            commissionAmount?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            placedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            confirmedAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            outForDeliveryAt?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            finishedAt?: string;
+            timeline?: components["schemas"]["AdminOrderStep"][];
+            payment?: components["schemas"]["AdminOrderPayment"];
+            cases?: components["schemas"]["AdminOrderCaseRef"][];
+            /**
+             * Format: uuid
+             * @description Id cuộc trò chuyện giữa khách và quán nếu có; đọc cần quyền `admin-conversation:read`.
+             */
+            conversationId?: string;
+        };
+        /** @description Món như lúc đặt (tên và giá được chốt). */
+        AdminOrderItem: {
+            name?: string;
+            /** Format: int32 */
+            quantity?: number;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            unitPrice?: number;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            lineTotal?: number;
+            note?: string;
+            options?: components["schemas"]["AdminOrderItemOption"][];
+        };
+        AdminOrderItemOption: {
+            group?: string;
+            name?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            priceDelta?: number;
+        };
+        AdminOrderPayment: {
+            method?: string;
+            provider?: string;
+            status?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            amount?: number;
+            /** Format: int32 */
+            refundedAmount?: number;
+            refunds?: components["schemas"]["AdminOrderRefund"][];
+        };
+        /** @description Người đặt, đã che bớt. Dùng `reveal` để xem đầy đủ. */
+        AdminOrderPerson: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            name?: string;
+            email?: string;
+            phone?: string;
+        };
+        AdminOrderRefund: {
+            reason?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            amount?: number;
+            status?: string;
+            mode?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            requestedAt?: string;
+        };
+        /** @description `by` là CUSTOMER, SHOP, SYSTEM hoặc ADMIN. */
+        AdminOrderStep: {
+            from?: string;
+            to?: string;
+            by?: string;
+            reason?: string;
+            /** Format: date-time */
+            at?: string;
+        };
+        AdminCustomerRow: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            name?: string;
+            email?: string;
+            phone?: string;
+            roles?: string[];
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+        };
+        /** @description Tối đa 20 tài khoản. */
+        AdminCustomerSearchResult: {
+            items?: components["schemas"]["AdminCustomerRow"][];
+        };
+        /** @description Không bao giờ có mật khẩu, token hay thiết bị nhận thông báo. */
+        AdminCustomerDetail: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            name?: string;
+            email?: string;
+            phone?: string;
+            roles?: string[];
+            emailVerified?: boolean;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            createdAt?: string;
+            /** @description 10 đơn gần nhất, mới nhất trước. */
+            recentOrders?: components["schemas"]["AdminOrderRow"][];
+        };
+        /** @description Một văn bản người dùng phải đồng ý lại. */
+        PendingLegalDocument: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** @enum {string} */
+            type?: "CUSTOMER_TERMS" | "SELLER_TERMS" | "PRIVACY_POLICY";
+            /** Format: int32 */
+            version?: number;
+            title?: string;
+            summary?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            effectiveAt?: string;
+        };
+        PendingLegalDocuments: {
+            items?: components["schemas"]["PendingLegalDocument"][];
+        };
+        LegalDocumentView: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** @enum {string} */
+            type?: "CUSTOMER_TERMS" | "SELLER_TERMS" | "PRIVACY_POLICY";
+            /** Format: int32 */
+            version?: number;
+            title?: string;
+            summary?: string;
+            content?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            effectiveAt?: string;
+        };
         /** @description Mọi phiên bản, theo loại rồi phiên bản mới nhất trước. */
         LegalDocumentVersionList: {
             items?: components["schemas"]["LegalDocumentVersion"][];
@@ -11999,6 +11113,138 @@ export interface components {
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
             lastAskedAt?: string;
+        };
+        HelpArticleList: {
+            items?: components["schemas"]["HelpArticleSummary"][];
+        };
+        /** @description Bài trợ giúp trong danh sách, kèm nội dung đầy đủ vì bài ngắn. */
+        HelpArticleSummary: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            title?: string;
+            body?: string;
+            audience?: string;
+            keywords?: string[];
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            updatedAt?: string;
+        };
+        GeoRoute: {
+            /** Format: double */
+            distanceKm?: number;
+            /** Format: double */
+            durationMinutes?: number;
+        };
+        /** @description Một điểm trên bản đồ, đã đổi ra địa chỉ. */
+        GeoPlace: {
+            /** @description Mã địa điểm của Goong; trống khi điểm lấy từ vị trí ghim. */
+            placeId?: string;
+            /** @description Địa chỉ đầy đủ theo Goong. */
+            formattedAddress?: string;
+            /** @description Phần số nhà và đường (đã bỏ phường/xã và tỉnh), để điền sẵn ô địa chỉ chi tiết; có thể trống. */
+            street?: string;
+            /** Format: double */
+            lat?: number;
+            /** Format: double */
+            lng?: number;
+            /** @description Tên tỉnh theo Goong. */
+            province?: string;
+            /** @description Tên phường/xã theo Goong. */
+            ward?: string;
+            /**
+             * Format: int32
+             * @description Mã tỉnh khớp với danh sách; trống khi không khớp được.
+             */
+            provinceCode?: number;
+            /**
+             * Format: int32
+             * @description Mã phường/xã khớp với danh sách; trống khi không khớp được.
+             */
+            wardCode?: number;
+        };
+        /** @description Tỉnh hoặc thành phố trực thuộc trung ương (34 đơn vị sau sáp nhập 2025). */
+        GeoProvince: {
+            /**
+             * Format: int32
+             * @description Mã đơn vị hành chính; dùng để gửi kèm biểu mẫu.
+             * @example 1
+             */
+            code?: number;
+            /** @example Thành phố Hà Nội */
+            name?: string;
+            /** @description tỉnh hoặc thành phố trung ương. */
+            type?: string;
+        };
+        /** @description Phường, xã hoặc đặc khu (không còn cấp quận/huyện). */
+        GeoWard: {
+            /**
+             * Format: int32
+             * @description Mã đơn vị hành chính; duy nhất trên cả nước.
+             * @example 10101
+             */
+            code?: number;
+            /** @example Phường Tây Mỗ */
+            name?: string;
+            /** @description phường, xã hoặc đặc khu. */
+            type?: string;
+        };
+        PlaceSuggestion: {
+            /** @description UUID. */
+            placeId?: string;
+            description?: string;
+            mainText?: string;
+            secondaryText?: string;
+            ward?: string;
+            province?: string;
+        };
+        FeedCard: {
+            shop?: components["schemas"]["Shop"];
+            dishes?: components["schemas"]["FeedDish"][];
+        };
+        FeedDish: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            name?: string;
+            photoUrl?: string;
+            /**
+             * Format: int32
+             * @description Số tiền, số nguyên VND (không có phần thập phân).
+             */
+            price?: number;
+            /** Format: int32 */
+            originalPrice?: number;
+            /** Format: int32 */
+            discountPercent?: number;
+        };
+        HomeFeedPage: {
+            items?: components["schemas"]["FeedCard"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            hasMore?: boolean;
+            /** Format: int32 */
+            total?: number;
+            /** Format: int32 */
+            dealMaxPercent?: number;
+            outOfArea?: boolean;
+        };
+        DisplayCategory: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            name?: string;
+            imageUrl?: string;
         };
         AdminDeveloperAccessPage: {
             items?: components["schemas"]["AdminDeveloperAccessRequest"][];
@@ -12092,45 +11338,19 @@ export interface components {
             /** Format: int64 */
             total?: number;
         };
-        AdminCustomerRow: {
+        ConversationPage: {
+            items?: components["schemas"]["ConversationSummary"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            total?: number;
             /**
-             * Format: uuid
-             * @description UUID.
+             * Format: int64
+             * @description Số cuộc trò chuyện còn tin chưa đọc, để hiện số trên biểu tượng.
              */
-            id?: string;
-            name?: string;
-            email?: string;
-            phone?: string;
-            roles?: string[];
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-        };
-        /** @description Tối đa 20 tài khoản. */
-        AdminCustomerSearchResult: {
-            items?: components["schemas"]["AdminCustomerRow"][];
-        };
-        /** @description Không bao giờ có mật khẩu, token hay thiết bị nhận thông báo. */
-        AdminCustomerDetail: {
-            /**
-             * Format: uuid
-             * @description UUID.
-             */
-            id?: string;
-            name?: string;
-            email?: string;
-            phone?: string;
-            roles?: string[];
-            emailVerified?: boolean;
-            /**
-             * Format: date-time
-             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
-             */
-            createdAt?: string;
-            /** @description 10 đơn gần nhất, mới nhất trước. */
-            recentOrders?: components["schemas"]["AdminOrderRow"][];
+            unreadConversations?: number;
         };
         /** @description Một cuộc trò chuyện khách – cửa hàng, cho quản trị viên đọc. */
         AdminConversationView: {
@@ -12161,6 +11381,17 @@ export interface components {
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
             lastMessageAt?: string;
+        };
+        /** @description Tin nhắn mới nhất trước. */
+        ChatMessagePage: {
+            items?: components["schemas"]["ChatMessage"][];
+            /** @description Còn tin cũ hơn nữa. */
+            hasMore?: boolean;
+            /**
+             * Format: date-time
+             * @description Truyền vào `before` để lấy trang cũ hơn; rỗng khi hết.
+             */
+            nextBefore?: string;
         };
         CommissionHistoryPage: {
             items?: components["schemas"]["CommissionRateChange"][];
@@ -12203,6 +11434,24 @@ export interface components {
              */
             actedById?: string;
         };
+        /** @description Những gì app cần biết lúc khởi động và khi quay lại từ nền. */
+        AppConfig: {
+            /** Format: date-time */
+            serverTime?: string;
+            /** @description ANDROID, IOS, hoặc rỗng khi client không gửi `X-App-Platform` (web). */
+            platform?: string;
+            /** @description Bản thấp nhất còn được hỗ trợ cho nền tảng này; rỗng khi không có nền tảng. */
+            minSupportedVersion?: string;
+            latestVersion?: string;
+            storeUrl?: string;
+            /** @description Lời nhắn kèm yêu cầu cập nhật. */
+            updateMessage?: string;
+            /** @description Bản đang chạy thấp hơn bản tối thiểu: app phải chặn và dẫn tới cửa hàng ứng dụng. */
+            updateRequired?: boolean;
+            /** @description Có bản mới hơn nhưng bản đang chạy vẫn dùng được: app nhắc một lần mỗi ngày. */
+            updateAvailable?: boolean;
+            maintenance?: components["schemas"]["MaintenanceStatus"];
+        };
         PaymentPinStatus: {
             set?: boolean;
         };
@@ -12220,231 +11469,11 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    updateSellerRole: {
+    getDeliveryRadiusCap: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SellerRoleRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SellerRole"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ROLE_NOT_FOUND`: Không có vai trò này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    deleteSellerRole: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ROLE_IN_USE`: Vai trò đang được gán. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    assignTeamMemberShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AssignmentRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamMember"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_LINKED`: Cửa hàng chưa liên kết với tài khoản chính. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    unassignTeamMemberShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                vendorId: string;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -12455,7 +11484,58 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TeamMember"];
+                    "application/json": components["schemas"]["DeliveryRadiusCapSetting"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setDeliveryRadiusCap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeliveryRadiusCapSetting"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeliveryRadiusCapSetting"];
                 };
             };
             /**
@@ -12479,7 +11559,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:write-settings`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -12488,8 +11568,62 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `ASSIGNMENT_NOT_FOUND`: Thành viên không làm ở cửa hàng này. */
-            404: {
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setDefaultCommissionRate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommissionRateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommissionRates"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `commission:write`. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15155,179 +14289,6 @@ export interface operations {
             };
         };
     };
-    getDeliveryRadiusCap: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeliveryRadiusCapSetting"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    setDeliveryRadiusCap: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DeliveryRadiusCapSetting"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DeliveryRadiusCapSetting"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:write-settings`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    setDefaultCommissionRate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CommissionRateRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CommissionRates"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `commission:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     setDisplayCategoryImage: {
         parameters: {
             query?: never;
@@ -16466,6 +15427,251 @@ export interface operations {
             };
         };
     };
+    answerSupportTicket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminTicketReplyRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSupportTicketDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:reply`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `TICKET_NOT_FOUND`: Không có phiếu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `TICKET_CLOSED`: Phiếu đã đóng. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    closeContactRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactRequestDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:reply`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CONTACT_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CONTACT_REQUEST_CLOSED`: Yêu cầu đã đóng. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    answerContactRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerContactRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactRequestDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:reply`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CONTACT_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CONTACT_REQUEST_CLOSED`: Yêu cầu đã đóng. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     uploadSupportAttachment: {
         parameters: {
             query?: never;
@@ -16664,192 +15870,47 @@ export interface operations {
             };
         };
     };
-    switchTeamShop: {
+    recordSettlementEntry: {
         parameters: {
             query?: never;
-            header?: never;
-            path?: never;
+            header: {
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TeamSwitchShop"];
+                "application/json": components["schemas"]["RecordLedgerEntryRequest"];
             };
         };
         responses: {
-            /** @description OK */
+            /** @description Khoá đã dùng với đúng yêu cầu này: trả lại bút toán đầu. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TokenResponse"];
+                    "application/json": components["schemas"]["LedgerEntry"];
                 };
             };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `isAuthenticated()`.
-             *     - `SHOP_NOT_ASSIGNED`: Cửa hàng không liên kết hoặc không được giao.
-             */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    teamSession: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TokenResponse"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `isAuthenticated()`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listSellerRoles: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SellerRole"][];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    createSellerRole: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SellerRoleRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
+            /** @description Đã ghi bút toán mới. */
             201: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SellerRole"];
+                    "application/json": components["schemas"]["LedgerEntry"];
                 };
             };
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `VALIDATION_ERROR`: Có quyền không chọn được.
+             *     - `AMOUNT_INVALID`: Số tiền không hợp lệ (PAYOUT và COLLECTION phải dương, ADJUSTMENT khác 0).
+             *     - `REFERENCE_REQUIRED`: PAYOUT hoặc COLLECTION thiếu mã giao dịch ngân hàng.
+             *     - `REASON_REQUIRED`: ADJUSTMENT thiếu lý do.
              */
             400: {
                 headers: {
@@ -16868,7 +15929,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:write`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -16877,207 +15938,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `ROLE_NAME_TAKEN`: Đã có vai trò cùng tên. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    recoverMainAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TeamRecover"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CODE_INVALID`: Mã sai.
-             *     - `CODE_EXPIRED`: Mã hết hạn hoặc sai quá 5 lần.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    sendTeamRecoverCode: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TeamEmail"];
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listTeamMembers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TeamMember"][];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    createTeamMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MemberCreate"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MemberCreated"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `VALIDATION_ERROR`: Mật khẩu yếu hoặc không khớp, cửa hàng chưa liên kết, chọn cả vai trò lẫn quyền.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
+            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -17086,8 +15948,10 @@ export interface operations {
                 };
             };
             /**
-             * @description - `LOGIN_CODE_TAKEN`: Mã đăng nhập đã dùng trong nhóm.
-             *     - `TOO_MANY_MEMBERS`: Đã đủ 50 thành viên.
+             * @description - `PAYOUT_EXCEEDS_PAYABLE`: Vượt số có thể chi trả; kèm `balance`, `heldForCases`, `payable`.
+             *     - `NOTHING_OWED`: COLLECTION cho quán không nợ nền tảng.
+             *     - `COLLECTION_EXCEEDS_DEBT`: COLLECTION vượt số quán đang nợ; kèm `owed`.
+             *     - `IDEMPOTENCY_KEY_REUSED`: Khoá đã dùng cho một khoản khác.
              */
             409: {
                 headers: {
@@ -17108,7 +15972,7 @@ export interface operations {
             };
         };
     };
-    resetTeamMemberPassword: {
+    extendCommissionStatement: {
         parameters: {
             query?: never;
             header?: never;
@@ -17119,229 +15983,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MemberPassword"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    registerMainAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MainAccountRegister"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MainAccount"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CODE_INVALID`: Mã xác nhận sai.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn.
-             *     - `INVALID_CREDENTIALS`: Mật khẩu tài khoản cửa hàng không đúng.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:create`.
-             *     - `REAUTH_REQUIRED`: Cần nhập lại mật khẩu tài khoản cửa hàng.
-             */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `USERNAME_TAKEN`: Tên đăng nhập đã có người dùng. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    sendMainAccountCode: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TeamEmail"];
-            };
-        };
-        responses: {
-            /** @description Accepted */
-            202: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `ALREADY_HAS_MAIN_ACCOUNT`: Tài khoản cửa hàng này đã tạo tài khoản chính.
-             *     - `EMAIL_TAKEN`: Email đã dùng cho tài khoản chính khác.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CODE_SENT_RECENTLY`: Vừa gửi mã trong một phút qua. */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    teamLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TeamLogin"];
+                "application/json": components["schemas"]["ExtendStatementRequest"];
             };
         };
         responses: {
@@ -17351,77 +15993,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["LoginResponse"];
+                    "application/json": components["schemas"]["CommissionStatement"];
                 };
             };
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CAPTCHA_REQUIRED`: Sai nhiều lần liên tiếp: gửi lại kèm `captchaToken`.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INVALID_CREDENTIALS`: Tên đăng nhập hoặc mật khẩu không đúng (không nói cái nào sai). */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `MEMBER_DISABLED`: Thành viên đang bị khoá. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    requestShopLink: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ShopLinkRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopLink"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CODE_INVALID`: Mã xác nhận sai.
+             *     - `DUE_DATE_INVALID`: Hạn mới không sau hạn hiện tại.
+             *     - `DUE_DATE_TOO_FAR`: Hạn mới quá 30 ngày kể từ bây giờ.
              */
             400: {
                 headers: {
@@ -17440,7 +16019,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:write`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -17449,7 +16028,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng đang hoạt động với email này. */
+            /** @description - `STATEMENT_NOT_FOUND`: Không có sao kê với id này. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -17458,7 +16037,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `SHOP_ALREADY_LINKED`: Cửa hàng đã liên kết hoặc đang chờ tài khoản chính khác. */
+            /** @description - `STATEMENT_PAID`: Sao kê đã trả đủ. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -17478,21 +16057,37 @@ export interface operations {
             };
         };
     };
-    sendLinkCode: {
+    unhideReview: {
         parameters: {
             query?: never;
             header?: never;
-            path?: never;
+            path: {
+                id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Accepted */
-            202: {
+            /** @description OK */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
             401: {
@@ -17503,7 +16098,349 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `REVIEW_NOT_FOUND`: Không có đánh giá với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `NOT_HIDDEN`: Đánh giá không bị ẩn. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    hideReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewModerationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `REVIEW_NOT_FOUND`: Không có đánh giá với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ALREADY_HIDDEN`: Đánh giá đã bị ẩn. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    unhideReviewReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `RESPONSE_NOT_FOUND`: Không có phản hồi với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `NOT_HIDDEN`: Phản hồi không bị ẩn. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    hideReviewReply: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewModerationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `RESPONSE_NOT_FOUND`: Không có phản hồi với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ALREADY_HIDDEN`: Phản hồi đã bị ẩn. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listReports: {
+        parameters: {
+            query?: {
+                status?: string;
+                targetType?: string;
+                /** @description Lý do báo cáo: `SPAM`, `OFFENSIVE`, `SCAM_OR_FRAUD`, `INAPPROPRIATE_IMAGE`, `FALSE_INFORMATION` hoặc `OTHER`. */
+                reasonCode?: string;
+                /** @description Người báo cáo: `CUSTOMER` hoặc `SELLER`. */
+                reporterSide?: string;
+                /** @description `true`: chỉ báo cáo đang mở đã quá thời hạn xử lý. */
+                overdue?: boolean;
+                /** @description `true`: chỉ báo cáo có khiếu nại lại quyết định; `false`: chỉ báo cáo không có. */
+                contested?: boolean;
+                /** @description Gửi từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `reasonCode` hoặc `reporterSide` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
+             *     - `INVALID_STATUS`: `status` không phải OPEN, ACTIONED, DISMISSED hoặc ALL.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `report:read`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -17609,6 +16546,84 @@ export interface operations {
             };
         };
     };
+    decideReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportDecisionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `RESTRICT_DAYS_REQUIRED`: Hạn chế mà không có số ngày.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `report:decide`.
+             *     - `ACTION_NOT_ALLOWED`: Hành động không áp dụng cho loại nội dung hoặc thiếu quyền.
+             */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `REPORT_DECIDED`: Báo cáo đã được quyết định. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     contestReport: {
         parameters: {
             query?: never;
@@ -17674,6 +16689,175 @@ export interface operations {
              * @description - `ALREADY_CONTESTED`: Đã khiếu nại rồi.
              *     - `CONTEST_WINDOW_CLOSED`: Quá 7 ngày.
              *     - `NOT_CONTESTABLE`: Quyết định không xử lý gì.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    failRefund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FailRefundRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefundRow"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `refund:process`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `REFUND_NOT_FOUND`: Không có khoản hoàn với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `REFUND_NOT_PAYABLE`: Khoản hoàn không ở trạng thái chờ chuyển khoản. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    completeRefund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompleteRefundRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefundRow"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `refund:process`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `REFUND_NOT_FOUND`: Không có khoản hoàn với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `REFUND_NOT_PAYABLE`: Khoản hoàn không ở trạng thái chờ chuyển khoản (đã xử lý, chờ khách nhập tài khoản hoặc đang hoàn qua MoMo).
+             *     - `DUPLICATE_BANK_REFERENCE`: Mã giao dịch này đã dùng cho một khoản hoàn khác (nghi nhập trùng).
              */
             409: {
                 headers: {
@@ -17891,6 +17075,172 @@ export interface operations {
             };
         };
     };
+    waiveShopPenalty: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WaivePenaltyRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopPenaltyHistory"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `PENALTY_NOT_FOUND`: Không có điểm phạt với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `PENALTY_NOT_ACTIVE`: Điểm này đã được miễn. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decideShopPenaltyAppeal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecidePenaltyAppealRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopPenaltyHistory"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `PENALTY_NOT_FOUND`: Không có điểm phạt với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `APPEAL_NOT_PENDING`: Điểm này không có kháng nghị đang chờ. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     sepayWebhook: {
         parameters: {
             query?: never;
@@ -18010,6 +17360,9 @@ export interface operations {
         parameters: {
             query?: {
                 status?: ("PENDING_PAYMENT" | "PLACED" | "CONFIRMED" | "PREPARING" | "OUT_FOR_DELIVERY" | "DELIVERED" | "REJECTED" | "CANCELLED" | "NOT_DELIVERED")[];
+                from?: string;
+                to?: string;
+                sort?: string;
                 page?: number;
                 size?: number;
             };
@@ -18050,7 +17403,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `hasAnyAuthority('order:create', 'order:read')`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -18183,6 +17536,159 @@ export interface operations {
             };
         };
     };
+    markTransferReceived: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ORDER_NOT_FOUND`: Đơn không tồn tại hoặc không phải của quán người gọi. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    moveOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderStepRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ORDER_NOT_FOUND`: Đơn không tồn tại hoặc không phải của quán người gọi. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INVALID_TRANSITION`: Trạng thái hiện tại không cho phép bước này; `status` là trạng thái hiện tại. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     reportOrderNotReceived: {
         parameters: {
             query?: never;
@@ -18252,6 +17758,89 @@ export interface operations {
              *     - `ALREADY_CONFIRMED_RECEIVED`: Khách đã tự xác nhận nhận được đơn này.
              *     - `CASE_ALREADY_FILED`: Đơn đã có khiếu nại; kèm `caseId` để xem.
              */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rejectOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OrderReasonRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ORDER_NOT_FOUND`: Đơn không tồn tại hoặc không phải của quán người gọi. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INVALID_TRANSITION`: Trạng thái hiện tại không cho phép bước này; `status` là trạng thái hiện tại. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -18706,6 +18295,85 @@ export interface operations {
             };
         };
     };
+    confirmOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ORDER_NOT_FOUND`: Đơn không tồn tại hoặc không phải của quán người gọi. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INVALID_TRANSITION`: Trạng thái hiện tại không cho phép bước này; `status` là trạng thái hiện tại. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     uploadOrderCasePhoto: {
         parameters: {
             query?: never;
@@ -18870,7 +18538,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:cancel`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `hasAnyAuthority('order:cancel', 'order:write')`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -18892,6 +18560,179 @@ export interface operations {
              * @description - `INVALID_TRANSITION`: Trạng thái hiện tại không cho phép bước này; `status` là trạng thái hiện tại.
              *     - `ORDER_ALREADY_CHANGED`: Người khác vừa đổi trạng thái đơn trước; tải lại đơn để xem trạng thái mới.
              */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reopenOrderCase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReopenOrderCaseRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderCase"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CASE_NOT_FOUND`: Không có khiếu nại với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `CASE_NOT_DECIDED`: Khiếu nại chưa có quyết định để xem lại; kèm `status`.
+             *     - `CASE_ALREADY_REOPENED`: Khiếu nại đã được mở lại một lần.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decideOrderCase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideOrderCaseRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderCase"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `LINES_NOT_ALLOWED`: `lines` chỉ dùng với UPHELD cho khiếu nại thiếu món, sai món hoặc chất lượng chưa từng mở lại.
+             *     - `LINE_NOT_IN_CASE`: Có món không thuộc khiếu nại này.
+             *     - `LINE_REPEATED`: Một món được chọn nhiều lần.
+             *     - `QUANTITY_INVALID`: Số phần ngoài khoảng từ 1 đến số khách đã báo.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CASE_NOT_FOUND`: Không có khiếu nại với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CASE_NOT_OPEN`: Khiếu nại không ở hàng đợi quản trị (còn chờ quán, hoặc đã được quyết); kèm `status`. */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -18988,6 +18829,589 @@ export interface operations {
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listModerationTerms: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModerationTerm"][];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addModerationTerm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModerationTermRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModerationTerm"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `TERM_INVALID`: Từ ngắn hơn 2 hoặc dài hơn 50 ký tự.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `TERM_EXISTS`: Từ đã có (không phân biệt hoa thường). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    finishClosingShop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vendorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClosureBlockers"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `CLOSURE_BLOCKED`: Còn đơn đang làm, khiếu nại, kháng nghị, tiền bị giữ hoặc số dư khác 0; chi tiết ở `blockers`.
+             *     - `SHOP_NOT_CLOSING`: Cửa hàng không đang trong quá trình đóng.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelShopSuspension: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EndSuspensionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopSuspension"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:suspend`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `NO_SCHEDULED_SUSPENSION`: Cửa hàng không có lịch đình chỉ nào đang chờ. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    suspendShop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SuspendShopRequest"];
+            };
+        };
+        responses: {
+            /** @description Đã lập đình chỉ. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopSuspension"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `NOTICE_TOO_SHORT`: `effectiveAt` cách bây giờ chưa đủ 5 ngày; kèm `earliest`.
+             *     - `AUTHORITY_REFERENCE_REQUIRED`: Đình chỉ ngay thiếu số hiệu và ngày yêu cầu của cơ quan có thẩm quyền.
+             *     - `EFFECTIVE_AT_NOT_ALLOWED`: Đình chỉ ngay không có `effectiveAt`.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:suspend`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `SHOP_NOT_APPROVED`: Cửa hàng không ở trạng thái đang hoạt động; kèm `status`.
+             *     - `SUSPENSION_ALREADY_OPEN`: Cửa hàng đã có lịch đình chỉ hoặc đang bị đình chỉ.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reinstateShop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EndSuspensionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopSuspension"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:suspend`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_SUSPENDED`: Cửa hàng không bị đình chỉ. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getShopPenaltyHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopPenaltyHistory"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addShopPenalty: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPenaltyRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopPenaltyHistory"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -20867,152 +21291,6 @@ export interface operations {
             };
         };
     };
-    declineLink: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `LINK_NOT_PENDING`: Yêu cầu không còn chờ. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    authorizeLink: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["AuthorizeLink"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn.
-             *     - `INVALID_CREDENTIALS`: Mật khẩu không đúng.
-             */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:create`.
-             *     - `REAUTH_REQUIRED`: Cần nhập lại mật khẩu.
-             */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `LINK_NOT_PENDING`: Yêu cầu không còn chờ. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     resolveMyCategoryCase: {
         parameters: {
             query?: never;
@@ -21260,6 +21538,168 @@ export interface operations {
             };
         };
     };
+    rejectShop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vendorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShopRejectRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopDecision"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_FOUND`: Không có quán với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_PENDING`: Hồ sơ không ở trạng thái chờ duyệt. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approveShop: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vendorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopDecision"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_FOUND`: Không có quán với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_PENDING`: Hồ sơ không ở trạng thái chờ duyệt. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listMyDataRequests: {
         parameters: {
             query?: never;
@@ -21435,6 +21875,156 @@ export interface operations {
             };
         };
     };
+    revealAdminOrderContact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevealContactRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevealedOrderContact"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `NOTE_REQUIRED`: Lý do OTHER thiếu ghi chú.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-order:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ORDER_NOT_FOUND`: Không có đơn này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revealAdminCustomerContact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevealContactRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevealedCustomerContact"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `NOTE_REQUIRED`: Lý do OTHER thiếu ghi chú.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-customer:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CUSTOMER_NOT_FOUND`: Không có tài khoản này (hoặc là tài khoản quản trị). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     acceptLegalDocuments: {
         parameters: {
             query?: never;
@@ -21488,6 +22078,434 @@ export interface operations {
             };
             /** @description - `LEGAL_DOCUMENTS_CHANGED`: Có id không còn là phiên bản đang chờ (văn bản vừa đổi); tải lại danh sách. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listLegalDocumentVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegalDocumentVersionList"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createLegalDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateLegalDraftRequest"];
+            };
+        };
+        responses: {
+            /** @description Đã tạo. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegalDocumentDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `DRAFT_EXISTS`: Loại này đang có một bản nháp. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    publishLegalDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PublishLegalDocumentRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegalDocumentDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `EFFECTIVE_TOO_SOON`: Thay đổi quan trọng nhưng ngày hiệu lực chưa đủ thời gian báo trước.
+             *     - `EFFECTIVE_IN_THE_PAST`: Ngày hiệu lực ở quá khứ.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `LEGAL_DOCUMENT_NOT_FOUND`: Không có phiên bản này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `NOT_A_DRAFT`: Phiên bản không còn là bản nháp.
+             *     - `VERSION_ALREADY_SCHEDULED`: Loại này đã có một phiên bản chờ đến ngày hiệu lực.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    cancelLegalDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CancelLegalDocumentRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LegalDocumentDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `REASON_REQUIRED`: Huỷ bản đã đăng nhưng thiếu lý do.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `LEGAL_DOCUMENT_NOT_FOUND`: Không có phiên bản này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `ALREADY_EFFECTIVE`: Phiên bản đã có hiệu lực.
+             *     - `ALREADY_CANCELLED`: Phiên bản đã bị huỷ.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAdminHelpArticles: {
+        parameters: {
+            query?: {
+                status?: string;
+                q?: string;
+                audience?: string;
+                updatedFrom?: string;
+                updatedTo?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminHelpArticleList"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `audience` không phải ALL, CUSTOMER hoặc SELLER.
+             *     - `INVALID_RANGE`: Khoảng ngày bị ngược.
+             *     - `INVALID_STATUS`: `status` không phải DRAFT hoặc PUBLISHED.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createHelpArticle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateHelpArticleRequest"];
+            };
+        };
+        responses: {
+            /** @description Đã tạo. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminHelpArticle"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21624,6 +22642,273 @@ export interface operations {
             };
         };
     };
+    listDisplayCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DisplayCategory"][];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createDisplayCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DisplayCategoryCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DisplayCategoryAdmin"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `DISPLAY_CATEGORY_LEAF_INVALID`: Có ngành không tồn tại hoặc không phải cấp 3.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reclassifyDish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReclassifyDishRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DishCategoryCase"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `CATEGORY_NOT_ASSIGNABLE`: Ngành không phải ngành lá đang hoạt động.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `DISH_NOT_FOUND`: Không có món này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `APPEAL_PENDING`: Quán đang kháng nghị món này. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    flagDishCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlagDishCategoryRequest"];
+            };
+        };
+        responses: {
+            /** @description Đã đánh dấu. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DishCategoryCase"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `CATEGORY_NOT_ASSIGNABLE`: Ngành gợi ý không phải ngành lá đang hoạt động.
+             *     - `SAME_CATEGORY`: Ngành gợi ý trùng ngành hiện tại.
+             *     - `DEADLINE_IN_THE_PAST`: Hạn ở quá khứ.
+             *     - `DEADLINE_TOO_FAR`: Hạn quá 7 ngày.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `DISH_NOT_FOUND`: Không có món này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `DISH_ARCHIVED`: Món đã bị xoá khỏi thực đơn.
+             *     - `CASE_OPEN`: Món đang có một vụ chưa đóng.
+             */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     developerLogin: {
         parameters: {
             query?: never;
@@ -21728,6 +23013,248 @@ export interface operations {
             };
             /** @description - `TOO_MANY_REQUESTS`: Đã gửi 3 yêu cầu hôm nay. */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revokeDeveloperAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeveloperAccessReject"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `developer-access:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ACCESS_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `NOT_APPROVED`: Yêu cầu chưa được duyệt. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    rejectDeveloperAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeveloperAccessReject"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `developer-access:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ACCESS_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ACCESS_REQUEST_DECIDED`: Yêu cầu đã được xử lý. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    approveDeveloperAccess: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `developer-access:decide`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ACCESS_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `ACCESS_REQUEST_DECIDED`: Yêu cầu đã được xử lý.
+             *     - `ADMIN_ACCOUNT`: Email là tài khoản quản trị.
+             */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -21868,7 +23395,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `conversation:read`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `hasAnyAuthority('conversation:read','admin-conversation:read')`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -22227,6 +23754,204 @@ export interface operations {
             };
             /** @description - `TOO_MANY_UPLOADS`: Tải quá 30 ảnh trong một giờ. */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decideCategoryAppeal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideCategoryAppealRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DishCategoryCase"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `CATEGORY_NOT_ASSIGNABLE`: Ngành chọn không phải ngành lá đang hoạt động.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CASE_NOT_FOUND`: Không có vụ này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CASE_NOT_APPEALED`: Vụ không có kháng nghị đang chờ. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryNode"][];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryNode"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `CATEGORY_DEPTH_EXCEEDED`: Cây chỉ có 3 cấp.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CATEGORY_NOT_FOUND`: Ngành cha không tồn tại. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /**
+             * @description - `CATEGORY_NAME_TAKEN`: Đã có ngành cùng tên trong cùng ngành cha.
+             *     - `CATEGORY_HAS_DISHES`: Ngành cha đang có món nên không thêm ngành con được.
+             */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -23117,7 +24842,7 @@ export interface operations {
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
              *     - `CAPTCHA_REQUIRED`: Sai nhiều lần liên tiếp: gửi lại kèm `captchaToken` (reCAPTCHA).
-             *     - `INVALID_ROLE`: `role` không phải CUSTOMER hay SELLER.
+             *     - `INVALID_ROLE`: `role` không phải CUSTOMER, SELLER hay ADMIN.
              */
             400: {
                 headers: {
@@ -23522,2168 +25247,6 @@ export interface operations {
             };
         };
     };
-    answerSupportTicket: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AdminTicketReplyRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSupportTicketDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:reply`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `TICKET_NOT_FOUND`: Không có phiếu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `TICKET_CLOSED`: Phiếu đã đóng. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    closeContactRequest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactRequestDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:reply`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CONTACT_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CONTACT_REQUEST_CLOSED`: Yêu cầu đã đóng. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    answerContactRequest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AnswerContactRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactRequestDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:reply`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CONTACT_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CONTACT_REQUEST_CLOSED`: Yêu cầu đã đóng. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getShopPenaltyHistory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopPenaltyHistory"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    addShopPenalty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddPenaltyRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopPenaltyHistory"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    waiveShopPenalty: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["WaivePenaltyRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopPenaltyHistory"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PENALTY_NOT_FOUND`: Không có điểm phạt với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PENALTY_NOT_ACTIVE`: Điểm này đã được miễn. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    decideShopPenaltyAppeal: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DecidePenaltyAppealRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopPenaltyHistory"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `PENALTY_NOT_FOUND`: Không có điểm phạt với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `APPEAL_NOT_PENDING`: Điểm này không có kháng nghị đang chờ. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    recordSettlementEntry: {
-        parameters: {
-            query?: never;
-            header: {
-                "Idempotency-Key": string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RecordLedgerEntryRequest"];
-            };
-        };
-        responses: {
-            /** @description Khoá đã dùng với đúng yêu cầu này: trả lại bút toán đầu. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LedgerEntry"];
-                };
-            };
-            /** @description Đã ghi bút toán mới. */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LedgerEntry"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `AMOUNT_INVALID`: Số tiền không hợp lệ (PAYOUT và COLLECTION phải dương, ADJUSTMENT khác 0).
-             *     - `REFERENCE_REQUIRED`: PAYOUT hoặc COLLECTION thiếu mã giao dịch ngân hàng.
-             *     - `REASON_REQUIRED`: ADJUSTMENT thiếu lý do.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `PAYOUT_EXCEEDS_PAYABLE`: Vượt số có thể chi trả; kèm `balance`, `heldForCases`, `payable`.
-             *     - `NOTHING_OWED`: COLLECTION cho quán không nợ nền tảng.
-             *     - `COLLECTION_EXCEEDS_DEBT`: COLLECTION vượt số quán đang nợ; kèm `owed`.
-             *     - `IDEMPOTENCY_KEY_REUSED`: Khoá đã dùng cho một khoản khác.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    extendCommissionStatement: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExtendStatementRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CommissionStatement"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `DUE_DATE_INVALID`: Hạn mới không sau hạn hiện tại.
-             *     - `DUE_DATE_TOO_FAR`: Hạn mới quá 30 ngày kể từ bây giờ.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `STATEMENT_NOT_FOUND`: Không có sao kê với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `STATEMENT_PAID`: Sao kê đã trả đủ. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    unhideReview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Review"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `REVIEW_NOT_FOUND`: Không có đánh giá với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `NOT_HIDDEN`: Đánh giá không bị ẩn. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    hideReview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReviewModerationRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Review"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `REVIEW_NOT_FOUND`: Không có đánh giá với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ALREADY_HIDDEN`: Đánh giá đã bị ẩn. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    unhideReviewReply: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Review"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `RESPONSE_NOT_FOUND`: Không có phản hồi với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `NOT_HIDDEN`: Phản hồi không bị ẩn. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    hideReviewReply: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReviewModerationRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Review"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `RESPONSE_NOT_FOUND`: Không có phản hồi với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ALREADY_HIDDEN`: Phản hồi đã bị ẩn. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    decideReport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReportDecisionRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReportDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `RESTRICT_DAYS_REQUIRED`: Hạn chế mà không có số ngày.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `report:decide`.
-             *     - `ACTION_NOT_ALLOWED`: Hành động không áp dụng cho loại nội dung hoặc thiếu quyền.
-             */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `REPORT_DECIDED`: Báo cáo đã được quyết định. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    failRefund: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FailRefundRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RefundRow"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `refund:process`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `REFUND_NOT_FOUND`: Không có khoản hoàn với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `REFUND_NOT_PAYABLE`: Khoản hoàn không ở trạng thái chờ chuyển khoản. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    completeRefund: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CompleteRefundRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RefundRow"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `refund:process`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `REFUND_NOT_FOUND`: Không có khoản hoàn với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `REFUND_NOT_PAYABLE`: Khoản hoàn không ở trạng thái chờ chuyển khoản (đã xử lý, chờ khách nhập tài khoản hoặc đang hoàn qua MoMo).
-             *     - `DUPLICATE_BANK_REFERENCE`: Mã giao dịch này đã dùng cho một khoản hoàn khác (nghi nhập trùng).
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    revealAdminOrderContact: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RevealContactRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevealedOrderContact"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `NOTE_REQUIRED`: Lý do OTHER thiếu ghi chú.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-order:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ORDER_NOT_FOUND`: Không có đơn này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    reopenOrderCase: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReopenOrderCaseRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrderCase"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CASE_NOT_FOUND`: Không có khiếu nại với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `CASE_NOT_DECIDED`: Khiếu nại chưa có quyết định để xem lại; kèm `status`.
-             *     - `CASE_ALREADY_REOPENED`: Khiếu nại đã được mở lại một lần.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    decideOrderCase: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DecideOrderCaseRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrderCase"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `LINES_NOT_ALLOWED`: `lines` chỉ dùng với UPHELD cho khiếu nại thiếu món, sai món hoặc chất lượng chưa từng mở lại.
-             *     - `LINE_NOT_IN_CASE`: Có món không thuộc khiếu nại này.
-             *     - `LINE_REPEATED`: Một món được chọn nhiều lần.
-             *     - `QUANTITY_INVALID`: Số phần ngoài khoảng từ 1 đến số khách đã báo.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CASE_NOT_FOUND`: Không có khiếu nại với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CASE_NOT_OPEN`: Khiếu nại không ở hàng đợi quản trị (còn chờ quán, hoặc đã được quyết); kèm `status`. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listModerationTerms: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ModerationTerm"][];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    addModerationTerm: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ModerationTermRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ModerationTerm"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `TERM_INVALID`: Từ ngắn hơn 2 hoặc dài hơn 50 ký tự.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `TERM_EXISTS`: Từ đã có (không phân biệt hoa thường). */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    finishClosingShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClosureBlockers"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `CLOSURE_BLOCKED`: Còn đơn đang làm, khiếu nại, kháng nghị, tiền bị giữ hoặc số dư khác 0; chi tiết ở `blockers`.
-             *     - `SHOP_NOT_CLOSING`: Cửa hàng không đang trong quá trình đóng.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    cancelShopSuspension: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EndSuspensionRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopSuspension"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:suspend`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `NO_SCHEDULED_SUSPENSION`: Cửa hàng không có lịch đình chỉ nào đang chờ. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    suspendShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SuspendShopRequest"];
-            };
-        };
-        responses: {
-            /** @description Đã lập đình chỉ. */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopSuspension"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `NOTICE_TOO_SHORT`: `effectiveAt` cách bây giờ chưa đủ 5 ngày; kèm `earliest`.
-             *     - `AUTHORITY_REFERENCE_REQUIRED`: Đình chỉ ngay thiếu số hiệu và ngày yêu cầu của cơ quan có thẩm quyền.
-             *     - `EFFECTIVE_AT_NOT_ALLOWED`: Đình chỉ ngay không có `effectiveAt`.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:suspend`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `SHOP_NOT_APPROVED`: Cửa hàng không ở trạng thái đang hoạt động; kèm `status`.
-             *     - `SUSPENSION_ALREADY_OPEN`: Cửa hàng đã có lịch đình chỉ hoặc đang bị đình chỉ.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    reinstateShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EndSuspensionRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopSuspension"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:suspend`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_SUSPENDED`: Cửa hàng không bị đình chỉ. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    rejectShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ShopRejectRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopDecision"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_PENDING`: Hồ sơ không ở trạng thái chờ duyệt. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    approveShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopDecision"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_PENDING`: Hồ sơ không ở trạng thái chờ duyệt. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     createAdmin: {
         parameters: {
             query?: never;
@@ -25740,1359 +25303,6 @@ export interface operations {
             };
             /** @description - `EMAIL_ALREADY_REGISTERED`: Email này đã là quản trị viên. */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listLegalDocumentVersions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegalDocumentVersionList"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    createLegalDraft: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateLegalDraftRequest"];
-            };
-        };
-        responses: {
-            /** @description Đã tạo. */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegalDocumentDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `DRAFT_EXISTS`: Loại này đang có một bản nháp. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    publishLegalDocument: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PublishLegalDocumentRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegalDocumentDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `EFFECTIVE_TOO_SOON`: Thay đổi quan trọng nhưng ngày hiệu lực chưa đủ thời gian báo trước.
-             *     - `EFFECTIVE_IN_THE_PAST`: Ngày hiệu lực ở quá khứ.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `LEGAL_DOCUMENT_NOT_FOUND`: Không có phiên bản này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `NOT_A_DRAFT`: Phiên bản không còn là bản nháp.
-             *     - `VERSION_ALREADY_SCHEDULED`: Loại này đã có một phiên bản chờ đến ngày hiệu lực.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    cancelLegalDocument: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["CancelLegalDocumentRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LegalDocumentDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `REASON_REQUIRED`: Huỷ bản đã đăng nhưng thiếu lý do.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `legal-document:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `LEGAL_DOCUMENT_NOT_FOUND`: Không có phiên bản này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `ALREADY_EFFECTIVE`: Phiên bản đã có hiệu lực.
-             *     - `ALREADY_CANCELLED`: Phiên bản đã bị huỷ.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listAdminHelpArticles: {
-        parameters: {
-            query?: {
-                status?: string;
-                q?: string;
-                audience?: string;
-                updatedFrom?: string;
-                updatedTo?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminHelpArticleList"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `audience` không phải ALL, CUSTOMER hoặc SELLER.
-             *     - `INVALID_RANGE`: Khoảng ngày bị ngược.
-             *     - `INVALID_STATUS`: `status` không phải DRAFT hoặc PUBLISHED.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    createHelpArticle: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateHelpArticleRequest"];
-            };
-        };
-        responses: {
-            /** @description Đã tạo. */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminHelpArticle"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listDisplayCategoriesForAdmin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DisplayCategoryAdmin"][];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    createDisplayCategory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DisplayCategoryCreateRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DisplayCategoryAdmin"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `DISPLAY_CATEGORY_LEAF_INVALID`: Có ngành không tồn tại hoặc không phải cấp 3.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    reclassifyDish: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReclassifyDishRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DishCategoryCase"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CATEGORY_NOT_ASSIGNABLE`: Ngành không phải ngành lá đang hoạt động.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `DISH_NOT_FOUND`: Không có món này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `APPEAL_PENDING`: Quán đang kháng nghị món này. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    flagDishCategory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["FlagDishCategoryRequest"];
-            };
-        };
-        responses: {
-            /** @description Đã đánh dấu. */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DishCategoryCase"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CATEGORY_NOT_ASSIGNABLE`: Ngành gợi ý không phải ngành lá đang hoạt động.
-             *     - `SAME_CATEGORY`: Ngành gợi ý trùng ngành hiện tại.
-             *     - `DEADLINE_IN_THE_PAST`: Hạn ở quá khứ.
-             *     - `DEADLINE_TOO_FAR`: Hạn quá 7 ngày.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `DISH_NOT_FOUND`: Không có món này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `DISH_ARCHIVED`: Món đã bị xoá khỏi thực đơn.
-             *     - `CASE_OPEN`: Món đang có một vụ chưa đóng.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    revokeDeveloperAccess: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DeveloperAccessReject"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `developer-access:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ACCESS_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `NOT_APPROVED`: Yêu cầu chưa được duyệt. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    rejectDeveloperAccess: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DeveloperAccessReject"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `developer-access:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ACCESS_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ACCESS_REQUEST_DECIDED`: Yêu cầu đã được xử lý. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    approveDeveloperAccess: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `developer-access:decide`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ACCESS_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `ACCESS_REQUEST_DECIDED`: Yêu cầu đã được xử lý.
-             *     - `ADMIN_ACCOUNT`: Email là tài khoản quản trị.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    revealAdminCustomerContact: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RevealContactRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RevealedCustomerContact"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `NOTE_REQUIRED`: Lý do OTHER thiếu ghi chú.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-customer:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CUSTOMER_NOT_FOUND`: Không có tài khoản này (hoặc là tài khoản quản trị). */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    decideCategoryAppeal: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DecideCategoryAppealRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DishCategoryCase"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CATEGORY_NOT_ASSIGNABLE`: Ngành chọn không phải ngành lá đang hoạt động.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CASE_NOT_FOUND`: Không có vụ này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CASE_NOT_APPEALED`: Vụ không có kháng nghị đang chờ. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listCategoriesForAdmin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CategoryNode"][];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    createCategory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CategoryCreateRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CategoryNode"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CATEGORY_DEPTH_EXCEEDED`: Cây chỉ có 3 cấp.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CATEGORY_NOT_FOUND`: Ngành cha không tồn tại. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /**
-             * @description - `CATEGORY_NAME_TAKEN`: Đã có ngành cùng tên trong cùng ngành cha.
-             *     - `CATEGORY_HAS_DISHES`: Ngành cha đang có món nên không thêm ngành con được.
-             */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    adminLogout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["AdminLogoutRequest"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Không có access token hợp lệ. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    adminLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AdminLoginRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IssuedSession"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `CAPTCHA_REQUIRED`: Sai nhiều lần liên tiếp: gửi lại kèm `captchaToken` (reCAPTCHA).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INVALID_CREDENTIALS`: Email hoặc mật khẩu không đúng. */
-            401: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -27430,7 +25640,7 @@ export interface operations {
             };
         };
     };
-    updateTeamMember: {
+    deleteModerationTerm: {
         parameters: {
             query?: never;
             header?: never;
@@ -27439,20 +25649,14 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MemberUpdate"];
-            };
-        };
+        requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description No Content */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": components["schemas"]["TeamMember"];
-                };
+                content?: never;
             };
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
@@ -27475,7 +25679,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -27484,7 +25688,79 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `MEMBER_NOT_FOUND`: Không có thành viên này. */
+            /** @description - `TERM_NOT_FOUND`: Không có từ này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setModerationTermActive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModerationTermActive"];
+            };
+        };
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `TERM_NOT_FOUND`: Không có từ này. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -28287,146 +26563,6 @@ export interface operations {
             };
             /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt; `status` cho biết trạng thái hồ sơ. */
             409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    deleteModerationTerm: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `TERM_NOT_FOUND`: Không có từ này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    setModerationTermActive: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ModerationTermActive"];
-            };
-        };
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `moderation:write`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `TERM_NOT_FOUND`: Không có từ này. */
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -30007,6 +28143,503 @@ export interface operations {
             };
         };
     };
+    listAdminSupportTickets: {
+        parameters: {
+            query?: {
+                status?: string;
+                /** @description Một phần tiêu đề, hoặc số đơn liên quan (có hoặc không có #). */
+                q?: string;
+                /** @description Người gửi: `CUSTOMER` hoặc `SHOP`. */
+                audience?: string;
+                /** @description `true`: chỉ phiếu gắn với một đơn; `false`: chỉ phiếu không gắn đơn. */
+                withOrder?: boolean;
+                /** @description Chỉ phiếu không có cập nhật nào trong số giờ này trở lên. */
+                waitingHours?: number;
+                /** @description Tạo từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSupportTicketPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `audience` không phải CUSTOMER hoặc SHOP.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
+             *     - `INVALID_STATUS`: `status` không phải OPEN, ANSWERED hoặc CLOSED.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAdminSupportTicket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSupportTicketDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `TICKET_NOT_FOUND`: Không có phiếu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listContactRequests: {
+        parameters: {
+            query?: {
+                status?: string;
+                /** @description Một phần họ tên, email hoặc nội dung, không phân biệt dấu. */
+                q?: string;
+                /** @description Người gửi tự nhận là: `CUSTOMER`, `SELLER` hoặc `OTHER`. */
+                role?: string;
+                /** @description Chủ đề: `ORDER`, `ACCOUNT`, `SHOP`, `PAYMENT` hoặc `OTHER`. */
+                topic?: string;
+                /** @description Gửi từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactRequestPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `role` hoặc `topic` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
+             *     - `INVALID_STATUS`: `status` không phải OPEN, ANSWERED hoặc CLOSED.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getContactRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContactRequestDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CONTACT_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getUserGrowth: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                granularity?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserGrowthReport"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_GRANULARITY`: `granularity` không phải day, week hoặc month.
+             *     - `INVALID_RANGE`: `from` sau `to`.
+             *     - `RANGE_TOO_LONG`: Quá nhiều kỳ (hơn 400); chia theo tuần hoặc tháng.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRevenueByMerchant: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                sort?: string;
+                q?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantRevenuePage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: `from` sau `to`.
+             *     - `INVALID_SORT`: `sort` không hợp lệ.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getPlatformOverview: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                granularity?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformOverview"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_GRANULARITY`: `granularity` không phải day, week hoặc month.
+             *     - `INVALID_RANGE`: `from` sau `to`.
+             *     - `RANGE_TOO_LONG`: Quá nhiều kỳ (hơn 400); chia theo tuần hoặc tháng.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getConversationWithShop: {
         parameters: {
             query?: never;
@@ -30080,9 +28713,312 @@ export interface operations {
             };
         };
     };
-    listTeamPermissions: {
+    getSettlementVendor: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementVendor"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSettlementStatement: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                granularity?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettlementStatement"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_GRANULARITY`: `granularity` không phải day, week hoặc month.
+             *     - `INVALID_RANGE`: `from` sau `to`, hoặc khoảng quá 2 năm.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSettlementLedger: {
+        parameters: {
+            query?: {
+                type?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LedgerPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_TYPE`: `type` không phải một loại bút toán.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getVendorCommissionStatements: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommissionStatementList"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getSettlementOverview: {
+        parameters: {
+            query?: {
+                status?: string;
+                sort?: string;
+                /** @description Số dư tuyệt đối thấp nhất, đồng: bỏ qua các quán gần như cân bằng. */
+                minAmount?: number;
+                /** @description Số đơn đã ghi sổ thấp nhất. */
+                minOrders?: number;
+                /** @description Chỉ quán chưa được chi trả lần nào, hoặc lần chi trả gần nhất đã quá số ngày này. */
+                noPayoutDays?: number;
+                page?: number;
+                size?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -30095,7 +29031,22 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SellerPermission"][];
+                    "application/json": components["schemas"]["SettlementOverview"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_STATUS`: `status` không phải OWED_TO_SHOP hoặc OWED_BY_SHOP.
+             *     - `INVALID_SORT`: `sort` không phải balance_desc hoặc balance_asc.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
@@ -30107,7 +29058,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -30127,9 +29078,27 @@ export interface operations {
             };
         };
     };
-    getMainAccount: {
+    listReviewsForModeration: {
         parameters: {
-            query?: never;
+            query?: {
+                vendorId?: string;
+                hidden?: boolean;
+                maxRating?: number;
+                /** @description Số sao thấp nhất, 1–5. */
+                minRating?: number;
+                /** @description `true`: chỉ đánh giá quán đã phản hồi; `false`: chỉ đánh giá chưa phản hồi. */
+                replied?: boolean;
+                /** @description `true`: chỉ đánh giá có lời nhận xét; `false`: chỉ đánh giá chỉ có số sao. */
+                withComment?: boolean;
+                /** @description Một phần lời nhận xét hoặc tên người đánh giá, không phân biệt dấu. */
+                q?: string;
+                /** @description Viết từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Viết đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
+                page?: number;
+                size?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -30142,7 +29111,21 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MainAccount"];
+                    "application/json": components["schemas"]["ReviewPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
@@ -30154,7 +29137,158 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReportDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `report:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `REPORT_NOT_FOUND`: Không có báo cáo này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listRefunds: {
+        parameters: {
+            query?: {
+                status?: string;
+                /** @description Số đơn (có hoặc không có #) hoặc một phần tên chủ tài khoản nhận. */
+                q?: string;
+                /** @description Cách hoàn: `MANUAL` (quản trị chuyển khoản) hoặc `GATEWAY` (qua cổng thanh toán). */
+                mode?: string;
+                /** @description Lý do: `ORDER_CLOSED`, `LATE_PAYMENT` hoặc `CASE_UPHELD`. */
+                reason?: string;
+                /** @description Số tiền thấp nhất, đồng. */
+                minAmount?: number;
+                /** @description Số tiền cao nhất, đồng. */
+                maxAmount?: number;
+                /** @description Tạo từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefundPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `mode` hoặc `reason` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
+             *     - `INVALID_STATUS`: `status` không thuộc REQUESTED, NEEDS_DESTINATION, COMPLETED, ALL.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `refund:process`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -30190,6 +29324,137 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BankView"][];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listShopPenalties: {
+        parameters: {
+            query?: {
+                minPoints?: number;
+                maxPoints?: number;
+                appealPending?: boolean;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PenaltyShopPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_MIN_POINTS`: `minPoints` âm.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             *     - `INVALID_RANGE`: `minPoints` lớn hơn `maxPoints`.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listPenaltyAppeals: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PenaltyAppealPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
@@ -30244,7 +29509,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order:create`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `hasAnyAuthority('order:create', 'order:read')`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -30498,6 +29763,206 @@ export interface operations {
             };
         };
     };
+    listOrderCases: {
+        parameters: {
+            query?: {
+                status?: string;
+                type?: string;
+                /** @description Số đơn (có hoặc không có #) hoặc một phần tên khách. */
+                q?: string;
+                /** @description Mở từ ngày, theo giờ Việt Nam. */
+                openedFrom?: string;
+                /** @description Mở đến hết ngày, theo giờ Việt Nam. */
+                openedTo?: string;
+                /** @description Số tiền hoàn thấp nhất, đồng. */
+                minRefund?: number;
+                /** @description Số tiền hoàn cao nhất, đồng. */
+                maxRefund?: number;
+                /** @description Câu trả lời của quán: `ACCEPTED`, `DISPUTED` hoặc `NONE` (chưa trả lời). */
+                shopResponse?: string;
+                /** @description `true`: chỉ khiếu nại quán chưa trả lời mà đã quá hạn trả lời. */
+                shopOverdue?: boolean;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOrderCasePage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `shopResponse` không phải ACCEPTED, DISPUTED hoặc NONE.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
+             *     - `INVALID_STATUS`: `status` không phải AWAITING_SHOP, AWAITING_CUSTOMER, OPEN, UPHELD hoặc DISMISSED.
+             *     - `INVALID_TYPE`: `type` không phải một loại khiếu nại.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getOrderCaseDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOrderCase"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CASE_NOT_FOUND`: Không có khiếu nại với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getOpsStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpsStatus"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ops:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listNotifications: {
         parameters: {
             query?: {
@@ -30535,6 +30000,464 @@ export interface operations {
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMerchants: {
+        parameters: {
+            query?: {
+                status?: string;
+                q?: string;
+                /** @description Tỉnh hoặc thành phố, không phân biệt dấu và tiền tố "Thành phố", "Tỉnh". */
+                province?: string;
+                /** @description Điểm đánh giá trung bình thấp nhất, 1–5. */
+                minRating?: number;
+                /** @description Điểm đánh giá trung bình cao nhất, 1–5. */
+                maxRating?: number;
+                /** @description `true`: chỉ quán chưa có đánh giá nào. */
+                unrated?: boolean;
+                /** @description Điểm phạt còn hiệu lực thấp nhất. */
+                minPoints?: number;
+                /** @description `true`: chỉ quán bị hạn chế hiển thị; `false`: chỉ quán không bị. */
+                restricted?: boolean;
+                /** @description `true`: chỉ quán đang nợ hoa hồng quá hạn ở bất kỳ giai đoạn nào. */
+                commissionDebt?: boolean;
+                /** @description `true`: chỉ quán đang nhận đơn; `false`: chỉ quán đang tạm ngưng nhận đơn. */
+                acceptingOrders?: boolean;
+                /** @description Số đơn đã giao thấp nhất. */
+                minOrders?: number;
+                /** @description Tạo từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
+                /** @description `newest` (mặc định), `oldest`, `rating`, `orders`, `points` hoặc `name`. */
+                sort?: string;
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantDirectoryPage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `sort` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng điểm hoặc khoảng ngày bị ngược.
+             *     - `STATUS_FILTER_INVALID`: `status` không thuộc các giá trị cho phép.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMerchantDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vendorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminMerchantDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_APPLICATION_NOT_FOUND`: Không có cửa hàng đã gửi hồ sơ với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listShopDishesForModeration: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vendorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopDishCategoryList"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listShopSuspensions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopSuspensionHistory"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getMerchantSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantSummary"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAreaCoverage: {
+        parameters: {
+            query?: {
+                province?: string;
+                ward?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AreaCoverage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listClosingShops: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClosingShopList"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31434,109 +31357,6 @@ export interface operations {
             };
         };
     };
-    listIncomingLinks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IncomingLinkRequest"][];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getOwnMainAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MainAccount"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `MAIN_ACCOUNT_NOT_FOUND`: Chưa tạo tài khoản chính. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     getMyEarnings: {
         parameters: {
             query?: never;
@@ -31953,6 +31773,493 @@ export interface operations {
             };
         };
     };
+    listShopApplications: {
+        parameters: {
+            query?: {
+                status?: string;
+                q?: string;
+                /** @description Tỉnh hoặc thành phố, không phân biệt dấu và tiền tố "Thành phố", "Tỉnh". */
+                province?: string;
+                /** @description Loại hình kinh doanh: `INDIVIDUAL` (cá nhân) hoặc `HOUSEHOLD` (hộ kinh doanh). */
+                businessType?: string;
+                /** @description `true`: chỉ hồ sơ gửi lại sau khi bị từ chối; `false`: chỉ hồ sơ gửi lần đầu. */
+                resubmitted?: boolean;
+                /** @description `false`: chỉ hồ sơ có chủ tài khoản nhận tiền khác tên trên giấy tờ. */
+                holderMatches?: boolean;
+                /** @description Gửi từ ngày, theo giờ Việt Nam. */
+                submittedFrom?: string;
+                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
+                submittedTo?: string;
+                /** @description `oldest` (mặc định, chờ lâu nhất trước) hoặc `newest`. */
+                sort?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopReviewQueueRow"][];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `businessType` hoặc `sort` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày bị ngược.
+             *     - `STATUS_FILTER_INVALID`: `status` không thuộc các giá trị cho phép.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getShopApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vendorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopReviewApplication"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_APPLICATION_NOT_FOUND`: Không có hồ sơ đã gửi với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getShopIdentityDocuments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vendorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShopIdentityDocuments"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read-identity`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_APPLICATION_NOT_FOUND`: Không có hồ sơ đã gửi với id này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchAdminOrders: {
+        parameters: {
+            query?: {
+                code?: string;
+                customerEmail?: string;
+                customerPhone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOrderSearchResult"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `IDENTIFIER_REQUIRED`: Không có hoặc có nhiều hơn một mã tìm kiếm.
+             *     - `CODE_INVALID`: `code` không phải một số.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-order:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAdminOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminOrderDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-order:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ORDER_NOT_FOUND`: Không có đơn này. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    searchAdminCustomers: {
+        parameters: {
+            query?: {
+                email?: string;
+                phone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCustomerSearchResult"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `IDENTIFIER_REQUIRED`: Không có hoặc có cả hai mã tìm kiếm.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-customer:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAdminCustomer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminCustomerDetail"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-customer:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `CUSTOMER_NOT_FOUND`: Không có tài khoản này (hoặc là tài khoản quản trị). */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getPendingLegalDocuments: {
         parameters: {
             query?: never;
@@ -32025,6 +32332,69 @@ export interface operations {
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
              */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listUnansweredHelpQuestions: {
+        parameters: {
+            query?: {
+                days?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HelpChatUnanswered"][];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: `days` ngoài 1–90 hoặc `limit` ngoài 1–200.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -32537,7 +32907,7 @@ export interface operations {
             };
         };
     };
-    listDisplayCategories: {
+    listDisplayCategoriesForAdmin: {
         parameters: {
             query?: never;
             header?: never;
@@ -32552,52 +32922,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DisplayCategory"][];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listConversations: {
-        parameters: {
-            query?: {
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ConversationPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
+                    "application/json": components["schemas"]["DisplayCategoryAdmin"][];
                 };
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
@@ -32609,2501 +32934,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /**
-             * @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `conversation:read`.
-             *     - `NOT_A_PARTICIPANT`: Vai trò đang dùng không phải khách hoặc người bán.
-             */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_APPROVED`: Người bán chưa có cửa hàng được duyệt. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listCategories: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CategoryNode"][];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    verifyEmail: {
-        parameters: {
-            query: {
-                token: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StatusResponse"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_OR_EXPIRED_TOKEN`: Liên kết sai hoặc đã hết hạn; gửi lại thư xác thực.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getAppConfig: {
-        parameters: {
-            query?: never;
-            header?: {
-                "X-App-Platform"?: string;
-                "X-App-Version"?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AppConfig"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listAdminSupportTickets: {
-        parameters: {
-            query?: {
-                status?: string;
-                /** @description Một phần tiêu đề, hoặc số đơn liên quan (có hoặc không có #). */
-                q?: string;
-                /** @description Người gửi: `CUSTOMER` hoặc `SHOP`. */
-                audience?: string;
-                /** @description `true`: chỉ phiếu gắn với một đơn; `false`: chỉ phiếu không gắn đơn. */
-                withOrder?: boolean;
-                /** @description Chỉ phiếu không có cập nhật nào trong số giờ này trở lên. */
-                waitingHours?: number;
-                /** @description Tạo từ ngày, theo giờ Việt Nam. */
-                createdFrom?: string;
-                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
-                createdTo?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSupportTicketPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `audience` không phải CUSTOMER hoặc SHOP.
-             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
-             *     - `INVALID_STATUS`: `status` không phải OPEN, ANSWERED hoặc CLOSED.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getAdminSupportTicket: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSupportTicketDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `TICKET_NOT_FOUND`: Không có phiếu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listContactRequests: {
-        parameters: {
-            query?: {
-                status?: string;
-                /** @description Một phần họ tên, email hoặc nội dung, không phân biệt dấu. */
-                q?: string;
-                /** @description Người gửi tự nhận là: `CUSTOMER`, `SELLER` hoặc `OTHER`. */
-                role?: string;
-                /** @description Chủ đề: `ORDER`, `ACCOUNT`, `SHOP`, `PAYMENT` hoặc `OTHER`. */
-                topic?: string;
-                /** @description Gửi từ ngày, theo giờ Việt Nam. */
-                createdFrom?: string;
-                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
-                createdTo?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactRequestPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `role` hoặc `topic` không thuộc các giá trị cho phép.
-             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
-             *     - `INVALID_STATUS`: `status` không phải OPEN, ANSWERED hoặc CLOSED.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getContactRequest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ContactRequestDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ticket:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CONTACT_REQUEST_NOT_FOUND`: Không có yêu cầu này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getUserGrowth: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-                granularity?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserGrowthReport"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_GRANULARITY`: `granularity` không phải day, week hoặc month.
-             *     - `INVALID_RANGE`: `from` sau `to`.
-             *     - `RANGE_TOO_LONG`: Quá nhiều kỳ (hơn 400); chia theo tuần hoặc tháng.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getRevenueByMerchant: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-                sort?: string;
-                q?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MerchantRevenuePage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_RANGE`: `from` sau `to`.
-             *     - `INVALID_SORT`: `sort` không hợp lệ.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getPlatformOverview: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-                granularity?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PlatformOverview"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_GRANULARITY`: `granularity` không phải day, week hoặc month.
-             *     - `INVALID_RANGE`: `from` sau `to`.
-             *     - `RANGE_TOO_LONG`: Quá nhiều kỳ (hơn 400); chia theo tuần hoặc tháng.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listShopPenalties: {
-        parameters: {
-            query?: {
-                minPoints?: number;
-                maxPoints?: number;
-                appealPending?: boolean;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PenaltyShopPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_MIN_POINTS`: `minPoints` âm.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             *     - `INVALID_RANGE`: `minPoints` lớn hơn `maxPoints`.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listPenaltyAppeals: {
-        parameters: {
-            query?: {
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PenaltyAppealPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `shop-penalty:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getSettlementVendor: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SettlementVendor"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getSettlementStatement: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-                granularity?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SettlementStatement"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_GRANULARITY`: `granularity` không phải day, week hoặc month.
-             *     - `INVALID_RANGE`: `from` sau `to`, hoặc khoảng quá 2 năm.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getSettlementLedger: {
-        parameters: {
-            query?: {
-                type?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["LedgerPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_TYPE`: `type` không phải một loại bút toán.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getVendorCommissionStatements: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CommissionStatementList"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `VENDOR_NOT_FOUND`: Không có quán với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getSettlementOverview: {
-        parameters: {
-            query?: {
-                status?: string;
-                sort?: string;
-                /** @description Số dư tuyệt đối thấp nhất, đồng: bỏ qua các quán gần như cân bằng. */
-                minAmount?: number;
-                /** @description Số đơn đã ghi sổ thấp nhất. */
-                minOrders?: number;
-                /** @description Chỉ quán chưa được chi trả lần nào, hoặc lần chi trả gần nhất đã quá số ngày này. */
-                noPayoutDays?: number;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SettlementOverview"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_STATUS`: `status` không phải OWED_TO_SHOP hoặc OWED_BY_SHOP.
-             *     - `INVALID_SORT`: `sort` không phải balance_desc hoặc balance_asc.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `settlement:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listReviewsForModeration: {
-        parameters: {
-            query?: {
-                vendorId?: string;
-                hidden?: boolean;
-                maxRating?: number;
-                /** @description Số sao thấp nhất, 1–5. */
-                minRating?: number;
-                /** @description `true`: chỉ đánh giá quán đã phản hồi; `false`: chỉ đánh giá chưa phản hồi. */
-                replied?: boolean;
-                /** @description `true`: chỉ đánh giá có lời nhận xét; `false`: chỉ đánh giá chỉ có số sao. */
-                withComment?: boolean;
-                /** @description Một phần lời nhận xét hoặc tên người đánh giá, không phân biệt dấu. */
-                q?: string;
-                /** @description Viết từ ngày, theo giờ Việt Nam. */
-                createdFrom?: string;
-                /** @description Viết đến hết ngày, theo giờ Việt Nam. */
-                createdTo?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReviewPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `review:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listReports: {
-        parameters: {
-            query?: {
-                status?: string;
-                targetType?: string;
-                /** @description Lý do báo cáo: `SPAM`, `OFFENSIVE`, `SCAM_OR_FRAUD`, `INAPPROPRIATE_IMAGE`, `FALSE_INFORMATION` hoặc `OTHER`. */
-                reasonCode?: string;
-                /** @description Người báo cáo: `CUSTOMER` hoặc `SELLER`. */
-                reporterSide?: string;
-                /** @description `true`: chỉ báo cáo đang mở đã quá thời hạn xử lý. */
-                overdue?: boolean;
-                /** @description `true`: chỉ báo cáo có khiếu nại lại quyết định; `false`: chỉ báo cáo không có. */
-                contested?: boolean;
-                /** @description Gửi từ ngày, theo giờ Việt Nam. */
-                createdFrom?: string;
-                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
-                createdTo?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReportPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `reasonCode` hoặc `reporterSide` không thuộc các giá trị cho phép.
-             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
-             *     - `INVALID_STATUS`: `status` không phải OPEN, ACTIONED, DISMISSED hoặc ALL.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `report:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getReport: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReportDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `report:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `REPORT_NOT_FOUND`: Không có báo cáo này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listRefunds: {
-        parameters: {
-            query?: {
-                status?: string;
-                /** @description Số đơn (có hoặc không có #) hoặc một phần tên chủ tài khoản nhận. */
-                q?: string;
-                /** @description Cách hoàn: `MANUAL` (quản trị chuyển khoản) hoặc `GATEWAY` (qua cổng thanh toán). */
-                mode?: string;
-                /** @description Lý do: `ORDER_CLOSED`, `LATE_PAYMENT` hoặc `CASE_UPHELD`. */
-                reason?: string;
-                /** @description Số tiền thấp nhất, đồng. */
-                minAmount?: number;
-                /** @description Số tiền cao nhất, đồng. */
-                maxAmount?: number;
-                /** @description Tạo từ ngày, theo giờ Việt Nam. */
-                createdFrom?: string;
-                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
-                createdTo?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RefundPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `mode` hoặc `reason` không thuộc các giá trị cho phép.
-             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
-             *     - `INVALID_STATUS`: `status` không thuộc REQUESTED, NEEDS_DESTINATION, COMPLETED, ALL.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `refund:process`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    searchAdminOrders: {
-        parameters: {
-            query?: {
-                code?: string;
-                customerEmail?: string;
-                customerPhone?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminOrderSearchResult"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `IDENTIFIER_REQUIRED`: Không có hoặc có nhiều hơn một mã tìm kiếm.
-             *     - `CODE_INVALID`: `code` không phải một số.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-order:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getAdminOrder: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminOrderDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-order:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ORDER_NOT_FOUND`: Không có đơn này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listOrderCases: {
-        parameters: {
-            query?: {
-                status?: string;
-                type?: string;
-                /** @description Số đơn (có hoặc không có #) hoặc một phần tên khách. */
-                q?: string;
-                /** @description Mở từ ngày, theo giờ Việt Nam. */
-                openedFrom?: string;
-                /** @description Mở đến hết ngày, theo giờ Việt Nam. */
-                openedTo?: string;
-                /** @description Số tiền hoàn thấp nhất, đồng. */
-                minRefund?: number;
-                /** @description Số tiền hoàn cao nhất, đồng. */
-                maxRefund?: number;
-                /** @description Câu trả lời của quán: `ACCEPTED`, `DISPUTED` hoặc `NONE` (chưa trả lời). */
-                shopResponse?: string;
-                /** @description `true`: chỉ khiếu nại quán chưa trả lời mà đã quá hạn trả lời. */
-                shopOverdue?: boolean;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminOrderCasePage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `shopResponse` không phải ACCEPTED, DISPUTED hoặc NONE.
-             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
-             *     - `INVALID_STATUS`: `status` không phải AWAITING_SHOP, AWAITING_CUSTOMER, OPEN, UPHELD hoặc DISMISSED.
-             *     - `INVALID_TYPE`: `type` không phải một loại khiếu nại.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getOrderCaseDetail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminOrderCase"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `order-case:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CASE_NOT_FOUND`: Không có khiếu nại với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getOpsStatus: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OpsStatus"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `ops:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listMerchants: {
-        parameters: {
-            query?: {
-                status?: string;
-                q?: string;
-                /** @description Tỉnh hoặc thành phố, không phân biệt dấu và tiền tố "Thành phố", "Tỉnh". */
-                province?: string;
-                /** @description Điểm đánh giá trung bình thấp nhất, 1–5. */
-                minRating?: number;
-                /** @description Điểm đánh giá trung bình cao nhất, 1–5. */
-                maxRating?: number;
-                /** @description `true`: chỉ quán chưa có đánh giá nào. */
-                unrated?: boolean;
-                /** @description Điểm phạt còn hiệu lực thấp nhất. */
-                minPoints?: number;
-                /** @description `true`: chỉ quán bị hạn chế hiển thị; `false`: chỉ quán không bị. */
-                restricted?: boolean;
-                /** @description `true`: chỉ quán đang nợ hoa hồng quá hạn ở bất kỳ giai đoạn nào. */
-                commissionDebt?: boolean;
-                /** @description `true`: chỉ quán đang nhận đơn; `false`: chỉ quán đang tạm ngưng nhận đơn. */
-                acceptingOrders?: boolean;
-                /** @description Số đơn đã giao thấp nhất. */
-                minOrders?: number;
-                /** @description Tạo từ ngày, theo giờ Việt Nam. */
-                createdFrom?: string;
-                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
-                createdTo?: string;
-                /** @description `newest` (mặc định), `oldest`, `rating`, `orders`, `points` hoặc `name`. */
-                sort?: string;
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MerchantDirectoryPage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `sort` không thuộc các giá trị cho phép.
-             *     - `INVALID_RANGE`: Khoảng điểm hoặc khoảng ngày bị ngược.
-             *     - `STATUS_FILTER_INVALID`: `status` không thuộc các giá trị cho phép.
-             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getMerchantDetail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminMerchantDetail"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_APPLICATION_NOT_FOUND`: Không có cửa hàng đã gửi hồ sơ với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listShopDishesForModeration: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopDishCategoryList"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `dish:moderate`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listShopSuspensions: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopSuspensionHistory"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_NOT_FOUND`: Không có cửa hàng với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getMerchantSummary: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MerchantSummary"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getAreaCoverage: {
-        parameters: {
-            query?: {
-                province?: string;
-                ward?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AreaCoverage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listClosingShops: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ClosingShopList"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listShopApplications: {
-        parameters: {
-            query?: {
-                status?: string;
-                q?: string;
-                /** @description Tỉnh hoặc thành phố, không phân biệt dấu và tiền tố "Thành phố", "Tỉnh". */
-                province?: string;
-                /** @description Loại hình kinh doanh: `INDIVIDUAL` (cá nhân) hoặc `HOUSEHOLD` (hộ kinh doanh). */
-                businessType?: string;
-                /** @description `true`: chỉ hồ sơ gửi lại sau khi bị từ chối; `false`: chỉ hồ sơ gửi lần đầu. */
-                resubmitted?: boolean;
-                /** @description `false`: chỉ hồ sơ có chủ tài khoản nhận tiền khác tên trên giấy tờ. */
-                holderMatches?: boolean;
-                /** @description Gửi từ ngày, theo giờ Việt Nam. */
-                submittedFrom?: string;
-                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
-                submittedTo?: string;
-                /** @description `oldest` (mặc định, chờ lâu nhất trước) hoặc `newest`. */
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopReviewQueueRow"][];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_FILTER`: `businessType` hoặc `sort` không thuộc các giá trị cho phép.
-             *     - `INVALID_RANGE`: Khoảng ngày bị ngược.
-             *     - `STATUS_FILTER_INVALID`: `status` không thuộc các giá trị cho phép.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getShopApplication: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopReviewApplication"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_APPLICATION_NOT_FOUND`: Không có hồ sơ đã gửi với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getShopIdentityDocuments: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                vendorId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ShopIdentityDocuments"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read-identity`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `SHOP_APPLICATION_NOT_FOUND`: Không có hồ sơ đã gửi với id này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listUnansweredHelpQuestions: {
-        parameters: {
-            query?: {
-                days?: number;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HelpChatUnanswered"][];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_RANGE`: `days` ngoài 1–90 hoặc `limit` ngoài 1–200.
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -35271,11 +33102,11 @@ export interface operations {
             };
         };
     };
-    searchAdminCustomers: {
+    listConversations: {
         parameters: {
             query?: {
-                email?: string;
-                phone?: string;
+                page?: number;
+                size?: number;
             };
             header?: never;
             path?: never;
@@ -35289,13 +33120,13 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminCustomerSearchResult"];
+                    "application/json": components["schemas"]["ConversationPage"];
                 };
             };
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `IDENTIFIER_REQUIRED`: Không có hoặc có cả hai mã tìm kiếm.
+             *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
              */
             400: {
                 headers: {
@@ -35314,68 +33145,10 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-customer:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    getAdminCustomer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminCustomerDetail"];
-                };
-            };
             /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             * @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `conversation:read`.
+             *     - `NOT_A_PARTICIPANT`: Vai trò đang dùng không phải khách hoặc người bán.
              */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-customer:read`. */
             403: {
                 headers: {
                     [name: string]: unknown;
@@ -35384,8 +33157,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `CUSTOMER_NOT_FOUND`: Không có tài khoản này (hoặc là tài khoản quản trị). */
-            404: {
+            /** @description - `SHOP_NOT_APPROVED`: Người bán chưa có cửa hàng được duyệt. */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35427,80 +33200,6 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `admin-conversation:read`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `CONVERSATION_NOT_FOUND`: Không có cuộc trò chuyện này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listAdminConversationMessages: {
-        parameters: {
-            query?: {
-                before?: string;
-                size?: number;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ChatMessagePage"];
-                };
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             *     - `INVALID_PAGE`: `size` ngoài 1–100.
              */
             400: {
                 headers: {
@@ -35797,6 +33496,129 @@ export interface operations {
             };
         };
     };
+    listCategoriesForAdmin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryNode"][];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `category:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    verifyEmail: {
+        parameters: {
+            query: {
+                token: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusResponse"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_OR_EXPIRED_TOKEN`: Liên kết sai hoặc đã hết hạn; gửi lại thư xác thực.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAppConfig: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-App-Platform"?: string;
+                "X-App-Version"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppConfig"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getAdminAppConfig: {
         parameters: {
             query?: never;
@@ -35906,83 +33728,6 @@ export interface operations {
             };
         };
     };
-    endShopLink: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `team:manage`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `LINK_NOT_FOUND`: Không có liên kết này. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `LINK_ALREADY_ENDED`: Liên kết đã kết thúc. */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     removePushDevice: {
         parameters: {
             query?: never;
@@ -36024,74 +33769,6 @@ export interface operations {
             };
             /** @description - `DEVICE_NOT_FOUND`: Không có thiết bị đang hoạt động này trong tài khoản của người gọi. */
             404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    endLinkFromShop: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /**
-             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
-             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
-             */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `vendor:create`. */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `LINK_ALREADY_ENDED`: Liên kết đã kết thúc. */
-            409: {
                 headers: {
                     [name: string]: unknown;
                 };

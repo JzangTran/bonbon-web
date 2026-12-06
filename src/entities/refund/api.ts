@@ -11,7 +11,7 @@ export const REFUNDS_KEY = ['admin', 'refunds'] as const
 
 /** The refund queue: the open bank transfers by default, {@code COMPLETED} or {@code ALL} for the month-end sheet. */
 /** The optional filters of the list (see the endpoint's documentation). */
-export type RefundFilters = ListFilters<'/api/admin/refunds', 'status'>
+export type RefundFilters = ListFilters<'/api/refunds', 'status'>
 
 export function useRefunds(status: 'OPEN' | 'COMPLETED' | 'ALL', page: number, enabled: boolean, size = 25, filters: RefundFilters = {}) {
   return useQuery({
@@ -20,7 +20,7 @@ export function useRefunds(status: 'OPEN' | 'COMPLETED' | 'ALL', page: number, e
     placeholderData: keepPreviousData,
     refetchInterval: 30_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/refunds', {
+      const { data, error } = await api.GET('/api/refunds', {
         params: { query: { page, size, ...filters, ...(status === 'OPEN' ? {} : { status }) } },
       })
       if (error || !data) throw error
@@ -35,7 +35,7 @@ export function useCompleteRefund() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ id, bankReference }: { id: string; bankReference: string }) => {
-      const { data, error } = await api.POST('/api/admin/refunds/{id}/complete', { params: { path: { id } }, body: { bankReference: bankReference.trim() } })
+      const { data, error } = await api.POST('/api/refunds/{id}/complete', { params: { path: { id } }, body: { bankReference: bankReference.trim() } })
       if (error || !data) throw error
       return data
     },
@@ -56,7 +56,7 @@ export function useFailRefund() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
-      const { data, error } = await api.POST('/api/admin/refunds/{id}/fail', { params: { path: { id } }, body: { reason: reason.trim() } })
+      const { data, error } = await api.POST('/api/refunds/{id}/fail', { params: { path: { id } }, body: { reason: reason.trim() } })
       if (error || !data) throw error
       return data
     },
