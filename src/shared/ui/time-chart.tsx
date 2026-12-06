@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type PointerEvent } from 'react'
+import { useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { cn } from '@/shared/lib/utils'
 import { intlLocale, locale, t } from '@/shared/i18n'
 
@@ -10,7 +10,8 @@ export type ChartKind = 'bar' | 'line'
 /** Series colours in fixed order (tokens.css, checked for colour-blind separation): a series keeps its colour whatever is shown. */
 const SERIES_COLOUR = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)']
 
-const W = 720
+/** Drawn at the box's real width, so axis text stays at its type size instead of growing with a wide card. */
+const FALLBACK_W = 720
 const H = 260
 const PAD = { top: 12, right: 12, bottom: 28, left: 56 }
 
@@ -60,6 +61,17 @@ export function TimeChart({
 }) {
   const id = useId()
   const [hover, setHover] = useState<number | null>(null)
+  const frame = useRef<HTMLDivElement>(null)
+  const [W, setW] = useState(FALLBACK_W)
+  useLayoutEffect(() => {
+    const el = frame.current
+    if (!el) return
+    const measure = () => setW(Math.max(280, Math.round(el.clientWidth)))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [view])
   const max = useMemo(() => Math.max(0, ...points.flatMap((p) => series.map((s) => p.values[s.key] ?? 0))), [points, series])
   const yTicks = ticks(max)
   const top = yTicks[yTicks.length - 1] || 1
@@ -127,10 +139,12 @@ export function TimeChart({
           ))}
         </ul>
       ) : null}
-      <div className="relative">
+      <div ref={frame} className="relative">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="block h-auto w-full touch-none select-none"
+          width={W}
+          height={H}
+          className="block w-full touch-none select-none"
           role="img"
           aria-labelledby={`${id}-t`}
           onPointerMove={onMove}
