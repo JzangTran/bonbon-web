@@ -24,6 +24,7 @@ import { Button } from '@/shared/ui/button'
 import { CopyButton } from '@/shared/ui/copy-button'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { OrderFeedback } from './order-feedback'
+import { RefundCard } from './refund-card'
 
 const ACTORS: Record<string, string> = { CUSTOMER: t('Bạn'), SHOP: t('Quán'), SYSTEM: t('Hệ thống'), ADMIN: t('Quản trị') }
 const CANCELLABLE: OrderStatus[] = ['PENDING_PAYMENT', 'PLACED', 'CONFIRMED']
@@ -123,13 +124,7 @@ export function CustomerOrderPage() {
 
       {status === 'DELIVERED' ? <OrderFeedback order={data} /> : null}
       {status === 'PENDING_PAYMENT' ? <TransferCard order={data} /> : null}
-      {data.refund ? (
-        <Card title={t('Hoàn tiền')}>
-          <p className="text-body-sm">
-            {t('{v0} · {v1}', { v0: formatVnd(data.refund.amount), v1: data.refund.status === 'COMPLETED' ? t('đã hoàn xong') : t('đang xử lý') })}
-          </p>
-        </Card>
-      ) : null}
+      {data.refund ? <RefundCard orderId={data.id!} refund={data.refund} /> : null}
 
       <div className="grid gap-4 md:grid-cols-[1fr_16rem]">
         <Card title={t('Món đã đặt')}>

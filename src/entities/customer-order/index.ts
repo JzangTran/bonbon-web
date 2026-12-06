@@ -144,3 +144,20 @@ export function useRetryPayment(orderId: string) {
     },
   })
 }
+
+/** The bank account the customer wants a refund sent to (kept on that refund only). */
+export function useRefundDestination(orderId: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (body: { bankName: string; accountNumber: string; accountName: string }) => {
+      const { data, error } = await api.PUT('/api/orders/{orderId}/refund-destination', { params: { path: { orderId } }, body })
+      if (error || !data) throw error
+      return data
+    },
+    onSuccess: () => {
+      toast.success('Đã gửi tài khoản nhận hoàn tiền.')
+      void queryClient.invalidateQueries({ queryKey: MY_ORDERS_KEY })
+    },
+    onError: (error) => toast.error(problemMessage(error)),
+  })
+}
