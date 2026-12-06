@@ -35,6 +35,8 @@ test('Người bán gửi hồ sơ mở quán', async ({ page }) => {
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
   await page.waitForURL((url) => !url.pathname.endsWith('/login'), { timeout: 20_000 })
   await page.goto('./open-shop')
+  // a saved draft reopens at the step it stopped on; the demo always walks from the first step
+  await page.getByRole('list', { name: 'Các bước' }).getByRole('button').first().click()
 
   // 1 · Thông tin quán
   await expect(page.getByRole('heading', { name: '1 · Thông tin quán' })).toBeVisible({ timeout: 20_000 })
@@ -58,8 +60,10 @@ test('Người bán gửi hồ sơ mở quán', async ({ page }) => {
   await page.getByLabel('Bán kính giao, km').fill('3')
   await page.getByLabel('Phí giao hàng').fill('15000')
   await page.getByLabel('Đơn tối thiểu, không bắt buộc').fill('30000')
-  await page.getByRole('button', { name: 'Thêm khung' }).first().click()
-  await page.getByRole('button', { name: 'Cả tuần' }).first().click()
+  if ((await page.getByLabel(/mở cửa$/).count()) === 0) {
+    await page.getByRole('button', { name: 'Thêm khung' }).first().click()
+    await page.getByRole('button', { name: 'Cả tuần' }).first().click()
+  }
   await next(page)
 
   // 3 · Thuế & tài khoản nhận tiền
@@ -118,6 +122,8 @@ async function next(page: Page) {
 /** The province and ward picker: a popover with a search box on each of its two tabs. */
 async function pickUnits(page: Page, province: string, ward: string) {
   await page.getByRole('button', { name: /Tỉnh\/Thành phố, Phường\/Xã/ }).click()
+  // with a saved address the picker opens on the ward tab
+  await page.getByRole('tablist', { name: 'Cấp hành chính' }).getByRole('tab').first().click()
   await page.getByLabel('Tìm Tỉnh/Thành phố').fill(province)
   await page.getByRole('listbox', { name: 'Tỉnh/Thành phố' }).getByRole('option').first().click()
   await page.getByLabel('Tìm Phường/Xã').fill(ward)
