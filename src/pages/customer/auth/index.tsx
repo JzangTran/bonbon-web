@@ -208,7 +208,7 @@ export function CustomerRegisterPage() {
           </Button>
         </form>
       )}
-      {!sent ? <GoogleSignIn role="CUSTOMER" then={appPath()} /> : null}
+      {!sent ? <GoogleSignIn role="CUSTOMER" then={appPath()} consent={{ accepted: accept, marketing }} /> : null}
     </AuthHero>
   )
 }
