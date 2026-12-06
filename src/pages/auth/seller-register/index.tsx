@@ -24,7 +24,7 @@ import { t } from '@/shared/i18n'
 const schema = z
   .object({
     name: z.string().trim().min(1, t('Vui lòng nhập họ tên')).max(100, t('Tối đa 100 ký tự')).refine(isPersonName, t('Họ tên chỉ gồm chữ cái và khoảng trắng')),
-    email: z.string().trim().max(255).refine(isEmail, t('Email không hợp lệ')),
+    email: z.string().trim().min(1, t('Vui lòng nhập email')).max(255).refine(isEmail, t('Email không hợp lệ')),
     password: z.string().min(8, t('Mật khẩu tối thiểu 8 ký tự')).max(100, t('Tối đa 100 ký tự')),
     acceptTerms: z.boolean().refine((v) => v, t('Bạn cần đồng ý để tiếp tục')),
     marketing: z.boolean(),
@@ -148,7 +148,7 @@ export function SellerRegisterPage() {
             {t('Tiếp theo')}
           </Button>
         </form>
-          <GoogleSignIn />
+        <GoogleSignIn consent={{ accepted: true, marketing: false }} />
         <LegalNote action={t('đăng ký')} />
       </AuthHero>
     )
