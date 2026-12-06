@@ -40,7 +40,9 @@ export function CustomerMessagesPage() {
         <div className={cn('flex flex-col gap-2', open ? 'hidden md:flex' : '')}>
           {conversations.isPending ? <Skeleton className="h-24" /> : null}
           {conversations.data && items.length === 0 ? (
-            <EmptyState mascot="empty-chat" title={t('Bạn chưa nhắn quán nào.')} description={t('Mở trang một quán hoặc một đơn hàng rồi bấm "Nhắn quán".')} className="px-3 py-6" />
+            <EmptyState mascot="empty-chat" title={t('Bạn chưa nhắn quán nào.')} className="px-3 py-6">
+              {t('Mở trang một quán hoặc một đơn hàng rồi bấm "Nhắn quán".')}
+            </EmptyState>
           ) : null}
           <ul className="flex flex-col gap-1">
             {items.map((c) => (
