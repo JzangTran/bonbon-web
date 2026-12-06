@@ -41,7 +41,7 @@ export function AdminDisplayCategoriesPage() {
   const list = useQuery({
     queryKey: KEY,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/display-categories')
+      const { data, error } = await api.GET('/api/display-categories/all')
       if (error || !data) throw error
       return data
     },
@@ -49,7 +49,7 @@ export function AdminDisplayCategoriesPage() {
   const tree = useQuery({
     queryKey: ['admin', 'categories'],
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/categories')
+      const { data, error } = await api.GET('/api/categories/all')
       if (error || !data) throw error
       return data
     },
@@ -60,7 +60,7 @@ export function AdminDisplayCategoriesPage() {
   const refresh = () => queryClient.invalidateQueries({ queryKey: KEY })
   const update = useMutation({
     mutationFn: async ({ id, body }: { id: string; body: components['schemas']['DisplayCategoryUpdateRequest'] }) => {
-      const { error } = await api.PATCH('/api/admin/display-categories/{id}', { params: { path: { id } }, body })
+      const { error } = await api.PATCH('/api/display-categories/{id}', { params: { path: { id } }, body })
       if (error) throw error
     },
     onSuccess: refresh,
@@ -68,7 +68,7 @@ export function AdminDisplayCategoriesPage() {
   })
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await api.DELETE('/api/admin/display-categories/{id}', { params: { path: { id } } })
+      const { error } = await api.DELETE('/api/display-categories/{id}', { params: { path: { id } } })
       if (error) throw error
     },
     onSuccess: async () => {
@@ -81,7 +81,7 @@ export function AdminDisplayCategoriesPage() {
     mutationFn: async ({ id, file }: { id: string; file: File }) => {
       const form = new FormData()
       form.append('file', file)
-      const { error } = await api.PUT('/api/admin/display-categories/{id}/image', {
+      const { error } = await api.PUT('/api/display-categories/{id}/image', {
         params: { path: { id } },
         body: form as unknown as { file: string },
         bodySerializer: (body) => body as unknown as FormData,
@@ -203,8 +203,8 @@ function DisplayForm({ existing, leaves, onDone }: { existing: Display | null; l
     mutationFn: async () => {
       const leafIds = [...picked]
       const { error } = existing
-        ? await api.PATCH('/api/admin/display-categories/{id}', { params: { path: { id: existing.id! } }, body: { name: name.trim(), leafIds } })
-        : await api.POST('/api/admin/display-categories', { body: { name: name.trim(), leafIds } })
+        ? await api.PATCH('/api/display-categories/{id}', { params: { path: { id: existing.id! } }, body: { name: name.trim(), leafIds } })
+        : await api.POST('/api/display-categories', { body: { name: name.trim(), leafIds } })
       if (error) throw error
     },
     onSuccess: async () => {

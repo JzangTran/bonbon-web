@@ -54,7 +54,7 @@ export function AdminContactRequestsPage() {
     enabled: allowed,
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/support/contact-requests', {
+      const { data, error } = await api.GET('/api/support/contact-requests', {
         params: { query: { status: tab, page: paging.page, size: paging.size, q: text(v.q), role: text(v.role), topic: text(v.topic), createdFrom: text(v.createdFrom), createdTo: text(v.createdTo) } },
       })
       if (error || !data) throw error
@@ -139,7 +139,7 @@ export function AdminContactRequestPage() {
   const request = useQuery({
     queryKey: [...KEY, 'one', id],
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/support/contact-requests/{id}', { params: { path: { id: id! } } })
+      const { data, error } = await api.GET('/api/support/contact-requests/{id}', { params: { path: { id: id! } } })
       if (error || !data) throw error
       return data
     },
@@ -150,7 +150,7 @@ export function AdminContactRequestPage() {
   }
   const answer = useMutation({
     mutationFn: async () => {
-      const { data, error } = await api.POST('/api/admin/support/contact-requests/{id}/answer', { params: { path: { id: id! } }, body: { body } })
+      const { data, error } = await api.POST('/api/support/contact-requests/{id}/answer', { params: { path: { id: id! } }, body: { body } })
       if (error || !data) throw error
       return data
     },
@@ -161,7 +161,7 @@ export function AdminContactRequestPage() {
   })
   const close = useMutation({
     mutationFn: async () => {
-      const { data, error } = await api.POST('/api/admin/support/contact-requests/{id}/close', { params: { path: { id: id! } } })
+      const { data, error } = await api.POST('/api/support/contact-requests/{id}/close', { params: { path: { id: id! } } })
       if (error || !data) throw error
       return data
     },

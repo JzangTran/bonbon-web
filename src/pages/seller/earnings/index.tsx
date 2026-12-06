@@ -14,6 +14,7 @@ import { usePaging } from '@/shared/lib/use-paging'
 import { Segmented } from '@/shared/ui/section'
 import { ChartPanel, type ChartMetric } from '@/widgets/chart-panel'
 import { t } from '@/shared/i18n'
+import { PayoutCard } from './payout-card'
 
 const PERIOD_METRICS: ChartMetric<EarningsPeriod>[] = [
   { id: 'food', label: t('Tiền món'), value: (p) => p.foodValue, format: formatVnd },
@@ -78,6 +79,7 @@ export function SellerEarningsPage() {
           },
         ]}
       />
+      <PayoutCard payable={s?.payable ?? 0} pending={s?.pending ?? 0} />
       <ListToolbar
         views={[
           { id: 'statement', label: t('Sao kê theo kỳ') },

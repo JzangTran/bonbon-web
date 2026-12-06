@@ -7,7 +7,6 @@ import { t } from '@/shared/i18n'
 export type OrderSummary = components['schemas']['OrderSummary']
 export type OrderDetail = components['schemas']['OrderDetail']
 export type OrderPayment = components['schemas']['OrderPayment']
-export type OrderBankTransfer = components['schemas']['OrderBankTransfer']
 export type PlaceOrderBody = components['schemas']['PlaceOrderRequest']
 export type OrderStatus = NonNullable<OrderDetail['status']>
 
@@ -45,8 +44,7 @@ export const STATUS_TONE: Record<OrderStatus, string> = {
 
 export const PAYMENT_LABEL: Record<string, string> = {
   COD: t('Tiền mặt khi nhận'),
-  ONLINE: t('Ví MoMo'),
-  BANK_TRANSFER: t('Chuyển khoản'),
+  ONLINE: t('Chuyển khoản'),
 }
 
 /** The customer's own orders, newest first. */
@@ -68,12 +66,11 @@ export function useMyOrder(id: string) {
   return useQuery({
     queryKey: [...MY_ORDERS_KEY, 'detail', id],
     enabled: !!id,
-    // while the customer pays in MoMo the order is checked every few seconds: nothing else tells us it arrived
+    // while the customer transfers the money the order is checked every few seconds: nothing else tells us it arrived
     refetchInterval: (query) => {
       const order = query.state.data
       if (order?.status === 'PENDING_PAYMENT') return 3_000
-      if (order?.refund?.mode === 'GATEWAY' && order.refund.status !== 'COMPLETED') return 5_000
-      return order && PAST_STATUSES.includes(order.status!) ? false : 10_000
+            return order && PAST_STATUSES.includes(order.status!) ? false : 10_000
     },
     queryFn: async () => {
       const { data, error } = await api.GET('/api/orders/{id}', { params: { path: { id } } })
@@ -112,7 +109,7 @@ export function newIdempotencyKey(): string {
   return `${Date.now().toString(36)}-${random()}-${random()}`
 }
 
-/** Places an order, paid at the door, by bank transfer or with MoMo; the answer is the order as the server priced it. */
+/** Places an order, paid at the door or by bank transfer to bonbon; the answer is the order as the server priced it. */
 export function usePlaceOrder() {
   const queryClient = useQueryClient()
   return useMutation({
@@ -125,16 +122,10 @@ export function usePlaceOrder() {
   })
 }
 
-/** The amounts MoMo's payment API accepts; outside them the customer pays at the door instead. */
+/** The amounts an online order may have; outside them the customer pays at the door instead. */
 export const canPayOnline = (total: number) => total >= 1_000 && total <= 50_000_000
 
-/** Opens MoMo's payment page in a new tab (QR on a computer, the MoMo app on a phone); only the order status says it arrived. */
-export function openMomo(payment: OrderPayment | undefined) {
-  const url = payment?.payUrl ?? payment?.deeplink
-  if (url) window.open(url, '_blank', 'noopener')
-}
-
-/** A fresh MoMo attempt for an order that is still unpaid; the answer is the order with the new payment link. */
+/** The transfer details of an order that is still unpaid, as the server has them now. */
 export function useRetryPayment(orderId: string) {
   const queryClient = useQueryClient()
   return useMutation({
@@ -150,20 +141,6 @@ export function useRetryPayment(orderId: string) {
     onError: (error) => {
       toast.error(problemMessage(error))
       void queryClient.invalidateQueries({ queryKey: MY_ORDERS_KEY })
-    },
-  })
-}
-
-/** The shop's account, the amount, the message and the VietQR code of a bank transfer order; checked until the shop marks it received. */
-export function useBankTransfer(orderId: string, enabled: boolean) {
-  return useQuery({
-    queryKey: [...MY_ORDERS_KEY, 'bank-transfer', orderId],
-    enabled,
-    refetchInterval: (query) => (query.state.data?.received ? false : 10_000),
-    queryFn: async () => {
-      const { data, error } = await api.GET('/api/orders/{id}/bank-transfer', { params: { path: { id: orderId } } })
-      if (error || !data) throw error
-      return data
     },
   })
 }

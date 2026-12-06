@@ -19,7 +19,7 @@ export function usePlatformOverview(range: Range, granularity: StatsGranularity,
     placeholderData: keepPreviousData,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/stats/overview', { params: { query: { ...range, granularity } } })
+      const { data, error } = await api.GET('/api/stats/overview', { params: { query: { ...range, granularity } } })
       if (error || !data) throw error
       return data
     },
@@ -32,7 +32,7 @@ export function useRevenueByMerchant(range: Range, sort: MerchantSort, q: string
     placeholderData: keepPreviousData,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/stats/revenue-by-merchant', {
+      const { data, error } = await api.GET('/api/stats/revenue-by-merchant', {
         params: { query: { ...range, sort, q: q.trim() || undefined, page, size } },
       })
       if (error || !data) throw error
@@ -47,7 +47,7 @@ export function useUserGrowth(range: Range, granularity: StatsGranularity, enabl
     placeholderData: keepPreviousData,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/stats/user-growth', { params: { query: { ...range, granularity } } })
+      const { data, error } = await api.GET('/api/stats/user-growth', { params: { query: { ...range, granularity } } })
       if (error || !data) throw error
       return data
     },

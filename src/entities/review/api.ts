@@ -64,7 +64,7 @@ export type ModerationFilter = { vendorId?: string; hidden?: boolean; maxRating?
 
 /** Every review, hidden ones included, for the moderator. */
 /** The optional filters of the list (see the endpoint's documentation). */
-export type AdminReviewFilters = ListFilters<'/api/admin/reviews', 'vendorId' | 'hidden' | 'maxRating'>
+export type AdminReviewFilters = ListFilters<'/api/reviews', 'vendorId' | 'hidden' | 'maxRating'>
 
 export function useAdminReviews(filter: ModerationFilter, enabled: boolean, filters: AdminReviewFilters = {}) {
   return useQuery({
@@ -72,7 +72,7 @@ export function useAdminReviews(filter: ModerationFilter, enabled: boolean, filt
     enabled,
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/reviews', {
+      const { data, error } = await api.GET('/api/reviews', {
         params: {
           query: {
             page: filter.page,
@@ -102,8 +102,8 @@ export function useModerationActions() {
       const body = { reason: reason.trim() }
       const result =
         target.kind === 'review'
-          ? await api.POST('/api/admin/reviews/{id}/hide', { params: { path: { id: target.id } }, body })
-          : await api.POST('/api/admin/review-responses/{id}/hide', { params: { path: { id: target.id } }, body })
+          ? await api.POST('/api/reviews/{id}/hide', { params: { path: { id: target.id } }, body })
+          : await api.POST('/api/review-responses/{id}/hide', { params: { path: { id: target.id } }, body })
       if (result.error || !result.data) throw result.error
       return result.data
     },
@@ -120,8 +120,8 @@ export function useModerationActions() {
     mutationFn: async (target: ModerationTarget) => {
       const result =
         target.kind === 'review'
-          ? await api.POST('/api/admin/reviews/{id}/unhide', { params: { path: { id: target.id } } })
-          : await api.POST('/api/admin/review-responses/{id}/unhide', { params: { path: { id: target.id } } })
+          ? await api.POST('/api/reviews/{id}/unhide', { params: { path: { id: target.id } } })
+          : await api.POST('/api/review-responses/{id}/unhide', { params: { path: { id: target.id } } })
       if (result.error || !result.data) throw result.error
       return result.data
     },

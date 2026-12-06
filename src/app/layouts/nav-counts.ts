@@ -31,12 +31,12 @@ export function useAdminNavCounts(): Record<string, number | undefined> {
   const contacts = useQuery({
     queryKey: ['admin', 'contact-requests', 'count'],
     enabled: can('ticket:read'),
-    queryFn: async () => (await api.GET('/api/admin/support/contact-requests', { params: { query: { status: 'OPEN', page: 0, size: 1 } } })).data?.total ?? 0,
+    queryFn: async () => (await api.GET('/api/support/contact-requests', { params: { query: { status: 'OPEN', page: 0, size: 1 } } })).data?.total ?? 0,
   })
   const data = useQuery({
     queryKey: ['admin', 'data-requests', 'count'],
     enabled: can('data-request:handle'),
-    queryFn: async () => (await api.GET('/api/admin/data-requests', { params: { query: { status: 'OPEN', page: 0, size: 1 } } })).data?.total ?? 0,
+    queryFn: async () => (await api.GET('/api/data-requests', { params: { query: { status: 'OPEN', page: 0, size: 1 } } })).data?.total ?? 0,
   })
   return {
     [consolePath('/shop-review')]: shops.data?.pending,

@@ -46,7 +46,7 @@ export function ShopReviewQueuePage() {
   const queue = useQuery({
     queryKey: ['admin', 'shop-review', status, deferredQuery, v],
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchant-approval/requests', {
+      const { data, error } = await api.GET('/api/merchant-approvals', {
         params: {
           query: {
             status,

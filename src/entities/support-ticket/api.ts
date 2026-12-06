@@ -109,7 +109,7 @@ export function useCloseTicket(id: string) {
 // --- the administrators' inbox
 
 /** The optional filters of the list (see the endpoint's documentation). */
-export type TicketFilters = ListFilters<'/api/admin/support/tickets', 'status'>
+export type TicketFilters = ListFilters<'/api/support/inbox', 'status'>
 
 export function useTicketInbox(status: TicketStatus, page: number, enabled: boolean, size = 25, filters: TicketFilters = {}) {
   return useQuery({
@@ -118,7 +118,7 @@ export function useTicketInbox(status: TicketStatus, page: number, enabled: bool
     placeholderData: keepPreviousData,
     refetchInterval: 30_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/support/tickets', { params: { query: { status, page, size, ...filters } } })
+      const { data, error } = await api.GET('/api/support/inbox', { params: { query: { status, page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },
@@ -130,7 +130,7 @@ export function useAdminTicket(id: string, enabled: boolean) {
     queryKey: [...TICKETS_KEY, 'admin', 'detail', id],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/support/tickets/{id}', { params: { path: { id } } })
+      const { data, error } = await api.GET('/api/support/inbox/{id}', { params: { path: { id } } })
       if (error || !data) throw error
       return data
     },
@@ -142,7 +142,7 @@ export function useAnswerTicket(id: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (body: string) => {
-      const { data, error } = await api.POST('/api/admin/support/tickets/{id}/reply', { params: { path: { id } }, body: { body: body.trim() } })
+      const { data, error } = await api.POST('/api/support/inbox/{id}/reply', { params: { path: { id } }, body: { body: body.trim() } })
       if (error || !data) throw error
       return data
     },

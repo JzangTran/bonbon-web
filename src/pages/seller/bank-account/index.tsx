@@ -3,14 +3,13 @@ import { problemMessage } from '@/shared/api'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { FormError } from '@/widgets/auth-shell'
 import { t } from '@/shared/i18n'
-import { SepayCard } from './sepay-card'
 import { ChangePayoutAccountDialog } from './change-account'
 import { useState } from 'react'
 import { useSession } from '@/entities/session'
 import { Button } from '@/shared/ui/button'
 
 /**
- * The account customers transfer to (VietQR) and bonbon pays the shop's balance into (settlement). The number is shown masked;
+ * The account bonbon pays the shop's earnings into (payouts). The number is shown masked;
  * the shop account changes it here, after signing in again if its sign-in is older than ten minutes.
  */
 export function SellerBankAccountPage() {
@@ -41,7 +40,7 @@ export function SellerBankAccountPage() {
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-lg text-body-sm text-muted-foreground">
-          {t('Khách chuyển khoản VietQR và bonbon chi trả số dư vào tài khoản này.')}
+          {t('bonbon chuyển tiền rút của quán vào tài khoản này.')}
         </p>
         {/* only the shop account itself, never a main account or member */}
         {canChange ? (
@@ -51,7 +50,6 @@ export function SellerBankAccountPage() {
         ) : null}
       </div>
       {changing ? <ChangePayoutAccountDialog onClose={() => setChanging(false)} /> : null}
-      <SepayCard />
     </div>
   )
 }

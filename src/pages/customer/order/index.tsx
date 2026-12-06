@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import QRCode from 'qrcode'
-import { CheckCircle2Icon, CircleIcon, ExternalLinkIcon } from 'lucide-react'
+import { CheckCircle2Icon, CircleIcon } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { useCart } from '@/entities/cart'
@@ -8,8 +8,6 @@ import {
   PAYMENT_LABEL,
   STATUS_LABEL,
   STATUS_TONE,
-  openMomo,
-  useBankTransfer,
   useMyOrder,
   useOrderAction,
   useRetryPayment,
@@ -123,8 +121,7 @@ export function CustomerOrderPage() {
       ) : null}
 
       {status === 'DELIVERED' ? <OrderFeedback order={data} /> : null}
-      {status === 'PENDING_PAYMENT' ? <MomoCard order={data} /> : null}
-      {data.paymentMethod === 'BANK_TRANSFER' && data.paymentStatus !== 'PAID' && !['REJECTED', 'CANCELLED', 'NOT_DELIVERED'].includes(status) ? <BankTransferCard orderId={data.id!} /> : null}
+      {status === 'PENDING_PAYMENT' ? <TransferCard order={data} /> : null}
       {data.refund ? (
         <Card title={t('Hoàn tiền')}>
           <p className="text-body-sm">
@@ -191,35 +188,12 @@ export function CustomerOrderPage() {
   )
 }
 
-/** Payment by MoMo still due: open MoMo's page again, or ask for a fresh attempt when the last one ran out. */
-function MomoCard({ order }: { order: OrderDetail }) {
+/** An online order not paid yet: bonbon's account, the amount, the message and the VietQR code to scan; the order moves on by itself once the money arrives. */
+function TransferCard({ order }: { order: OrderDetail }) {
   const retry = useRetryPayment(order.id!)
-  const expired = order.payment?.attemptStatus && order.payment.attemptStatus !== 'PENDING'
-  return (
-    <Card title={t('Chờ thanh toán MoMo')}>
-      <p className="text-body-sm text-muted-foreground">
-        {order.payment?.expiresAt ? t('Thanh toán trước {v0}; quá hạn thì đơn tự huỷ.', { v0: formatDateTime(order.payment.expiresAt) }) : t('Hoàn tất thanh toán để quán nhận đơn.')}
-      </p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {!expired && order.payment?.payUrl ? (
-          <Button onClick={() => openMomo(order.payment)}>
-            <ExternalLinkIcon />
-            {t('Mở trang thanh toán MoMo')}
-          </Button>
-        ) : null}
-        <Button variant="outline" disabled={retry.isPending} onClick={() => retry.mutate(undefined, { onSuccess: (o) => openMomo(o.payment) })}>
-          {t('Tạo lại mã thanh toán')}
-        </Button>
-      </div>
-    </Card>
-  )
-}
-
-/** A bank transfer order: the shop's account, the amount, the message, and the VietQR code to scan with a banking app. */
-function BankTransferCard({ orderId }: { orderId: string }) {
-  const transfer = useBankTransfer(orderId, true)
+  const d = order.payment
   const [qr, setQr] = useState<string | null>(null)
-  const payload = transfer.data?.qrPayload
+  const payload = d?.qrPayload
   useEffect(() => {
     if (!payload) return
     let alive = true
@@ -228,35 +202,42 @@ function BankTransferCard({ orderId }: { orderId: string }) {
       alive = false
     }
   }, [payload])
-  const d = transfer.data
   if (!d) return null
+  const expired = !!d.attemptStatus && d.attemptStatus !== 'PENDING'
   return (
-    <Card title={d.received ? t('Quán đã nhận được tiền') : t('Chuyển khoản cho quán')}>
-      {d.received ? (
-        <p className="text-body-sm text-success-fg">{t('Quán đã xác nhận nhận được tiền chuyển khoản.')}</p>
-      ) : (
-        <div className="flex flex-wrap items-start gap-5">
-          {qr ? <img src={qr} alt={t('Mã VietQR để chuyển khoản')} className="size-44 rounded-md border border-grey-200" /> : <Skeleton className="size-44" />}
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-ui">
-            <dt className="text-muted-foreground">{t('Ngân hàng')}</dt>
-            <dd>{d.bankName}</dd>
-            <dt className="text-muted-foreground">{t('Số tài khoản')}</dt>
-            <dd className="flex items-center gap-1 tabular-nums">
-              {d.accountNumber}
-              <CopyButton iconOnly value={d.accountNumber ?? ''} label={t('Sao chép số tài khoản')} />
-            </dd>
-            <dt className="text-muted-foreground">{t('Chủ tài khoản')}</dt>
-            <dd>{d.accountName}</dd>
-            <dt className="text-muted-foreground">{t('Số tiền')}</dt>
-            <dd className="font-semibold tabular-nums">{formatVnd(d.amount)}</dd>
-            <dt className="text-muted-foreground">{t('Nội dung')}</dt>
-            <dd className="flex items-center gap-1">
-              <code>{d.message}</code>
-              <CopyButton iconOnly value={d.message ?? ''} label={t('Sao chép nội dung chuyển khoản')} />
-            </dd>
-          </dl>
+    <Card title={t('Chuyển khoản cho bonbon')}>
+      <p className="text-body-sm text-muted-foreground">
+        {d.expiresAt ? t('Chuyển trước {v0}; quá hạn thì đơn tự huỷ.', { v0: formatDateTime(d.expiresAt) }) : t('Chuyển khoản để quán nhận đơn.')}{' '}
+        {t('Giữ nguyên nội dung chuyển khoản; đơn tự cập nhật khi tiền về.')}
+      </p>
+      <div className="mt-3 flex flex-wrap items-start gap-5">
+        {qr ? <img src={qr} alt={t('Mã VietQR để chuyển khoản')} className="size-44 rounded-md border border-grey-200" /> : <Skeleton className="size-44" />}
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-ui">
+          <dt className="text-muted-foreground">{t('Ngân hàng')}</dt>
+          <dd>{d.bankName}</dd>
+          <dt className="text-muted-foreground">{t('Số tài khoản')}</dt>
+          <dd className="flex items-center gap-1 tabular-nums">
+            {d.accountNumber}
+            <CopyButton iconOnly value={d.accountNumber ?? ''} label={t('Sao chép số tài khoản')} />
+          </dd>
+          <dt className="text-muted-foreground">{t('Chủ tài khoản')}</dt>
+          <dd>{d.accountName}</dd>
+          <dt className="text-muted-foreground">{t('Số tiền')}</dt>
+          <dd className="font-semibold tabular-nums">{formatVnd(d.amount)}</dd>
+          <dt className="text-muted-foreground">{t('Nội dung')}</dt>
+          <dd className="flex items-center gap-1">
+            <code>{d.message}</code>
+            <CopyButton iconOnly value={d.message ?? ''} label={t('Sao chép nội dung chuyển khoản')} />
+          </dd>
+        </dl>
+      </div>
+      {expired ? (
+        <div className="mt-3">
+          <Button variant="outline" disabled={retry.isPending} onClick={() => retry.mutate()}>
+            {t('Tạo lại thông tin chuyển khoản')}
+          </Button>
         </div>
-      )}
+      ) : null}
     </Card>
   )
 }

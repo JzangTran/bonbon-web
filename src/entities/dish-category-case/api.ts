@@ -14,7 +14,7 @@ export function useCategoryCases(status: CaseStatus | '', vendorId: string, page
     placeholderData: keepPreviousData,
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/category-cases', {
+      const { data, error } = await api.GET('/api/category-cases', {
         params: { query: { status: status || undefined, vendorId: vendorId || undefined, page, size } },
       })
       if (error || !data) throw error
@@ -27,7 +27,7 @@ export function useDecideAppeal() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ id, decision, reason, categoryId }: { id: string; decision: 'ACCEPT' | 'REJECT'; reason: string; categoryId?: string }) => {
-      const { data, error } = await api.POST('/api/admin/category-cases/{id}/decide', { params: { path: { id } }, body: { decision, reason, categoryId } })
+      const { data, error } = await api.POST('/api/category-cases/{id}/decide', { params: { path: { id } }, body: { decision, reason, categoryId } })
       if (error || !data) throw error
       return data
     },
@@ -41,7 +41,7 @@ export function useShopDishes(vendorId: string) {
     queryKey: [...CATEGORY_CASES_KEY, 'shop-dishes', vendorId],
     enabled: vendorId !== '',
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/merchants/{vendorId}/dishes', { params: { path: { vendorId } } })
+      const { data, error } = await api.GET('/api/merchants/{vendorId}/dishes', { params: { path: { vendorId } } })
       if (error || !data) throw error
       return data
     },
@@ -52,7 +52,7 @@ export function useFlagDish() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ dishId, ...body }: { dishId: string; suggestedCategoryId: string; reason: string; deadlineAt?: string }) => {
-      const { data, error } = await api.POST('/api/admin/dishes/{id}/flag', { params: { path: { id: dishId } }, body })
+      const { data, error } = await api.POST('/api/dishes/{id}/flag', { params: { path: { id: dishId } }, body })
       if (error || !data) throw error
       return data
     },
@@ -64,7 +64,7 @@ export function useReclassifyDish() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ dishId, ...body }: { dishId: string; categoryId: string; reason: string }) => {
-      const { error } = await api.POST('/api/admin/dishes/{id}/reclassify', { params: { path: { id: dishId } }, body })
+      const { error } = await api.POST('/api/dishes/{id}/reclassify', { params: { path: { id: dishId } }, body })
       if (error) throw error
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: CATEGORY_CASES_KEY }),

@@ -40,14 +40,14 @@ export function useHelpArticle(id: string | undefined) {
 }
 
 /** The optional filters of the list (see the endpoint's documentation). */
-export type HelpArticleFilters = ListFilters<'/api/admin/help-articles', 'status' | 'q'>
+export type HelpArticleFilters = ListFilters<'/api/help-center/articles', 'status' | 'q'>
 
 export function useAdminHelpArticles(status: HelpStatus | 'ALL_STATUSES', q: string, page: number, size = 25, filters: HelpArticleFilters = {}) {
   return useQuery({
     queryKey: [...HELP_KEY, 'admin', status, q, page, size, filters],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/help-articles', {
+      const { data, error } = await api.GET('/api/help-center/articles', {
         params: { query: { ...(status === 'ALL_STATUSES' ? {} : { status }), ...(q.trim() ? { q: q.trim() } : {}), page, size, ...filters } },
       })
       if (error || !data) throw error
@@ -66,8 +66,8 @@ export function useSaveHelpArticle() {
     mutationFn: async ({ id, draft }: { id: string | null; draft: HelpDraft }) => {
       const payload = { ...draft, title: draft.title.trim(), body: draft.body.trim() }
       const result = id
-        ? await api.PATCH('/api/admin/help-articles/{id}', { params: { path: { id } }, body: payload })
-        : await api.POST('/api/admin/help-articles', { body: payload })
+        ? await api.PATCH('/api/help-center/articles/{id}', { params: { path: { id } }, body: payload })
+        : await api.POST('/api/help-center/articles', { body: payload })
       if (result.error || !result.data) throw result.error
       return result.data
     },
@@ -84,7 +84,7 @@ export function useDeleteHelpArticle() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await api.DELETE('/api/admin/help-articles/{id}', { params: { path: { id } } })
+      const { error } = await api.DELETE('/api/help-center/articles/{id}', { params: { path: { id } } })
       if (error) throw error
     },
     onSuccess: () => {

@@ -3,7 +3,7 @@ import { BanknoteIcon, CheckIcon, LandmarkIcon, MinusIcon, PlusIcon, Trash2Icon,
 import { Link, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { lineTotal, unitPrice, useCart } from '@/entities/cart'
-import { canPayOnline, newIdempotencyKey, openMomo, usePlaceOrder } from '@/entities/customer-order'
+import { canPayOnline, newIdempotencyKey, usePlaceOrder } from '@/entities/customer-order'
 import { useAddresses, usePickedPlace } from '@/entities/delivery'
 import { useSession } from '@/entities/session'
 import { useShopVouchers, voucherCondition, voucherTitle } from '@/entities/storefront'
@@ -16,12 +16,11 @@ import { cn } from '@/shared/lib/utils'
 import { Button, buttonClass } from '@/shared/ui/button'
 import { Textarea } from '@/shared/ui/textarea'
 
-type Method = 'COD' | 'ONLINE' | 'BANK_TRANSFER'
+type Method = 'COD' | 'ONLINE'
 const PAY_KEY = 'bonbon.web.lastPaymentMethod'
 const METHODS: { id: Method; label: string; hint: string; icon: typeof WalletIcon }[] = [
   { id: 'COD', label: t('Tiền mặt khi nhận'), hint: t('Trả tiền cho quán lúc nhận món'), icon: BanknoteIcon },
-  { id: 'ONLINE', label: t('Ví MoMo'), hint: t('Quét mã QR bằng ứng dụng MoMo'), icon: WalletIcon },
-  { id: 'BANK_TRANSFER', label: t('Chuyển khoản'), hint: t('Chuyển thẳng vào tài khoản của quán'), icon: LandmarkIcon },
+  { id: 'ONLINE', label: t('Chuyển khoản'), hint: t('Quét mã VietQR, chuyển vào tài khoản bonbon'), icon: LandmarkIcon },
 ]
 
 /**
@@ -50,7 +49,7 @@ export function CustomerCartPage() {
   const list = addresses.data ?? []
   const address = list.find((a) => a.id === chosen) ?? list.find((a) => a.id === picked?.addressId) ?? list.find((a) => a.isDefault) ?? list[0]
   const { totals, shop } = cart
-  // MoMo only takes 1.000 to 50.000.000 ₫; a total outside that is paid at the door
+  // an online order must be 1.000 to 50.000.000 ₫; a total outside that is paid at the door
   const payMethod = method === 'ONLINE' && !canPayOnline(totals.grandTotal) ? 'COD' : method
   const canOrder = Boolean(address) && totals.count > 0 && !totals.belowMinimum
 
@@ -85,20 +84,16 @@ export function CustomerCartPage() {
           cart.clear()
           toast.success(
             payMethod === 'ONLINE'
-              ? t('Đã tạo đơn #{v0}. Hoàn tất thanh toán MoMo để quán nhận đơn; quá hạn thì đơn tự huỷ.', { v0: order.number })
-              : payMethod === 'BANK_TRANSFER'
-                ? t('Đã gửi đơn #{v0} tới quán. Chuyển khoản theo mã QR ở trang đơn.', { v0: order.number })
-                : t('Đã gửi đơn #{v0} tới quán. Quán xác nhận trong vài phút; bạn trả tiền mặt khi nhận món.', { v0: order.number }),
+              ? t('Đã tạo đơn #{v0}. Chuyển khoản theo mã QR ở trang đơn để quán nhận đơn; quá hạn thì đơn tự huỷ.', { v0: order.number })
+              : t('Đã gửi đơn #{v0} tới quán. Quán xác nhận trong vài phút; bạn trả tiền mặt khi nhận món.', { v0: order.number }),
           )
           navigate(appPath(`/orders/${order.id}`), { replace: true })
-          if (payMethod === 'ONLINE') openMomo(order.payment)
         },
         // the cart or the shop may change before the next try, and then it is a different order
         onError: (problem) => {
           setKey(newIdempotencyKey())
           toast.error(problemMessage(problem))
           if (problemCode(problem)?.startsWith('VOUCHER_')) cart.setVoucher(null)
-          if (problemCode(problem) === 'BANK_TRANSFER_UNAVAILABLE') setMethod('COD')
         },
       },
     )

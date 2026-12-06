@@ -143,10 +143,6 @@ const routes: RouteObject[] = [
     lazy: () => import('@/pages/shop-link').then((m) => ({ Component: m.ShopLinkPage })),
   },
   {
-    path: '/payment/return',
-    lazy: () => import('@/pages/payment-return').then((m) => ({ Component: m.PaymentReturnPage })),
-  },
-  {
     path: '/captcha-bridge',
     lazy: () => import('@/pages/captcha-bridge').then((m) => ({ Component: m.CaptchaBridgePage })),
   },
@@ -381,6 +377,10 @@ const routes: RouteObject[] = [
           {
             path: 'settlement/:vendorId',
             lazy: () => import('@/pages/admin/settlement-shop').then((m) => ({ Component: m.AdminSettlementShopPage })),
+          },
+          {
+            path: 'payouts',
+            lazy: () => import('@/pages/admin/payouts').then((m) => ({ Component: m.AdminPayoutsPage })),
           },
           {
             path: 'commission',

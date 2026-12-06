@@ -19,7 +19,7 @@ export function useCommissionRates(enabled: boolean) {
     queryKey: [...COMMISSION_KEY, 'rates'],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/commission-rates')
+      const { data, error } = await api.GET('/api/commission-rates')
       if (error || !data) throw error
       return data
     },
@@ -32,7 +32,7 @@ export function useCommissionHistory(page: number, enabled: boolean, size = 25) 
     enabled,
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/commission-rates/history', { params: { query: { page, size } } })
+      const { data, error } = await api.GET('/api/commission-rates/history', { params: { query: { page, size } } })
       if (error || !data) throw error
       return data
     },
@@ -47,10 +47,10 @@ export function useSetCommissionRate() {
     mutationFn: async ({ categoryId, rate }: { categoryId: string | null; rate: number | null }) => {
       const result =
         categoryId === null
-          ? await api.PUT('/api/admin/settings/commission-rate', { body: { ratePercent: rate ?? 0 } })
+          ? await api.PUT('/api/settings/commission-rate', { body: { ratePercent: rate ?? 0 } })
           : rate === null
-            ? await api.DELETE('/api/admin/categories/{id}/commission-rate', { params: { path: { id: categoryId } } })
-            : await api.PUT('/api/admin/categories/{id}/commission-rate', { params: { path: { id: categoryId } }, body: { ratePercent: rate } })
+            ? await api.DELETE('/api/categories/{id}/commission-rate', { params: { path: { id: categoryId } } })
+            : await api.PUT('/api/categories/{id}/commission-rate', { params: { path: { id: categoryId } }, body: { ratePercent: rate } })
       if (result.error || !result.data) throw result.error
       return result.data
     },
@@ -65,7 +65,7 @@ export function useSetCommissionRate() {
 export type ShopFilter = 'ALL' | 'OWED_TO_SHOP' | 'OWED_BY_SHOP'
 
 /** The optional filters of the list (see the endpoint's documentation). */
-export type SettlementFilters = ListFilters<'/api/admin/settlement/overview', 'status'>
+export type SettlementFilters = ListFilters<'/api/settlement/overview', 'status'>
 
 export function useSettlementOverview(filter: ShopFilter, page: number, enabled: boolean, size = 25, filters: SettlementFilters = {}) {
   return useQuery({
@@ -73,7 +73,7 @@ export function useSettlementOverview(filter: ShopFilter, page: number, enabled:
     enabled,
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/settlement/overview', {
+      const { data, error } = await api.GET('/api/settlement/overview', {
         params: { query: { page, size, ...filters, ...(filter === 'ALL' ? {} : { status: filter }) } },
       })
       if (error || !data) throw error
@@ -87,7 +87,7 @@ export function useSettlementVendor(id: string, enabled: boolean) {
     queryKey: [...SETTLEMENT_KEY, 'vendor', id],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/settlement/vendors/{id}', { params: { path: { id } } })
+      const { data, error } = await api.GET('/api/settlement/vendors/{id}', { params: { path: { id } } })
       if (error || !data) throw error
       return data
     },
@@ -100,7 +100,7 @@ export function useVendorLedger(id: string, type: string | null, page: number, e
     enabled,
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/settlement/vendors/{id}/ledger', {
+      const { data, error } = await api.GET('/api/settlement/vendors/{id}/ledger', {
         params: { path: { id }, query: { page, size, ...(type ? { type } : {}) } },
       })
       if (error || !data) throw error
@@ -116,7 +116,7 @@ export function useVendorStatement(id: string, granularity: Granularity, enabled
     queryKey: [...SETTLEMENT_KEY, 'statement', id, granularity],
     enabled,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/settlement/vendors/{id}/statement', { params: { path: { id }, query: { granularity } } })
+      const { data, error } = await api.GET('/api/settlement/vendors/{id}/statement', { params: { path: { id }, query: { granularity } } })
       if (error || !data) throw error
       return data
     },
@@ -131,7 +131,7 @@ export function useRecordEntry(vendorId: string) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ input, key }: { input: RecordInput; key: string }) => {
-      const { data, error } = await api.POST('/api/admin/settlement/vendors/{id}/entries', {
+      const { data, error } = await api.POST('/api/settlement/vendors/{id}/entries', {
         params: { path: { id: vendorId }, header: { 'Idempotency-Key': key } },
         body: input,
       })

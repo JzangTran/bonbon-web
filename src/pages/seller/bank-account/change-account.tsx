@@ -54,7 +54,7 @@ export function ChangePayoutAccountDialog({ onClose }: { onClose: () => void }) 
         <DialogHeader>
           <DialogTitle>{t('Đổi tài khoản nhận tiền')}</DialogTitle>
           <DialogDescription>
-            {t('Áp dụng ngay cho mã VietQR khách chuyển khoản và cho các lần bonbon chi trả. Nếu quán dùng SePay, nhớ liên kết tài khoản mới trong SePay.')}
+            {t('Áp dụng ngay cho các lần bonbon chi trả. Nếu quán dùng SePay, nhớ liên kết tài khoản mới trong SePay.')}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
