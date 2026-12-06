@@ -1,12 +1,13 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { AdminLayout } from '@/app/layouts/admin-layout'
+import { CustomerLayout } from '@/app/layouts/customer-layout'
 import { OpsLayout } from '@/app/layouts/ops-layout'
 import { SellerLayout } from '@/app/layouts/seller-layout'
 import { RequireRole } from './require-role'
 import { RouteError } from './route-error'
 import { SmallScreenGate } from './small-screen-gate'
-import { PATH_MODE, SITE, consolePath, developersPath, helpPath, merchantPath, opsPath, siteUrl } from '@/shared/config/sites'
+import { PATH_MODE, SITE, appPath, consolePath, developersPath, helpPath, merchantPath, opsPath, siteUrl } from '@/shared/config/sites'
 
 // One build, five hosts (see shared/config/sites.ts): each host gets its own pages, and the shared ones (email links, legal texts,
 // payment return) work on all of them. Without subdomains (development, previews) every page lives on the one host.
@@ -50,6 +51,31 @@ const routes: RouteObject[] = [
     { path: '/resources/:tab/:section/:page', lazy: () => import('@/pages/resources').then((m) => ({ Component: m.ResourcePage })) },
     // the old Vietnamese addresses
     ...['/huong-dan/*', '/nha-phat-trien', '/bo-nhan-dien/*'].map((path) => ({ path, lazy: () => import('@/pages/content/redirects').then((m) => ({ Component: () => <m.LegacyRedirect /> })) })),
+  ] : []),
+  // Ordering on the web (public host, under /app): browse and order as a guest-friendly shop front; orders and account need a customer sign-in.
+  ...(showLanding ? [
+    { path: appPath('/login'), lazy: () => import('@/pages/customer/auth').then((m) => ({ Component: m.CustomerLoginPage })) },
+    { path: appPath('/register'), lazy: () => import('@/pages/customer/auth').then((m) => ({ Component: m.CustomerRegisterPage })) },
+    {
+      element: <CustomerLayout />,
+      errorElement: <RouteError />,
+      children: [
+        { path: appPath(), lazy: () => import('@/pages/customer/home').then((m) => ({ Component: m.CustomerHomePage })) },
+        { path: appPath('/search'), lazy: () => import('@/pages/customer/search').then((m) => ({ Component: m.CustomerSearchPage })) },
+        { path: appPath('/shops/:id'), lazy: () => import('@/pages/customer/shop').then((m) => ({ Component: m.CustomerShopPage })) },
+        { path: appPath('/cart'), lazy: () => import('@/pages/customer/cart').then((m) => ({ Component: m.CustomerCartPage })) },
+        {
+          element: <RequireRole role="CUSTOMER" loginPath={appPath('/login')} />,
+          children: [
+            { path: appPath('/orders'), lazy: () => import('@/pages/customer/orders').then((m) => ({ Component: m.CustomerOrdersPage })) },
+            { path: appPath('/orders/:id'), lazy: () => import('@/pages/customer/order').then((m) => ({ Component: m.CustomerOrderPage })) },
+            { path: appPath('/notifications'), lazy: () => import('@/pages/inbox').then((m) => ({ Component: () => <m.InboxPage orderPath={(id) => appPath(`/orders/${id}`)} /> })) },
+            { path: appPath('/favorites'), lazy: () => import('@/pages/customer/favorites').then((m) => ({ Component: m.CustomerFavoritesPage })) },
+            { path: appPath('/account'), lazy: () => import('@/pages/customer/account').then((m) => ({ Component: m.CustomerAccountPage })) },
+          ],
+        },
+      ],
+    },
   ] : []),
   // The help center: its own host, /help in development.
   ...(showHelp ? [
