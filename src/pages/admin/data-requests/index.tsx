@@ -105,7 +105,7 @@ export function AdminDataRequestsPage() {
         }
       />
       {queue.isError ? <FormError message={problemMessage(queue.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -127,7 +127,7 @@ export function AdminDataRequestsPage() {
               const note = open ? null : r.responseNote
               return (
                 <TableRow key={r.id} className={cn(r.overdue && 'bg-danger-subtle/30')}>
-                  <TableCell className="font-semibold text-ink">{t(TYPE[r.type ?? ''] ?? r.type ?? '')}</TableCell>
+                  <TableCell className="font-medium text-ink">{t(TYPE[r.type ?? ''] ?? r.type ?? '')}</TableCell>
                   <TableCell className="max-w-64">
                     <span className="block truncate">{r.name}</span>
                     <span className="block truncate text-caption text-muted-foreground">
@@ -149,7 +149,7 @@ export function AdminDataRequestsPage() {
                     {note ? `${t('Trả lời: ')}${note}` : r.details || '—'}
                   </TableCell>
                   <TableCell className="text-right text-muted-foreground tabular-nums">{formatDateTime(r.receivedAt)}</TableCell>
-                  <TableCell className={cn('text-right tabular-nums', r.overdue ? 'font-semibold text-danger-fg' : 'text-muted-foreground')} title={open ? formatDateTime(r.dueAt) : undefined}>
+                  <TableCell className={cn('text-right tabular-nums', r.overdue ? 'font-medium text-danger-fg' : 'text-muted-foreground')} title={open ? formatDateTime(r.dueAt) : undefined}>
                     {open ? formatRelative(r.dueAt) : '—'}
                   </TableCell>
                   <TableCell className="text-right">

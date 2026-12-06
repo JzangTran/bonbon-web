@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArchiveIcon, BanIcon, CircleCheckIcon, ClockIcon, LayersIcon, StoreIcon, XCircleIcon } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { useAreaCoverage, useMerchantSummary, useMerchants, type MerchantRow, type MerchantStatus } from '@/entities/merchant-directory'
 import { useSession } from '@/entities/session'
@@ -13,21 +14,22 @@ import { FormError } from '@/widgets/auth-shell'
 import { PageTabs } from '@/shared/ui/workspace-slots'
 import { consolePath } from '@/shared/config/sites'
 import { Pagination } from '@/shared/ui/pagination'
+import { Sparkline, TrendChange } from '@/shared/ui/sparkline'
 import { usePaging } from '@/shared/lib/use-paging'
 import { bool, num, text, useFilters } from '@/shared/lib/use-filters'
 import { FilterChoice, FilterDates, FilterPanel, FilterSelect, FilterSort, FilterYesNo } from '@/shared/ui/filter-panel'
 import { useProvinces } from '@/entities/geo'
-import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill } from '@/shared/ui/list-page'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill, TableGroup, ListGroupBy, type View } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { intlLocale, t } from '@/shared/i18n'
 
-const STATUS_TABS: { id: MerchantStatus; label: string }[] = [
-  { id: 'APPROVED', label: t('Đang hoạt động') },
-  { id: 'SUSPENDED', label: t('Bị đình chỉ') },
-  { id: 'PENDING', label: t('Chờ duyệt') },
-  { id: 'REJECTED', label: t('Bị từ chối') },
-  { id: 'CLOSED', label: t('Đã đóng') },
-  { id: 'ALL', label: t('Tất cả') },
+const STATUS_TABS: View[] = [
+  { id: 'APPROVED', label: t('Đang hoạt động'), icon: CircleCheckIcon },
+  { id: 'SUSPENDED', label: t('Bị đình chỉ'), icon: BanIcon },
+  { id: 'PENDING', label: t('Chờ duyệt'), icon: ClockIcon },
+  { id: 'REJECTED', label: t('Bị từ chối'), icon: XCircleIcon },
+  { id: 'CLOSED', label: t('Đã đóng'), icon: ArchiveIcon },
+  { id: 'ALL', label: t('Tất cả'), icon: LayersIcon },
 ]
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
   APPROVED: { label: t('Hoạt động'), className: 'bg-success-subtle text-success-fg' },
@@ -115,6 +117,7 @@ function Directory() {
     createdTo: text(v.createdTo),
     sort: text(v.sort),
   })
+  const [groupBy, setGroupBy] = useState('')
   const data = merchants.data
   const items = data?.items ?? []
   const total = data?.total ?? 0
@@ -124,7 +127,7 @@ function Directory() {
 
   return (
     <>
-      <ListHeader title={t('Cửa hàng')} count={total} hint={t('Muốn xử lý hồ sơ chờ duyệt, vào mục Duyệt cửa hàng.')} />
+      <ListHeader icon={StoreIcon} title={t('Cửa hàng')} count={total} hint={t('Muốn xử lý hồ sơ chờ duyệt, vào mục Duyệt cửa hàng.')} />
       <StatStrip
         loading={summary.isPending}
         stats={[
@@ -171,6 +174,16 @@ function Directory() {
         view={status}
         onView={(id) => f.set('status', id === 'APPROVED' ? '' : id)}
         search={<ListSearch value={q} onChange={(x) => f.set('q', x)} placeholder={t('Tên, phường, tỉnh')} label={t('Tìm cửa hàng')} />}
+        tools={
+          <ListGroupBy
+            options={[
+              { id: 'province', label: t('Tỉnh, thành phố') },
+              { id: 'status', label: t('Trạng thái') },
+            ]}
+            value={groupBy}
+            onChange={setGroupBy}
+          />
+        }
         filters={
           <FilterPanel active={active} onReset={resetFilters}>
             <FilterSelect
@@ -210,7 +223,7 @@ function Directory() {
         }
       />
       {merchants.isError ? <FormError message={problemMessage(merchants.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -219,6 +232,7 @@ function Directory() {
               <TableHead>{t('Trạng thái')}</TableHead>
               <TableHead className="text-right">{t('Đánh giá')}</TableHead>
               <TableHead className="text-right">{t('Đơn đã giao')}</TableHead>
+              <TableHead>{t('Xu hướng 8 tuần')}</TableHead>
               <TableHead className="text-right">{t('Điểm phạt')}</TableHead>
               <TableHead className="text-right">{t('Bán kính')}</TableHead>
               <TableHead>{t('Cần chú ý')}</TableHead>
@@ -229,7 +243,7 @@ function Directory() {
             {merchants.isPending
               ? Array.from({ length: 8 }, (_, i) => (
                   <TableRow key={i}>
-                    <TableCell colSpan={9}>
+                    <TableCell colSpan={10}>
                       <Skeleton className="h-4" />
                     </TableCell>
                   </TableRow>
@@ -237,14 +251,20 @@ function Directory() {
               : null}
             {data && items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={9} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={10} className="py-10 text-center text-muted-foreground">
                   {q || active ? t('Không có cửa hàng nào khớp.') : t('Chưa có cửa hàng nào ở mục này.')}
                 </TableCell>
               </TableRow>
             ) : null}
-            {items.map((m) => (
-              <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />
-            ))}
+            {groupBy
+              ? groupRows(items, (m) => (groupBy === 'status' ? (STATUS_BADGE[m.status ?? '']?.label ?? m.status ?? '—') : m.province || t('Chưa có tỉnh'))).map(([key, rows]) => (
+                  <TableGroup key={key} label={key} count={rows.length}>
+                    {rows.map((m) => (
+                      <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />
+                    ))}
+                  </TableGroup>
+                ))
+              : items.map((m) => <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />)}
           </TableBody>
         </Table>
       </DenseTable>
@@ -262,7 +282,7 @@ function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) 
   return (
     <TableRow className="cursor-pointer" onClick={onOpen}>
       <TableCell className="max-w-64">
-        <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+        <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
           {m.name ?? t('Chưa đặt tên')}
         </Link>
       </TableCell>
@@ -281,7 +301,13 @@ function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) 
         )}
       </TableCell>
       <TableCell className="text-right tabular-nums">{(m.deliveredOrders ?? 0).toLocaleString(intlLocale)}</TableCell>
-      <TableCell className={cn('text-right tabular-nums', m.activePoints ? 'font-semibold text-warning-fg' : 'text-muted-foreground')}>{m.activePoints || '—'}</TableCell>
+      <TableCell>
+        <span className="flex items-center gap-2">
+          <Sparkline values={m.weeklyDelivered ?? []} label={t('Đơn đã giao 8 tuần: {v0}', { v0: (m.weeklyDelivered ?? []).join(', ') })} />
+          <TrendChange values={m.weeklyDelivered ?? []} />
+        </span>
+      </TableCell>
+      <TableCell className={cn('text-right tabular-nums', m.activePoints ? 'font-medium text-warning-fg' : 'text-muted-foreground')}>{m.activePoints || '—'}</TableCell>
       <TableCell className="text-right tabular-nums text-muted-foreground">{m.deliveryRadiusKm !== undefined && m.deliveryRadiusKm !== null ? `${m.deliveryRadiusKm} km` : '—'}</TableCell>
       <TableCell>
         {flags.length ? (
@@ -371,4 +397,14 @@ function Coverage() {
       ) : null}
     </div>
   )
+}
+
+/** The rows in groups by a key, in the order each key first appears. */
+function groupRows<T>(rows: T[], key: (row: T) => string): [string, T[]][] {
+  const groups = new Map<string, T[]>()
+  for (const row of rows) {
+    const k = key(row)
+    groups.set(k, [...(groups.get(k) ?? []), row])
+  }
+  return [...groups]
 }

@@ -170,7 +170,7 @@ export function MapDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent showCloseButton={false} className="max-h-[calc(100svh-2rem)] gap-0 overflow-hidden p-0 sm:max-w-3xl">
         <DialogHeader className="flex-row items-center justify-between gap-3 border-b px-4 py-3">
-          <DialogTitle className="text-body font-semibold">{t('Chọn địa điểm')}</DialogTitle>
+          <DialogTitle className="text-body font-medium">{t('Chọn địa điểm')}</DialogTitle>
           <DialogDescription className="sr-only">{t('Kéo bản đồ để đưa ghim tới đúng vị trí cửa hàng.')}</DialogDescription>
           <div className="flex items-center gap-2">
             <Button type="button" variant="outline" size="sm" onClick={useMyLocation}>

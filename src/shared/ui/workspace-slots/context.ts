@@ -24,6 +24,12 @@ export type SlotsContext = {
   setPanelHost: (node: HTMLElement | null) => void
   tabsHost: HTMLElement | null
   setTabsHost: (node: HTMLElement | null) => void
+  /** the left of the shell's top bar: a list page puts its title, count and hint there instead of the page name */
+  titleHost: HTMLElement | null
+  setTitleHost: (node: HTMLElement | null) => void
+  /** the right of the shell's top bar, before the workspace's own controls: the page's main actions */
+  actionsHost: HTMLElement | null
+  setActionsHost: (node: HTMLElement | null) => void
   store: PanelStore
 }
 export const Context = createContext<SlotsContext | null>(null)
@@ -38,5 +44,5 @@ export function useSlotHosts() {
   const ctx = useContext(Context)
   if (!ctx) throw new Error('WorkspaceSlotsProvider is missing')
   const custom = useSyncExternalStore(ctx.store.subscribe, ctx.store.getSnapshot) > 0
-  return { setPanelHost: ctx.setPanelHost, setTabsHost: ctx.setTabsHost, custom }
+  return { setPanelHost: ctx.setPanelHost, setTabsHost: ctx.setTabsHost, setTitleHost: ctx.setTitleHost, setActionsHost: ctx.setActionsHost, titleHost: ctx.titleHost, custom }
 }

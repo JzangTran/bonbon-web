@@ -5,8 +5,8 @@ import { Mascot } from './mascot'
 function Tag({ kicker, value, className }: { kicker: string; value: string; className: string }) {
   return (
     <div className={`absolute flex flex-col items-start ${className}`}>
-      <span className="rounded-t-md bg-white px-2.5 pt-1 text-caption font-semibold text-primary-ink sm:text-caption">{kicker}</span>
-      <span className="rounded-md rounded-tl-none bg-ink px-3 py-1.5 text-ui font-semibold text-white sm:text-body">{value}</span>
+      <span className="rounded-t-md bg-white px-2.5 pt-1 text-caption font-medium text-primary-ink sm:text-caption">{kicker}</span>
+      <span className="rounded-md rounded-tl-none bg-ink px-3 py-1.5 text-ui font-medium text-white sm:text-body">{value}</span>
     </div>
   )
 }

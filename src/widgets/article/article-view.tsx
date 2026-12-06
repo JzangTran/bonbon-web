@@ -56,7 +56,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
             )
           case 'ol':
             return (
-              <ol key={i} className="flex list-decimal flex-col gap-2 pl-6 marker:font-semibold marker:text-primary-ink">
+              <ol key={i} className="flex list-decimal flex-col gap-2 pl-6 marker:font-medium marker:text-primary-ink">
                 {b.items.map((item) => (
                   <li key={item}>
                     <Inline text={item} />
@@ -137,13 +137,13 @@ export function Toc({ headings }: { headings: Heading[] }) {
   return (
     <>
       <details className="rounded-lg bg-card lg:hidden">
-        <summary className="cursor-pointer list-none px-4 py-3 text-body font-semibold marker:hidden">{t('Trong bài này')}</summary>
+        <summary className="cursor-pointer list-none px-4 py-3 text-body font-medium marker:hidden">{t('Trong bài này')}</summary>
         <nav aria-label={t('Trong bài này')} className="px-2 pb-3">
           {list}
         </nav>
       </details>
       <nav aria-label={t('Trong bài này')} className="sticky top-6 hidden max-h-[calc(100svh-3rem)] overflow-y-auto lg:block">
-        <p className="mb-2 pl-3 text-body-sm font-semibold text-foreground">{t('Trong bài này')}</p>
+        <p className="mb-2 pl-3 text-body-sm font-medium text-foreground">{t('Trong bài này')}</p>
         {list}
       </nav>
     </>

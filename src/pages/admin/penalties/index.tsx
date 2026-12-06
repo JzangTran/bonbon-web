@@ -63,7 +63,7 @@ export function AdminPenaltiesPage() {
         }
       />
       {current.isError ? <FormError message={problemMessage(current.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         {tab === 'shops' ? (
           <Table>
             <TableHeader>
@@ -83,11 +83,11 @@ export function AdminPenaltiesPage() {
                 return (
                   <TableRow key={shop.vendorId} className="cursor-pointer" onClick={() => navigate(to)}>
                     <TableCell>
-                      <Link to={to} className="font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                      <Link to={to} className="font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                         {shop.name}
                       </Link>
                     </TableCell>
-                    <TableCell className={cn('text-right font-semibold tabular-nums', (shop.activePoints ?? 0) >= 6 ? 'text-danger-fg' : 'text-ink')}>{shop.activePoints}</TableCell>
+                    <TableCell className={cn('text-right font-medium tabular-nums', (shop.activePoints ?? 0) >= 6 ? 'text-danger-fg' : 'text-ink')}>{shop.activePoints}</TableCell>
                     <TableCell>
                       <StatusPill className={consequence.className}>{consequence.label}</StatusPill>
                     </TableCell>
@@ -121,7 +121,7 @@ export function AdminPenaltiesPage() {
                 return (
                   <TableRow key={a.penaltyId} className="cursor-pointer" onClick={() => navigate(to)}>
                     <TableCell>
-                      <Link to={to} className="font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                      <Link to={to} className="font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                         {a.vendorName}
                       </Link>
                     </TableCell>

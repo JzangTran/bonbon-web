@@ -163,7 +163,7 @@ export function DeveloperReferencePage() {
                           onClick={() => setOpen(expanded ? null : key)}
                           className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-muted/60"
                         >
-                          <span className={cn('w-16 shrink-0 rounded-sm px-1.5 py-0.5 text-center font-mono text-caption font-semibold', METHOD_TONE[e.method])}>
+                          <span className={cn('w-16 shrink-0 rounded-sm px-1.5 py-0.5 text-center font-mono text-caption font-medium', METHOD_TONE[e.method])}>
                             {e.method}
                           </span>
                           <code className="min-w-0 truncate font-mono text-body-sm">{e.path}</code>
@@ -232,7 +232,7 @@ function EndpointDetail({ e }: { e: Endpoint }) {
           <ul className="flex flex-col gap-1.5">
             {Object.entries(e.responses).map(([code, r]) => (
               <li key={code} className="flex gap-3">
-                <code className={cn('w-10 shrink-0 font-mono font-semibold', code.startsWith('2') ? 'text-success-fg' : 'text-danger-fg')}>{code}</code>
+                <code className={cn('w-10 shrink-0 font-mono font-medium', code.startsWith('2') ? 'text-success-fg' : 'text-danger-fg')}>{code}</code>
                 <span className="whitespace-pre-line text-muted-foreground">
                   {plain(r.description)}
                   {refName(Object.values(r.content ?? {})[0]?.schema?.$ref) ? ` · ${refName(Object.values(r.content ?? {})[0]?.schema?.$ref)}` : ''}

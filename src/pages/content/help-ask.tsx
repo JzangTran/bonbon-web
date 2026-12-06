@@ -35,7 +35,7 @@ export function HelpAsk() {
     <section aria-labelledby="help-ask" className="flex flex-col gap-3 rounded-xl border p-5">
       <div className="flex items-center gap-2">
         <BotIcon className="size-5 text-primary-ink" aria-hidden="true" />
-        <h2 id="help-ask" className="text-body font-medium">
+        <h2 id="help-ask" className="text-body font-semibold">
           {t('Hỏi nhanh')}
         </h2>
       </div>

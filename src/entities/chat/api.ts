@@ -11,9 +11,10 @@ export const CHAT_KEY = ['chat'] as const
 const PAGE = 30
 
 /** The shop's conversations, newest first. The socket calls {@code invalidate} when a message arrives; the poll is the fallback. */
-export function useConversations(page: number, live: boolean) {
+export function useConversations(page: number, live: boolean, enabled = true) {
   return useQuery({
     queryKey: [...CHAT_KEY, 'list', page],
+    enabled,
     placeholderData: keepPreviousData,
     refetchInterval: live ? false : 15_000,
     queryFn: async () => {

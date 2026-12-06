@@ -38,7 +38,7 @@ export function DevelopersHomePage() {
           [t('Đăng nhập'), t('Được duyệt thì đăng nhập để đọc tài liệu.')],
         ].map(([title, text], i) => (
           <li key={title} className="flex flex-col gap-1 rounded-sm border bg-card p-4">
-            <span className="text-caption font-semibold text-primary-ink">{i + 1}</span>
+            <span className="text-caption font-medium text-primary-ink">{i + 1}</span>
             <span className="font-medium">{title}</span>
             <span className="text-body-sm text-muted-foreground">{text}</span>
           </li>

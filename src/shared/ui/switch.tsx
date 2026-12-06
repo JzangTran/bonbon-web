@@ -25,7 +25,7 @@ export function Switch({
       className={cn(
         'relative inline-flex h-6 w-10 shrink-0 items-center rounded-full transition-colors duration-(--bb-motion-fast) outline-none',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45',
-        checked ? 'bg-primary' : 'bg-border-strong',
+        checked ? 'bg-success' : 'bg-border-strong',
         className,
       )}
       {...props}

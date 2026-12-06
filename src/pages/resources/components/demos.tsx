@@ -78,7 +78,7 @@ export function ChartDemo({ kind: initial = 'bar', compare = true }: { kind?: Ch
   return (
     <StatsPanel className="w-full bg-white">
       <Toolbar className="justify-between">
-        <h3 className="text-h3 font-medium">{tx('Tiêu đề', 'Title')}</h3>
+        <h3 className="text-h3 font-semibold">{tx('Tiêu đề', 'Title')}</h3>
         <Segmented
           label={tx('Kiểu biểu đồ', 'Chart type')}
           options={[

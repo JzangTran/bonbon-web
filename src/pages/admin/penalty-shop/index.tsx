@@ -88,7 +88,7 @@ export function AdminPenaltyShopPage() {
                   <Card className="gap-1 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold">{p.points}{t(' điểm')}</span>
+                        <span className="font-medium">{p.points}{t(' điểm')}</span>
                         <Badge variant="outline">{p.source === 'MANUAL' ? t('Cộng thủ công') : t('Tuần {v0}', { v0: p.weekStart })}</Badge>
                         {p.status === 'WAIVED' ? <Badge className="bg-muted text-muted-foreground">{t('Đã miễn')}</Badge> : p.expired ? <Badge className="bg-muted text-muted-foreground">{t('Hết hạn')}</Badge> : <Badge className="bg-warning-subtle text-warning-fg">{t('Còn hiệu lực')}</Badge>}
                         {p.appealStatus ? <Badge variant="outline">{APPEAL_LABEL[p.appealStatus] ?? p.appealStatus}</Badge> : null}

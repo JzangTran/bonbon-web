@@ -92,10 +92,10 @@ function OrderSearch() {
               <Card className="gap-1 p-3 transition-colors hover:bg-accent">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">{t('Đơn #')}{o.number}</span>
+                    <span className="font-medium">{t('Đơn #')}{o.number}</span>
                     <OrderStatusBadge status={(o.status ?? 'PLACED') as OrderStatus} />
                   </div>
-                  <span className="font-semibold tabular-nums">{formatVnd(o.grandTotal)}</span>
+                  <span className="font-medium tabular-nums">{formatVnd(o.grandTotal)}</span>
                 </div>
                 <p className="text-body-sm text-muted-foreground">
                   {o.shopName} · {formatDateTime(o.placedAt)}
@@ -152,7 +152,7 @@ function CustomerSearch() {
             <Link to={consolePath(`/lookup/customers/${c.id}`)} className="block rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
               <Card className="gap-1 p-3 transition-colors hover:bg-accent">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold">{c.name}</span>
+                  <span className="font-medium">{c.name}</span>
                   {(c.roles ?? []).map((r) => (
                     <Badge key={r} variant="outline">
                       {r === 'SELLER' ? t('Người bán') : t('Khách')}

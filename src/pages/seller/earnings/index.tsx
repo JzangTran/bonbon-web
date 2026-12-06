@@ -134,7 +134,7 @@ export function SellerEarningsPage() {
                 <RowsState pending={statement.isPending} empty={!!statement.data && periods.length === 0} cols={10} emptyText={t('Chưa có đơn nào trong 90 ngày gần nhất.')} />
                 {periods.map((p) => (
                   <TableRow key={p.start} className={cn('cursor-pointer', period?.start === p.start && 'bg-accent-subtle')} onClick={() => pickPeriod(p)}>
-                    <TableCell className="font-semibold text-ink">{periodLabel(p.start ?? '', granularity)}</TableCell>
+                    <TableCell className="font-medium text-ink">{periodLabel(p.start ?? '', granularity)}</TableCell>
                     <TableCell className="text-right tabular-nums">{p.orders}</TableCell>
                     <TableCell className="text-right tabular-nums">{formatVnd(p.foodValue)}</TableCell>
                     <TableCell className="text-right tabular-nums text-muted-foreground">{formatVnd(p.discounts)}</TableCell>
@@ -144,7 +144,7 @@ export function SellerEarningsPage() {
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{formatVnd(p.payouts)}</TableCell>
                     <TableCell className="text-right tabular-nums">{formatVnd(p.collections)}</TableCell>
-                    <TableCell className="text-right font-semibold tabular-nums">{formatSigned(p.closingBalance)}</TableCell>
+                    <TableCell className="text-right font-medium tabular-nums">{formatSigned(p.closingBalance)}</TableCell>
                     <TableCell className="text-right">
                       <Button size="xs" variant="ghost">
                         {t('Xem đơn')}
@@ -159,7 +159,7 @@ export function SellerEarningsPage() {
       ) : (
         <>
           {ledger.isError ? <FormError message={problemMessage(ledger.error)} /> : null}
-          <DenseTable footer={<Pagination paging={paging} total={ledger.data?.total ?? 0} />}>
+          <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={ledger.data?.total ?? 0} />}>
             <Table>
               <TableHeader>
                 <TableRow>
@@ -191,7 +191,7 @@ export function SellerEarningsPage() {
                         {detail || '—'}
                       </TableCell>
                       <TableCell className="text-right text-muted-foreground tabular-nums">{formatDateTime(entry.createdAt)}</TableCell>
-                      <TableCell className={cn('text-right font-semibold tabular-nums', (entry.amount ?? 0) < 0 ? 'text-danger-fg' : 'text-success-fg')}>{formatSigned(entry.amount)}</TableCell>
+                      <TableCell className={cn('text-right font-medium tabular-nums', (entry.amount ?? 0) < 0 ? 'text-danger-fg' : 'text-success-fg')}>{formatSigned(entry.amount)}</TableCell>
                     </TableRow>
                   )
                 })}

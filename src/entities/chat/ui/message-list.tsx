@@ -36,7 +36,7 @@ export function MessageList({
                 removedForMe ? 'border border-dashed bg-transparent text-muted-foreground italic' : m.mine ? 'bg-primary text-primary-foreground' : 'bg-muted',
               )}
             >
-              {showSide ? <p className="mb-1 text-caption font-semibold opacity-80">{SIDE_LABEL[m.sender ?? ''] ?? m.sender}</p> : null}
+              {showSide ? <p className="mb-1 text-caption font-medium opacity-80">{SIDE_LABEL[m.sender ?? ''] ?? m.sender}</p> : null}
               {removedForMe ? (
                 <p>{t('Tin nhắn đã bị gỡ vì vi phạm quy định.')}</p>
               ) : (
@@ -52,7 +52,7 @@ export function MessageList({
                     </a>
                   ) : null}
                   {m.text ? <p className="break-words whitespace-pre-wrap">{m.text}</p> : null}
-                  {showSide && m.removed ? <p className="mt-1 text-caption font-semibold text-destructive">{t('Đã gỡ sau báo cáo')}</p> : null}
+                  {showSide && m.removed ? <p className="mt-1 text-caption font-medium text-destructive">{t('Đã gỡ sau báo cáo')}</p> : null}
                 </>
               )}
             </div>

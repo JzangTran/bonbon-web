@@ -86,7 +86,7 @@ export function AdminReportsPage() {
       ) : (
         <>
           {reports.isError ? <FormError message={problemMessage(reports.error)} /> : null}
-          <DenseTable footer={<Pagination paging={paging} total={total} />}>
+          <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
             <Table>
               <TableHeader>
                 <TableRow>

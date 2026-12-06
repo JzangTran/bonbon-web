@@ -57,7 +57,7 @@ export function AdminReportDetailPage() {
 
       {r.status === 'OPEN' ? <DecideCard report={r} /> : (
         <Card className="gap-1 p-4 text-body-sm">
-          <p className="font-semibold">{DECISION_LABEL[r.decisionCode ?? ''] ?? r.decisionCode}</p>
+          <p className="font-medium">{DECISION_LABEL[r.decisionCode ?? ''] ?? r.decisionCode}</p>
           <p className="text-muted-foreground">{formatDateTime(r.decidedAt)} · {r.decisionReason}</p>
         </Card>
       )}

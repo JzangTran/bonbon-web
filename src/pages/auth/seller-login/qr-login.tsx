@@ -19,7 +19,7 @@ export function CornerSwitch({ mode, onSwitch }: { mode: 'password' | 'qr'; onSw
   const label = mode === 'qr' ? t('Đăng nhập bằng mật khẩu') : t('Đăng nhập bằng mã QR')
   return (
     <div className="flex items-start gap-2">
-      <span className="relative mt-2 hidden rounded-control border border-accent-border bg-accent px-2.5 py-1.5 text-caption font-semibold text-primary-ink sm:block">
+      <span className="relative mt-2 hidden rounded-control border border-accent-border bg-accent px-2.5 py-1.5 text-caption font-medium text-primary-ink sm:block">
         {label}
         <span aria-hidden="true" className="absolute top-1/2 -right-[5px] size-2.5 -translate-y-1/2 rotate-45 border-t border-r border-accent-border bg-accent" />
       </span>

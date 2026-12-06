@@ -39,7 +39,7 @@ describe('Button and IconButton', () => {
   it('uses the 10 px control radius and the accent for the main action', () => {
     render(<Button>Nhận đơn</Button>)
     const button = screen.getByRole('button', { name: 'Nhận đơn' })
-    expect(button).toHaveClass('rounded-control', 'bg-button', 'font-semibold')
+    expect(button).toHaveClass('rounded-control', 'bg-button', 'font-medium')
   })
   it('an icon button always has an accessible name and a tooltip', () => {
     render(<IconButton label="Đóng" icon={<svg />} />)

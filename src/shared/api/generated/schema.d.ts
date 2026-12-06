@@ -4750,6 +4750,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/merchant/stats/dish-trends": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Xu hướng bán của từng món
+         * @description Số phần đã bán của mỗi món theo tuần trong 8 tuần gần nhất (đơn đã giao, theo lúc giao; mỗi tuần là 7 ngày tính lùi từ lúc xem), tuần cũ nhất trước. Món không bán được phần nào trong 8 tuần không có trong danh sách. Dùng để vẽ đường xu hướng cạnh từng món trong thực đơn.
+         *
+         *     **Cần đăng nhập**, quyền `stats:read`.
+         */
+        get: operations["getDishTrends"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/merchant/stats/best-selling-dishes": {
         parameters: {
             query?: never;
@@ -10164,6 +10186,24 @@ export interface components {
              */
             averageOrderValue?: number;
         };
+        DishTrend: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            menuItemId?: string;
+            /** @description Số phần đã bán (đơn đã giao) trong từng tuần, tuần cũ nhất trước; mỗi tuần là 7 ngày tính lùi từ lúc xem. */
+            weeklyQuantity?: number[];
+        };
+        /** @description Số phần bán của từng món theo tuần, các tuần gần nhất; món không bán được phần nào trong khoảng này không có trong danh sách. */
+        DishTrends: {
+            /**
+             * Format: int32
+             * @description Số tuần của mỗi dãy.
+             */
+            weeks?: number;
+            items?: components["schemas"]["DishTrend"][];
+        };
         BestSellingDish: {
             /**
              * Format: uuid
@@ -11643,6 +11683,8 @@ export interface components {
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
             createdAt?: string;
+            /** @description Số đơn đã giao trong từng tuần của 8 tuần gần nhất, tuần cũ nhất trước; mỗi tuần là 7 ngày tính lùi từ lúc xem. */
+            weeklyDelivered?: number[];
         };
         AdminMerchantDetail: {
             shop?: components["schemas"]["ShopApplicationDetail"];
@@ -30600,6 +30642,62 @@ export interface operations {
                 };
                 content: {
                     "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getDishTrends: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DishTrends"];
                 };
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */

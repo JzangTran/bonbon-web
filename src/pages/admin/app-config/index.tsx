@@ -252,7 +252,7 @@ function MaintenanceCard({ current }: { current: MaintenanceStatus | undefined }
               onClick={() => setLevel(l.id)}
               className={cn('flex flex-col gap-1 rounded-sm border p-3 text-left text-body-sm', level === l.id ? 'border-primary bg-primary/5' : 'hover:bg-muted/50')}
             >
-              <span className="font-semibold">{l.label}</span>
+              <span className="font-medium">{l.label}</span>
               <span className="text-caption text-muted-foreground">{l.hint}</span>
             </button>
           ))}

@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 
-export type NavChild = { to: string; label: string }
+export type NavChild = { to: string; label: string; icon?: LucideIcon }
 
 /**
  * A parent row of the left nav. With `children` it is a group (expand/collapse); with `to` instead it is a

@@ -69,7 +69,7 @@ function SubAccount({ current, canEdit }: { current: string | null; canEdit: boo
   const preview = (code.trim().toUpperCase().replace(/^TKP(?=.)/, '') || current) ?? ''
   return (
     <form onSubmit={submit} className="flex flex-col gap-2 rounded-sm border p-3" noValidate>
-      <Label htmlFor="sepay-va" className="text-body-sm font-semibold">
+      <Label htmlFor="sepay-va" className="text-body-sm font-medium">
         {t('Mã tài khoản ảo SePay')}
       </Label>
       <p className="text-caption text-muted-foreground">

@@ -45,7 +45,7 @@ export function SellerOrderCasesPage() {
         }}
       />
       {cases.isError ? <FormError message={problemMessage(cases.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -67,7 +67,7 @@ export function SellerOrderCasesPage() {
               return (
                 <TableRow key={item.id} className="cursor-pointer" onClick={() => navigate(to)}>
                   <TableCell>
-                    <Link to={to} className="font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                    <Link to={to} className="font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                       #{item.orderNumber}
                     </Link>
                   </TableCell>
@@ -76,8 +76,8 @@ export function SellerOrderCasesPage() {
                     <StatusPill className={status.className}>{status.label}</StatusPill>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{formatVnd(item.refundAmount)}</TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">{formatVnd(item.shopBears)}</TableCell>
-                  <TableCell className={cn('text-right tabular-nums', hoursLeft !== null && hoursLeft <= 3 ? 'font-semibold text-destructive' : 'text-muted-foreground')}>
+                  <TableCell className="text-right font-medium tabular-nums">{formatVnd(item.shopBears)}</TableCell>
+                  <TableCell className={cn('text-right tabular-nums', hoursLeft !== null && hoursLeft <= 3 ? 'font-medium text-destructive' : 'text-muted-foreground')}>
                     {hoursLeft !== null ? t('còn {v0} giờ', { v0: hoursLeft }) : '—'}
                   </TableCell>
                   <TableCell className="text-right text-muted-foreground tabular-nums">{formatDateTime(item.openedAt)}</TableCell>

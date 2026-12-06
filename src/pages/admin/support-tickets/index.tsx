@@ -67,7 +67,7 @@ export function AdminSupportTicketsPage() {
         }
       />
       {inbox.isError ? <FormError message={problemMessage(inbox.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -87,7 +87,7 @@ export function AdminSupportTicketsPage() {
               return (
                 <TableRow key={x.id} className="cursor-pointer" onClick={() => navigate(to)}>
                   <TableCell className="max-w-0">
-                    <Link to={to} className="block truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                    <Link to={to} className="block truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                       {x.subject}
                     </Link>
                   </TableCell>

@@ -1,11 +1,6 @@
 @import "tailwindcss";
-/* Be Vietnam Pro, drawn for Vietnamese diacritics (design v5): 400 body, 500 captions, 600 labels and titles, 700 page titles,
-   800 the wordmark only */
-@import "@fontsource/be-vietnam-pro/400.css";
-@import "@fontsource/be-vietnam-pro/500.css";
-@import "@fontsource/be-vietnam-pro/600.css";
-@import "@fontsource/be-vietnam-pro/700.css";
-@import "@fontsource/be-vietnam-pro/800.css";
+/* Inter (owner 2026-12-06: tighter and less rounded than Be Vietnam Pro, full Vietnamese support), one variable file for every weight */
+@import "@fontsource-variable/inter";
 @import "./shared/ui/tokens.css";
 
 @custom-variant dark (&:is(.dark *));
@@ -37,11 +32,13 @@
   svg.lucide {
     stroke-width: 1.5;
   }
-  /* never bold (owner 2026-11-19): semibold is the heaviest weight */
+  /* never bold; semibold only for titles (owner 2026-12-06): emphasis in text is medium, column names are regular */
   b,
-  strong,
+  strong {
+    font-weight: 500;
+  }
   th {
-    font-weight: 600;
+    font-weight: 400;
   }
   /* money and counts line up in columns */
   .tabular-nums,
@@ -206,7 +203,7 @@
   letter-spacing: -0.01em;
 }
 
-/* The page title in the workspace, as on the GitBook docs: large, under the small breadcrumb. Outside the layers so it wins over the
+/* The page title in the workspace (other than list pages): large. Outside the layers so it wins over the
    size each page set when its title was hidden. */
 /* the work area reads at Fluent Body 1 (14/20) */
 .ws-content {
@@ -219,6 +216,14 @@
   line-height: var(--bb-text-title-1-line);
   font-weight: var(--bb-text-title-1-weight);
   letter-spacing: var(--bb-text-title-1-tracking);
+}
+
+/* a list page (shared/ui/list-page) titles its top bar small, like a CRM view, not with the large page title */
+.ws-content .bb-list h1 {
+  font-size: var(--bb-text-title-3);
+  line-height: var(--bb-text-title-3-line);
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 /* A link in running text (design v5): the link colour (the darker orange, readable at 14 px) with an underline that thickens on
@@ -251,3 +256,34 @@
 @media (prefers-reduced-motion: reduce) {
   .bb-wiggle { animation: none; }
 }
+
+/* Edge-to-edge list tables (shared/ui/dense-table): the first and last cells line up with the page's side margin; the leading
+   cell of a row holds its checkbox and a light row number (a CSS counter, so it needs no data from the page). Unlayered, so it
+   wins over the cells' own padding. */
+[data-list-table] tr > :first-child { padding-left: 1rem; }
+[data-list-table] tr > :last-child { padding-right: 1rem; }
+@media (min-width: 40rem) {
+  [data-list-table] tr > :first-child { padding-left: 2rem; }
+  [data-list-table] tr > :last-child { padding-right: 2rem; }
+}
+[data-list-table] .bb-rowhead { width: 1%; padding-right: 0.5rem; white-space: nowrap; }
+[data-list-table] .bb-rowhead > * { vertical-align: middle; }
+[data-list-table] .bb-rowhead + * { padding-left: 0.5rem; }
+[data-list-table] .bb-rownum {
+  display: inline-block;
+  min-width: 1.75rem;
+  margin-left: 0.75rem;
+  color: var(--bb-text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+[data-list-table] .bb-rowcheck { opacity: 0.35; transition: opacity 120ms; }
+[data-list-table] tr:hover .bb-rowcheck,
+[data-list-table] .bb-rowcheck:checked,
+[data-list-table] .bb-rowcheck:indeterminate,
+[data-list-table] .bb-rowcheck:focus-visible { opacity: 1; }
+[data-numbered] tbody { counter-reset: bb-row var(--bb-row-start, 0); }
+[data-numbered] tbody > tr[data-row] { counter-increment: bb-row; }
+[data-numbered] tbody > tr[data-row] .bb-rownum::before { content: counter(bb-row); }

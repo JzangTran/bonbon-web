@@ -580,19 +580,19 @@ const shapes: ResourceDoc = {
 
 const typography: ResourceDoc = {
   summary: tx(
-    'Chữ mang hầu hết thông tin của bonbon. Một họ chữ, Be Vietnam Pro, với tám kiểu có tên dùng chung cho web và điện thoại, để mọi trang có cùng nhịp đọc.',
-    "Type carries most of bonbon's information. One family, Be Vietnam Pro, with eight named styles shared by web and phone, so every page has the same reading rhythm.",
+    'Chữ mang hầu hết thông tin của bonbon. Một họ chữ cho mỗi nền tảng (Inter trên web, Be Vietnam Pro trên điện thoại), với tám kiểu có tên dùng chung, để mọi trang có cùng nhịp đọc.',
+    "Type carries most of bonbon's information. One family per platform (Inter on the web, Be Vietnam Pro on the phone), with eight named styles shared by both, so every page has the same reading rhythm.",
   ),
   sections: [
     {
       id: 'typeface',
-      title: tx('Một họ chữ: Be Vietnam Pro', 'One family: Be Vietnam Pro'),
+      title: tx('Một họ chữ: Inter trên web', 'One family: Inter on the web'),
       body: (
         <>
           <P>
             {tx(
-              'Be Vietnam Pro được vẽ riêng cho dấu tiếng Việt: dấu không chạm nhau ở cỡ nhỏ và không bị cắt ở dòng trên cùng. Chỉ dùng năm độ đậm: 400 cho nội dung, 500 cho chú thích, 600 cho nhãn và tiêu đề nhỏ, 700 cho tiêu đề trang, 800 chỉ cho chữ bonbon.',
-              'Be Vietnam Pro is drawn for Vietnamese diacritics: marks never collide at small sizes and are not clipped on the top line. Only five weights: 400 body, 500 captions, 600 labels and small titles, 700 page titles, 800 the bonbon wordmark only.',
+              'Inter gọn và thẳng hơn, hợp với bảng dày đặc; bản Inter Variable có đủ dấu tiếng Việt. Độ đậm: 400 cho nội dung, 500 cho nhãn, 600 chỉ cho tiêu đề. Dòng phụ trong một khối luôn nhỏ hơn và nhạt hơn dòng chính.',
+              'Inter is tighter and straighter, suited to dense tables; Inter Variable carries every Vietnamese mark. Weights: 400 body, 500 labels, 600 for titles only. A secondary line in a block is always smaller and lighter than the main line.',
             )}
           </P>
           <a href="https://fonts.google.com/specimen/Be+Vietnam+Pro" target="_blank" rel="noreferrer" className="text-link w-fit">
@@ -659,7 +659,7 @@ const typography: ResourceDoc = {
       ),
     },
   ],
-  takeaway: tx('Be Vietnam Pro, tám kiểu có tên, ba mức màu chữ, in đậm có chừng mực, và mọi khối chịu được chữ phóng to.', 'Be Vietnam Pro, eight named styles, three text levels, sparing bold, and every block survives enlarged text.'),
+  takeaway: tx('Inter trên web, tám kiểu có tên, ba mức màu chữ, in đậm có chừng mực, và mọi khối chịu được chữ phóng to.', 'Inter on the web, eight named styles, three text levels, sparing bold, and every block survives enlarged text.'),
 }
 
 export const DESIGN_LANGUAGE: Record<string, ResourceDoc> = {

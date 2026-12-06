@@ -86,7 +86,7 @@ export function AdminContactRequestsPage() {
         }
       />
       {inbox.isError ? <FormError message={problemMessage(inbox.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -105,7 +105,7 @@ export function AdminContactRequestsPage() {
               return (
                 <TableRow key={r.id} className="cursor-pointer" onClick={() => navigate(to)}>
                   <TableCell>
-                    <Link to={to} className="font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                    <Link to={to} className="font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                       {r.fullName}
                     </Link>
                   </TableCell>

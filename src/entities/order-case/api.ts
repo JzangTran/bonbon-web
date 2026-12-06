@@ -93,9 +93,10 @@ export function useReopenCase() {
 
 // --- the shop's side
 
-export function useShopCases(status: CaseStatus | null, page: number, size = 25) {
+export function useShopCases(status: CaseStatus | null, page: number, size = 25, enabled = true) {
   return useQuery({
     queryKey: [...CASES_KEY, 'shop', status, page, size],
+    enabled,
     placeholderData: keepPreviousData,
     refetchInterval: 30_000,
     queryFn: async () => {

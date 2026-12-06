@@ -1,32 +1,87 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { SearchIcon } from 'lucide-react'
+import { createContext, useContext, useEffect, useState, type ComponentType, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { CheckIcon, Rows3Icon, SearchIcon } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import { t } from '@/shared/i18n'
 import { ChipsHostProvider } from './filter-panel'
 import { Input } from './input'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './dropdown-menu'
+import { DenseContext } from './table-context'
+import { TopBarActions, TopBarTitle } from './workspace-slots'
 
 /**
- * The frame of a working list (console and seller web): a short title row, an optional strip of key numbers, a toolbar with
- * the views, search, "Lọc" and actions on one line, the chips of the filters in use, then a dense table. It uses the whole
- * width of the work area; long explanations go into a tooltip or the help, not under the title.
+ * The frame of a working list (console and seller web), edge to edge like a CRM view: a short title row, the views with the
+ * search, "Lọc" and actions on one ruled row, a strip of key numbers ruled above and below, then a numbered dense table that
+ * runs to both edges of the work area. Parts marked `data-bleed` reach the edges; anything else a page puts inside keeps the
+ * usual side margins. The parts order themselves (title, toolbar, numbers), so a page may write them in any order.
  */
+const ActionsHost = createContext<{ host: HTMLElement | null; setHost: (el: HTMLElement | null) => void } | null>(null)
+
 export function ListPage({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('flex min-w-0 flex-col gap-4', className)}>{children}</div>
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  return (
+    <ActionsHost.Provider value={{ host, setHost }}>
+      <div
+        className={cn(
+          'bb-list -mx-4 flex min-w-0 flex-col sm:-mx-8',
+          '[&>:not([data-bleed])]:mx-4 [&>:not([data-bleed])]:my-3 sm:[&>:not([data-bleed])]:mx-8',
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </ActionsHost.Provider>
+  )
 }
 
-/** Title, a count next to it, an optional one-line hint, and the page's main actions on the right. */
-export function ListHeader({ title, count, hint, actions }: { title: string; count?: number; hint?: ReactNode; actions?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0">
-        <h1 className="flex items-baseline gap-2 text-h3 font-semibold text-ink">
-          {title}
-          {count !== undefined ? <span className="text-ui font-normal text-muted-foreground tabular-nums">{count.toLocaleString('vi-VN')}</span> : null}
-        </h1>
-        {hint ? <p className="mt-0.5 truncate text-caption text-muted-foreground">{hint}</p> : null}
-      </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+/**
+ * The page's title. Level 1 goes into the workspace top bar (icon, title, a lighter count and the hint on one line), and its
+ * actions go to the right end of the views row, as in a CRM view; level 2 is a section title further down the page.
+ */
+export function ListHeader({
+  title,
+  count,
+  hint,
+  actions,
+  icon: Icon,
+  level = 1,
+}: {
+  title: string
+  count?: number
+  hint?: ReactNode
+  actions?: ReactNode
+  icon?: ComponentType<{ className?: string }>
+  /** 2 for a section further down the page: an h2 that stays where it is written */
+  level?: 1 | 2
+}) {
+  const list = useContext(ActionsHost)
+  const H = level === 1 ? 'h1' : 'h2'
+  const heading = (
+    <div className="flex min-w-0 items-center gap-2">
+      {Icon ? <Icon className="size-4 shrink-0 text-muted-foreground" /> : null}
+      <H className="flex shrink-0 items-baseline gap-2 text-title-3 font-semibold text-ink">
+        {title}
+        {count !== undefined ? <span className="text-ui font-normal text-text-tertiary tabular-nums">{count.toLocaleString('vi-VN')}</span> : null}
+      </H>
+      {hint ? (
+        <p className="min-w-0 truncate text-caption text-text-tertiary" title={typeof hint === 'string' ? hint : undefined}>
+          {hint}
+        </p>
+      ) : null}
     </div>
+  )
+  if (level === 2)
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {heading}
+        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      </div>
+    )
+  return (
+    <>
+      <TopBarTitle>{heading}</TopBarTitle>
+      {actions ? list?.host ? createPortal(actions, list.host) : <TopBarActions>{actions}</TopBarActions> : null}
+    </>
   )
 }
 
@@ -35,35 +90,35 @@ export type Stat = {
   value: ReactNode
   /** a short line under the number: what it is made of, or what needs attention */
   hint?: ReactNode
-  /** colours the hint: danger for something overdue, success for good news */
-  tone?: 'danger' | 'success' | 'warning'
+  /** colours the number's line: red for something overdue, green for good news, amber for a warning, blue for neutral news */
+  tone?: 'danger' | 'success' | 'warning' | 'info'
   /** makes the number a button, for a stat that is also a filter */
   onClick?: () => void
   active?: boolean
 }
 
-const TONE = { danger: 'text-destructive', success: 'text-success-fg', warning: 'text-warning-fg' } as const
+const TONE = { danger: 'text-destructive', success: 'text-success-fg', warning: 'text-warning-fg', info: 'text-info-fg' } as const
 
-/** Up to five key numbers in one bordered block, divided by hairlines; no shadows. */
+/** Up to five key numbers across the full width, ruled above and below and divided by hairlines; no box, no shadow. */
 export function StatStrip({ stats, loading }: { stats: Stat[]; loading?: boolean }) {
   return (
-    <div className="grid overflow-hidden rounded-lg border border-grey-200 bg-card sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr">
+    <div data-bleed="" className="order-[-1] -mt-px grid border-y border-grey-200 bg-card sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr">
       {stats.map((s, i) => {
         const body = (
           <>
             <span className="text-caption text-muted-foreground">{s.label}</span>
-            <span className={cn('text-title-2 font-semibold text-ink tabular-nums', loading && 'animate-pulse text-grey-300')}>{loading ? '—' : s.value}</span>
-            {s.hint ? <span className={cn('text-caption text-muted-foreground', s.tone && TONE[s.tone])}>{s.hint}</span> : <span className="text-caption">&nbsp;</span>}
+            <span className={cn('text-title-2 font-medium text-ink tabular-nums', loading && 'animate-pulse text-grey-300')}>{loading ? '—' : s.value}</span>
+            {s.hint ? <span className={cn('text-caption text-text-tertiary', s.tone && TONE[s.tone])}>{s.hint}</span> : <span className="text-caption">&nbsp;</span>}
           </>
         )
         const cls = cn(
-          'flex flex-col gap-0.5 px-4 py-3 text-left',
+          'flex flex-col gap-0.5 px-4 py-3 text-left sm:px-8 lg:px-5 lg:first:pl-8',
           i > 0 && 'border-t border-grey-200 sm:border-t-0 lg:border-l',
           i % 2 === 1 && 'sm:border-l lg:border-l',
           i > 1 && 'sm:border-t lg:border-t-0',
         )
         return s.onClick ? (
-          <button key={s.label} type="button" aria-pressed={s.active} onClick={s.onClick} className={cn(cls, 'hover:bg-grey-50', s.active && 'bg-accent-subtle')}>
+          <button key={s.label} type="button" aria-pressed={s.active} onClick={s.onClick} className={cn(cls, 'outline-none hover:bg-grey-50 focus-visible:bg-grey-50', s.active && 'bg-grey-50 shadow-[inset_0_-2px_0_var(--bb-text-primary)]')}>
             {body}
           </button>
         ) : (
@@ -76,9 +131,9 @@ export function StatStrip({ stats, loading }: { stats: Stat[]; loading?: boolean
   )
 }
 
-export type View = { id: string; label: string; count?: number }
+export type View = { id: string; label: string; count?: number; icon?: ComponentType<{ className?: string }> }
 
-/** The views of a list (status tabs) as small segments, the search box, the filter button and other tools on one row. */
+/** The views of a list as tabs with icons on the left; the search box, the filter button and other tools on the right; one ruled row. */
 export function ListToolbar({
   views,
   view,
@@ -97,26 +152,31 @@ export function ListToolbar({
   const [chips, setChips] = useState<HTMLElement | null>(null)
   return (
     <ChipsHostProvider value={chips}>
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-grey-200 pb-2">
+      <div data-bleed="" className="order-[-2] flex flex-col">
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-grey-200 px-4 py-1.5 sm:px-8">
           {views ? (
-            <div role="tablist" aria-label={t('Chế độ xem')} className="flex flex-wrap items-center gap-0.5">
-              {views.map((v) => (
-                <button
-                  key={v.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={view === v.id}
-                  onClick={() => onView?.(v.id)}
-                  className={cn(
-                    'flex h-8 items-center gap-1.5 rounded-md px-2.5 text-ui whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                    view === v.id ? 'bg-grey-100 font-semibold text-ink' : 'text-muted-foreground hover:bg-grey-50 hover:text-ink',
-                  )}
-                >
-                  {v.label}
-                  {v.count ? <span className="text-caption text-muted-foreground tabular-nums">{v.count}</span> : null}
-                </button>
-              ))}
+            <div role="tablist" aria-label={t('Chế độ xem')} className="-ml-2 flex flex-wrap items-center gap-0.5">
+              {views.map((v) => {
+                const on = view === v.id
+                const Icon = v.icon
+                return (
+                  <button
+                    key={v.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={on}
+                    onClick={() => onView?.(v.id)}
+                    className={cn(
+                      'flex h-8 items-center gap-1.5 rounded-md px-2 text-ui whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                      on ? 'bg-grey-100 text-ink' : 'text-muted-foreground hover:bg-grey-50 hover:text-ink',
+                    )}
+                  >
+                    {Icon ? <Icon className={cn('size-4', on ? 'text-ink' : 'text-text-tertiary')} /> : null}
+                    {v.label}
+                    {v.count ? <span className="text-caption text-text-tertiary tabular-nums">{v.count}</span> : null}
+                  </button>
+                )
+              })}
             </div>
           ) : (
             <span />
@@ -125,12 +185,19 @@ export function ListToolbar({
             {search}
             {filters}
             {tools}
+            <ToolbarActions />
           </div>
         </div>
-        <div ref={setChips} className="empty:hidden" />
+        <div ref={setChips} className="border-b border-grey-200 px-4 py-2 empty:hidden sm:px-8" />
       </div>
     </ChipsHostProvider>
   )
+}
+
+/** Where the title's actions land: the right end of the views row. */
+function ToolbarActions() {
+  const list = useContext(ActionsHost)
+  return <div ref={list?.setHost} className="contents" />
 }
 
 /** The toolbar's search box: small, with an icon; what is typed is applied 350 ms after the person stops typing, or on Enter. */
@@ -147,7 +214,7 @@ export function ListSearch({ value, onChange, placeholder, label }: { value: str
   }
   return (
     <div className="relative w-56">
-      <SearchIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+      <SearchIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-text-tertiary" />
       <Input
         type="search"
         className="h-8 pl-8"
@@ -162,26 +229,20 @@ export function ListSearch({ value, onChange, placeholder, label }: { value: str
   )
 }
 
-/** A dense table frame: hairline border, rounded, its rows 36 px with 13 px text (the Table primitives read `data-density`). */
-export function DenseTable({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
-  return (
-    <div data-density="compact" className="overflow-hidden rounded-lg border border-grey-200 bg-card">
-      {children}
-      {footer ? <div className="border-t border-grey-200 px-4 py-2">{footer}</div> : null}
-    </div>
-  )
-}
+export { DenseTable, TableGroup } from './dense-table'
 
-/** A small status label: tinted background, 12 px text. */
+/** A status label: tinted background in the status colour (green, blue, amber, red; never the brand), regular weight, 12 px. */
 export function StatusPill({ children, className }: { children: ReactNode; className?: string }) {
-  return <span className={cn('inline-flex h-5 items-center rounded-sm px-1.5 text-caption font-semibold whitespace-nowrap', className)}>{children}</span>
+  return <span className={cn('inline-flex h-5 items-center rounded-md px-1.5 text-caption font-normal whitespace-nowrap', className)}>{children}</span>
 }
 
 /** The loading and empty rows of a dense table body. */
 export function RowsState({ pending, empty, cols, emptyText }: { pending: boolean; empty: boolean; cols: number; emptyText: string }) {
+  const head = useContext(DenseContext)?.rowHead ? <td className="bb-rowhead" /> : null
   if (pending)
     return Array.from({ length: 6 }, (_, i) => (
       <tr key={i} className="border-b border-grey-100">
+        {head}
         <td colSpan={cols} className="px-4 py-2.5">
           <div className="h-4 animate-pulse rounded-sm bg-grey-100" />
         </td>
@@ -190,10 +251,36 @@ export function RowsState({ pending, empty, cols, emptyText }: { pending: boolea
   if (empty)
     return (
       <tr>
+        {head}
         <td colSpan={cols} className="px-4 py-10 text-center text-ui text-muted-foreground">
           {emptyText}
         </td>
       </tr>
     )
   return null
+}
+
+/** The "Nhóm" tool of the views row: which field the rows are grouped by (the rows shown on this page). */
+export function ListGroupBy({ options, value, onChange }: { options: { id: string; label: string }[]; value: string; onChange: (id: string) => void }) {
+  const current = options.find((o) => o.id === value)
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="flex h-8 items-center gap-1.5 rounded-md border border-grey-200 bg-card px-2.5 text-ui text-ink outline-none hover:bg-grey-50 focus-visible:ring-2 focus-visible:ring-ring">
+        <Rows3Icon className="size-4 text-text-tertiary" aria-hidden="true" />
+        {current ? t('Nhóm: {v0}', { v0: current.label }) : t('Nhóm')}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuItem onSelect={() => onChange('')} className="flex items-center justify-between">
+          {t('Không nhóm')}
+          {!current ? <CheckIcon className="size-3.5" aria-hidden="true" /> : null}
+        </DropdownMenuItem>
+        {options.map((o) => (
+          <DropdownMenuItem key={o.id} onSelect={() => onChange(o.id)} className="flex items-center justify-between">
+            {o.label}
+            {o.id === value ? <CheckIcon className="size-3.5" aria-hidden="true" /> : null}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 }

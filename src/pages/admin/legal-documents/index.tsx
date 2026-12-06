@@ -1,7 +1,6 @@
 import { PlusIcon } from 'lucide-react'
-import { Fragment } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState, StatusPill, TableGroup } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { LEGAL_STATUS, LEGAL_TYPES, useLegalVersions, type LegalVersion } from '@/entities/legal-document'
 import { useSession } from '@/entities/session'
@@ -64,27 +63,24 @@ export function AdminLegalDocumentsPage() {
                   const hasDraft = ofType.some((x) => x.status === 'DRAFT')
                   const rows = shown.filter((x) => x.type === type.id)
                   return (
-                    <Fragment key={type.id}>
-                      <TableRow className="bg-grey-50 hover:bg-grey-50">
-                        <TableCell colSpan={6} className="py-1.5">
-                          <span className="flex items-center justify-between gap-3">
-                            <span>
-                              <span className="font-semibold text-ink">{type.label}</span>
-                              <span className="ml-2 text-caption text-muted-foreground">{t('Áp dụng cho: ')}{type.audience}</span>
-                            </span>
-                            {hasDraft ? (
-                              <span className="text-caption text-muted-foreground">{t('Đang có một bản nháp')}</span>
-                            ) : (
-                              <Button asChild size="xs" variant="ghost">
-                                <Link to={consolePath(`/legal-documents/new?type=${type.id}`)}>
-                                  <PlusIcon />
-                                  {t('Phiên bản mới')}
-                                </Link>
-                              </Button>
-                            )}
-                          </span>
-                        </TableCell>
-                      </TableRow>
+                    <TableGroup
+                      key={type.id}
+                      label={type.label}
+                      count={rows.length}
+                      hint={t('Áp dụng cho: ') + type.audience}
+                      actions={
+                        hasDraft ? (
+                          <span className="text-caption text-text-tertiary">{t('Đang có một bản nháp')}</span>
+                        ) : (
+                          <Button asChild size="xs" variant="ghost">
+                            <Link to={consolePath(`/legal-documents/new?type=${type.id}`)}>
+                              <PlusIcon />
+                              {t('Phiên bản mới')}
+                            </Link>
+                          </Button>
+                        )
+                      }
+                    >
                       {rows.length === 0 ? (
                         <TableRow>
                           <TableCell colSpan={6} className="text-muted-foreground">
@@ -95,7 +91,7 @@ export function AdminLegalDocumentsPage() {
                       {rows.map((x) => (
                         <VersionRow key={x.id} v={x} onOpen={() => navigate(consolePath(`/legal-documents/${x.id}`))} />
                       ))}
-                    </Fragment>
+                    </TableGroup>
                   )
                 })
               : null}

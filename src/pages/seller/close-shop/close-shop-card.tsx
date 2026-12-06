@@ -72,7 +72,7 @@ export function CloseShopCard() {
                 role="radio"
                 aria-checked={reason === r}
                 onClick={() => setReason(r)}
-                className={cn('rounded-sm border px-3 py-2 text-left text-body-sm', reason === r ? 'border-primary bg-primary/5 font-semibold' : 'hover:bg-muted/50')}
+                className={cn('rounded-sm border px-3 py-2 text-left text-body-sm', reason === r ? 'border-primary bg-primary/5 font-medium' : 'hover:bg-muted/50')}
               >
                 {CLOSE_REASON_LABEL[r]}
               </button>

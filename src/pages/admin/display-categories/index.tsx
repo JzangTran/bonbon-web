@@ -144,7 +144,7 @@ export function AdminDisplayCategoriesPage() {
               />
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-semibold">{d.name}</span>
+                  <span className="font-medium">{d.name}</span>
                   {!d.active ? <Badge variant="secondary">{t('Đang ẩn')}</Badge> : null}
                 </div>
                 <div className="flex flex-wrap gap-1">

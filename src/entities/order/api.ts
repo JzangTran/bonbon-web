@@ -20,9 +20,10 @@ export type ShopOrdersFilter = {
 }
 
 /** A page of the shop's own orders. {@code live} means a socket is open, so polling can be much slower. */
-export function useShopOrders(filter: ShopOrdersFilter, live: boolean) {
+export function useShopOrders(filter: ShopOrdersFilter, live: boolean, enabled = true) {
   return useQuery({
     queryKey: [...SHOP_ORDERS_KEY, 'list', filter],
+    enabled,
     placeholderData: keepPreviousData,
     refetchInterval: live ? 60_000 : 10_000,
     queryFn: async () => {

@@ -100,7 +100,7 @@ export function AdminRefundsPage() {
         }
       />
       {refunds.isError ? <FormError message={problemMessage(refunds.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -124,8 +124,8 @@ export function AdminRefundsPage() {
               const d = refund.destination
               return (
                 <TableRow key={refund.id}>
-                  <TableCell className="font-semibold text-ink">#{refund.orderNumber}</TableCell>
-                  <TableCell className="text-right font-semibold tabular-nums">{formatVnd(refund.amount)}</TableCell>
+                  <TableCell className="font-medium text-ink">#{refund.orderNumber}</TableCell>
+                  <TableCell className="text-right font-medium tabular-nums">{formatVnd(refund.amount)}</TableCell>
                   <TableCell>
                     <StatusPill className={status.className}>{status.label}</StatusPill>
                     {refund.failureReason ? (

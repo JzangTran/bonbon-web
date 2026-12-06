@@ -33,3 +33,17 @@ export function useBestSellingDishes(range: { from: string; to: string }) {
     },
   })
 }
+
+/** Portions sold of each dish week by week (oldest first), keyed by dish id; a dish that sold nothing in the window is absent. */
+export function useDishTrends(enabled = true) {
+  return useQuery({
+    queryKey: [...STATS_KEY, 'dish-trends'],
+    enabled,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/merchant/stats/dish-trends')
+      if (error || !data) throw error
+      return { weeks: data.weeks ?? 8, byDish: new Map((data.items ?? []).map((d) => [d.menuItemId!, d.weeklyQuantity ?? []])) }
+    },
+  })
+}

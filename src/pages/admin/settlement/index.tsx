@@ -84,7 +84,7 @@ export function AdminSettlementPage() {
         }
       />
       {overview.isError ? <FormError message={problemMessage(overview.error)} /> : null}
-      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+      <DenseTable start={paging.page * paging.size} footer={<Pagination paging={paging} total={total} />}>
         <Table>
           <TableHeader>
             <TableRow>
@@ -106,7 +106,7 @@ export function AdminSettlementPage() {
                 <TableRow key={shop.vendorId} className="cursor-pointer" onClick={() => navigate(to)}>
                   <TableCell className="max-w-72">
                     <span className="flex items-center gap-1.5">
-                      <Link to={to} className="truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                      <Link to={to} className="truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                         {shop.name}
                       </Link>
                       {shop.lowRate ? (
@@ -116,7 +116,7 @@ export function AdminSettlementPage() {
                       ) : null}
                     </span>
                   </TableCell>
-                  <TableCell className={cn('text-right font-semibold tabular-nums', owes ? 'text-danger-fg' : 'text-success-fg')}>
+                  <TableCell className={cn('text-right font-medium tabular-nums', owes ? 'text-danger-fg' : 'text-success-fg')}>
                     {owes ? `−${formatVnd(shop.owed)}` : formatVnd(shop.payable)}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{shop.orders}</TableCell>

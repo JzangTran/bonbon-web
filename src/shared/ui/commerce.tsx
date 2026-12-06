@@ -11,7 +11,7 @@ export function Price({ amount, original, size = 'md', className }: { amount: nu
   const sale = original != null && original > amount
   return (
     <span data-slot="price" className={cn('inline-flex items-baseline gap-1.5 tabular-nums', className)}>
-      <span className={cn('font-semibold text-text', size === 'sm' ? 'text-body-sm' : size === 'lg' ? 'text-title-3' : 'text-body')}>{formatVnd(amount)}</span>
+      <span className={cn('font-medium text-text', size === 'sm' ? 'text-body-sm' : size === 'lg' ? 'text-title-3' : 'text-body')}>{formatVnd(amount)}</span>
       {sale ? (
         <>
           <span className="sr-only">{t('giá cũ')}</span>
@@ -30,7 +30,7 @@ export function Rating({ score, count, className }: { score: number | null | und
   return (
     <span data-slot="rating" className={cn('inline-flex items-center gap-1 text-body-sm text-text', className)} aria-label={t('{v} trên 5 sao, {n} đánh giá', { v: value, n: count })}>
       <StarIcon aria-hidden="true" className="size-4 fill-(--bb-amber-400) text-(--bb-amber-400)" />
-      <span aria-hidden="true" className="font-semibold tabular-nums">{value}</span>
+      <span aria-hidden="true" className="font-medium tabular-nums">{value}</span>
       <span aria-hidden="true" className="text-text-tertiary tabular-nums">({count})</span>
     </span>
   )

@@ -33,7 +33,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         duration: 6000,
         classNames: {
           toast: 'cn-toast shadow-overlay',
-          actionButton: '!bg-transparent !text-link !font-semibold',
+          actionButton: '!bg-transparent !text-link !font-medium',
         },
       }}
       {...props}
