@@ -116,14 +116,16 @@ export function GoogleSignIn({ role = 'SELLER', then }: { role?: 'SELLER' | 'CUS
       {step.kind === 'consent' && idToken ? (
         <div className="flex flex-col gap-3 rounded-lg border p-4">
           <p className="text-label">
-            {step.email ? t('Mở tài khoản bán hàng cho {v0}', { v0: step.email }) : t('Thêm vai trò người bán vào tài khoản Google này')}
+            {role === 'CUSTOMER'
+              ? step.email ? t('Tạo tài khoản đặt món cho {v0}', { v0: step.email }) : t('Thêm vai trò khách hàng vào tài khoản Google này')
+              : step.email ? t('Mở tài khoản bán hàng cho {v0}', { v0: step.email }) : t('Thêm vai trò người bán vào tài khoản Google này')}
           </p>
           <label className="flex items-start gap-3 text-body-sm">
             <input type="checkbox" className="mt-0.5 size-4" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} />
             <span>
               {t('Tôi đồng ý với')}{' '}
               <a href={legalUrl(termsType)} target="_blank" rel="noreferrer" className="text-link">
-                {terms.data?.title ?? t('Điều khoản dành cho người bán')}
+                {terms.data?.title ?? (role === 'CUSTOMER' ? t('Điều khoản sử dụng') : t('Điều khoản dành cho người bán'))}
               </a>{' '}
               {t('và đã đọc')}{' '}
               <a href={legalUrl('PRIVACY_POLICY')} target="_blank" rel="noreferrer" className="text-link">

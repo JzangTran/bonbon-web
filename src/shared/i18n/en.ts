@@ -1497,6 +1497,8 @@ export const EN: Record<string, string> = {
   "Thêm nhóm lựa chọn": "Add option group",
   "Thêm quản trị viên": "Add administrator",
   "Thêm thực đơn, bật nhận đơn và bắt đầu bán cho hàng xóm.": "Add your menu, start taking orders and sell to your neighbours.",
+  "Tạo tài khoản đặt món cho {v0}": "Create an ordering account for {v0}",
+  "Thêm vai trò khách hàng vào tài khoản Google này": "Add the customer role to this Google account",
   "Thêm vai trò người bán vào tài khoản Google này": "Add the seller role to this Google account",
   "Thêm vào “": "Add to “",
   "Thông báo": "Notifications",
