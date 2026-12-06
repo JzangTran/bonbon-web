@@ -33,6 +33,14 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:t
 - `ORDER`: số đơn của đánh giá; bỏ trống thì lấy đánh giá chưa phản hồi mới nhất.
 - `REPLY`: nội dung phản hồi, có sẵn một câu cảm ơn mặc định.
 
+## Quán trả lời chat (cùng lúc với `mobile/demo/chat-voi-quan.yaml`)
+Chạy demo trên điện thoại trước; khi khách đã gửi tin và app đang chờ thì chạy:
+```powershell
+$env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:tra-loi-chat
+```
+- `MESSAGE`, `REPLY`: câu khách hỏi và câu quán trả lời, mặc định trùng với bản mobile.
+- `CUSTOMER`: tên khách để chọn đúng hội thoại; bỏ trống thì mở hội thoại chưa đọc đầu tiên.
+
 ## Chuỗi demo đầy đủ
 1. `npm run demo:duyet-quan` (quản trị duyệt quán)
 2. `mobile/demo/dat-mon.yaml` (khách đặt món)
@@ -41,3 +49,4 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:t
 5. `mobile/demo/nhan-hang.yaml` (khách xác nhận đã nhận món)
 6. `mobile/demo/danh-gia.yaml` (khách đánh giá quán)
 7. `npm run demo:tra-loi-danh-gia` (quán trả lời đánh giá)
+8. `mobile/demo/chat-voi-quan.yaml` cùng lúc với `npm run demo:tra-loi-chat` (khách chat với quán)
