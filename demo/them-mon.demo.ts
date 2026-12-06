@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { caption } from './caption'
 
 /**
@@ -33,7 +33,7 @@ test('Người bán thêm món vào thực đơn', async ({ page }) => {
   const category = sheet.locator('#dish-category')
   if (process.env.CATEGORY) await category.selectOption({ label: process.env.CATEGORY })
   else await category.selectOption({ index: 1 })
-  await sheet.locator('#dish-photo').setInputFiles(path.join(__dirname, 'fixtures', 'mon-an-mau.png'))
+  await sheet.locator('#dish-photo').setInputFiles(fileURLToPath(new URL('./fixtures/mon-an-mau.png', import.meta.url)))
   await page.waitForTimeout(1000)
 
   await caption(page, '4. Lưu món')

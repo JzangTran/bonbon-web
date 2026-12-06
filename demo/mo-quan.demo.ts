@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { caption } from './caption'
 
 /**
@@ -15,7 +15,7 @@ import { caption } from './caption'
  * OWNER_NAME is also the bank account holder, so with CCCD_IMAGE it must match the name on the card.
  * Optional: SHOP_NAME, OWNER_NAME, SHOP_PHONE, PROVINCE, WARD, ADDRESS, BANK.
  */
-const fixture = (name: string) => path.join(__dirname, 'fixtures', name)
+const fixture = (name: string) => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url))
 const need = (key: string) => {
   const value = process.env[key]
   if (!value) throw new Error(`Đặt ${key} trước khi chạy demo mở quán.`)
