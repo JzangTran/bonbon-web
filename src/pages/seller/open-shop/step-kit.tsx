@@ -78,6 +78,7 @@ export function UploadField({
   maxMb = 8,
   previewUrl,
   error,
+  onPicked,
 }: {
   label: string
   required?: boolean
@@ -88,6 +89,8 @@ export function UploadField({
   maxMb?: number
   previewUrl?: string
   error?: string
+  /** also hands the accepted file to the page, e.g. to read the QR code of an identity card */
+  onPicked?: (file: File) => void
 }) {
   const feedback = useFeedback()
   const upload = useUpload(kind)
@@ -105,7 +108,9 @@ export function UploadField({
         describedBy={error ? errorId : undefined}
         onPick={async (file) => {
           const [ok] = await acceptUploads([file], { maxMb, pdf }, (m) => feedback.error(m))
-          if (ok) upload.mutate(ok)
+          if (!ok) return
+          upload.mutate(ok)
+          onPicked?.(ok)
         }}
       />
     </Field>
