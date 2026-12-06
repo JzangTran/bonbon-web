@@ -19,7 +19,7 @@ type Extras = { acceptedDocumentIds?: string[]; marketingConsent?: boolean; pass
 /** What the backend asked for before Google can sign the seller in (login-oauth.md). */
 type Step = { kind: 'idle' } | { kind: 'consent'; email?: string } | { kind: 'password'; captcha: boolean } | { kind: 'blocked'; message: string }
 
-function useDocument(type: 'SELLER_TERMS' | 'PRIVACY_POLICY', enabled: boolean) {
+function useDocument(type: 'SELLER_TERMS' | 'CUSTOMER_TERMS' | 'PRIVACY_POLICY', enabled: boolean) {
   return useQuery({
     queryKey: ['legal-document', type],
     enabled,
@@ -32,11 +32,12 @@ function useDocument(type: 'SELLER_TERMS' | 'PRIVACY_POLICY', enabled: boolean) 
 }
 
 /**
- * "Continue with Google" for sellers. The web app is for sellers only, so every request asks for the SELLER role:
- * a new Google identity is created as a seller after consent, a customer-only one gets the seller role after
- * accepting the seller terms, and an existing email/password account is linked once its password is given.
+ * "Continue with Google" for one side: sellers on the seller pages, customers on the ordering pages. Every request asks for that
+ * role: a new Google identity is created with it after consent to that side's terms, and an existing email/password account is
+ * linked once its password is given. `then` is where to go after signing in.
  */
-export function GoogleSignIn() {
+export function GoogleSignIn({ role = 'SELLER', then }: { role?: 'SELLER' | 'CUSTOMER'; then?: string } = {}) {
+  const termsType = role === 'CUSTOMER' ? 'CUSTOMER_TERMS' : 'SELLER_TERMS'
   const { signIn } = useSession()
   const navigate = useNavigate()
   const [idToken, setIdToken] = useState<string | null>(null)
@@ -47,7 +48,7 @@ export function GoogleSignIn() {
   const [marketing, setMarketing] = useState(false)
   const [password, setPassword] = useState('')
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
-  const terms = useDocument('SELLER_TERMS', step.kind === 'consent')
+  const terms = useDocument(termsType, step.kind === 'consent')
   const privacy = useDocument('PRIVACY_POLICY', step.kind === 'consent')
 
   if (!env.googleClientId) return null
@@ -60,17 +61,17 @@ export function GoogleSignIn() {
       userId: user.id,
       email: user.email ?? '',
       name: user.name ?? '',
-      role: 'SELLER',
+      role,
       availableRoles: (user.availableRoles ?? []) as Role[],
     })
-    navigate(merchantPath(), { replace: true })
+    navigate(then ?? merchantPath(), { replace: true })
   }
 
   const submit = async (token: string, extras: Extras = {}) => {
     setError(null)
     setBusy(true)
     const { data, error: problem } = await api.POST('/api/auth/login/oauth', {
-      body: { provider: 'GOOGLE', token, role: 'SELLER', ...extras },
+      body: { provider: 'GOOGLE', token, role, ...extras },
     })
     setBusy(false)
     if (data) {
@@ -121,7 +122,7 @@ export function GoogleSignIn() {
             <input type="checkbox" className="mt-0.5 size-4" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} />
             <span>
               {t('Tôi đồng ý với')}{' '}
-              <a href={legalUrl('SELLER_TERMS')} target="_blank" rel="noreferrer" className="text-link">
+              <a href={legalUrl(termsType)} target="_blank" rel="noreferrer" className="text-link">
                 {terms.data?.title ?? t('Điều khoản dành cho người bán')}
               </a>{' '}
               {t('và đã đọc')}{' '}

@@ -45,6 +45,12 @@ export const consolePath = (rest = ''): string => prefixed('console', rest)
 /** A route inside the ops pages (admin: infrastructure). */
 export const opsPath = (rest = ''): string => prefixed('ops', rest)
 
+/**
+ * A route of the ordering pages for customers (shops near an address, a shop's menu, cart, orders, account). They live on the public
+ * host under /app, in every mode: appPath('/cart') is /app/cart.
+ */
+export const appPath = (rest = ''): string => `/app${rest}`
+
 /** A route inside the help center. */
 export const helpPath = (rest = ''): string => prefixed('help', rest)
 

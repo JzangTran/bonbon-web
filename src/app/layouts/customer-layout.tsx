@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { ChevronDownIcon, LogOutIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
+import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router'
+import { CartProvider, useCart } from '@/entities/cart'
+import { useDeliveryPoint } from '@/entities/delivery'
+import { useSession } from '@/entities/session'
+import { ChoosePlaceDialog } from '@/features/delivery-place'
+import { appPath } from '@/shared/config/sites'
+import { t } from '@/shared/i18n'
+import { cn } from '@/shared/lib/utils'
+import { Lockup } from '@/shared/ui/brand'
+import { buttonClass } from '@/shared/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
+import { Input } from '@/shared/ui/input'
+
+/**
+ * The ordering pages for customers on the web: a light top bar (logo, where to deliver, search, orders, cart, account) over a centred
+ * page, from phone width to desktop. The cart lives in this browser, so it is provided here, around the pages that use it.
+ */
+export function CustomerLayout() {
+  return (
+    <CartProvider>
+      <div className="flex min-h-svh flex-col bg-background text-ink">
+        <TopBar />
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-24 sm:px-6 sm:pt-6">
+          <Outlet />
+        </main>
+        <footer className="border-t border-grey-200 py-6 text-center text-caption text-text-tertiary">{t('bonbon · Đặt món từ quán trong khu của bạn')}</footer>
+      </div>
+    </CartProvider>
+  )
+}
+
+function TopBar() {
+  const { session, signOut } = useSession()
+  const customer = session?.role === 'CUSTOMER' ? session : null
+  const point = useDeliveryPoint(!!customer)
+  const cart = useCart()
+  const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const [choosing, setChoosing] = useState(false)
+  const [q, setQ] = useState(params.get('q') ?? '')
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-grey-200 bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:gap-4 sm:px-6">
+        <Link to={appPath()} aria-label={t('bonbon, trang chủ đặt món')} className="shrink-0">
+          <Lockup className="h-7" />
+        </Link>
+        <button
+          type="button"
+          onClick={() => setChoosing(true)}
+          className="flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-left outline-none hover:bg-grey-100 focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <MapPinIcon className="size-4 shrink-0 text-text-tertiary" aria-hidden="true" />
+          <span className="min-w-0">
+            <span className="block text-caption leading-tight text-text-tertiary">{t('Giao đến')}</span>
+            <span className="block max-w-[11rem] truncate text-ui leading-tight font-medium sm:max-w-[16rem]">
+              {point.text ? (point.label ? `${point.label} · ${point.text}` : point.text) : t('Chọn địa chỉ')}
+            </span>
+          </span>
+          <ChevronDownIcon className="size-3.5 shrink-0 text-text-tertiary" aria-hidden="true" />
+        </button>
+        <form
+          role="search"
+          className="relative ml-auto hidden max-w-sm flex-1 md:block"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (q.trim()) navigate(`${appPath('/search')}?q=${encodeURIComponent(q.trim())}`)
+          }}
+        >
+          <SearchIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-tertiary" />
+          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('Tìm quán hoặc món')} aria-label={t('Tìm quán hoặc món')} className="h-9 pl-9" />
+        </form>
+        <nav className="ml-auto flex items-center gap-1 md:ml-0">
+          <NavLink to={appPath('/search')} aria-label={t('Tìm kiếm')} className={cn(buttonClass({ variant: 'ghost', size: 'icon' }), 'md:hidden')}>
+            <SearchIcon />
+          </NavLink>
+          {customer ? (
+            <NavLink to={appPath('/orders')} className={({ isActive }) => cn(buttonClass({ variant: 'ghost' }), 'hidden sm:inline-flex', isActive && 'bg-grey-100')}>
+              <ReceiptTextIcon />
+              {t('Đơn hàng')}
+            </NavLink>
+          ) : null}
+          <NavLink to={appPath('/cart')} aria-label={t('Giỏ hàng, {v0} món', { v0: cart.totals.count })} className={({ isActive }) => cn(buttonClass({ variant: 'ghost' }), 'relative', isActive && 'bg-grey-100')}>
+            <ShoppingBagIcon />
+            <span className="hidden sm:inline">{t('Giỏ hàng')}</span>
+            {cart.totals.count ? (
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-medium text-white tabular-nums">{cart.totals.count}</span>
+            ) : null}
+          </NavLink>
+          {customer ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger className={buttonClass({ variant: 'ghost', size: 'icon' })} aria-label={t('Tài khoản')}>
+                <span className="flex size-7 items-center justify-center rounded-full bg-grey-200 text-caption font-medium">{(customer.name || customer.email).trim()[0]?.toUpperCase()}</span>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel className="font-normal">
+                  <span className="block truncate text-ui font-medium text-ink">{customer.name || customer.email}</span>
+                  <span className="block truncate text-caption text-text-tertiary">{customer.email}</span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => navigate(appPath('/orders'))}>
+                  <ReceiptTextIcon />
+                  {t('Đơn hàng')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate(appPath('/account'))}>
+                  <UserIcon />
+                  {t('Tài khoản')}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => void signOut().then(() => navigate(appPath()))}>
+                  <LogOutIcon />
+                  {t('Đăng xuất')}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link to={appPath('/login')} className={buttonClass({ size: 'sm' })}>
+              {t('Đăng nhập')}
+            </Link>
+          )}
+        </nav>
+      </div>
+      <ChoosePlaceDialog open={choosing} onOpenChange={setChoosing} />
+    </header>
+  )
+}

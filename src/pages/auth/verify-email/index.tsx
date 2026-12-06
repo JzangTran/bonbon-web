@@ -6,10 +6,10 @@ import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { AuthShell, FormError, FormSuccess, SuccessMark } from '@/widgets/auth-shell'
-import { siteUrl } from '@/shared/config/sites'
+import { appPath, siteUrl } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
 
-/** Landing page of the emailed link; works for sellers and customers (customers then open the app). */
+/** Landing page of the emailed link; works for sellers and customers (who sign in on the ordering pages or in the app). */
 export function VerifyEmailPage() {
   const [params] = useSearchParams()
   const token = params.get('token') ?? ''
@@ -37,7 +37,10 @@ export function VerifyEmailPage() {
           <Button asChild size="lg" className="tracking-wide">
             <a href={siteUrl('merchant', '/login')}>{t('Đăng nhập người bán')}</a>
           </Button>
-          <p className="text-body-sm text-muted-foreground">{t('Khách hàng: mở ứng dụng bonbon trên điện thoại để đăng nhập.')}</p>
+          <Button asChild size="lg" variant="outline">
+            <a href={siteUrl('public', appPath('/login'))}>{t('Đăng nhập để đặt món')}</a>
+          </Button>
+          <p className="text-body-sm text-muted-foreground">{t('Hoặc mở ứng dụng bonbon trên điện thoại để đăng nhập.')}</p>
         </>
       ) : null}
       {result.isError || !token ? <ResendForm /> : null}
