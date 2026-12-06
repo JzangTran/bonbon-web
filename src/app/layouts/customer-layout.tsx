@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { ChevronDownIcon, LogOutIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
+import { BellIcon, ChevronDownIcon, HeartIcon, LogOutIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router'
 import { CartProvider, useCart } from '@/entities/cart'
 import { useDeliveryPoint } from '@/entities/delivery'
 import { useSession } from '@/entities/session'
 import { ChoosePlaceDialog } from '@/features/delivery-place'
-import { appPath } from '@/shared/config/sites'
+import { appPath, siteUrl } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
 import { cn } from '@/shared/lib/utils'
 import { Lockup } from '@/shared/ui/brand'
@@ -25,7 +25,14 @@ export function CustomerLayout() {
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-24 sm:px-6 sm:pt-6">
           <Outlet />
         </main>
-        <footer className="border-t border-grey-200 py-6 text-center text-caption text-text-tertiary">{t('bonbon · Đặt món từ quán trong khu của bạn')}</footer>
+        <footer className="flex flex-col items-center gap-2 border-t border-grey-200 py-6 text-caption text-text-tertiary">
+          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <a href={siteUrl('help', '/')} className="hover:text-ink hover:underline">{t('Trợ giúp')}</a>
+            <a href={siteUrl('help', '/contact')} className="hover:text-ink hover:underline">{t('Liên hệ')}</a>
+            <a href={siteUrl('merchant', '/register')} className="hover:text-ink hover:underline">{t('Bán hàng cùng bonbon')}</a>
+          </nav>
+          <p>{t('bonbon · Đặt món từ quán trong khu của bạn')}</p>
+        </footer>
       </div>
     </CartProvider>
   )
@@ -103,6 +110,14 @@ function TopBar() {
                 <DropdownMenuItem onSelect={() => navigate(appPath('/orders'))}>
                   <ReceiptTextIcon />
                   {t('Đơn hàng')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate(appPath('/notifications'))}>
+                  <BellIcon />
+                  {t('Hộp thư')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate(appPath('/favorites'))}>
+                  <HeartIcon />
+                  {t('Quán yêu thích')}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate(appPath('/account'))}>
                   <UserIcon />
