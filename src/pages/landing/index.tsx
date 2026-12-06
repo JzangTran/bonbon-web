@@ -61,8 +61,16 @@ function Badge({ children }: { children: ReactNode }) {
 
 function Hero() {
   return (
-    <section id="order" className="relative scroll-mt-20 overflow-hidden">
-      <Wrap className="flex flex-col items-center pt-8 pb-6 text-center sm:pt-12 sm:pb-8 lg:pt-16 lg:pb-10">
+    <section id="order" className="relative isolate min-h-[max(34rem,56vw)] scroll-mt-20 overflow-hidden">
+      {/* the picture is the background of the whole hero, behind the header's space, the text and the buttons */}
+      <img
+        src={heroImage}
+        width={1672}
+        height={941}
+        alt={t('Minh hoạ: chú shiba bánh bao ngồi sau quầy quán, nhận đơn trên máy tính')}
+        className="absolute inset-0 -z-10 size-full object-cover object-[72%_100%]"
+      />
+      <Wrap className="relative flex flex-col items-center pt-8 pb-40 text-center sm:pt-12 sm:pb-56 lg:pt-16 lg:pb-64">
         {/* compact, after gitbook.com: a pill, a two-line headline, one line under it, two buttons */}
         <Reveal className="flex flex-col items-center gap-5">
           <a
@@ -89,16 +97,6 @@ function Hero() {
         </Reveal>
 
       </Wrap>
-      {/* the picture runs the full width of the page, fading in under the buttons */}
-      <Reveal delay={120} className="w-full">
-        <img
-          src={heroImage}
-          width={1672}
-          height={941}
-          alt={t('Minh hoạ: chú shiba bánh bao ngồi sau quầy quán, nhận đơn trên máy tính')}
-          className="block w-full [mask-image:linear-gradient(to_bottom,transparent,black_22%)]"
-        />
-      </Reveal>
     </section>
   )
 }
