@@ -69,6 +69,7 @@ const routes: RouteObject[] = [
           children: [
             { path: appPath('/orders'), lazy: () => import('@/pages/customer/orders').then((m) => ({ Component: m.CustomerOrdersPage })) },
             { path: appPath('/orders/:id'), lazy: () => import('@/pages/customer/order').then((m) => ({ Component: m.CustomerOrderPage })) },
+            { path: appPath('/favorites'), lazy: () => import('@/pages/customer/favorites').then((m) => ({ Component: m.CustomerFavoritesPage })) },
             { path: appPath('/account'), lazy: () => import('@/pages/customer/account').then((m) => ({ Component: m.CustomerAccountPage })) },
           ],
         },

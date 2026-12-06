@@ -24,6 +24,7 @@ import { cn } from '@/shared/lib/utils'
 import { Button } from '@/shared/ui/button'
 import { CopyButton } from '@/shared/ui/copy-button'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { OrderFeedback } from './order-feedback'
 
 const ACTORS: Record<string, string> = { CUSTOMER: t('Bạn'), SHOP: t('Quán'), SYSTEM: t('Hệ thống'), ADMIN: t('Quản trị') }
 const CANCELLABLE: OrderStatus[] = ['PENDING_PAYMENT', 'PLACED', 'CONFIRMED']
@@ -121,6 +122,7 @@ export function CustomerOrderPage() {
         </ol>
       ) : null}
 
+      {status === 'DELIVERED' ? <OrderFeedback order={data} /> : null}
       {status === 'PENDING_PAYMENT' ? <MomoCard order={data} /> : null}
       {data.paymentMethod === 'BANK_TRANSFER' && data.paymentStatus !== 'PAID' && !['REJECTED', 'CANCELLED', 'NOT_DELIVERED'].includes(status) ? <BankTransferCard orderId={data.id!} /> : null}
       {data.refund ? (

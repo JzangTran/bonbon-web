@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDownIcon, LogOutIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
+import { ChevronDownIcon, HeartIcon, LogOutIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router'
 import { CartProvider, useCart } from '@/entities/cart'
 import { useDeliveryPoint } from '@/entities/delivery'
@@ -103,6 +103,10 @@ function TopBar() {
                 <DropdownMenuItem onSelect={() => navigate(appPath('/orders'))}>
                   <ReceiptTextIcon />
                   {t('Đơn hàng')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate(appPath('/favorites'))}>
+                  <HeartIcon />
+                  {t('Quán yêu thích')}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate(appPath('/account'))}>
                   <UserIcon />
