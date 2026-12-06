@@ -85,30 +85,14 @@ export function SellerLoginPage() {
       finish(team)
       return
     }
+    // the web signs in to the seller account of the email; a customer account of the same email has its own password
     const { data, error: problem } = await api.POST('/api/auth/login', {
-      body: { ...values, captchaToken: captchaToken ?? undefined },
+      body: { ...values, role: 'SELLER', captchaToken: captchaToken ?? undefined },
     })
     if (problem || !data) {
       if (problemCode(problem) === 'CAPTCHA_REQUIRED') setNeedsCaptcha(true)
       if (problemCode(problem) === 'EMAIL_NOT_VERIFIED') setUnverifiedEmail(values.email)
       setError(problemMessage(problem))
-      return
-    }
-    const roles = (data.availableRoles ?? data.user?.availableRoles ?? []) as Role[]
-    if (!roles.includes('SELLER')) {
-      setError(t('Tài khoản này là tài khoản khách hàng. Hãy dùng ứng dụng bonbon trên điện thoại để đặt món.'))
-      return
-    }
-    if (data.needsRoleSelection && data.roleToken) {
-      // The web app is for sellers only: a dual-role identity always continues as SELLER here.
-      const { data: picked, error: pickError } = await api.POST('/api/auth/select-role', {
-        body: { role: 'SELLER', roleToken: data.roleToken },
-      })
-      if (!picked) {
-        setError(problemMessage(pickError as unknown))
-        return
-      }
-      finish(picked)
       return
     }
     finish(data)
