@@ -120,7 +120,7 @@ function PublicHeader() {
       <a href={siteUrl('merchant', '/register')} className={cn(siteButton, 'bg-muted text-ink hover:bg-border')}>
         {t('Mở quán')}
       </a>
-      <a href={siteUrl('public') + '#get-app'} className={siteButtonSolid} onClick={() => setMenuOpen(false)}>
+      <a href={siteUrl('public', '/about') + '#get-app'} className={siteButtonSolid} onClick={() => setMenuOpen(false)}>
         <SmartphoneIcon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
         {t('Tải app')}
       </a>
@@ -167,7 +167,7 @@ function PublicHeader() {
               <a href={siteUrl('merchant', '/register')} className={cn(siteButton, 'hidden min-h-9 bg-muted px-4 text-body-sm text-ink hover:bg-border md:inline-flex')}>
                 {t('Mở quán')}
               </a>
-              <a href={siteUrl('public') + '#get-app'} className={cn(siteButtonSolid, 'hidden min-h-9 px-4 text-body-sm sm:inline-flex')}>
+              <a href={siteUrl('public', '/about') + '#get-app'} className={cn(siteButtonSolid, 'hidden min-h-9 px-4 text-body-sm sm:inline-flex')}>
                 <SmartphoneIcon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
                 {t('Tải app')}
               </a>
@@ -190,7 +190,7 @@ function footerGroups(): { title: string; columns: FooterColumn[] }[] {
     {
       title: t('Sản phẩm'),
       columns: [
-        { label: t('Đặt món'), links: [{ label: t('Tải ứng dụng'), href: siteUrl('public') + '#get-app' }, { label: t('Cách đặt món'), href: siteUrl('public') + '#how-it-works' }] },
+        { label: t('Đặt món'), links: [{ label: t('Tải ứng dụng'), href: siteUrl('public', '/about') + '#get-app' }, { label: t('Cách đặt món'), href: siteUrl('public', '/about') + '#how-it-works' }] },
         {
           label: t('Bán hàng'),
           links: [
