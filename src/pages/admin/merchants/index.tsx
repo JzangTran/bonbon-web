@@ -6,6 +6,7 @@ import { useSession } from '@/entities/session'
 import { problemMessage } from '@/shared/api'
 import { formatDay } from '@/shared/lib/format'
 import { cn } from '@/shared/lib/utils'
+import { Avatar } from '@/shared/ui/avatar'
 import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { Input } from '@/shared/ui/input'
@@ -45,6 +46,9 @@ const COMMISSION_STAGE: Record<string, string> = {
   PAUSED: t('Tạm ngừng nhận đơn vì nợ hoa hồng'),
   REVIEW: t('Chờ xem xét vì nợ hoa hồng'),
 }
+
+/** A ward or province without its kind ("Phường Hoàn Kiếm" → "Hoàn Kiếm", "Thành phố Hà Nội" → "Hà Nội"), to fit a list column; the full name is in the cell's title. */
+const shortPlace = (name?: string | null) => (name ?? '').replace(/^(Phường|Xã|Đặc khu|Thị trấn|Quận|Huyện|Thành phố|Tỉnh)\s+/u, '').trim()
 
 type Tab = 'list' | 'coverage'
 
@@ -274,19 +278,26 @@ function Directory() {
 
 function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) {
   const badge = STATUS_BADGE[m.status ?? ''] ?? { label: m.status ?? '', className: '' }
+  // each kind of trouble keeps its own colour, as the tags of a CRM column do
   const flags = [
-    m.performanceRestricted ? t('Hạn chế hiển thị') : null,
-    m.commissionStage && COMMISSION_STAGE[m.commissionStage] ? COMMISSION_STAGE[m.commissionStage] : null,
-    m.suspension === 'SCHEDULED' ? t('Có lịch đình chỉ') : null,
-  ].filter((x): x is string => !!x)
+    m.performanceRestricted ? { text: t('Hạn chế hiển thị'), className: 'bg-danger-subtle text-danger-fg' } : null,
+    m.commissionStage && COMMISSION_STAGE[m.commissionStage] ? { text: COMMISSION_STAGE[m.commissionStage], className: 'bg-warning-subtle text-warning-fg' } : null,
+    m.suspension === 'SCHEDULED' ? { text: t('Có lịch đình chỉ'), className: 'bg-info-subtle text-info-fg' } : null,
+  ].filter((x): x is { text: string; className: string } => !!x)
+  const area = [shortPlace(m.ward), shortPlace(m.province)].filter(Boolean).join(', ')
   return (
     <TableRow className="cursor-pointer" onClick={onOpen}>
       <TableCell className="max-w-64">
-        <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
-          {m.name ?? t('Chưa đặt tên')}
-        </Link>
+        <span className="flex min-w-0 items-center gap-2">
+          <Avatar size="xs" square name={m.name ?? '?'} src={m.logoUrl} className="bg-grey-100 text-text-secondary" />
+          <Link to={consolePath(`/merchants/${m.vendorId}`)} className="truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+            {m.name ?? t('Chưa đặt tên')}
+          </Link>
+        </span>
       </TableCell>
-      <TableCell className="max-w-56 truncate text-muted-foreground">{[m.ward, m.province].filter(Boolean).join(', ') || '—'}</TableCell>
+      <TableCell className="max-w-56 truncate text-muted-foreground" title={[m.ward, m.province].filter(Boolean).join(', ')}>
+        {area || '—'}
+      </TableCell>
       <TableCell>
         <StatusPill className={badge.className}>{badge.label}</StatusPill>
       </TableCell>
@@ -313,8 +324,8 @@ function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) 
         {flags.length ? (
           <span className="flex gap-1">
             {flags.map((x) => (
-              <StatusPill key={x} className="bg-warning-subtle text-warning-fg">
-                {x}
+              <StatusPill key={x.text} className={x.className}>
+                {x.text}
               </StatusPill>
             ))}
           </span>
