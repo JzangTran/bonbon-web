@@ -4,19 +4,19 @@ import { useCompleteRefund, useFailRefund, useRefunds, type RefundRow } from '@/
 import { useSession } from '@/entities/session'
 import { problemMessage } from '@/shared/api'
 import { formatDateTime, formatRelative, formatVnd } from '@/shared/lib/format'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
-import { Card } from '@/shared/ui/card'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
-import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
 import { FormError } from '@/widgets/auth-shell'
-import { PageTabs } from '@/shared/ui/workspace-slots'
 import { Pagination } from '@/shared/ui/pagination'
 import { usePaging } from '@/shared/lib/use-paging'
 import { t } from '@/shared/i18n'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
+import { num, text, useFilters } from '@/shared/lib/use-filters'
+import { FilterChoice, FilterDates, FilterPanel, FilterRange } from '@/shared/ui/filter-panel'
 
 const TABS = [
   { id: 'OPEN', label: t('Cần xử lý') },
@@ -38,13 +38,35 @@ const REASON: Record<string, string> = {
   CASE_UPHELD: t('Khiếu nại được chấp nhận'),
 }
 
+const FILTERS = ['q', 'mode', 'reason', 'minAmount', 'maxAmount', 'createdFrom', 'createdTo'] as const
+const EMPTY = Object.fromEntries(FILTERS.map((k) => [k, '']))
+const MODE_OPTIONS = [
+  { value: 'MANUAL', label: t('Chuyển khoản tay') },
+  { value: 'GATEWAY', label: t('Qua cổng thanh toán') },
+]
+const REASON_OPTIONS = [
+  { value: 'ORDER_CLOSED', label: t('Đơn không thành') },
+  { value: 'LATE_PAYMENT', label: t('Tiền đến sau khi đơn đóng') },
+  { value: 'CASE_UPHELD', label: t('Khiếu nại được chấp nhận') },
+]
+
 /** Refunds MoMo could not send back, waiting for a bank transfer (process-refund.md); also the month-end sheet. */
 export function AdminRefundsPage() {
   const { session } = useSession()
   const allowed = !!session?.permissions.has('refund:process')
   const [tab, setTab] = useState<Tab>('OPEN')
   const paging = usePaging()
-  const refunds = useRefunds(tab, paging.page, allowed, paging.size)
+  const f = useFilters(FILTERS, paging.reset)
+  const v = f.values
+  const refunds = useRefunds(tab, paging.page, allowed, paging.size, {
+    q: text(v.q),
+    mode: text(v.mode),
+    reason: text(v.reason),
+    minAmount: num(v.minAmount),
+    maxAmount: num(v.maxAmount),
+    createdFrom: text(v.createdFrom),
+    createdTo: text(v.createdTo),
+  })
   const complete = useCompleteRefund()
   const fail = useFailRefund()
   const [paying, setPaying] = useState<RefundRow | null>(null)
@@ -58,96 +80,115 @@ export function AdminRefundsPage() {
   if (!allowed) return <p className="text-muted-foreground">{t('Bạn không có quyền xử lý hoàn tiền.')}</p>
 
   return (
-    <div className="flex max-w-4xl flex-col gap-10">
-      <div>
-        <h1 className="text-title-1">{t('Hoàn tiền')}</h1>
-        <p className="text-body-sm text-muted-foreground">
-          {t('Các khoản MoMo không hoàn lại được. Chuyển đúng số tiền tới tài khoản khách nhập, rồi ghi mã giao dịch của ngân hàng. Không sửa được số tiền.')}
-        </p>
-      </div>
-
-      <PageTabs
-        label={t('Hoàn tiền')}
-        tabs={TABS.map((tItem) => ({ id: tItem.id, label: tItem.label, count: tItem.id === tab ? total : undefined }))}
-        value={tab}
-        onValueChange={(id) => {
+    <ListPage>
+      <ListHeader title={t('Hoàn tiền')} count={total} hint={t('Chuyển đúng số tiền tới tài khoản khách nhập, rồi ghi mã giao dịch của ngân hàng.')} />
+      <ListToolbar
+        views={TABS.map((x) => ({ id: x.id, label: x.label, count: x.id === tab ? total : undefined }))}
+        view={tab}
+        onView={(id) => {
           setTab(id as Tab)
           paging.reset()
         }}
+        search={<ListSearch value={v.q} onChange={(x) => f.set('q', x)} placeholder={t('Số đơn, chủ tài khoản')} />}
+        filters={
+          <FilterPanel active={f.active - (v.q ? 1 : 0)} onReset={() => f.setMany({ ...EMPTY, q: v.q })}>
+            <FilterChoice label={t('Cách hoàn')} options={MODE_OPTIONS} value={v.mode} onChange={(x) => f.set('mode', x)} />
+            <FilterChoice label={t('Lý do')} options={REASON_OPTIONS} value={v.reason} onChange={(x) => f.set('reason', x)} />
+            <FilterRange label={t('Số tiền')} unit="đ" step={1000} min={v.minAmount} max={v.maxAmount} onChange={(a, b) => f.setMany({ minAmount: a, maxAmount: b })} />
+            <FilterDates label={t('Ngày tạo')} from={v.createdFrom} to={v.createdTo} onChange={(a, b) => f.setMany({ createdFrom: a, createdTo: b })} />
+          </FilterPanel>
+        }
       />
-
       {refunds.isError ? <FormError message={problemMessage(refunds.error)} /> : null}
-      {refunds.isPending ? <Skeleton className="h-32" /> : null}
-      {data && items.length === 0 ? <Card className="p-6 text-muted-foreground">{t('Không có khoản hoàn nào ở mục này.')}</Card> : null}
-
-      <ul className="flex flex-col gap-3">
-        {items.map((refund) => {
-          const status = STATUS[refund.status ?? ''] ?? { label: refund.status ?? '', className: '' }
-          const destination = refund.destination
-          return (
-            <li key={refund.id}>
-              <Card className="gap-3 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-title-3 tabular-nums">{formatVnd(refund.amount)}</span>
-                    <Badge className={status.className}>{status.label}</Badge>
-                    {refund.mode === 'GATEWAY' ? <Badge variant="outline">Qua MoMo</Badge> : <Badge variant="outline">{t('Chuyển khoản')}</Badge>}
-                  </div>
-                  <p className="text-body-sm text-muted-foreground">
-                    {t('Đơn #')}{refund.orderNumber}{t(' · chờ từ ')}{formatRelative(refund.createdAt)}
-                  </p>
-                </div>
-                <p className="text-body-sm">
-                  {REASON[refund.reason ?? ''] ?? refund.reason}
-                  {refund.gatewayResultCode ? <span className="text-muted-foreground">{t(' · mã MoMo ')}{refund.gatewayResultCode}</span> : null}
-                </p>
-                {refund.failureReason ? <p className="text-body-sm text-warning-fg">{t('Lần chuyển trước thất bại: ')}{refund.failureReason}</p> : null}
-
-                {destination ? (
-                  <dl className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-sm bg-muted p-3 text-body-sm">
-                    <dt className="text-muted-foreground">{t('Ngân hàng')}</dt>
-                    <dd className="col-span-2">{destination.bankName}</dd>
-                    <dt className="text-muted-foreground">{t('Số tài khoản')}</dt>
-                    <dd className="font-medium tabular-nums">{destination.accountNumber}</dd>
-                    <CopyButton value={destination.accountNumber ?? ''} label={t('Sao chép số tài khoản')} iconOnly variant="ghost" />
-                    <dt className="text-muted-foreground">{t('Chủ tài khoản')}</dt>
-                    <dd className="col-span-2 font-medium">{destination.accountName}</dd>
-                  </dl>
-                ) : null}
-                {refund.bankReference ? (
-                  <p className="text-body-sm text-muted-foreground">
-                    {t('Mã giao dịch ')}{refund.bankReference} · {formatDateTime(refund.transferredAt ?? refund.completedAt)}
-                  </p>
-                ) : null}
-
-                {refund.mode === 'MANUAL' && refund.status === 'REQUESTED' ? (
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      onClick={() => {
-                        setReference('')
-                        setPaying(refund)
-                      }}
-                    >
-                      {t('Đã chuyển khoản')}
-                    </Button>
-                    <Button
-                      variant="outline"
-                      onClick={() => {
-                        setReason('')
-                        setBouncing(refund)
-                      }}
-                    >
-                      {t('Chuyển không được')}
-                    </Button>
-                  </div>
-                ) : null}
-              </Card>
-            </li>
-          )
-        })}
-      </ul>
-
-      <Pagination paging={paging} total={total} />
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Đơn')}</TableHead>
+              <TableHead className="text-right">{t('Số tiền')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead>{t('Cách hoàn')}</TableHead>
+              <TableHead>{t('Lý do')}</TableHead>
+              <TableHead>{t('Tài khoản nhận')}</TableHead>
+              <TableHead>{t('Mã giao dịch')}</TableHead>
+              <TableHead className="text-right">{t('Tạo lúc')}</TableHead>
+              <TableHead className="text-right">
+                <span className="sr-only">{t('Thao tác')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={refunds.isPending} empty={!!data && items.length === 0} cols={9} emptyText={f.active ? t('Không có khoản hoàn nào khớp bộ lọc.') : t('Không có khoản hoàn nào ở mục này.')} />
+            {items.map((refund) => {
+              const status = STATUS[refund.status ?? ''] ?? { label: refund.status ?? '', className: '' }
+              const d = refund.destination
+              return (
+                <TableRow key={refund.id}>
+                  <TableCell className="font-semibold text-ink">#{refund.orderNumber}</TableCell>
+                  <TableCell className="text-right font-semibold tabular-nums">{formatVnd(refund.amount)}</TableCell>
+                  <TableCell>
+                    <StatusPill className={status.className}>{status.label}</StatusPill>
+                    {refund.failureReason ? (
+                      <span className="ml-1.5 text-caption text-warning-fg" title={refund.failureReason}>
+                        {t('lần trước lỗi')}
+                      </span>
+                    ) : null}
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">
+                    {refund.mode === 'GATEWAY' ? 'MoMo' : t('Chuyển khoản')}
+                    {refund.gatewayResultCode ? <span className="text-caption"> · {refund.gatewayResultCode}</span> : null}
+                  </TableCell>
+                  <TableCell className="max-w-56 truncate" title={REASON[refund.reason ?? ''] ?? refund.reason}>
+                    {REASON[refund.reason ?? ''] ?? refund.reason}
+                  </TableCell>
+                  <TableCell>
+                    {d ? (
+                      <span className="flex items-center gap-1">
+                        <span className="max-w-56 truncate" title={`${d.accountName} · ${d.bankName}`}>
+                          <span className="font-medium tabular-nums">{d.accountNumber}</span>
+                          <span className="text-muted-foreground"> · {d.accountName} · {d.bankName}</span>
+                        </span>
+                        <CopyButton value={d.accountNumber ?? ''} label={t('Sao chép số tài khoản')} iconOnly variant="ghost" />
+                      </span>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell className="text-muted-foreground tabular-nums">{refund.bankReference ?? '—'}</TableCell>
+                  <TableCell className="text-right text-muted-foreground tabular-nums" title={formatDateTime(refund.createdAt)}>
+                    {formatRelative(refund.createdAt)}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {refund.mode === 'MANUAL' && refund.status === 'REQUESTED' ? (
+                      <span className="flex justify-end gap-1.5">
+                        <Button
+                          size="xs"
+                          onClick={() => {
+                            setReference('')
+                            setPaying(refund)
+                          }}
+                        >
+                          {t('Đã chuyển')}
+                        </Button>
+                        <Button
+                          size="xs"
+                          variant="outline"
+                          onClick={() => {
+                            setReason('')
+                            setBouncing(refund)
+                          }}
+                        >
+                          {t('Không được')}
+                        </Button>
+                      </span>
+                    ) : null}
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </DenseTable>
 
       <Dialog open={paying !== null} onOpenChange={(open) => (open ? undefined : setPaying(null))}>
         <DialogContent>
@@ -203,6 +244,6 @@ export function AdminRefundsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </ListPage>
   )
 }

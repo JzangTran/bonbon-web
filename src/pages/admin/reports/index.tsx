@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useSession } from '@/entities/session'
 import {
   DECISION_LABEL,
@@ -12,18 +12,18 @@ import {
 } from '@/entities/report'
 import { problemMessage } from '@/shared/api'
 import { formatDateTime, formatRelative } from '@/shared/lib/format'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
-import { Card } from '@/shared/ui/card'
-import { EmptyState } from '@/shared/ui/empty-state'
 import { Input } from '@/shared/ui/input'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Pagination } from '@/shared/ui/pagination'
-import { PageTabs } from '@/shared/ui/workspace-slots'
 import { FormError } from '@/widgets/auth-shell'
 import { consolePath } from '@/shared/config/sites'
 import { usePaging } from '@/shared/lib/use-paging'
 import { t } from '@/shared/i18n'
+import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
+import { bool, text, useFilters } from '@/shared/lib/use-filters'
+import { FilterCheck, FilterChoice, FilterDates, FilterPanel, FilterYesNo } from '@/shared/ui/filter-panel'
 
 type Tab = ReportStatus | 'TERMS'
 const TABS: { id: Tab; label: string }[] = [
@@ -32,87 +32,102 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'DISMISSED', label: t('Không vi phạm') },
   { id: 'TERMS', label: t('Từ bị che') },
 ]
-const TYPES = ['', 'MESSAGE', 'REVIEW', 'REVIEW_RESPONSE', 'SHOP']
+const TYPES = ['MESSAGE', 'REVIEW', 'REVIEW_RESPONSE', 'SHOP']
+
+const FILTERS = ['type', 'reasonCode', 'reporterSide', 'overdue', 'contested', 'createdFrom', 'createdTo'] as const
 
 /** Reports of messages, reviews, replies and shops waiting for a decision (review-reports.md), and the chat word list. */
 export function AdminReportsPage() {
   const { session } = useSession()
   const allowed = !!session?.permissions.has('report:read')
   const [tab, setTab] = useState<Tab>('OPEN')
-  const [type, setType] = useState('')
   const paging = usePaging()
-  const reports = useReports(tab === 'TERMS' ? 'OPEN' : tab, type || undefined, paging.page, allowed && tab !== 'TERMS', paging.size)
+  const navigate = useNavigate()
+  const f = useFilters(FILTERS, paging.reset)
+  const v = f.values
+  const reports = useReports(tab === 'TERMS' ? 'OPEN' : tab, text(v.type), paging.page, allowed && tab !== 'TERMS', paging.size, {
+    reasonCode: text(v.reasonCode),
+    reporterSide: text(v.reporterSide),
+    overdue: bool(v.overdue),
+    contested: bool(v.contested),
+    createdFrom: text(v.createdFrom),
+    createdTo: text(v.createdTo),
+  })
   const items = reports.data?.items ?? []
   const total = reports.data?.total ?? 0
 
   if (!allowed) return <p className="text-muted-foreground">{t('Bạn không có quyền xem báo cáo vi phạm.')}</p>
 
   return (
-    <div className="flex max-w-4xl flex-col gap-8">
-      <div>
-        <h1 className="text-title-1">{t('Báo cáo vi phạm')}</h1>
-        <p className="text-body-sm text-muted-foreground">
-          {t('Khách và người bán báo cáo tin nhắn, đánh giá, phản hồi hoặc cửa hàng. Báo cáo không tự ẩn hay phạt ai; bạn quyết định kèm lý do. Mục tiêu: xử lý trong 24 giờ.')}
-        </p>
-      </div>
-
-      <PageTabs
-        label={t('Báo cáo vi phạm')}
-        tabs={TABS.map((x) => ({ id: x.id, label: x.label, count: x.id === tab && tab !== 'TERMS' ? total : undefined }))}
-        value={tab}
-        onValueChange={(id) => {
+    <ListPage>
+      <ListHeader title={t('Báo cáo vi phạm')} count={tab === 'TERMS' ? undefined : total} hint={t('Báo cáo không tự ẩn hay phạt ai; bạn quyết định kèm lý do. Mục tiêu: xử lý trong 24 giờ.')} />
+      <ListToolbar
+        views={TABS.map((x) => ({ id: x.id, label: x.label, count: x.id === tab && tab !== 'TERMS' ? total : undefined }))}
+        view={tab}
+        onView={(id) => {
           setTab(id as Tab)
           paging.reset()
         }}
+        filters={
+          tab === 'TERMS' ? null : (
+            <FilterPanel active={f.active} onReset={f.reset}>
+              <FilterChoice label={t('Loại nội dung')} options={TYPES.map((x) => ({ value: x, label: TARGET_LABEL[x] ?? x }))} value={v.type} onChange={(x) => f.set('type', x)} />
+              <FilterChoice label={t('Lý do')} options={Object.entries(REASON_LABEL).map(([value, label]) => ({ value, label }))} value={v.reasonCode} onChange={(x) => f.set('reasonCode', x)} />
+              <FilterChoice label={t('Người báo cáo')} options={[{ value: 'CUSTOMER', label: t('Khách') }, { value: 'SELLER', label: t('Quán') }]} value={v.reporterSide} onChange={(x) => f.set('reporterSide', x)} />
+              <FilterCheck label={t('Chỉ báo cáo quá 24 giờ chưa xử lý')} value={v.overdue} onChange={(x) => f.set('overdue', x)} />
+              <FilterYesNo label={t('Khiếu nại lại quyết định')} yes={t('Có')} no={t('Không')} value={v.contested} onChange={(x) => f.set('contested', x)} />
+              <FilterDates label={t('Ngày gửi')} from={v.createdFrom} to={v.createdTo} onChange={(a, b) => f.setMany({ createdFrom: a, createdTo: b })} />
+            </FilterPanel>
+          )
+        }
       />
-
       {tab === 'TERMS' ? (
         <TermsPanel canEdit={!!session?.permissions.has('moderation:write')} />
       ) : (
         <>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t('Lọc theo loại nội dung')}>
-            {TYPES.map((x) => (
-              <Button
-                key={x || 'ALL'}
-                size="sm"
-                variant={type === x ? 'default' : 'outline'}
-                onClick={() => {
-                  setType(x)
-                  paging.reset()
-                }}
-              >
-                {x ? TARGET_LABEL[x] : t('Tất cả')}
-              </Button>
-            ))}
-          </div>
           {reports.isError ? <FormError message={problemMessage(reports.error)} /> : null}
-          {reports.isPending ? <Skeleton className="h-32" /> : null}
-          {reports.data && items.length === 0 ? <EmptyState mascot="all-clear" title={t('Không có báo cáo nào ở mục này.')} /> : null}
-          <ul className="flex flex-col gap-3">
-            {items.map((r) => (
-              <li key={r.id}>
-                <Link to={consolePath(`/reports/${r.id}`)} className="block rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                  <Card className="gap-2 p-4 transition-colors hover:bg-accent">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="outline">{TARGET_LABEL[r.targetType ?? ''] ?? r.targetType}</Badge>
-                      <Badge variant="outline">{REASON_LABEL[r.reasonCode ?? ''] ?? r.reasonCode}</Badge>
-                      {r.contested ? <Badge className="bg-warning-subtle text-warning-fg">{t('Bị khiếu nại lại')}</Badge> : null}
-                      {r.overdue ? <Badge className="bg-destructive/10 text-destructive">{t('Quá 24 giờ')}</Badge> : null}
-                      {r.decisionCode ? <Badge variant="outline">{DECISION_LABEL[r.decisionCode] ?? r.decisionCode}</Badge> : null}
-                    </div>
-                    <p className="truncate">{r.targetLabel}</p>
-                    <p className="text-body-sm text-muted-foreground">
-                      {r.status === 'OPEN' ? t('Gửi {v0}', { v0: formatRelative(r.createdAt) }) : formatDateTime(r.createdAt)}
-                    </p>
-                  </Card>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Pagination paging={paging} total={total} />
+          <DenseTable footer={<Pagination paging={paging} total={total} />}>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('Loại')}</TableHead>
+                  <TableHead className="w-full">{t('Nội dung bị báo cáo')}</TableHead>
+                  <TableHead>{t('Lý do')}</TableHead>
+                  <TableHead>{t('Cần chú ý')}</TableHead>
+                  <TableHead>{t('Quyết định')}</TableHead>
+                  <TableHead className="text-right">{t('Gửi lúc')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <RowsState pending={reports.isPending} empty={!!reports.data && items.length === 0} cols={6} emptyText={f.active ? t('Không có báo cáo nào khớp bộ lọc.') : t('Không có báo cáo nào ở mục này.')} />
+                {items.map((r) => {
+                  const to = consolePath(`/reports/${r.id}`)
+                  return (
+                    <TableRow key={r.id} className="cursor-pointer" onClick={() => navigate(to)}>
+                      <TableCell className="text-muted-foreground">{TARGET_LABEL[r.targetType ?? ''] ?? r.targetType}</TableCell>
+                      <TableCell className="max-w-0">
+                        <Link to={to} className="block truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                          {r.targetLabel}
+                        </Link>
+                      </TableCell>
+                      <TableCell>{REASON_LABEL[r.reasonCode ?? ''] ?? r.reasonCode}</TableCell>
+                      <TableCell>
+                        <span className="flex gap-1">
+                          {r.overdue ? <StatusPill className="bg-danger-subtle text-danger-fg">{t('Quá 24 giờ')}</StatusPill> : null}
+                          {r.contested ? <StatusPill className="bg-warning-subtle text-warning-fg">{t('Bị khiếu nại lại')}</StatusPill> : null}
+                        </span>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">{r.decisionCode ? (DECISION_LABEL[r.decisionCode] ?? r.decisionCode) : '—'}</TableCell>
+                      <TableCell className="text-right text-muted-foreground tabular-nums">{r.status === 'OPEN' ? formatRelative(r.createdAt) : formatDateTime(r.createdAt)}</TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </DenseTable>
         </>
       )}
-    </div>
+    </ListPage>
   )
 }
 

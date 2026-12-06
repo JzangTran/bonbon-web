@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type ReportRow = components['schemas']['ReportRow']
@@ -44,14 +45,17 @@ export const ACTION_LABEL: Record<string, { label: string; hint: string }> = {
 }
 
 /** The moderation queue (review-reports.md): open reports first, contested ones on top, oldest first. */
-export function useReports(status: ReportStatus, targetType: string | undefined, page: number, enabled: boolean, size = 20) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type ReportFilters = ListFilters<'/api/admin/reports', 'status' | 'targetType'>
+
+export function useReports(status: ReportStatus, targetType: string | undefined, page: number, enabled: boolean, size = 20, filters: ReportFilters = {}) {
   return useQuery({
-    queryKey: [...REPORTS_KEY, status, targetType, page, size],
+    queryKey: [...REPORTS_KEY, status, targetType, page, size, filters],
     enabled,
     placeholderData: keepPreviousData,
     refetchInterval: 60_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/reports', { params: { query: { status, targetType, page, size } } })
+      const { data, error } = await api.GET('/api/admin/reports', { params: { query: { status, targetType, page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },

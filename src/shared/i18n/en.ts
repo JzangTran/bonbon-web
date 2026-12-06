@@ -3017,4 +3017,8 @@ export const EN: Record<string, string> = {
   "Bạn không có quyền xem cài đặt này.": "You do not have permission to view this setting.",
   "Áp dụng cho lần lưu sau của các quán; quán đã duyệt giữ bán kính hiện tại.": "Applies the next time shops save; approved shops keep their current radius.",
   "Tối đa {v0} km, tính đường chim bay từ cửa hàng.": "At most {v0} km, in a straight line from the shop.",
+  "Đang đọc mã QR trên ảnh…": "Reading the QR code in the photo…",
+  "Đã điền số và họ tên từ mã QR trên ảnh. Hãy kiểm tra lại trước khi lưu.": "The number and name were filled in from the QR code in the photo. Check them before saving.",
+  "Không đọc được mã QR trên ảnh, hãy nhập số và họ tên.": "The QR code in the photo could not be read. Enter the number and name.",
+  "JPG, PNG hoặc WebP, tối đa 8 MB. Với CCCD gắn chip, số và họ tên tự điền từ mã QR trên ảnh.": "JPG, PNG or WebP, up to 8 MB. For a chip-based CCCD, the number and name are filled in from the QR code in the photo.",
 }

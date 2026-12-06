@@ -20,7 +20,7 @@ import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { CategorySelect } from '@/shared/ui/category-select'
 import { Label } from '@/shared/ui/label'
-import { FilterChips } from '@/shared/ui/filter-chips'
+import { ListHeader, ListPage, ListToolbar } from '@/shared/ui/list-page'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
 import { FormError } from '@/widgets/auth-shell'
@@ -56,25 +56,17 @@ export function SellerCategoryCasesPage() {
   const total = data?.total ?? 0
 
   return (
-    <div className="flex max-w-4xl flex-col gap-10">
+    <ListPage>
       <MenuTabs />
-      <div>
-        <h1 className="text-title-1">{t('Món sai ngành')}</h1>
-        <p className="text-body-sm text-muted-foreground">
-          {t('Hoa hồng tính theo ngành của món. Khi quản trị viên thấy một món xếp sai ngành, món bị ẩn khỏi tìm kiếm cho đến khi bạn sửa; món vẫn có trên thực đơn và khách vẫn đặt được. Quá hạn, hệ thống tự chuyển món sang ngành đúng và bạn có 7 ngày để đồng ý hoặc kháng nghị. Ngành mới chỉ áp dụng cho đơn đặt từ lúc đổi.')}
-        </p>
-      </div>
-
-      <FilterChips
-        label={t('Trạng thái')}
-        chips={TABS}
-        value={tab}
-        onChange={(id) => {
-          setTab(id)
+      <ListHeader title={t('Món sai ngành')} count={total} hint={t('Món xếp sai ngành bị ẩn khỏi tìm kiếm cho đến khi bạn sửa; quá hạn hệ thống tự chuyển và bạn có 7 ngày để đồng ý hoặc kháng nghị.')} />
+      <ListToolbar
+        views={TABS.map((x) => ({ id: x.id, label: x.label, count: x.id === tab ? total : undefined }))}
+        view={tab}
+        onView={(id) => {
+          setTab(id as CaseStatus | '')
           paging.reset()
         }}
       />
-
       {cases.isError ? <FormError message={problemMessage(cases.error)} /> : null}
       {cases.isPending ? <Skeleton className="h-32" /> : null}
       {data && (data.items ?? []).length === 0 ? <Card className="p-6 text-muted-foreground">{tab === '' ? t('Chưa có món nào bị đánh dấu.') : t('Không có món nào ở mục này.')}</Card> : null}
@@ -95,8 +87,7 @@ export function SellerCategoryCasesPage() {
         ))}
       </ul>
       <Pagination paging={paging} total={total} />
-
-    </div>
+    </ListPage>
   )
 }
 

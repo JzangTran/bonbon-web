@@ -5,12 +5,12 @@ import { useFeedback } from '@/shared/ui/feedback'
 import { api, problemMessage, type components } from '@/shared/api'
 import { formatDateTime, formatVnd } from '@/shared/lib/format'
 import { t } from '@/shared/i18n'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
-import { Skeleton } from '@/shared/ui/skeleton'
+import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { FormError } from '@/widgets/auth-shell'
 
 type Voucher = components['schemas']['ShopVoucher']
@@ -38,6 +38,7 @@ export function SellerVouchersPage() {
   const queryClient = useQueryClient()
   const [adding, setAdding] = useState(false)
   const [now] = useState(() => Date.now())
+  const [view, setView] = useState('all')
   const list = useQuery({
     queryKey: KEY,
     queryFn: async () => {
@@ -55,57 +56,93 @@ export function SellerVouchersPage() {
     onError: (e) => feedback.error(e),
   })
 
+  const all = list.data ?? []
+  const state = (v: Voucher) => (v.status !== 'ACTIVE' ? 'off' : new Date(v.validTo!).getTime() < now ? 'ended' : new Date(v.validFrom!).getTime() > now ? 'scheduled' : 'live')
+  const shown = view === 'all' ? all : all.filter((v) => state(v) === view)
+  const count = (k: string) => all.filter((v) => state(v) === k).length
   return (
-    <div className="flex max-w-4xl flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-title-1">{t('Voucher của quán')}</h1>
-          <p className="text-body-sm text-muted-foreground">
-            {t('Khách chọn voucher ở trang quán hoặc giỏ hàng. Quán chịu khoản giảm, và hoa hồng được tính trên tiền món sau giảm.')}
-          </p>
-        </div>
-        <Button onClick={() => setAdding(true)}>
-          <PlusIcon />
-          {t('Tạo voucher')}
-        </Button>
-      </div>
-
+    <ListPage>
+      <ListHeader
+        title={t('Voucher của quán')}
+        count={all.length}
+        hint={t('Quán chịu khoản giảm; hoa hồng tính trên tiền món sau giảm.')}
+        actions={
+          <Button size="sm" onClick={() => setAdding(true)}>
+            <PlusIcon />
+            {t('Tạo voucher')}
+          </Button>
+        }
+      />
       {adding ? <VoucherForm onDone={() => setAdding(false)} /> : null}
-      {list.isPending ? <Skeleton className="h-32" /> : null}
+      <ListToolbar
+        views={[
+          { id: 'all', label: t('Tất cả'), count: all.length },
+          { id: 'live', label: t('Đang chạy'), count: count('live') },
+          { id: 'scheduled', label: t('Sắp chạy'), count: count('scheduled') },
+          { id: 'ended', label: t('Hết hạn'), count: count('ended') },
+          { id: 'off', label: t('Đã tắt'), count: count('off') },
+        ]}
+        view={view}
+        onView={setView}
+      />
       <FormError message={list.isError ? problemMessage(list.error) : null} />
-      {list.data && list.data.length === 0 ? <p className="text-muted-foreground">{t('Quán chưa có voucher nào.')}</p> : null}
-
-      <ul className="flex flex-col gap-3">
-        {(list.data ?? []).map((v) => {
-          const on = v.status === 'ACTIVE'
-          const ended = new Date(v.validTo!).getTime() < now
-          return (
-            <li key={v.id}>
-              <Card className="flex-row flex-wrap items-center gap-4 p-4">
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono font-semibold">{v.code}</span>
-                    {!on ? <Badge variant="secondary">{t('Đã tắt')}</Badge> : ended ? <Badge variant="secondary">{t('Hết hạn')}</Badge> : null}
-                  </div>
-                  <p className="text-body-sm">
-                    {describe(v)}
-                    {v.minOrderValue ? ` · ${t('đơn từ {v0}', { v0: formatVnd(v.minOrderValue) })}` : ''}
-                  </p>
-                  <p className="text-caption text-muted-foreground">
-                    {formatDateTime(v.validFrom)} – {formatDateTime(v.validTo)} · {t('Đã dùng {v0}', { v0: `${v.usedCount}${v.usageLimit ? `/${v.usageLimit}` : ''}` })}
-                    {v.maxPerCustomer ? ` · ${t('mỗi khách {v0} lần', { v0: v.maxPerCustomer })}` : ''}
-                  </p>
-                </div>
-                <Button variant="outline" size="sm" disabled={setStatus.isPending} onClick={() => setStatus.mutate({ id: v.id!, status: on ? 'DISABLED' : 'ACTIVE' })}>
-                  {on ? t('Tắt voucher') : t('Bật lại voucher')}
-                </Button>
-              </Card>
-            </li>
-          )
-        })}
-      </ul>
-    </div>
+      <DenseTable>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Mã')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead>{t('Mức giảm')}</TableHead>
+              <TableHead className="text-right">{t('Đơn tối thiểu')}</TableHead>
+              <TableHead className="text-right">{t('Đã dùng')}</TableHead>
+              <TableHead className="text-right">{t('Mỗi khách')}</TableHead>
+              <TableHead>{t('Thời gian áp dụng')}</TableHead>
+              <TableHead className="text-right">
+                <span className="sr-only">{t('Thao tác')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={list.isPending} empty={!!list.data && shown.length === 0} cols={8} emptyText={all.length ? t('Không có voucher nào ở mục này.') : t('Quán chưa có voucher nào.')} />
+            {shown.map((v) => {
+              const on = v.status === 'ACTIVE'
+              const st = STATE[state(v)]
+              return (
+                <TableRow key={v.id}>
+                  <TableCell className="font-mono font-semibold text-ink">{v.code}</TableCell>
+                  <TableCell>
+                    <StatusPill className={st.className}>{st.label}</StatusPill>
+                  </TableCell>
+                  <TableCell>{describe(v)}</TableCell>
+                  <TableCell className="text-right tabular-nums text-muted-foreground">{v.minOrderValue ? formatVnd(v.minOrderValue) : '—'}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    {v.usedCount}
+                    {v.usageLimit ? <span className="text-muted-foreground">/{v.usageLimit}</span> : null}
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums text-muted-foreground">{v.maxPerCustomer ?? '—'}</TableCell>
+                  <TableCell className="text-muted-foreground tabular-nums">
+                    {formatDateTime(v.validFrom)} – {formatDateTime(v.validTo)}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button variant="outline" size="xs" disabled={setStatus.isPending} onClick={() => setStatus.mutate({ id: v.id!, status: on ? 'DISABLED' : 'ACTIVE' })}>
+                      {on ? t('Tắt') : t('Bật lại')}
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </DenseTable>
+    </ListPage>
   )
+}
+
+const STATE: Record<string, { label: string; className: string }> = {
+  live: { label: t('Đang chạy'), className: 'bg-success-subtle text-success-fg' },
+  scheduled: { label: t('Sắp chạy'), className: 'bg-info-subtle text-info-fg' },
+  ended: { label: t('Hết hạn'), className: 'bg-grey-100 text-muted-foreground' },
+  off: { label: t('Đã tắt'), className: 'bg-grey-100 text-muted-foreground' },
 }
 
 function VoucherForm({ onDone }: { onDone: () => void }) {

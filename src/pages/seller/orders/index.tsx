@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { BellIcon, BellOffIcon, WifiOffIcon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   OrderStatusBadge,
   SHOP_ORDERS_KEY,
@@ -17,17 +17,16 @@ import { problemMessage } from '@/shared/api'
 import { formatRelative, formatVnd } from '@/shared/lib/format'
 import { cn } from '@/shared/lib/utils'
 import { Button } from '@/shared/ui/button'
-import { Card } from '@/shared/ui/card'
-import { Input } from '@/shared/ui/input'
-import { Label } from '@/shared/ui/label'
-import { Skeleton } from '@/shared/ui/skeleton'
-import { EmptyState } from '@/shared/ui/empty-state'
-import { PageTabs, type PageTab } from '@/shared/ui/workspace-slots'
+import { type PageTab } from '@/shared/ui/workspace-slots'
 import { FormError } from '@/widgets/auth-shell'
 import { OrderActions } from './order-actions'
 import { OrderSheet } from './order-sheet'
 import { countdown, useNow } from './use-now'
 import { t } from '@/shared/i18n'
+import { useFilters } from '@/shared/lib/use-filters'
+import { FilterChoice, FilterDates, FilterPanel } from '@/shared/ui/filter-panel'
+import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState, StatStrip } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 
 type Tab = 'new' | 'progress' | 'history'
 
@@ -112,66 +111,77 @@ export function SellerOrdersPage() {
   ]
 
   return (
-    <div className="flex max-w-5xl flex-col gap-10">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-title-1">{t('Đơn hàng')}</h1>
-          <p className="text-body-sm text-muted-foreground">{t('Đơn mới hiện ngay khi khách đặt. Nhận đơn trong vài phút, nếu không đơn sẽ tự bị từ chối.')}</p>
-        </div>
-        <Button variant="outline" size="sm" aria-pressed={soundOn} onClick={toggleSound}>
-          {soundOn ? <BellIcon /> : <BellOffIcon />} {soundOn ? t('Đang bật âm báo') : t('Âm báo đang tắt')}
-        </Button>
-      </div>
-
+    <ListPage>
+      <ListHeader
+        title={t('Đơn hàng')}
+        hint={t('Đơn mới hiện ngay khi khách đặt. Nhận đơn trong vài phút, nếu không đơn sẽ tự bị từ chối.')}
+        actions={
+          <Button variant="outline" size="sm" aria-pressed={soundOn} onClick={toggleSound}>
+            {soundOn ? <BellIcon /> : <BellOffIcon />} {soundOn ? t('Đang bật âm báo') : t('Âm báo đang tắt')}
+          </Button>
+        }
+      />
       {socket === 'offline' ? (
         <p className="flex items-center gap-2 rounded-sm bg-warning-subtle px-3 py-2 text-body-sm text-warning-fg" role="status">
-          <WifiOffIcon className="size-4" aria-hidden="true" />{t(' Mất kết nối trực tiếp, đang tự tải lại mỗi 10 giây.')}
+          <WifiOffIcon className="size-4" aria-hidden="true" />
+          {t(' Mất kết nối trực tiếp, đang tự tải lại mỗi 10 giây.')}
         </p>
       ) : null}
-
-      {waiting > 0 && tab !== 'new' ? (
-        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-sm bg-info-subtle px-4 py-3 text-info-fg">
-          <span className="font-semibold">{t('Có ')}{waiting}{t(' đơn mới đang chờ bạn nhận.')}</span>
-          <Button size="sm" onClick={() => setTab('new')}>
-            {t('Xem đơn mới')}
-          </Button>
-        </div>
-      ) : null}
-
-      <PageTabs label={t('Đơn hàng')} tabs={tabs} value={tab} onValueChange={(id) => setTab(id as Tab)} />
-
-      {tab === 'new' ? <OrderList query={fresh} empty={t('Chưa có đơn mới. Đơn mới sẽ hiện ở đây ngay khi khách đặt.')} onOpen={setOpenId} /> : null}
-      {tab === 'progress' ? <OrderList query={progress} empty={t('Không có đơn nào đang làm.')} onOpen={setOpenId} /> : null}
-      {tab === 'history' ? <History live={live} onOpen={setOpenId} /> : null}
-
+      <StatStrip
+        loading={fresh.isPending || progress.isPending}
+        stats={[
+          { label: t('Đơn mới chờ nhận'), value: waiting, hint: waiting ? t('Nhận trước khi hết giờ') : t('Không có đơn chờ'), tone: waiting ? 'danger' : undefined, onClick: () => setTab('new'), active: tab === 'new' },
+          { label: t('Đang làm'), value: progress.data?.total ?? 0, hint: t('Đã nhận, chưa giao xong'), onClick: () => setTab('progress'), active: tab === 'progress' },
+          { label: t('Tạm tính đơn đang làm'), value: formatVnd((progress.data?.items ?? []).reduce((sum, o) => sum + (o.grandTotal ?? 0), 0)), hint: t('Tổng tiền các đơn trên trang') },
+        ]}
+      />
+      {tab === 'history' ? (
+        <History live={live} onOpen={setOpenId} views={tabs} onView={(id) => setTab(id as Tab)} />
+      ) : (
+        <>
+          <ListToolbar views={tabs} view={tab} onView={(id) => setTab(id as Tab)} />
+          {tab === 'new' ? <OrderList query={fresh} empty={t('Chưa có đơn mới. Đơn mới sẽ hiện ở đây ngay khi khách đặt.')} onOpen={setOpenId} /> : null}
+          {tab === 'progress' ? <OrderList query={progress} empty={t('Không có đơn nào đang làm.')} onOpen={setOpenId} /> : null}
+        </>
+      )}
       <OrderSheet id={openId} onClose={() => setOpenId(null)} />
-    </div>
+    </ListPage>
   )
 }
 
 type ListQuery = ReturnType<typeof useShopOrders>
 
-function OrderList({ query, empty, onOpen }: { query: ListQuery; empty: string; onOpen: (id: string) => void }) {
+function OrderList({ query, empty, onOpen, footer }: { query: ListQuery; empty: string; onOpen: (id: string) => void; footer?: ReactNode }) {
   const now = useNow()
-  if (query.isPending) {
-    return (
-      <div className="flex flex-col gap-3">
-        <Skeleton className="h-20" />
-        <Skeleton className="h-20" />
-      </div>
-    )
-  }
-  if (query.isError) return <FormError message={problemMessage(query.error)} />
   const items = query.data?.items ?? []
-  if (items.length === 0) {
-    return <EmptyState mascot="empty-orders" title={empty} />
-  }
   return (
-    <ul className="flex flex-col gap-3">
-      {items.map((order) => (
-        <OrderRow key={order.id} order={order} now={now} onOpen={() => onOpen(order.id!)} />
-      ))}
-    </ul>
+    <>
+      {query.isError ? <FormError message={problemMessage(query.error)} /> : null}
+      <DenseTable footer={footer}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Đơn')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead>{t('Khách')}</TableHead>
+              <TableHead className="w-full">{t('Món')}</TableHead>
+              <TableHead className="text-right">{t('Tổng')}</TableHead>
+              <TableHead className="text-right">{t('Hạn')}</TableHead>
+              <TableHead className="text-right">{t('Đặt lúc')}</TableHead>
+              <TableHead className="text-right">
+                <span className="sr-only">{t('Thao tác')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={query.isPending} empty={!!query.data && items.length === 0} cols={8} emptyText={empty} />
+            {items.map((order) => (
+              <OrderRow key={order.id} order={order} now={now} onOpen={() => onOpen(order.id!)} />
+            ))}
+          </TableBody>
+        </Table>
+      </DenseTable>
+    </>
   )
 }
 
@@ -179,83 +189,62 @@ function OrderRow({ order, now, onOpen }: { order: ShopOrderSummary; now: number
   const status = order.status as OrderStatus
   const response = countdown(order.responseDeadline, now)
   const handover = countdown(order.handoverDeadline, now)
+  const due = response ?? handover
   return (
-    <li>
-      <Card className="gap-3 p-4">
-        <div className="flex flex-wrap items-start gap-3">
-          <button type="button" onClick={onOpen} className="min-w-0 flex-1 basis-60 text-left" aria-label={t('Mở đơn #{v0}', { v0: order.number })}>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold tabular-nums">#{order.number}</span>
-              <OrderStatusBadge status={status} />
-              <span className="text-body-sm text-muted-foreground">{formatRelative(order.placedAt)}</span>
-            </div>
-            <p className="mt-1 font-medium">{order.customerName}</p>
-            <p className="line-clamp-2 text-body-sm text-muted-foreground">{order.itemsPreview}</p>
-          </button>
-          <div className="flex flex-col items-end gap-1">
-            <span className="font-semibold tabular-nums">{formatVnd(order.grandTotal)}</span>
-            {response ? (
-              <span className={cn('text-body-sm tabular-nums', response.urgent ? 'font-semibold text-destructive' : 'text-muted-foreground')}>
-                {t('Còn ')}{response.text}
-              </span>
-            ) : null}
-            {handover ? (
-              <span className={cn('text-body-sm tabular-nums', handover.urgent ? 'font-semibold text-destructive' : 'text-muted-foreground')}>
-                {t('Hạn giao đi ')}{handover.text}
-              </span>
-            ) : null}
-          </div>
-        </div>
-        <OrderActions id={order.id!} status={status} />
-      </Card>
-    </li>
+    <TableRow className="cursor-pointer" onClick={onOpen}>
+      <TableCell>
+        <button type="button" className="font-semibold text-ink tabular-nums hover:underline" aria-label={t('Mở đơn #{v0}', { v0: order.number })}>
+          #{order.number}
+        </button>
+      </TableCell>
+      <TableCell>
+        <OrderStatusBadge status={status} />
+      </TableCell>
+      <TableCell className="max-w-44 truncate">{order.customerName}</TableCell>
+      <TableCell className="max-w-0 truncate text-muted-foreground" title={order.itemsPreview}>
+        {order.itemsPreview}
+      </TableCell>
+      <TableCell className="text-right font-semibold tabular-nums">{formatVnd(order.grandTotal)}</TableCell>
+      <TableCell className={cn('text-right tabular-nums', due?.urgent ? 'font-semibold text-destructive' : 'text-muted-foreground')}>
+        {response ? t('nhận trong {v0}', { v0: response.text }) : handover ? t('giao trong {v0}', { v0: handover.text }) : '—'}
+      </TableCell>
+      <TableCell className="text-right text-muted-foreground tabular-nums">{formatRelative(order.placedAt)}</TableCell>
+      <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
+        <OrderActions id={order.id!} status={status} size="xs" />
+      </TableCell>
+    </TableRow>
   )
 }
 
-function History({ live, onOpen, statuses }: { live: boolean; onOpen: (id: string) => void; statuses?: OrderStatus[] }) {
-  const [status, setStatus] = useState<'ALL' | OrderStatus>('ALL')
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
-  const paging = usePaging()
-  const query = useShopOrders({ statuses: statuses ?? (status === 'ALL' ? FINISHED : [status]), from, to, page: paging.page, size: paging.size }, live)
-  const total = query.data?.total ?? 0
-  const reset = <T,>(set: (value: T) => void) => (value: T) => {
-    set(value)
-    paging.reset()
-  }
+const HISTORY_FILTERS = ['status', 'from', 'to'] as const
+const HISTORY_STATUS = [
+  { value: 'DELIVERED', label: t('Đã giao') },
+  { value: 'REJECTED', label: t('Quán từ chối') },
+  { value: 'CANCELLED', label: t('Đã huỷ') },
+  { value: 'NOT_DELIVERED', label: t('Giao không thành công') },
+]
 
+function History({ live, onOpen, statuses, views, onView }: { live: boolean; onOpen: (id: string) => void; statuses?: OrderStatus[]; views?: PageTab[]; onView?: (id: string) => void }) {
+  const paging = usePaging()
+  const f = useFilters(HISTORY_FILTERS, paging.reset)
+  const v = f.values
+  const query = useShopOrders({ statuses: v.status ? [v.status as OrderStatus] : (statuses ?? FINISHED), from: v.from, to: v.to, page: paging.page, size: paging.size }, live)
+  const total = query.data?.total ?? 0
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-end gap-4">
-        {statuses ? null : (
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="history-status">{t('Trạng thái')}</Label>
-          <select
-            id="history-status"
-            className="h-10 rounded-lg bg-grey-100 hover:bg-grey-200/70 px-3 text-body-sm"
-            value={status}
-            onChange={(e) => reset(setStatus)(e.target.value as 'ALL' | OrderStatus)}
-          >
-            <option value="ALL">{t('Tất cả')}</option>
-            <option value="DELIVERED">{t('Đã giao')}</option>
-            <option value="REJECTED">{t('Quán từ chối')}</option>
-            <option value="CANCELLED">{t('Đã huỷ')}</option>
-            <option value="NOT_DELIVERED">{t('Giao không thành công')}</option>
-          </select>
-        </div>
-        )}
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="history-from">{t('Từ ngày')}</Label>
-          <Input id="history-from" type="date" value={from} max={to || undefined} onChange={(e) => reset(setFrom)(e.target.value)} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="history-to">{t('Đến ngày')}</Label>
-          <Input id="history-to" type="date" value={to} min={from || undefined} onChange={(e) => reset(setTo)(e.target.value)} />
-        </div>
-      </div>
-      <OrderList query={query} empty={t('Không có đơn nào trong bộ lọc này.')} onOpen={onOpen} />
-      <Pagination paging={paging} total={total} />
-    </div>
+    <>
+      <ListToolbar
+        views={views?.map((x) => ({ id: x.id, label: x.label, count: x.count || undefined }))}
+        view="history"
+        onView={onView}
+        filters={
+          <FilterPanel active={f.active} onReset={f.reset}>
+            <FilterChoice label={t('Trạng thái')} options={statuses ? HISTORY_STATUS.filter((x) => statuses.includes(x.value as OrderStatus)) : HISTORY_STATUS} value={v.status} onChange={(x) => f.set('status', x)} />
+            <FilterDates label={t('Ngày đặt')} from={v.from} to={v.to} onChange={(a, b) => f.setMany({ from: a, to: b })} />
+          </FilterPanel>
+        }
+      />
+      <OrderList query={query} empty={f.active ? t('Không có đơn nào trong bộ lọc này.') : t('Chưa có đơn nào.')} onOpen={onOpen} footer={<Pagination paging={paging} total={total} />} />
+    </>
   )
 }
 
@@ -265,10 +254,10 @@ const CANCELLED: OrderStatus[] = ['REJECTED', 'CANCELLED', 'NOT_DELIVERED']
 export function SellerCancelledOrdersPage() {
   const [openId, setOpenId] = useState<string | null>(null)
   return (
-    <div className="flex max-w-5xl flex-col gap-4">
-      <h1 className="text-title-1">{t('Đơn hủy')}</h1>
+    <ListPage>
+      <ListHeader title={t('Đơn hủy')} />
       <History live={false} statuses={CANCELLED} onOpen={setOpenId} />
       <OrderSheet id={openId} onClose={() => setOpenId(null)} />
-    </div>
+    </ListPage>
   )
 }

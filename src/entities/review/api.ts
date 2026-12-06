@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type Review = components['schemas']['Review']
@@ -61,9 +62,12 @@ export function useReplyActions() {
 export type ModerationFilter = { vendorId?: string; hidden?: boolean; maxRating?: number; page: number; size?: number }
 
 /** Every review, hidden ones included, for the moderator. */
-export function useAdminReviews(filter: ModerationFilter, enabled: boolean) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type AdminReviewFilters = ListFilters<'/api/admin/reviews', 'vendorId' | 'hidden' | 'maxRating'>
+
+export function useAdminReviews(filter: ModerationFilter, enabled: boolean, filters: AdminReviewFilters = {}) {
   return useQuery({
-    queryKey: [...REVIEWS_KEY, 'admin', filter],
+    queryKey: [...REVIEWS_KEY, 'admin', filter, filters],
     enabled,
     placeholderData: keepPreviousData,
     queryFn: async () => {
@@ -75,6 +79,7 @@ export function useAdminReviews(filter: ModerationFilter, enabled: boolean) {
             ...(filter.vendorId ? { vendorId: filter.vendorId } : {}),
             ...(filter.hidden !== undefined ? { hidden: filter.hidden } : {}),
             ...(filter.maxRating ? { maxRating: filter.maxRating } : {}),
+            ...filters,
           },
         },
       })

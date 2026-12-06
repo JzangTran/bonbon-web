@@ -4,8 +4,7 @@ import { shortLabel } from '@/shared/lib/date-range'
 import { deltaText } from '@/shared/lib/delta'
 import { formatVnd } from '@/shared/lib/format'
 import { periodLabel } from '@/shared/lib/ledger'
-import { PageStack, Section, StatRow, StatsPanel, StatTile } from '@/shared/ui/section'
-import { Skeleton } from '@/shared/ui/skeleton'
+import { DenseTable, ListHeader, ListPage, RowsState, StatStrip } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { FormError } from '@/widgets/auth-shell'
 import { ChartPanel, type ChartMetric } from '@/widgets/chart-panel'
@@ -33,30 +32,22 @@ export function SellerStatisticsPage() {
   const maxQty = Math.max(1, ...dishItems.map((d) => d.quantity ?? 0))
 
   return (
-    <PageStack>
-      <div className="flex flex-col gap-6">
-        <FinanceTabs />
-        <div className="flex flex-col gap-2">
-          <h1>{t('Doanh thu')}</h1>
-          <p className="max-w-3xl text-ui text-muted-foreground">
-            {t('Chỉ tính đơn đã giao theo ngày giao, giờ Việt Nam: tiền khách đã trả, gồm phí giao và chưa trừ hoa hồng. Phần quán nhận được nằm ở Thu nhập và sao kê.')}
-          </p>
-        </div>
-        <RangePicker state={state} />
-      </div>
-
+    <ListPage className="gap-5">
+      <FinanceTabs />
+      <ListHeader title={t('Doanh thu')} hint={t('Chỉ tính đơn đã giao theo ngày giao, giờ Việt Nam: tiền khách đã trả, gồm phí giao, chưa trừ hoa hồng.')} />
+      <RangePicker state={state} />
       {revenue.isError ? <FormError message={problemMessage(revenue.error)} /> : null}
-      {revenue.isPending ? <Skeleton className="h-28 rounded-xl" /> : null}
-
-      {totals ? (
-        <StatsPanel className={revenue.isFetching ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
-          <StatRow>
-            <StatTile label={t('Đơn đã giao')} value={(totals.orders ?? 0).toLocaleString(intlLocale)} hint={deltaText(totals.orders, prev?.orders)} />
-            <StatTile label={t('Doanh thu')} value={formatVnd(totals.revenue)} hint={deltaText(totals.revenue, prev?.revenue)} />
-            <StatTile label={t('Giá trị đơn trung bình')} value={formatVnd(totals.averageOrderValue)} hint={deltaText(totals.averageOrderValue, prev?.averageOrderValue)} />
-          </StatRow>
-        </StatsPanel>
-      ) : null}
+      <div className={revenue.isFetching ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
+        <StatStrip
+          loading={revenue.isPending}
+          stats={[
+            { label: t('Đơn đã giao'), value: (totals?.orders ?? 0).toLocaleString(intlLocale), hint: deltaText(totals?.orders, prev?.orders) },
+            { label: t('Doanh thu'), value: formatVnd(totals?.revenue), hint: deltaText(totals?.revenue, prev?.revenue) },
+            { label: t('Giá trị đơn trung bình'), value: formatVnd(totals?.averageOrderValue), hint: deltaText(totals?.averageOrderValue, prev?.averageOrderValue) },
+            { label: t('Món bán chạy nhất'), value: <span className="block truncate">{dishItems[0]?.name ?? '—'}</span>, hint: dishItems[0] ? t('{v0} phần', { v0: dishItems[0].quantity }) : undefined },
+          ]}
+        />
+      </div>
 
       {revenue.data ? (
         <ChartPanel
@@ -71,45 +62,38 @@ export function SellerStatisticsPage() {
         />
       ) : null}
 
-      <Section title={t('Món bán chạy')} description={t('Mười món bán nhiều phần nhất trong khoảng đã chọn.')}>
-        {dishes.isError ? <FormError message={problemMessage(dishes.error)} /> : null}
-        {dishes.isPending ? <Skeleton className="h-28 rounded-xl" /> : null}
-        {dishes.data ? (
-          <StatsPanel className="p-2 sm:p-3">
-            {dishItems.length === 0 ? (
-              <p className="py-8 text-center text-muted-foreground">{t('Chưa có món nào được bán trong khoảng này.')}</p>
-            ) : (
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="w-10">#</TableHead>
-                    <TableHead>{t('Món')}</TableHead>
-                    <TableHead className="w-1/3">{t('Số phần')}</TableHead>
-                    <TableHead className="text-right">{t('Doanh thu')}</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {dishItems.map((d, i) => (
-                    <TableRow key={d.menuItemId} className="hover:bg-white/60">
-                      <TableCell className="text-muted-foreground tabular-nums">{i + 1}</TableCell>
-                      <TableCell className="font-medium">{d.name}</TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-3">
-                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-grey-200">
-                            <div className="h-full rounded-full bg-[var(--chart-1)]" style={{ width: `${Math.round(((d.quantity ?? 0) / maxQty) * 100)}%` }} />
-                          </div>
-                          <span className="w-12 text-right tabular-nums">{d.quantity}</span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">{formatVnd(d.revenue)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            )}
-          </StatsPanel>
-        ) : null}
-      </Section>
-    </PageStack>
+      <ListHeader title={t('Món bán chạy')} hint={t('Mười món bán nhiều phần nhất trong khoảng đã chọn.')} />
+      {dishes.isError ? <FormError message={problemMessage(dishes.error)} /> : null}
+      <DenseTable>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-10">#</TableHead>
+              <TableHead>{t('Món')}</TableHead>
+              <TableHead className="w-1/3">{t('Số phần')}</TableHead>
+              <TableHead className="text-right">{t('Doanh thu')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={dishes.isPending} empty={!!dishes.data && dishItems.length === 0} cols={4} emptyText={t('Chưa có món nào được bán trong khoảng này.')} />
+            {dishItems.map((d, i) => (
+              <TableRow key={d.menuItemId}>
+                <TableCell className="text-muted-foreground tabular-nums">{i + 1}</TableCell>
+                <TableCell className="font-semibold text-ink">{d.name}</TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-3">
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-grey-200">
+                      <div className="h-full rounded-full bg-[var(--chart-1)]" style={{ width: `${Math.round(((d.quantity ?? 0) / maxQty) * 100)}%` }} />
+                    </div>
+                    <span className="w-12 text-right tabular-nums">{d.quantity}</span>
+                  </div>
+                </TableCell>
+                <TableCell className="text-right tabular-nums">{formatVnd(d.revenue)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </DenseTable>
+    </ListPage>
   )
 }

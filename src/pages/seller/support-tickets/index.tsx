@@ -4,71 +4,77 @@ import { Link, useNavigate } from 'react-router'
 import { ImagePicker, TICKET_STATUS, useMyTickets, useOpenTicket } from '@/entities/support-ticket'
 import { problemMessage } from '@/shared/api'
 import { formatRelative } from '@/shared/lib/format'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
-import { Card } from '@/shared/ui/card'
 import { SubPage, SubPageActions } from '@/shared/ui/sub-page'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
-import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
-import { EmptyState } from '@/shared/ui/empty-state'
 import { FormError } from '@/widgets/auth-shell'
 import { merchantPath } from '@/shared/config/sites'
 import { Pagination } from '@/shared/ui/pagination'
 import { usePaging } from '@/shared/lib/use-paging'
 import { t } from '@/shared/i18n'
+import { DenseTable, ListHeader, ListPage, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 
 /** The shop's tickets to the Bonbon team (support-tickets.md). Problems with a delivered order go through the order's own report. */
 export function SellerSupportTicketsPage() {
   const paging = usePaging()
+  const navigate = useNavigate()
   const tickets = useMyTickets(paging.page, paging.size)
   const items = tickets.data?.items ?? []
   const total = tickets.data?.total ?? 0
 
   return (
-    <div className="flex max-w-3xl flex-col gap-10">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-title-1">{t('Yêu cầu hỗ trợ của tôi')}</h1>
-          <p className="text-body-sm text-muted-foreground">{t('Gửi phiếu khi trợ giúp chưa trả lời được. Bạn có thể có tối đa 3 phiếu chưa xong cùng lúc.')}</p>
-        </div>
-        <Button asChild>
-          <Link to={merchantPath('/support-tickets/new')}>
-            <PlusIcon />{t(' Gửi phiếu mới')}
-          </Link>
-        </Button>
-      </div>
-
+    <ListPage>
+      <ListHeader
+        title={t('Yêu cầu hỗ trợ của tôi')}
+        count={total}
+        hint={t('Gửi phiếu khi trợ giúp chưa trả lời được. Tối đa 3 phiếu chưa xong cùng lúc.')}
+        actions={
+          <Button asChild size="sm">
+            <Link to={merchantPath('/support-tickets/new')}>
+              <PlusIcon />
+              {t('Gửi phiếu mới')}
+            </Link>
+          </Button>
+        }
+      />
       {tickets.isError ? <FormError message={problemMessage(tickets.error)} /> : null}
-      {tickets.isPending ? <Skeleton className="h-24" /> : null}
-      {tickets.data && items.length === 0 ? <EmptyState mascot="all-clear" title={t('Bạn chưa gửi phiếu nào.')} /> : null}
-
-      <ul className="flex flex-col gap-3">
-        {items.map((tItem) => {
-          const status = TICKET_STATUS[tItem.status ?? ''] ?? { label: tItem.status ?? '', className: '' }
-          return (
-            <li key={tItem.id}>
-              <Link to={merchantPath(`/support-tickets/${tItem.id}`)} className="block rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                <Card className="gap-1 p-4 transition-colors hover:bg-accent">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold">{tItem.subject}</span>
-                      <Badge className={status.className}>{status.label}</Badge>
-                    </div>
-                    <span className="text-caption text-muted-foreground">{formatRelative(tItem.updatedAt)}</span>
-                  </div>
-                  {tItem.orderNumber ? <p className="text-body-sm text-muted-foreground">{t('Về đơn #')}{tItem.orderNumber}</p> : null}
-                </Card>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-
-      <Pagination paging={paging} total={total} />
-
-    </div>
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-full">{t('Tiêu đề')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead>{t('Đơn')}</TableHead>
+              <TableHead className="text-right">{t('Cập nhật')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={tickets.isPending} empty={!!tickets.data && items.length === 0} cols={4} emptyText={t('Bạn chưa gửi phiếu nào.')} />
+            {items.map((x) => {
+              const status = TICKET_STATUS[x.status ?? ''] ?? { label: x.status ?? '', className: '' }
+              const to = merchantPath(`/support-tickets/${x.id}`)
+              return (
+                <TableRow key={x.id} className="cursor-pointer" onClick={() => navigate(to)}>
+                  <TableCell className="max-w-0">
+                    <Link to={to} className="block truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                      {x.subject}
+                    </Link>
+                  </TableCell>
+                  <TableCell>
+                    <StatusPill className={status.className}>{status.label}</StatusPill>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground tabular-nums">{x.orderNumber ? `#${x.orderNumber}` : '—'}</TableCell>
+                  <TableCell className="text-right text-muted-foreground tabular-nums">{formatRelative(x.updatedAt)}</TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </DenseTable>
+    </ListPage>
   )
 }
 

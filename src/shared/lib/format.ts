@@ -48,3 +48,10 @@ export function formatDate(isoDate: string): string {
   const [y, m, d] = isoDate.split('-')
   return `${d}/${m}/${y}`
 }
+
+const day = new Intl.DateTimeFormat(intlLocale, { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' })
+
+/** An instant as its day in Vietnam, dd/mm/yyyy (for table columns where the hour is noise). */
+export function formatDay(iso: string | null | undefined): string {
+  return iso ? day.format(new Date(iso)) : '—'
+}

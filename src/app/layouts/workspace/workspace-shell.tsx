@@ -319,7 +319,7 @@ function AppRail({ spaces, current }: { spaces: Space[]; current: string }) {
               strokeWidth={on ? 1.75 : 1.5}
               aria-hidden="true"
             />
-            <span className={cn('max-w-full truncate px-0.5 text-[10px] leading-3', on ? 'font-semibold' : '')}>{s.label}</span>
+            <span className={cn('line-clamp-2 max-w-full px-0.5 text-center text-[10px] leading-3 break-words', on ? 'font-semibold' : '')}>{s.label}</span>
           </Link>
         )
       })}

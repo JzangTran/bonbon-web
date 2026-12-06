@@ -353,7 +353,7 @@ export const EN_ARTICLES: Record<string, ArticleText> = {
     blocks: [
       { t: 'p', text: 'Many small food shops have regulars right around them but struggle to sell further away, because delivery is expensive and food goes cold on the way. In-area delivery solves exactly that.' },
       { t: 'h2', text: 'What an area is' },
-      { t: 'p', text: 'An area is a small zone with clear borders, for example an apartment complex, an urban township or an industrial park. On bonbon, each shop's area is the circle around it given by the delivery radius the shop sets, so a shop can open anywhere.' },
+      { t: 'p', text: 'An area is a small zone with clear borders, for example an apartment complex, an urban township or an industrial park. On bonbon, each shop’s area is the circle around it given by the delivery radius the shop sets, so a shop can open anywhere.' },
       { t: 'h2', text: 'Shops deliver themselves' },
       { t: 'p', text: 'There are no middleman drivers: the shop brings the food to customers in its area. The shop sets its own delivery fee, and that fee is shop income.' },
       { t: 'h2', text: 'Good for shops and customers' },

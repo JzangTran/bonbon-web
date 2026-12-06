@@ -9,7 +9,18 @@
     "lint": "eslint .",
     "test": "vitest run",
     "preview": "vite preview",
-    "api:generate": "npx --yes openapi-typescript@7.13.0 http://localhost:8080/v3/api-docs -o src/shared/api/generated/schema.d.ts"
+    "api:generate": "npx --yes openapi-typescript@7.13.0 http://localhost:8080/v3/api-docs -o src/shared/api/generated/schema.d.ts",
+    "demo:xac-nhan-don": "playwright test --config demo/playwright.config.ts xac-nhan-don",
+    "demo:duyet-quan": "playwright test --config demo/playwright.config.ts duyet-quan",
+    "demo:giao-don": "playwright test --config demo/playwright.config.ts giao-don",
+    "demo:tra-loi-danh-gia": "playwright test --config demo/playwright.config.ts tra-loi-danh-gia",
+    "demo:tra-loi-chat": "playwright test --config demo/playwright.config.ts tra-loi-chat",
+    "demo": "playwright test --config demo/playwright.config.ts --ui",
+    "demo:dang-ky-nguoi-ban": "playwright test --config demo/playwright.config.ts dang-ky-nguoi-ban",
+    "demo:mo-quan": "playwright test --config demo/playwright.config.ts mo-quan",
+    "demo:them-mon": "playwright test --config demo/playwright.config.ts them-mon",
+    "demo:thong-ke-quan": "playwright test --config demo/playwright.config.ts thong-ke-quan",
+    "demo:thong-ke-nen-tang": "playwright test --config demo/playwright.config.ts thong-ke-nen-tang"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0",
@@ -29,7 +40,8 @@
     "react-router": "8.4.0",
     "sonner": "^2.0.8",
     "tailwindcss": "4.3.3",
-    "zod": "4.6.5"
+    "zod": "4.6.5",
+    "zxing-wasm": "^3.1.8"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

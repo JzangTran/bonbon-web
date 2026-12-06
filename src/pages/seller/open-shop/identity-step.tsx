@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useFeedback } from '@/shared/ui/feedback'
 import type { ShopApplication } from '@/entities/shop'
 import { api, problemMessage } from '@/shared/api'
+import { readCccdQr } from '@/shared/lib/cccd-qr'
 import { idNumberProblem, isPersonName, requiredText, type Errors } from '@/shared/lib/validate'
 import { FormRow } from '@/shared/ui/form-row'
 import { Input } from '@/shared/ui/input'
@@ -47,6 +48,29 @@ export function IdentityStep({ shop, onNext }: { shop: ShopApplication; onNext: 
   const [consent, setConsent] = useState(false)
   const save = useStep((body: Body) => api.PUT('/api/merchant/shop/steps/4', { body }))
   const numberSaved = !!id?.docNumberLast4
+  const [scan, setScan] = useState<'reading' | 'filled' | 'none' | null>(null)
+
+  /** A CCCD photo with a readable QR code fills the number and the name; the seller still checks them. */
+  const scanFront = async (file: File) => {
+    setScan('reading')
+    const card = await readCccdQr(file)
+    if (!card) {
+      setScan('none')
+      return
+    }
+    setDocType('CCCD')
+    setDocNumber(card.number)
+    setFullName(card.fullName)
+    setScan('filled')
+  }
+  const scanNote =
+    scan === 'reading'
+      ? t('Đang đọc mã QR trên ảnh…')
+      : scan === 'filled'
+        ? t('Đã điền số và họ tên từ mã QR trên ảnh. Hãy kiểm tra lại trước khi lưu.')
+        : scan === 'none'
+          ? t('Không đọc được mã QR trên ảnh, hãy nhập số và họ tên.')
+          : null
 
   const problems = (strict: boolean): Errors => {
     const e: Errors = {}
@@ -104,6 +128,21 @@ export function IdentityStep({ shop, onNext }: { shop: ShopApplication; onNext: 
           ))}
         </div>
       </FormRow>
+      <UploadField
+        label={t('Ảnh mặt trước giấy tờ')}
+        required
+        hint={t('JPG, PNG hoặc WebP, tối đa 8 MB. Với CCCD gắn chip, số và họ tên tự điền từ mã QR trên ảnh.')}
+        kind="identity-front"
+        accept="image/jpeg,image/png,image/webp"
+        previewUrl={id?.frontPhotoUrl}
+        error={save.errors.frontPhoto}
+        onPicked={(file) => void scanFront(file)}
+      />
+      {scanNote ? (
+        <p role="status" className={scan === 'filled' ? 'text-body-sm text-success-fg' : 'text-body-sm text-muted-foreground'}>
+          {scanNote}
+        </p>
+      ) : null}
       <Field
         id="id-number"
         label={t('Số giấy tờ')}
@@ -116,15 +155,6 @@ export function IdentityStep({ shop, onNext }: { shop: ShopApplication; onNext: 
       <Field id="id-name" label={t('Họ tên như trên giấy tờ')} required error={save.errors.fullName}>
         <Input id="id-name" maxLength={100} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
       </Field>
-      <UploadField
-        label={t('Ảnh mặt trước giấy tờ')}
-        required
-        hint={t('JPG, PNG hoặc WebP, tối đa 8 MB.')}
-        kind="identity-front"
-        accept="image/jpeg,image/png,image/webp"
-        previewUrl={id?.frontPhotoUrl}
-        error={save.errors.frontPhoto}
-      />
       <UploadField
         label={t('Ảnh bạn cầm giấy tờ')}
         required

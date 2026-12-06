@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type HelpArticle = components['schemas']['HelpArticleSummary']
@@ -38,13 +39,16 @@ export function useHelpArticle(id: string | undefined) {
   })
 }
 
-export function useAdminHelpArticles(status: HelpStatus | 'ALL_STATUSES', q: string, page: number, size = 25) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type HelpArticleFilters = ListFilters<'/api/admin/help-articles', 'status' | 'q'>
+
+export function useAdminHelpArticles(status: HelpStatus | 'ALL_STATUSES', q: string, page: number, size = 25, filters: HelpArticleFilters = {}) {
   return useQuery({
-    queryKey: [...HELP_KEY, 'admin', status, q, page, size],
+    queryKey: [...HELP_KEY, 'admin', status, q, page, size, filters],
     placeholderData: keepPreviousData,
     queryFn: async () => {
       const { data, error } = await api.GET('/api/admin/help-articles', {
-        params: { query: { ...(status === 'ALL_STATUSES' ? {} : { status }), ...(q.trim() ? { q: q.trim() } : {}), page, size } },
+        params: { query: { ...(status === 'ALL_STATUSES' ? {} : { status }), ...(q.trim() ? { q: q.trim() } : {}), page, size, ...filters } },
       })
       if (error || !data) throw error
       return data

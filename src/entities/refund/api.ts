@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type RefundRow = components['schemas']['RefundRow']
@@ -9,15 +10,18 @@ export type RefundPage = components['schemas']['RefundPage']
 export const REFUNDS_KEY = ['admin', 'refunds'] as const
 
 /** The refund queue: the open bank transfers by default, {@code COMPLETED} or {@code ALL} for the month-end sheet. */
-export function useRefunds(status: 'OPEN' | 'COMPLETED' | 'ALL', page: number, enabled: boolean, size = 25) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type RefundFilters = ListFilters<'/api/admin/refunds', 'status'>
+
+export function useRefunds(status: 'OPEN' | 'COMPLETED' | 'ALL', page: number, enabled: boolean, size = 25, filters: RefundFilters = {}) {
   return useQuery({
-    queryKey: [...REFUNDS_KEY, status, page, size],
+    queryKey: [...REFUNDS_KEY, status, page, size, filters],
     enabled,
     placeholderData: keepPreviousData,
     refetchInterval: 30_000,
     queryFn: async () => {
       const { data, error } = await api.GET('/api/admin/refunds', {
-        params: { query: { page, size, ...(status === 'OPEN' ? {} : { status }) } },
+        params: { query: { page, size, ...filters, ...(status === 'OPEN' ? {} : { status }) } },
       })
       if (error || !data) throw error
       return data

@@ -84,6 +84,8 @@ export default defineConfig(({ mode }) => ({
   server: {
     // IPv4, so that merchant.localhost, help.localhost, console.localhost and ops.localhost (which resolve to 127.0.0.1) reach the dev server like localhost does.
     host: '127.0.0.1',
+    // demo videos are written while a demo runs; watching them crashes the server on Windows (EBUSY)
+    watch: { ignored: ['**/demo/recordings/**'] },
     // Same-origin API in development (as behind Caddy in production): no CORS involved.
     proxy: {
       '/api': 'http://localhost:8080',

@@ -5,16 +5,16 @@ import { formatDateTime, formatRelative } from '@/shared/lib/format'
 import { useNow } from '@/shared/lib/use-now'
 import { cn } from '@/shared/lib/utils'
 import { Button } from '@/shared/ui/button'
-import { Card } from '@/shared/ui/card'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
 import { Label } from '@/shared/ui/label'
-import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
 import { FormError } from '@/widgets/auth-shell'
 import { ReportDialog, type ReportTarget } from '@/features/report-content'
 import { Pagination } from '@/shared/ui/pagination'
 import { usePaging } from '@/shared/lib/use-paging'
 import { t } from '@/shared/i18n'
+import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 
 const TABS = [
   { unreplied: false, label: t('Tất cả') },
@@ -48,118 +48,116 @@ export function SellerReviewsPage() {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-10">
-      <div>
-        <h1 className="text-title-1">{t('Đánh giá của khách')}</h1>
-        <p className="text-body-sm text-muted-foreground">{t('Phản hồi hiển thị công khai dưới đánh giá. Sửa hoặc xoá được trong 24 giờ kể từ lúc đăng.')}</p>
-      </div>
-
-      <div role="tablist" className="flex gap-1 border-b">
-        {TABS.map((tab) => (
-          <button
-            key={String(tab.unreplied)}
-            role="tab"
-            aria-selected={unreplied === tab.unreplied}
-            onClick={() => {
-              setUnreplied(tab.unreplied)
-              paging.reset()
-            }}
-            className={cn(
-              '-mb-px min-h-10 border-b-2 px-3 text-body-sm whitespace-nowrap',
-              unreplied === tab.unreplied ? 'border-primary font-semibold text-primary-ink' : 'border-transparent text-muted-foreground',
-            )}
-          >
-            {tab.label}
-            {unreplied === tab.unreplied && total > 0 ? ` (${total})` : ''}
-          </button>
-        ))}
-      </div>
-
+    <ListPage>
+      <ListHeader title={t('Đánh giá của khách')} count={total} hint={t('Phản hồi hiển thị công khai dưới đánh giá. Sửa hoặc xoá được trong 24 giờ kể từ lúc đăng.')} />
+      <ListToolbar
+        views={TABS.map((x) => ({ id: String(x.unreplied), label: x.label, count: x.unreplied === unreplied ? total : undefined }))}
+        view={String(unreplied)}
+        onView={(id) => {
+          setUnreplied(id === 'true')
+          paging.reset()
+        }}
+      />
       {reviews.isError ? <FormError message={problemMessage(reviews.error)} /> : null}
-      {reviews.isPending ? <Skeleton className="h-32" /> : null}
-      {data && items.length === 0 ? (
-        <Card className="p-6 text-muted-foreground">{unreplied ? t('Bạn đã phản hồi hết các đánh giá.') : t('Quán chưa có đánh giá nào.')}</Card>
-      ) : null}
-
-      <ul className="flex flex-col gap-3">
-        {items.map((review) => {
-          const reply = review.reply
-          const open = !!reply?.editableUntil && new Date(reply.editableUntil).getTime() > now
-          return (
-            <li key={review.id}>
-              <Card className="gap-2 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Stars value={review.rating ?? 0} />
-                  <p className="text-body-sm text-muted-foreground">
-                    {t('Đơn #')}{review.orderNumber} · {review.reviewerName} · {formatRelative(review.createdAt)}
-                  </p>
-                </div>
-                {review.comment ? <p>{review.comment}</p> : <p className="text-body-sm text-muted-foreground">{t('Không có nhận xét.')}</p>}
-                {reply ? (
-                  <div className="rounded-sm bg-muted p-3 text-body-sm">
-                    <p className="text-caption text-muted-foreground">{t('Quán phản hồi · ')}{formatRelative(reply.createdAt)}</p>
-                    <p>{reply.text}</p>
-                    {reply.hidden ? (
-                      <p className="mt-1 text-caption text-warning-fg">
-                        {t('Phản hồi bị ẩn vì vi phạm quy định')}{reply.hiddenReason ? `: ${reply.hiddenReason}` : ''}
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Sao')}</TableHead>
+              <TableHead className="w-full">{t('Nhận xét và phản hồi')}</TableHead>
+              <TableHead>{t('Đơn')}</TableHead>
+              <TableHead>{t('Khách')}</TableHead>
+              <TableHead className="text-right">{t('Lúc')}</TableHead>
+              <TableHead className="text-right">
+                <span className="sr-only">{t('Thao tác')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={reviews.isPending} empty={!!data && items.length === 0} cols={6} emptyText={unreplied ? t('Bạn đã phản hồi hết các đánh giá.') : t('Quán chưa có đánh giá nào.')} />
+            {items.map((review) => {
+              const reply = review.reply
+              const open = !!reply?.editableUntil && new Date(reply.editableUntil).getTime() > now
+              return (
+                <TableRow key={review.id}>
+                  <TableCell>
+                    <Stars value={review.rating ?? 0} />
+                  </TableCell>
+                  <TableCell className="min-w-80 whitespace-normal">
+                    <p className={cn(!review.comment && 'text-muted-foreground')}>{review.comment || t('Không có nhận xét.')}</p>
+                    {reply ? (
+                      <p className="mt-1 border-l-2 border-grey-200 pl-3 text-muted-foreground">
+                        <span className="text-caption font-semibold">{t('Quán: ')}</span>
+                        {reply.text}
+                        {reply.hidden ? (
+                          <span className="block text-caption text-warning-fg">
+                            {t('Phản hồi bị ẩn vì vi phạm quy định')}
+                            {reply.hiddenReason ? `: ${reply.hiddenReason}` : ''}
+                          </span>
+                        ) : null}
                       </p>
                     ) : null}
-                  </div>
-                ) : null}
-                {target?.id === review.id ? (
-                  <form
-                    className="mt-2 flex flex-col gap-2"
-                    onSubmit={(e) => {
-                      e.preventDefault()
-                      submit()
-                    }}
-                  >
-                    <Label htmlFor={`reply-${review.id}`}>{editing ? t('Sửa phản hồi') : t('Phản hồi của quán')}</Label>
-                    <Textarea
-                      id={`reply-${review.id}`}
-                      autoFocus
-                      rows={4}
-                      maxLength={1000}
-                      value={text}
-                      placeholder={t('Hãy lịch sự và cụ thể. Phản hồi hiển thị công khai.')}
-                      onChange={(e) => setText(e.target.value)}
-                    />
-                    {save.isError ? <FormError message={problemMessage(save.error)} /> : null}
-                    <div className="flex gap-2">
-                      <Button type="submit" disabled={text.trim().length === 0 || save.isPending}>
-                        {editing ? t('Lưu thay đổi') : t('Gửi phản hồi')}
+                  </TableCell>
+                  <TableCell className="tabular-nums">#{review.orderNumber}</TableCell>
+                  <TableCell className="max-w-40 truncate text-muted-foreground">{review.reviewerName}</TableCell>
+                  <TableCell className="text-right text-muted-foreground tabular-nums">{formatRelative(review.createdAt)}</TableCell>
+                  <TableCell className="text-right">
+                    <span className="flex justify-end gap-1">
+                      {!reply ? (
+                        <Button size="xs" onClick={() => openReply(review)}>
+                          {t('Phản hồi')}
+                        </Button>
+                      ) : null}
+                      {reply && !reply.hidden && open ? (
+                        <>
+                          <Button size="xs" variant="outline" title={t('Sửa hoặc xoá được đến {v0}', { v0: formatDateTime(reply.editableUntil) })} onClick={() => openReply(review)}>
+                            {t('Sửa')}
+                          </Button>
+                          <Button size="xs" variant="ghost" onClick={() => setDeleting(review)}>
+                            {t('Xoá')}
+                          </Button>
+                        </>
+                      ) : null}
+                      <Button size="xs" variant="ghost" className="text-muted-foreground" onClick={() => setReporting({ type: 'REVIEW', id: review.id ?? '' })}>
+                        {t('Báo cáo')}
                       </Button>
-                      <Button type="button" variant="outline" onClick={() => setTarget(null)}>
-                        {t('Huỷ')}
-                      </Button>
-                    </div>
-                  </form>
-                ) : null}
-                <div className={cn('flex flex-wrap items-center gap-2', target?.id === review.id && 'hidden')}>
-                  {!reply ? <Button onClick={() => openReply(review)}>{t('Phản hồi')}</Button> : null}
-                  {reply && !reply.hidden && open ? (
-                    <>
-                      <Button variant="outline" onClick={() => openReply(review)}>
-                        {t('Sửa phản hồi')}
-                      </Button>
-                      <Button variant="outline" onClick={() => setDeleting(review)}>
-                        {t('Xoá')}
-                      </Button>
-                      <span className="text-caption text-muted-foreground">{t('Sửa hoặc xoá được đến ')}{formatDateTime(reply.editableUntil)}</span>
-                    </>
-                  ) : null}
-                  {reply && !reply.hidden && !open ? <span className="text-caption text-muted-foreground">{t('Đã quá 24 giờ, không sửa hoặc xoá được phản hồi.')}</span> : null}
-                  <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground" onClick={() => setReporting({ type: 'REVIEW', id: review.id ?? '' })}>
-                    {t('Báo cáo đánh giá')}
-                  </Button>
-                </div>
-              </Card>
-            </li>
-          )
-        })}
-      </ul>
+                    </span>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </DenseTable>
 
-      <Pagination paging={paging} total={total} />
+      <Dialog open={target !== null} onOpenChange={(o) => (o ? undefined : setTarget(null))}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{editing ? t('Sửa phản hồi') : t('Phản hồi của quán')}</DialogTitle>
+            <DialogDescription>{target?.comment || t('Khách chỉ chấm sao, không có nhận xét.')}</DialogDescription>
+          </DialogHeader>
+          <form
+            id="reply-form"
+            className="flex flex-col gap-2"
+            onSubmit={(e) => {
+              e.preventDefault()
+              submit()
+            }}
+          >
+            <Label htmlFor="reply-text">{t('Nội dung phản hồi')}</Label>
+            <Textarea id="reply-text" autoFocus rows={4} maxLength={1000} value={text} placeholder={t('Hãy lịch sự và cụ thể. Phản hồi hiển thị công khai.')} onChange={(e) => setText(e.target.value)} />
+            {save.isError ? <FormError message={problemMessage(save.error)} /> : null}
+          </form>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">{t('Huỷ')}</Button>
+            </DialogClose>
+            <Button type="submit" form="reply-form" disabled={text.trim().length === 0 || save.isPending}>
+              {editing ? t('Lưu thay đổi') : t('Gửi phản hồi')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <ReportDialog target={reporting} open={!!reporting} onOpenChange={(o) => !o && setReporting(null)} />
 
@@ -185,6 +183,6 @@ export function SellerReviewsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </ListPage>
   )
 }

@@ -11,6 +11,7 @@ import { MenuTab } from './menu-tab'
 import { OptionsTab } from './options-tab'
 import { merchantPath } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
+import { ListHeader, ListPage } from '@/shared/ui/list-page'
 
 /** The seller's menu (manage-menu.md, manage-menu-options.md): sections and dishes, and the option groups dishes offer. */
 export function SellerMenuPage({ startNewDish = false, tab = 'dishes' }: { startNewDish?: boolean; tab?: 'dishes' | 'options' }) {
@@ -21,16 +22,12 @@ export function SellerMenuPage({ startNewDish = false, tab = 'dishes' }: { start
   const quick = useSellingFocus()
 
   return (
-    <div className="flex max-w-5xl flex-col gap-10">
+    <ListPage className="gap-6">
       <MenuTabs quick={quick} />
-      <div>
-        <h1 className="text-title-1">{quick ? t('Còn/hết món') : t('Thực đơn')}</h1>
-        <p className="text-body-sm text-muted-foreground">
-          {quick
-            ? t('Bấm vào nút của món hoặc lựa chọn để báo hết hoặc bán lại. Khách thấy thay đổi ngay.')
-            : t('Mục thực đơn là cách bạn nhóm món cho khách xem. Nhóm lựa chọn như cỡ ly, topping dùng lại được cho nhiều món.')}
-        </p>
-      </div>
+      <ListHeader
+        title={quick ? t('Còn/hết món') : t('Thực đơn')}
+        hint={quick ? t('Bấm vào nút của món hoặc lựa chọn để báo hết hoặc bán lại. Khách thấy thay đổi ngay.') : t('Mục thực đơn là cách bạn nhóm món cho khách xem. Nhóm lựa chọn dùng lại được cho nhiều món.')}
+      />
       {openCases > 0 && !quick ? (
         <p className="flex flex-wrap items-center gap-2 rounded-md bg-warning-subtle px-4 py-3 text-body-sm text-warning-fg">
           <TriangleAlertIcon className="size-4 shrink-0" />
@@ -52,7 +49,7 @@ export function SellerMenuPage({ startNewDish = false, tab = 'dishes' }: { start
       ) : (
         <OptionsTab menu={menu.data} groups={groups.data} quick={quick} />
       )}
-    </div>
+    </ListPage>
   )
 }
 
