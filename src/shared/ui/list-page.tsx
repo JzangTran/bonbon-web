@@ -1,11 +1,12 @@
 import { createContext, useContext, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { CheckIcon, Rows3Icon, SearchIcon } from 'lucide-react'
+import { BookmarkIcon, ChartNoAxesColumnIcon, CheckIcon, ChevronDownIcon, PlusIcon, Rows3Icon, SearchIcon, XIcon } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router'
 import { cn } from '@/shared/lib/utils'
 import { t } from '@/shared/i18n'
 import { ChipsHostProvider } from './filter-panel'
 import { Input } from './input'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './dropdown-menu'
 import { DenseContext } from './table-context'
 import { TopBarActions, TopBarTitle } from './workspace-slots'
 
@@ -13,14 +14,31 @@ import { TopBarActions, TopBarTitle } from './workspace-slots'
  * The frame of a working list (console and seller web), edge to edge like a CRM view: a short title row, the views with the
  * search, "Lọc" and actions on one ruled row, a strip of key numbers ruled above and below, then a numbered dense table that
  * runs to both edges of the work area. Parts marked `data-bleed` reach the edges; anything else a page puts inside keeps the
- * usual side margins. The parts order themselves (title, toolbar, numbers), so a page may write them in any order.
+ * usual side margins. The parts order themselves (title, toolbar, numbers), so a page may write them in any order. As in a CRM
+ * view the table comes straight under the toolbar: the strip of numbers stays folded until "Số liệu" opens it (remembered).
  */
-const ActionsHost = createContext<{ host: HTMLElement | null; setHost: (el: HTMLElement | null) => void } | null>(null)
+type ListUi = {
+  host: HTMLElement | null
+  setHost: (el: HTMLElement | null) => void
+  /** whether the page has a strip of numbers, and whether it is open */
+  hasStats: boolean
+  stats: boolean
+  setStats: (on: boolean) => void
+  setHasStats: (on: boolean) => void
+}
+const ActionsHost = createContext<ListUi | null>(null)
+const STATS_KEY = 'bb.list.stats'
 
 export function ListPage({ children, className }: { children: ReactNode; className?: string }) {
   const [host, setHost] = useState<HTMLElement | null>(null)
+  const [stats, setStatsState] = useState(() => localStorage.getItem(STATS_KEY) === '1')
+  const setStats = (on: boolean) => {
+    localStorage.setItem(STATS_KEY, on ? '1' : '0')
+    setStatsState(on)
+  }
+  const [hasStats, setHasStats] = useState(false)
   return (
-    <ActionsHost.Provider value={{ host, setHost }}>
+    <ActionsHost.Provider value={{ host, setHost, hasStats, stats, setStats, setHasStats }}>
       <div
         className={cn(
           'bb-list -mx-4 flex min-w-0 flex-col sm:-mx-8',
@@ -99,8 +117,16 @@ export type Stat = {
 
 const TONE = { danger: 'text-destructive', success: 'text-success-fg', warning: 'text-warning-fg', info: 'text-info-fg' } as const
 
-/** Up to five key numbers across the full width, ruled above and below and divided by hairlines; no box, no shadow. */
-export function StatStrip({ stats, loading }: { stats: Stat[]; loading?: boolean }) {
+/** Up to five key numbers across the full width (folded behind "Số liệu" in a list unless `foldable={false}`), ruled above and below and divided by hairlines; no box, no shadow. */
+export function StatStrip({ stats, loading, foldable = true }: { stats: Stat[]; loading?: boolean; /** false where the numbers are the page itself */ foldable?: boolean }) {
+  const ui = useContext(ActionsHost)
+  const register = foldable ? ui?.setHasStats : undefined
+  useEffect(() => {
+    if (!register) return
+    register(true)
+    return () => register(false)
+  }, [register])
+  if (foldable && ui && !ui.stats) return null
   return (
     <div data-bleed="" className="order-[-1] -mt-px grid border-y border-grey-200 bg-card sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr">
       {stats.map((s, i) => {
@@ -133,7 +159,7 @@ export function StatStrip({ stats, loading }: { stats: Stat[]; loading?: boolean
 
 export type View = { id: string; label: string; count?: number; icon?: ComponentType<{ className?: string }> }
 
-/** The views of a list as tabs with icons on the left; the search box, the filter button and other tools on the right; one ruled row. */
+/** The views of a list in a menu on the left; the search box, the filter button and other tools on the right; one ruled row. */
 export function ListToolbar({
   views,
   view,
@@ -154,43 +180,158 @@ export function ListToolbar({
     <ChipsHostProvider value={chips}>
       <div data-bleed="" className="order-[-2] flex flex-col">
         <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-grey-200 px-4 py-1.5 sm:px-8">
-          {views ? (
-            <div role="tablist" aria-label={t('Chế độ xem')} className="-ml-2 flex flex-wrap items-center gap-0.5">
-              {views.map((v) => {
-                const on = view === v.id
-                const Icon = v.icon
-                return (
-                  <button
-                    key={v.id}
-                    role="tab"
-                    type="button"
-                    aria-selected={on}
-                    onClick={() => onView?.(v.id)}
-                    className={cn(
-                      'flex h-8 items-center gap-1.5 rounded-md px-2 text-ui whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                      on ? 'bg-grey-100 text-ink' : 'text-muted-foreground hover:bg-grey-50 hover:text-ink',
-                    )}
-                  >
-                    {Icon ? <Icon className={cn('size-4', on ? 'text-ink' : 'text-text-tertiary')} /> : null}
-                    {v.label}
-                    {v.count ? <span className="text-caption text-text-tertiary tabular-nums">{v.count}</span> : null}
-                  </button>
-                )
-              })}
-            </div>
-          ) : (
-            <span />
-          )}
+          {views ? <ViewPicker views={views} view={view} onView={onView} /> : <SavedViewsOnly />}
           <div className="flex flex-wrap items-center gap-2">
             {search}
             {filters}
             {tools}
+            <StatsToggle />
             <ToolbarActions />
           </div>
         </div>
         <div ref={setChips} className="border-b border-grey-200 px-4 py-2 empty:hidden sm:px-8" />
       </div>
     </ChipsHostProvider>
+  )
+}
+
+/** "Số liệu": opens or folds the page's strip of key numbers; absent on a page without one. */
+function StatsToggle() {
+  const ui = useContext(ActionsHost)
+  if (!ui?.hasStats) return null
+  return (
+    <button
+      type="button"
+      aria-pressed={ui.stats}
+      onClick={() => ui.setStats(!ui.stats)}
+      className={cn(
+        'flex h-8 items-center gap-1.5 rounded-md border border-grey-200 px-2.5 text-ui outline-none hover:bg-grey-50 focus-visible:ring-2 focus-visible:ring-ring',
+        ui.stats ? 'bg-grey-100 text-ink' : 'bg-card text-ink',
+      )}
+    >
+      <ChartNoAxesColumnIcon className="size-4 text-text-tertiary" aria-hidden="true" />
+      {t('Số liệu')}
+    </button>
+  )
+}
+
+type SavedView = { name: string; search: string }
+const savedKey = (path: string) => `bb.views:${path}`
+function readSaved(path: string): SavedView[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(savedKey(path)) ?? '[]')
+    return Array.isArray(v) ? v : []
+  } catch {
+    return []
+  }
+}
+
+/** The views kept in this browser for this list: a name for the filters, search and sort in the address. */
+function useSavedViews() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [saved, setSaved] = useState(() => readSaved(location.pathname))
+  const write = (next: SavedView[]) => {
+    localStorage.setItem(savedKey(location.pathname), JSON.stringify(next))
+    setSaved(next)
+  }
+  return {
+    saved,
+    current: saved.find((v) => v.search === location.search),
+    open: (v: SavedView) => navigate({ pathname: location.pathname, search: v.search }),
+    save: () => {
+      const name = window.prompt(t('Tên view (lưu bộ lọc, tìm kiếm và cách sắp xếp đang dùng)'))?.trim()
+      if (name) write([...saved.filter((v) => v.name !== name), { name, search: location.search }])
+    },
+    remove: (name: string) => write(saved.filter((v) => v.name !== name)),
+  }
+}
+
+/**
+ * The views of a list in one menu, as in a CRM: the current view's name with a chevron; the page's own views (with their
+ * counts), then the views saved in this browser, and "Lưu view hiện tại" to name the filters in use.
+ */
+function ViewPicker({ views, view, onView }: { views: View[]; view?: string; onView?: (id: string) => void }) {
+  const saved = useSavedViews()
+  const active = views.find((v) => v.id === view)
+  const Icon = saved.current ? BookmarkIcon : active?.icon
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={t('Chế độ xem')}
+        className="-ml-2 flex h-8 items-center gap-1.5 rounded-md px-2 text-ui font-medium whitespace-nowrap text-ink outline-none hover:bg-grey-100 focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {Icon ? <Icon className="size-4 text-text-tertiary" /> : null}
+        {saved.current?.name ?? active?.label ?? t('Tất cả')}
+        {!saved.current && active?.count ? <span className="text-caption font-normal text-text-tertiary tabular-nums">{active.count}</span> : null}
+        <ChevronDownIcon className="size-3.5 text-text-tertiary" aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-64">
+        {views.map((v) => {
+          const VIcon = v.icon
+          const on = !saved.current && v.id === view
+          return (
+            <DropdownMenuItem key={v.id} onSelect={() => onView?.(v.id)} className="flex items-center gap-2">
+              {VIcon ? <VIcon className="size-4 text-text-tertiary" /> : <span className="size-4" />}
+              <span className="flex-1 truncate">{v.label}</span>
+              {v.count ? <span className="text-caption text-text-tertiary tabular-nums">{v.count}</span> : null}
+              {on ? <CheckIcon className="size-3.5" aria-hidden="true" /> : null}
+            </DropdownMenuItem>
+          )
+        })}
+        <SavedViewItems saved={saved} />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+/** On a list without views of its own, the saved views still get a small menu. */
+function SavedViewsOnly() {
+  const saved = useSavedViews()
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="-ml-2 flex h-8 items-center gap-1.5 rounded-md px-2 text-ui font-medium whitespace-nowrap text-ink outline-none hover:bg-grey-100 focus-visible:ring-2 focus-visible:ring-ring">
+        <BookmarkIcon className="size-4 text-text-tertiary" aria-hidden="true" />
+        {saved.current?.name ?? t('Tất cả')}
+        <ChevronDownIcon className="size-3.5 text-text-tertiary" aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-64">
+        <SavedViewItems saved={saved} first />
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+function SavedViewItems({ saved, first = false }: { saved: ReturnType<typeof useSavedViews>; first?: boolean }) {
+  return (
+    <>
+      {!first ? <DropdownMenuSeparator /> : null}
+      {saved.saved.length ? <DropdownMenuLabel className="font-normal text-text-tertiary">{t('View đã lưu')}</DropdownMenuLabel> : null}
+      {saved.saved.map((v) => (
+        <DropdownMenuItem key={v.name} onSelect={() => saved.open(v)} className="group flex items-center gap-2">
+          <BookmarkIcon className="size-4 text-text-tertiary" aria-hidden="true" />
+          <span className="flex-1 truncate">{v.name}</span>
+          {saved.current?.name === v.name ? <CheckIcon className="size-3.5" aria-hidden="true" /> : null}
+          <button
+            type="button"
+            aria-label={t('Xoá view {v0}', { v0: v.name })}
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              saved.remove(v.name)
+            }}
+            className="rounded-sm p-0.5 text-text-tertiary opacity-0 group-hover:opacity-100 hover:bg-grey-200 hover:text-ink focus-visible:opacity-100"
+          >
+            <XIcon className="size-3.5" />
+          </button>
+        </DropdownMenuItem>
+      ))}
+      <DropdownMenuItem onSelect={saved.save} className="flex items-center gap-2">
+        <PlusIcon className="size-4 text-text-tertiary" aria-hidden="true" />
+        {t('Lưu view hiện tại')}
+      </DropdownMenuItem>
+    </>
   )
 }
 

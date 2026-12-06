@@ -289,3 +289,25 @@
 [data-numbered] tbody { counter-reset: bb-row var(--bb-row-start, 0); }
 [data-numbered] tbody > tr[data-row] { counter-increment: bb-row; }
 [data-numbered] tbody > tr[data-row] .bb-rownum::before { content: counter(bb-row); }
+
+/* The workspace sidebar on a near-black ground (owner 2026-12-06), the content card light beside it. The sidebar re-points the
+   colours its rows use (ink, the three text greys, the grey fills, borders), so the same row classes read light on dark; menus
+   it opens are portalled out of it and stay light. */
+:root { --bb-sidebar: #141416; }
+.ws-sidebar {
+  --ink: #ededef;
+  --bb-text: #ededef;
+  --bb-text-secondary: #b9b9c0;
+  --bb-text-tertiary: #7d7d86;
+  --muted-foreground: #9b9ba3;
+  --grey-50: #1c1c1f;
+  --grey-100: #232326;
+  --grey-200: #2e2e33;
+  --grey-300: #3b3b41;
+  --border: #2a2a2f;
+  --input: #2e2e33;
+  --card: #1c1c1f;
+  --background: #1c1c1f;
+  --ring: #6b6b75;
+  color-scheme: dark;
+}

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { CheckIcon, ChevronDownIcon, CopyIcon, DownloadIcon, XIcon } from 'lucide-react'
+import { CheckIcon, ChevronDownIcon, CopyIcon, DownloadIcon, PlusIcon, XIcon } from 'lucide-react'
+import { useLocation } from 'react-router'
 import { cn } from '@/shared/lib/utils'
 import { intlLocale, t } from '@/shared/i18n'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from './dropdown-menu'
@@ -10,7 +11,8 @@ import { DenseContext, type DenseTableContext } from './table-context'
  * A dense list table from edge to edge, as in a CRM view: no frame, rows 36 px with 13 px text (the Table primitives read
  * `data-density`), a leading cell per row with a checkbox and a light row number (`start` continues it across pages), a small
  * icon before every column name, and a "Tính" row at the bottom that counts, sums or averages any column of the rows shown.
- * Selected rows can be copied or saved as CSV. `numbered={false}` leaves out the leading cell and the "Tính" row.
+ * Selected rows can be copied or saved as CSV. `numbered={false}` leaves out the leading cell and the "Tính" row. The "+" at the
+ * right end of the header row shows or hides columns, remembered per page in this browser.
  */
 export function DenseTable({ children, footer, numbered = true, start = 0 }: { children: ReactNode; footer?: ReactNode; numbered?: boolean; start?: number }) {
   const rows = useRef(new Map<string, HTMLTableRowElement>())
@@ -43,6 +45,8 @@ export function DenseTable({ children, footer, numbered = true, start = 0 }: { c
   const ctx = useMemo<DenseTableContext>(() => ({ rowHead: numbered, register, unregister, selected, toggle, toggleAll, all }), [numbered, register, unregister, selected, toggle, toggleAll, all])
 
   const frame = useRef<HTMLDivElement>(null)
+  const tableId = useId()
+  const hidden = useHiddenColumns()
   const chosen = () => [...rows.current.entries()].filter(([id]) => selected.has(id)).map(([, row]) => row)
 
   return (
@@ -53,10 +57,13 @@ export function DenseTable({ children, footer, numbered = true, start = 0 }: { c
         data-density="compact"
         data-list-table=""
         data-numbered={numbered ? '' : undefined}
+        data-table-id={tableId}
         style={start ? ({ '--bb-row-start': start } as CSSProperties) : undefined}
         className="relative border-b border-grey-200 bg-card"
       >
+        {hidden.list.length ? <style>{hideRule(tableId, hidden.list, numbered)}</style> : null}
         {children}
+        <ColumnPicker frame={frame} hidden={hidden} />
         {numbered ? <CalculateRow frame={frame} /> : null}
         {footer ? <div className="border-t border-grey-200 px-4 py-2 sm:px-8">{footer}</div> : null}
         {selected.size > 0 ? (
@@ -75,6 +82,85 @@ export function DenseTable({ children, footer, numbered = true, start = 0 }: { c
         ) : null}
       </div>
     </DenseContext.Provider>
+  )
+}
+
+/** A rule hiding the chosen columns (counted without the leading cell); rows spanning columns (a group, a note) keep their cell. */
+function hideRule(id: string, cols: number[], numbered: boolean) {
+  const at = (i: number) => i + (numbered ? 2 : 1)
+  return cols.map((i) => `[data-table-id="${id}"] tr:not(:has(> [colspan])) > :nth-child(${at(i)})`).join(', ') + ' { display: none; }'
+}
+
+/** The columns hidden on this page, by position, kept in this browser. */
+function useHiddenColumns() {
+  const { pathname } = useLocation()
+  const key = `bb.cols:${pathname}`
+  const [list, setList] = useState<number[]>(() => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) ?? '[]')
+      return Array.isArray(v) ? v.filter((n) => Number.isInteger(n)) : []
+    } catch {
+      return []
+    }
+  })
+  const toggle = (i: number) => {
+    const next = list.includes(i) ? list.filter((x) => x !== i) : [...list, i].sort((a, b) => a - b)
+    localStorage.setItem(key, JSON.stringify(next))
+    setList(next)
+  }
+  const reset = () => {
+    localStorage.removeItem(key)
+    setList([])
+  }
+  return { list, toggle, reset }
+}
+
+/** The "+" at the right end of the header row: every column with a tick, to show or hide it; at least one stays. */
+function ColumnPicker({ frame, hidden }: { frame: RefObject<HTMLDivElement | null>; hidden: ReturnType<typeof useHiddenColumns> }) {
+  const [cols, setCols] = useState<string[]>([])
+  const read = () => {
+    const head = frame.current?.querySelector<HTMLTableRowElement>('thead tr')
+    setCols(head ? [...head.cells].filter((c) => !c.classList.contains('bb-rowhead')).map((c) => c.textContent?.trim() || '') : [])
+  }
+  return (
+    <div className="absolute top-0 right-1 z-[1] flex h-9 items-center sm:right-2">
+      <DropdownMenu onOpenChange={(open) => open && read()}>
+        <DropdownMenuTrigger
+          aria-label={t('Hiện hoặc ẩn cột')}
+          title={t('Hiện hoặc ẩn cột')}
+          className="flex size-6 items-center justify-center rounded-md bg-grey-50 text-text-tertiary outline-none hover:bg-grey-200 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <PlusIcon className="size-3.5" aria-hidden="true" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="max-h-96 w-56 overflow-y-auto">
+          <DropdownMenuLabel className="font-normal text-text-tertiary">{t('Cột hiển thị')}</DropdownMenuLabel>
+          {cols.map((label, i) => {
+            const shown = !hidden.list.includes(i)
+            const last = shown && cols.length - hidden.list.length <= 1
+            return (
+              <DropdownMenuItem
+                key={i}
+                disabled={last}
+                onSelect={(e) => {
+                  e.preventDefault()
+                  hidden.toggle(i)
+                }}
+                className="flex items-center justify-between"
+              >
+                <span className="truncate">{label || t('Cột {v0}', { v0: i + 1 })}</span>
+                {shown ? <CheckIcon className="size-3.5" aria-hidden="true" /> : null}
+              </DropdownMenuItem>
+            )
+          })}
+          {hidden.list.length ? (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={hidden.reset}>{t('Hiện tất cả cột')}</DropdownMenuItem>
+            </>
+          ) : null}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   )
 }
 

@@ -104,7 +104,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
   const close = () => setNavOpen(false)
 
   return (
-    <div className="ws-root flex h-svh bg-pane text-body-sm text-ink">
+    <div className="ws-root flex h-svh bg-[var(--bb-sidebar)] text-body-sm text-ink">
       <a
         href="#main"
         className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-body-sm font-medium focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2 focus:ring-ring"
@@ -118,7 +118,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
       <aside
         inert={!wideNav && !navOpen}
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-60 shrink-0 flex-col bg-pane shadow-float transition-transform md:static md:z-auto md:translate-x-0 md:shadow-none md:transition-none',
+          'ws-sidebar fixed inset-y-0 left-0 z-40 flex w-60 shrink-0 flex-col bg-[var(--bb-sidebar)] text-ink shadow-float transition-transform md:static md:z-auto md:translate-x-0 md:shadow-none md:transition-none',
           navOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
