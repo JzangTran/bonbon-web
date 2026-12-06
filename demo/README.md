@@ -43,13 +43,48 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:t
 - `MESSAGE`, `REPLY`: câu khách hỏi và câu quán trả lời, mặc định trùng với bản mobile.
 - `CUSTOMER`: tên khách để chọn đúng hội thoại; bỏ trống thì mở hội thoại chưa đọc đầu tiên.
 
+## Đăng ký người bán
+`SELLER_EMAIL` là một email chưa đăng ký. Trên máy local, thư xác thực được đọc từ Mailpit (`MAILPIT_URL`, mặc định `http://localhost:8025`). reCAPTCHA thật thì người trình bày tự bấm.
+```powershell
+$env:SELLER_EMAIL='quan-moi@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:dang-ky-nguoi-ban
+```
+
+## Mở quán (nối tiếp đăng ký, trước duyệt quán)
+Điền 5 bước hồ sơ rồi gửi duyệt. Ảnh giấy tờ là ảnh mẫu trong `demo/fixtures/`. Số giấy tờ, mã số thuế và số tài khoản chỉ lấy từ biến môi trường:
+```powershell
+$env:OWNER_ID_NUMBER='...'; $env:TAX_CODE='...'; $env:BANK_ACCOUNT='...'; npm run demo:mo-quan
+```
+- Tuỳ chọn: `SHOP_NAME`, `OWNER_NAME`, `SHOP_PHONE`, `PROVINCE`, `WARD`, `ADDRESS`, `BUSINESS_ADDRESS`, `BANK` (mã ngân hàng, mặc định VCB).
+- `TAX_CODE` gồm 10 số, hoặc 12 số trùng `OWNER_ID_NUMBER`.
+
+## Thêm món (quán đã được duyệt)
+```powershell
+npm run demo:them-mon
+```
+- `DISH_NAME`, `DISH_PRICE`, `DISH_DESC`, `CATEGORY` (tên ngành hàng lá); bỏ trống thì dùng món mẫu và ngành hàng đầu tiên.
+
+## Thống kê quán
+```powershell
+npm run demo:thong-ke-quan
+```
+
+## Thống kê nền tảng (quản trị viên)
+```powershell
+$env:ADMIN_EMAIL='admin@example.com'; $env:ADMIN_PASSWORD='...'; npm run demo:thong-ke-nen-tang
+```
+
 ## Chuỗi demo đầy đủ
-1. `npm run demo:duyet-quan` (quản trị duyệt quán)
-2. `mobile/demo/dat-mon.yaml` (khách đặt món)
-3. `npm run demo:xac-nhan-don` (quán nhận đơn)
-4. `npm run demo:giao-don` (quán làm món và giao đi)
-5. `mobile/demo/nhan-hang.yaml` (khách xác nhận đã nhận món)
-6. `mobile/demo/danh-gia.yaml` (khách đánh giá quán)
-7. `npm run demo:tra-loi-danh-gia` (quán trả lời đánh giá)
-8. `mobile/demo/chat-voi-quan.yaml` cùng lúc với `npm run demo:tra-loi-chat` (khách chat với quán)
-9. `mobile/demo/huy-don.yaml` (khách huỷ đơn khi quán chưa chuẩn bị)
+1. `npm run demo:dang-ky-nguoi-ban` (người bán đăng ký)
+2. `npm run demo:mo-quan` (người bán gửi hồ sơ mở quán)
+3. `npm run demo:duyet-quan` (quản trị duyệt quán)
+4. `npm run demo:them-mon` (quán thêm món)
+5. `mobile/demo/dat-mon.yaml` (khách đặt món)
+6. `npm run demo:xac-nhan-don` (quán nhận đơn)
+7. `npm run demo:giao-don` (quán làm món và giao đi)
+8. `mobile/demo/nhan-hang.yaml` (khách xác nhận đã nhận món)
+9. `mobile/demo/danh-gia.yaml` (khách đánh giá quán)
+10. `npm run demo:tra-loi-danh-gia` (quán trả lời đánh giá)
+11. `mobile/demo/chat-voi-quan.yaml` cùng lúc với `npm run demo:tra-loi-chat` (khách chat với quán)
+12. `mobile/demo/huy-don.yaml` (khách huỷ đơn khi quán chưa chuẩn bị)
+13. `npm run demo:thong-ke-quan` (quán xem thống kê)
+14. `npm run demo:thong-ke-nen-tang` (quản trị xem thống kê nền tảng)

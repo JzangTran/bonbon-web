@@ -16,6 +16,8 @@ export default defineConfig({
     headless: false,
     viewport: { width: 1440, height: 900 },
     video: 'on',
+    // a step that cannot find its button fails within seconds instead of waiting out the whole demo
+    actionTimeout: 20_000,
     launchOptions: { slowMo: Number(process.env.DEMO_SLOWMO ?? 600), args: ['--start-maximized'] },
   },
   outputDir: './recordings',
