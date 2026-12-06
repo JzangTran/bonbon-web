@@ -3021,4 +3021,8 @@ export const EN: Record<string, string> = {
   "Đã điền số và họ tên từ mã QR trên ảnh. Hãy kiểm tra lại trước khi lưu.": "The number and name were filled in from the QR code in the photo. Check them before saving.",
   "Không đọc được mã QR trên ảnh, hãy nhập số và họ tên.": "The QR code in the photo could not be read. Enter the number and name.",
   "JPG, PNG hoặc WebP, tối đa 8 MB. Với CCCD gắn chip, số và họ tên tự điền từ mã QR trên ảnh.": "JPG, PNG or WebP, up to 8 MB. For a chip-based CCCD, the number and name are filled in from the QR code in the photo.",
+  "Xu hướng 8 tuần": "8-week trend",
+  "Chưa bán": "No sales yet",
+  "Số phần bán mỗi tuần, {v0} tuần gần nhất": "Portions sold each week, last {v0} weeks",
+  "{v0} phần trong {v1} tuần: {v2}": "{v0} portions in {v1} weeks: {v2}",
 }

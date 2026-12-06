@@ -10,9 +10,15 @@ import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { Input } from '@/shared/ui/input'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/shared/ui/dropdown-menu'
+import { useSession } from '@/entities/session'
+import { useDishTrends } from '@/entities/statistics'
+import { Sparkline, TrendChange } from '@/shared/ui/sparkline'
 import { DishSheet } from './dish-sheet'
 
 type Editing = { item: MenuItem | null; sectionId: string }
+
+/** Portions sold of each dish, week by week; null while unknown or when the member may not see the shop's numbers. */
+type Trends = { weeks: number; byDish: Map<string, number[]> } | null
 
 /** Moves {@code id} one place in {@code ids}; null when it cannot move that way. */
 function moved(ids: string[], id: string, by: -1 | 1): string[] | null {
@@ -31,6 +37,8 @@ export function MenuTab({ menu, groups, startNewDish = false, quick = false }: {
   const [editing, setEditing] = useState<Editing | null>(() => (startNewDish && firstSection ? { item: null, sectionId: firstSection } : null))
   const [adding, setAdding] = useState(false)
   const [name, setName] = useState('')
+  const { session } = useSession()
+  const trends = useDishTrends(!!session?.permissions.has('stats:read')).data ?? null
 
   const createSection = useMenuMutation(
     (sectionName: string) => api.POST('/api/merchant/menu-sections', { body: { name: sectionName } }),
@@ -57,6 +65,7 @@ export function MenuTab({ menu, groups, startNewDish = false, quick = false }: {
           key={section.id}
           section={section}
           quick={quick}
+          trends={trends}
           canUp={index > 0}
           canDown={index < sections.length - 1}
           onMove={(by) => {
@@ -116,6 +125,7 @@ export function MenuTab({ menu, groups, startNewDish = false, quick = false }: {
 function SectionCard({
   section,
   quick,
+  trends,
   canUp,
   canDown,
   onMove,
@@ -124,6 +134,7 @@ function SectionCard({
 }: {
   section: MenuSection
   quick: boolean
+  trends: Trends
   canUp: boolean
   canDown: boolean
   onMove: (by: -1 | 1) => void
@@ -207,6 +218,7 @@ function SectionCard({
               key={item.id}
               item={item}
               quick={quick}
+              trends={trends}
               canUp={index > 0}
               canDown={index < items.length - 1}
               onMove={(by) => {
@@ -227,6 +239,7 @@ const formatTime = (iso: string) => new Date(iso).toLocaleTimeString(intlLocale,
 function DishRow({
   item,
   quick,
+  trends,
   canUp,
   canDown,
   onMove,
@@ -234,6 +247,7 @@ function DishRow({
 }: {
   item: MenuItem
   quick: boolean
+  trends: Trends
   canUp: boolean
   canDown: boolean
   onMove: (by: -1 | 1) => void
@@ -269,6 +283,7 @@ function DishRow({
           <p className="text-caption text-muted-foreground">{t('Còn ')}{item.stockQuantity}{t(' phần')}</p>
         ) : null}
       </div>
+      {trends ? <DishTrend weeks={trends.weeks} values={trends.byDish.get(item.id!)} /> : null}
       <span className="w-28 text-right font-medium tabular-nums">{formatVnd(item.price)}</span>
       {switchedOff ? (
         <Button variant="secondary" size="sm" aria-pressed={false} disabled={toggle.isPending} onClick={() => toggle.mutate({ status: 'AVAILABLE' })}
@@ -322,5 +337,23 @@ function DishRow({
         </Button>
       </div>
     </li>
+  )
+}
+
+/** The dish's portions sold week by week as a small line, with the last four weeks against the four before; a dash if none sold. */
+function DishTrend({ weeks, values }: { weeks: number; values: number[] | undefined }) {
+  const series = values ?? Array<number>(weeks).fill(0)
+  const total = series.reduce((a, b) => a + b, 0)
+  return (
+    <div className="flex w-40 shrink-0 items-center justify-end gap-2 text-caption" title={t('Số phần bán mỗi tuần, {v0} tuần gần nhất', { v0: weeks })}>
+      {total > 0 ? (
+        <>
+          <Sparkline values={series} label={t('{v0} phần trong {v1} tuần: {v2}', { v0: total, v1: weeks, v2: series.join(', ') })} />
+          <span className="w-12 text-right"><TrendChange values={series} /></span>
+        </>
+      ) : (
+        <span className="text-text-tertiary">{t('Chưa bán')}</span>
+      )}
+    </div>
   )
 }
