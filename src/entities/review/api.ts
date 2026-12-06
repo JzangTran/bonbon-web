@@ -136,3 +136,17 @@ export function useModerationActions() {
   })
   return { hide, unhide }
 }
+
+/** A shop's public reviews (newest first, with the shop's reply), for customers; no sign-in needed. */
+export function useShopReviews(vendorId: string | undefined, page = 0, size = 10) {
+  return useQuery({
+    queryKey: [...REVIEWS_KEY, 'shop', vendorId, page, size],
+    enabled: !!vendorId,
+    placeholderData: keepPreviousData,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/vendors/{id}/reviews', { params: { path: { id: vendorId! }, query: { page, size } } })
+      if (error || !data) throw error
+      return data
+    },
+  })
+}

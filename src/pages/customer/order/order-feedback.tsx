@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { StarIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { MY_ORDERS_KEY, type OrderDetail } from '@/entities/customer-order'
+import { ShopReply } from '@/entities/review'
 import { api, problemMessage } from '@/shared/api'
 import { t } from '@/shared/i18n'
 import { cn } from '@/shared/lib/utils'
@@ -82,6 +83,7 @@ export function OrderFeedback({ order }: { order: OrderDetail }) {
         <div className="flex flex-col gap-2">
           <Stars value={order.review.rating ?? 0} />
           {review.data?.comment ? <p className="text-body-sm">{review.data.comment}</p> : null}
+          <ShopReply reply={review.data?.reply} />
           {order.review.hidden ? <p className="text-caption text-text-tertiary">{t('Đánh giá này đang bị ẩn.')}</p> : null}
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={startEdit}>
