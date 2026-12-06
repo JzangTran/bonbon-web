@@ -54,7 +54,7 @@ export function useAdminNavCounts(): Record<string, number | undefined> {
 /** The seller's: new orders waiting to be taken, cases waiting for the shop's answer, unread chats, reviews without a reply. */
 export function useSellerNavCounts(enabled: boolean): Record<string, number | undefined> {
   const { session } = useSession()
-  const can = (p: string) => enabled && (!session?.team || !!session?.permissions.has(p))
+  const can = (p: string) => enabled && !!session?.permissions.has(p)
   // the same filter as the orders page, so both share one query and its refreshes
   const fresh = useShopOrders({ statuses: ['PLACED'], oldestFirst: true }, false, can('order:read'))
   const cases = useShopCases('AWAITING_SHOP', 0, 1, can('order:read'))

@@ -16,7 +16,7 @@ import { Button } from '@/shared/ui/button'
 export function SellerBankAccountPage() {
   const shop = useShop()
   const { session } = useSession()
-  const canChange = (session?.permissions.has('vendor:create') ?? false) && !session?.team
+  const canChange = (session?.permissions.has('vendor:create') ?? false)
   const [changing, setChanging] = useState(false)
   if (shop.isPending) return <Skeleton className="h-48 max-w-2xl" />
   if (shop.isError) return <FormError message={problemMessage(shop.error)} />

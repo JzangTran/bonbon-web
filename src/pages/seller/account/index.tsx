@@ -5,10 +5,9 @@ import { ENGLISH_ENABLED, t } from '@/shared/i18n'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card'
 import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { PasswordCard, ProfileCard, SessionsCard, useProfile } from '@/features/account-settings'
-import { MainAccountTab } from './main-account-tab'
 import { PrivacyTab } from './privacy-tab'
 
-type Tab = 'profile' | 'security' | 'team' | 'privacy'
+type Tab = 'profile' | 'security' | 'privacy'
 
 /** The person's account, one job a tab: who they are, how they sign in, the main account and its links, their personal data, and leaving. */
 export function SellerAccountPage() {
@@ -41,7 +40,6 @@ export function SellerAccountPage() {
           <SessionsCard hasPassword={hasPassword} loginPath={merchantPath('/login')} />
         </div>
       ) : null}
-      {tab === 'team' ? <MainAccountTab /> : null}
       {tab === 'privacy' ? <PrivacyTab /> : null}
     </div>
   )
