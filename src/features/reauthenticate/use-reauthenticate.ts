@@ -24,14 +24,9 @@ export function useReauthenticate() {
         signIn({ accessToken: data.accessToken, userId: data.userId, email: data.email ?? session.email, name: data.name ?? session.name, role: 'ADMIN' })
         return null
       }
-      const { data, error } = await api.POST('/api/auth/login', { body: { email: session.email, password } })
+      const { data, error } = await api.POST('/api/auth/login', { body: { email: session.email, password, role: session.role } })
       if (!data) return problemMessage(error, t('Mật khẩu không đúng.'))
-      let login = data
-      if (data.needsRoleSelection && data.roleToken) {
-        const { data: picked, error: pickError } = await api.POST('/api/auth/select-role', { body: { role: session.role, roleToken: data.roleToken } })
-        if (!picked) return problemMessage(pickError as unknown)
-        login = picked
-      }
+      const login = data
       const tokens = login.tokens
       if (!tokens?.accessToken || !login.user?.id) return t('Không đăng nhập lại được, hãy thử lại.')
       signIn({
