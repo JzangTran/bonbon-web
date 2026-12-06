@@ -1,10 +1,12 @@
-import { createContext, useContext, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { SearchIcon } from 'lucide-react'
+import { CheckIcon, Rows3Icon, SearchIcon } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import { t } from '@/shared/i18n'
 import { ChipsHostProvider } from './filter-panel'
 import { Input } from './input'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './dropdown-menu'
+import { DenseContext } from './table-context'
 import { TopBarActions, TopBarTitle } from './workspace-slots'
 
 /**
@@ -227,18 +229,7 @@ export function ListSearch({ value, onChange, placeholder, label }: { value: str
   )
 }
 
-/**
- * A dense table from edge to edge: no frame, rows 36 px with 13 px text (the Table primitives read `data-density`), and a
- * light row number before the first column unless `numbered` is false (index.css draws it; `start` continues it across pages).
- */
-export function DenseTable({ children, footer, numbered = true, start = 0 }: { children: ReactNode; footer?: ReactNode; numbered?: boolean; start?: number }) {
-  return (
-    <div data-bleed="" data-density="compact" data-list-table="" data-numbered={numbered ? '' : undefined} style={start ? ({ '--bb-row-start': start } as CSSProperties) : undefined} className="border-b border-grey-200 bg-card">
-      {children}
-      {footer ? <div className="border-t border-grey-200 px-4 py-2 sm:px-8">{footer}</div> : null}
-    </div>
-  )
-}
+export { DenseTable, TableGroup } from './dense-table'
 
 /** A status label: tinted background in the status colour (green, blue, amber, red; never the brand), regular weight, 12 px. */
 export function StatusPill({ children, className }: { children: ReactNode; className?: string }) {
@@ -247,9 +238,11 @@ export function StatusPill({ children, className }: { children: ReactNode; class
 
 /** The loading and empty rows of a dense table body. */
 export function RowsState({ pending, empty, cols, emptyText }: { pending: boolean; empty: boolean; cols: number; emptyText: string }) {
+  const head = useContext(DenseContext)?.rowHead ? <td className="bb-rowhead" /> : null
   if (pending)
     return Array.from({ length: 6 }, (_, i) => (
       <tr key={i} className="border-b border-grey-100">
+        {head}
         <td colSpan={cols} className="px-4 py-2.5">
           <div className="h-4 animate-pulse rounded-sm bg-grey-100" />
         </td>
@@ -258,10 +251,36 @@ export function RowsState({ pending, empty, cols, emptyText }: { pending: boolea
   if (empty)
     return (
       <tr>
+        {head}
         <td colSpan={cols} className="px-4 py-10 text-center text-ui text-muted-foreground">
           {emptyText}
         </td>
       </tr>
     )
   return null
+}
+
+/** The "Nhóm" tool of the views row: which field the rows are grouped by (the rows shown on this page). */
+export function ListGroupBy({ options, value, onChange }: { options: { id: string; label: string }[]; value: string; onChange: (id: string) => void }) {
+  const current = options.find((o) => o.id === value)
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="flex h-8 items-center gap-1.5 rounded-md border border-grey-200 bg-card px-2.5 text-ui text-ink outline-none hover:bg-grey-50 focus-visible:ring-2 focus-visible:ring-ring">
+        <Rows3Icon className="size-4 text-text-tertiary" aria-hidden="true" />
+        {current ? t('Nhóm: {v0}', { v0: current.label }) : t('Nhóm')}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuItem onSelect={() => onChange('')} className="flex items-center justify-between">
+          {t('Không nhóm')}
+          {!current ? <CheckIcon className="size-3.5" aria-hidden="true" /> : null}
+        </DropdownMenuItem>
+        {options.map((o) => (
+          <DropdownMenuItem key={o.id} onSelect={() => onChange(o.id)} className="flex items-center justify-between">
+            {o.label}
+            {o.id === value ? <CheckIcon className="size-3.5" aria-hidden="true" /> : null}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
 }

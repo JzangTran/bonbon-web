@@ -18,7 +18,7 @@ import { usePaging } from '@/shared/lib/use-paging'
 import { bool, num, text, useFilters } from '@/shared/lib/use-filters'
 import { FilterChoice, FilterDates, FilterPanel, FilterSelect, FilterSort, FilterYesNo } from '@/shared/ui/filter-panel'
 import { useProvinces } from '@/entities/geo'
-import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill, type View } from '@/shared/ui/list-page'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill, TableGroup, ListGroupBy, type View } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { intlLocale, t } from '@/shared/i18n'
 
@@ -116,6 +116,7 @@ function Directory() {
     createdTo: text(v.createdTo),
     sort: text(v.sort),
   })
+  const [groupBy, setGroupBy] = useState('')
   const data = merchants.data
   const items = data?.items ?? []
   const total = data?.total ?? 0
@@ -172,6 +173,16 @@ function Directory() {
         view={status}
         onView={(id) => f.set('status', id === 'APPROVED' ? '' : id)}
         search={<ListSearch value={q} onChange={(x) => f.set('q', x)} placeholder={t('Tên, phường, tỉnh')} label={t('Tìm cửa hàng')} />}
+        tools={
+          <ListGroupBy
+            options={[
+              { id: 'province', label: t('Tỉnh, thành phố') },
+              { id: 'status', label: t('Trạng thái') },
+            ]}
+            value={groupBy}
+            onChange={setGroupBy}
+          />
+        }
         filters={
           <FilterPanel active={active} onReset={resetFilters}>
             <FilterSelect
@@ -243,9 +254,15 @@ function Directory() {
                 </TableCell>
               </TableRow>
             ) : null}
-            {items.map((m) => (
-              <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />
-            ))}
+            {groupBy
+              ? groupRows(items, (m) => (groupBy === 'status' ? (STATUS_BADGE[m.status ?? '']?.label ?? m.status ?? '—') : m.province || t('Chưa có tỉnh'))).map(([key, rows]) => (
+                  <TableGroup key={key} label={key} count={rows.length}>
+                    {rows.map((m) => (
+                      <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />
+                    ))}
+                  </TableGroup>
+                ))
+              : items.map((m) => <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />)}
           </TableBody>
         </Table>
       </DenseTable>
@@ -372,4 +389,14 @@ function Coverage() {
       ) : null}
     </div>
   )
+}
+
+/** The rows in groups by a key, in the order each key first appears. */
+function groupRows<T>(rows: T[], key: (row: T) => string): [string, T[]][] {
+  const groups = new Map<string, T[]>()
+  for (const row of rows) {
+    const k = key(row)
+    groups.set(k, [...(groups.get(k) ?? []), row])
+  }
+  return [...groups]
 }

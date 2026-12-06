@@ -257,35 +257,33 @@
   .bb-wiggle { animation: none; }
 }
 
-/* Edge-to-edge list tables (shared/ui/list-page DenseTable): the first and last cells line up with the page's side margin, and
-   a numbered table shows a light row number before the first column. Unlayered, so it wins over the cells' own padding. */
+/* Edge-to-edge list tables (shared/ui/dense-table): the first and last cells line up with the page's side margin; the leading
+   cell of a row holds its checkbox and a light row number (a CSS counter, so it needs no data from the page). Unlayered, so it
+   wins over the cells' own padding. */
 [data-list-table] tr > :first-child { padding-left: 1rem; }
 [data-list-table] tr > :last-child { padding-right: 1rem; }
 @media (min-width: 40rem) {
   [data-list-table] tr > :first-child { padding-left: 2rem; }
   [data-list-table] tr > :last-child { padding-right: 2rem; }
 }
-[data-numbered] tbody { counter-reset: bb-row var(--bb-row-start, 0); }
-[data-numbered] tr > :first-child:not([colspan]) { position: relative; padding-left: 3.25rem; }
-@media (min-width: 40rem) {
-  [data-numbered] tr > :first-child:not([colspan]) { padding-left: 4.25rem; }
-}
-[data-numbered] tbody > tr:has(> td:not([colspan])) { counter-increment: bb-row; }
-[data-numbered] tbody > tr > td:first-child:not([colspan])::before,
-[data-numbered] thead > tr > th:first-child:not([colspan])::before {
-  content: counter(bb-row);
-  position: absolute;
-  top: 50%;
-  left: 1rem;
-  width: 1.75rem;
-  transform: translateY(-50%);
+[data-list-table] .bb-rowhead { width: 1%; padding-right: 0.5rem; white-space: nowrap; }
+[data-list-table] .bb-rowhead > * { vertical-align: middle; }
+[data-list-table] .bb-rowhead + * { padding-left: 0.5rem; }
+[data-list-table] .bb-rownum {
+  display: inline-block;
+  min-width: 1.75rem;
+  margin-left: 0.75rem;
   color: var(--bb-text-tertiary);
   font-size: 0.75rem;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
+  text-align: left;
 }
-[data-numbered] thead > tr > th:first-child:not([colspan])::before { content: '#'; }
-@media (min-width: 40rem) {
-  [data-numbered] tbody > tr > td:first-child:not([colspan])::before,
-  [data-numbered] thead > tr > th:first-child:not([colspan])::before { left: 2rem; }
-}
+[data-list-table] .bb-rowcheck { opacity: 0.35; transition: opacity 120ms; }
+[data-list-table] tr:hover .bb-rowcheck,
+[data-list-table] .bb-rowcheck:checked,
+[data-list-table] .bb-rowcheck:indeterminate,
+[data-list-table] .bb-rowcheck:focus-visible { opacity: 1; }
+[data-numbered] tbody { counter-reset: bb-row var(--bb-row-start, 0); }
+[data-numbered] tbody > tr[data-row] { counter-increment: bb-row; }
+[data-numbered] tbody > tr[data-row] .bb-rownum::before { content: counter(bb-row); }
