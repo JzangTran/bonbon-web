@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type OrderCase = components['schemas']['OrderCase']
@@ -15,14 +16,17 @@ export const CASES_KEY = ['order-cases'] as const
 
 // --- the administrators' queue
 
-export function useAdminCases(status: CaseStatus, page: number, enabled: boolean, size = 25) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type AdminCaseFilters = ListFilters<'/api/admin/order-cases', 'status'>
+
+export function useAdminCases(status: CaseStatus, page: number, enabled: boolean, size = 25, filters: AdminCaseFilters = {}) {
   return useQuery({
-    queryKey: [...CASES_KEY, 'admin', status, page, size],
+    queryKey: [...CASES_KEY, 'admin', status, page, size, filters],
     enabled,
     placeholderData: keepPreviousData,
     refetchInterval: 30_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/order-cases', { params: { query: { status, page, size } } })
+      const { data, error } = await api.GET('/api/admin/order-cases', { params: { query: { status, page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },

@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
-import { useAreaCoverage, useMerchants, type MerchantRow, type MerchantStatus } from '@/entities/merchant-directory'
+import { Link, useNavigate } from 'react-router'
+import { useAreaCoverage, useMerchantSummary, useMerchants, type MerchantRow, type MerchantStatus } from '@/entities/merchant-directory'
 import { useSession } from '@/entities/session'
 import { problemMessage } from '@/shared/api'
-import { formatDateTime } from '@/shared/lib/format'
+import { formatDay } from '@/shared/lib/format'
 import { cn } from '@/shared/lib/utils'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { Input } from '@/shared/ui/input'
@@ -15,6 +14,11 @@ import { PageTabs } from '@/shared/ui/workspace-slots'
 import { consolePath } from '@/shared/config/sites'
 import { Pagination } from '@/shared/ui/pagination'
 import { usePaging } from '@/shared/lib/use-paging'
+import { bool, num, text, useFilters } from '@/shared/lib/use-filters'
+import { FilterChoice, FilterDates, FilterPanel, FilterSelect, FilterSort, FilterYesNo } from '@/shared/ui/filter-panel'
+import { useProvinces } from '@/entities/geo'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { intlLocale, t } from '@/shared/i18n'
 
 const STATUS_TABS: { id: MerchantStatus; label: string }[] = [
@@ -51,13 +55,7 @@ export function AdminMerchantsPage() {
   if (!allowed) return <p className="text-muted-foreground">{t('Bạn không có quyền xem danh sách cửa hàng.')}</p>
 
   return (
-    <div className="flex max-w-5xl flex-col gap-10">
-      <div>
-        <h1 className="text-title-1">{t('Cửa hàng')}</h1>
-        <p className="text-body-sm text-muted-foreground">
-          {t('Danh sách mọi cửa hàng đã gửi hồ sơ và vùng phủ thực tế. Muốn xử lý hồ sơ chờ duyệt, vào mục Duyệt cửa hàng.')}
-        </p>
-      </div>
+    <ListPage>
       <PageTabs
         label={t('Cửa hàng')}
         tabs={[
@@ -68,97 +66,236 @@ export function AdminMerchantsPage() {
         onValueChange={(id) => setTab(id as Tab)}
       />
       {tab === 'list' ? <Directory /> : <Coverage />}
-    </div>
+    </ListPage>
   )
 }
+
+const FILTERS = ['province', 'rating', 'acceptingOrders', 'restricted', 'commissionDebt', 'minPoints', 'minOrders', 'createdFrom', 'createdTo', 'sort'] as const
+const KEYS = ['status', 'q', ...FILTERS] as const
+
+/** "4" is 4 stars and up, "low" below 3 stars, "none" no review yet. */
+const RATING_OPTIONS = [
+  { value: '4.5', label: t('Từ 4,5★') },
+  { value: '4', label: t('Từ 4★') },
+  { value: '3', label: t('Từ 3★') },
+  { value: 'low', label: t('Dưới 3★') },
+  { value: 'none', label: t('Chưa có') },
+]
+const SORTS = [
+  { value: 'newest', label: t('Mới tạo trước') },
+  { value: 'oldest', label: t('Cũ trước') },
+  { value: 'rating', label: t('Đánh giá cao trước') },
+  { value: 'orders', label: t('Nhiều đơn đã giao trước') },
+  { value: 'points', label: t('Nhiều điểm phạt trước') },
+  { value: 'name', label: t('Tên A–Z') },
+]
 
 function Directory() {
-  const [status, setStatus] = useState<MerchantStatus>('APPROVED')
-  const [search, setSearch] = useState('')
-  const [q, setQ] = useState('')
   const paging = usePaging()
-  const merchants = useMerchants(status, q, paging.page, true, paging.size)
+  const f = useFilters(KEYS, paging.reset)
+  const v = f.values
+  const active = f.active - (v.status ? 1 : 0) - (v.q ? 1 : 0)
+  const resetFilters = () => f.setMany(Object.fromEntries(FILTERS.map((k) => [k, ''])))
+  const status = (v.status || 'APPROVED') as MerchantStatus
+  const q = v.q
+  const provinces = useProvinces()
+  const summary = useMerchantSummary(true)
+  const navigate = useNavigate()
+  const merchants = useMerchants(status, q, paging.page, true, paging.size, {
+    province: text(v.province),
+    minRating: v.rating === 'low' || v.rating === 'none' ? undefined : num(v.rating),
+    maxRating: v.rating === 'low' ? 2.99 : undefined,
+    unrated: v.rating === 'none' ? true : undefined,
+    acceptingOrders: bool(v.acceptingOrders),
+    restricted: bool(v.restricted),
+    commissionDebt: bool(v.commissionDebt),
+    minPoints: num(v.minPoints),
+    minOrders: num(v.minOrders),
+    createdFrom: text(v.createdFrom),
+    createdTo: text(v.createdTo),
+    sort: text(v.sort),
+  })
   const data = merchants.data
+  const items = data?.items ?? []
   const total = data?.total ?? 0
+  const s = summary.data
+  const n = (x?: number) => (x ?? 0).toLocaleString(intlLocale)
+  const show = (next: Partial<Record<(typeof KEYS)[number], string>>) => f.setMany({ ...Object.fromEntries(KEYS.map((k) => [k, ''])), q, ...next, status: next.status === 'APPROVED' ? '' : next.status })
 
   return (
-    <div className="flex flex-col gap-4">
-      <form
-        className="flex flex-wrap items-center gap-2"
-        onSubmit={(e) => {
-          e.preventDefault()
-          setQ(search)
-          paging.reset()
-        }}
-      >
-        <Input className="max-w-xs" type="search" placeholder={t('Tìm theo tên, phường, tỉnh')} aria-label={t('Tìm cửa hàng')} value={search} onChange={(e) => setSearch(e.target.value)} />
-        <Button type="submit" variant="outline">
-          {t('Tìm')}
-        </Button>
-      </form>
-      <div className="flex flex-wrap gap-1" role="group" aria-label={t('Trạng thái')}>
-        {STATUS_TABS.map((tItem) => (
-          <Button
-            key={tItem.id}
-            size="sm"
-            variant={status === tItem.id ? 'default' : 'outline'}
-            aria-pressed={status === tItem.id}
-            onClick={() => {
-              setStatus(tItem.id)
-              paging.reset()
-            }}
-          >
-            {tItem.label}
-          </Button>
-        ))}
-      </div>
+    <>
+      <ListHeader title={t('Cửa hàng')} count={total} hint={t('Muốn xử lý hồ sơ chờ duyệt, vào mục Duyệt cửa hàng.')} />
+      <StatStrip
+        loading={summary.isPending}
+        stats={[
+          {
+            label: t('Đang hoạt động'),
+            value: n(s?.approved),
+            hint: s?.approvedLast30Days ? t('+{v0} trong 30 ngày', { v0: s.approvedLast30Days }) : undefined,
+            tone: 'success',
+            onClick: () => show({ status: 'APPROVED' }),
+          },
+          {
+            label: t('Tạm ngưng nhận đơn'),
+            value: n(s?.notAccepting),
+            hint: t('Quán đang hoạt động'),
+            onClick: () => show({ status: 'APPROVED', acceptingOrders: 'false' }),
+            active: status === 'APPROVED' && v.acceptingOrders === 'false',
+          },
+          {
+            label: t('Chờ duyệt'),
+            value: n(s?.pending),
+            hint: s?.pendingOver48h ? t('{v0} hồ sơ quá 48 giờ', { v0: s.pendingOver48h }) : t('Không hồ sơ nào trễ'),
+            tone: s?.pendingOver48h ? 'danger' : undefined,
+            onClick: () => show({ status: 'PENDING' }),
+            active: status === 'PENDING' && !active,
+          },
+          {
+            label: t('Nợ hoa hồng'),
+            value: n(s?.commissionDebt),
+            hint: s?.restricted ? t('{v0} quán bị hạn chế hiển thị', { v0: s.restricted }) : undefined,
+            tone: s?.commissionDebt ? 'warning' : undefined,
+            onClick: () => show({ status: 'APPROVED', commissionDebt: 'true' }),
+            active: v.commissionDebt === 'true',
+          },
+          {
+            label: t('Bị đình chỉ'),
+            value: n(s?.suspended),
+            onClick: () => show({ status: 'SUSPENDED' }),
+            active: status === 'SUSPENDED' && !active,
+          },
+        ]}
+      />
+      <ListToolbar
+        views={STATUS_TABS}
+        view={status}
+        onView={(id) => f.set('status', id === 'APPROVED' ? '' : id)}
+        search={<ListSearch value={q} onChange={(x) => f.set('q', x)} placeholder={t('Tên, phường, tỉnh')} label={t('Tìm cửa hàng')} />}
+        filters={
+          <FilterPanel active={active} onReset={resetFilters}>
+            <FilterSelect
+              label={t('Tỉnh, thành phố')}
+              options={(provinces.data ?? []).map((p) => ({ value: p.name, label: p.name }))}
+              value={v.province}
+              onChange={(x) => f.set('province', x)}
+            />
+            <FilterChoice label={t('Điểm đánh giá')} options={RATING_OPTIONS} value={v.rating} onChange={(x) => f.set('rating', x)} />
+            <FilterYesNo label={t('Nhận đơn')} yes={t('Đang nhận')} no={t('Tạm ngưng')} value={v.acceptingOrders} onChange={(x) => f.set('acceptingOrders', x)} />
+            <FilterYesNo label={t('Hạn chế hiển thị')} yes={t('Bị hạn chế')} no={t('Không')} value={v.restricted} onChange={(x) => f.set('restricted', x)} />
+            <FilterYesNo label={t('Hoa hồng quá hạn')} yes={t('Đang nợ')} no={t('Không nợ')} value={v.commissionDebt} onChange={(x) => f.set('commissionDebt', x)} />
+            <FilterChoice
+              label={t('Điểm phạt còn hiệu lực')}
+              options={[
+                { value: '1', label: t('Từ 1') },
+                { value: '3', label: t('Từ 3') },
+                { value: '6', label: t('Từ 6') },
+              ]}
+              value={v.minPoints}
+              onChange={(x) => f.set('minPoints', x)}
+            />
+            <FilterChoice
+              label={t('Đơn đã giao')}
+              allLabel={t('Bất kỳ')}
+              options={[
+                { value: '10', label: t('Từ 10') },
+                { value: '50', label: t('Từ 50') },
+                { value: '100', label: t('Từ 100') },
+              ]}
+              value={v.minOrders}
+              onChange={(x) => f.set('minOrders', x)}
+            />
+            <FilterDates label={t('Ngày tạo')} from={v.createdFrom} to={v.createdTo} onChange={(a, b) => f.setMany({ createdFrom: a, createdTo: b })} />
+            <FilterSort options={SORTS} value={v.sort} onChange={(x) => f.set('sort', x)} />
+          </FilterPanel>
+        }
+      />
       {merchants.isError ? <FormError message={problemMessage(merchants.error)} /> : null}
-      {merchants.isPending ? <Skeleton className="h-32" /> : null}
-      {data && (data.items ?? []).length === 0 ? <Card className="p-6 text-muted-foreground">{q ? t('Không có cửa hàng nào khớp.') : t('Chưa có cửa hàng nào ở mục này.')}</Card> : null}
-      <ul className="flex flex-col gap-2">
-        {(data?.items ?? []).map((m) => (
-          <MerchantItem key={m.vendorId} m={m} />
-        ))}
-      </ul>
-      <Pagination paging={paging} total={total} />
-    </div>
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Cửa hàng')}</TableHead>
+              <TableHead>{t('Khu vực')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead className="text-right">{t('Đánh giá')}</TableHead>
+              <TableHead className="text-right">{t('Đơn đã giao')}</TableHead>
+              <TableHead className="text-right">{t('Điểm phạt')}</TableHead>
+              <TableHead className="text-right">{t('Bán kính')}</TableHead>
+              <TableHead>{t('Cần chú ý')}</TableHead>
+              <TableHead className="text-right">{t('Ngày tạo')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {merchants.isPending
+              ? Array.from({ length: 8 }, (_, i) => (
+                  <TableRow key={i}>
+                    <TableCell colSpan={9}>
+                      <Skeleton className="h-4" />
+                    </TableCell>
+                  </TableRow>
+                ))
+              : null}
+            {data && items.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={9} className="py-10 text-center text-muted-foreground">
+                  {q || active ? t('Không có cửa hàng nào khớp.') : t('Chưa có cửa hàng nào ở mục này.')}
+                </TableCell>
+              </TableRow>
+            ) : null}
+            {items.map((m) => (
+              <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />
+            ))}
+          </TableBody>
+        </Table>
+      </DenseTable>
+    </>
   )
 }
 
-function MerchantItem({ m }: { m: MerchantRow }) {
+function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) {
   const badge = STATUS_BADGE[m.status ?? ''] ?? { label: m.status ?? '', className: '' }
-  const place = [m.ward, m.province].filter(Boolean).join(', ')
   const flags = [
-    m.performanceRestricted ? t('Bị hạn chế hiển thị') : null,
+    m.performanceRestricted ? t('Hạn chế hiển thị') : null,
     m.commissionStage && COMMISSION_STAGE[m.commissionStage] ? COMMISSION_STAGE[m.commissionStage] : null,
     m.suspension === 'SCHEDULED' ? t('Có lịch đình chỉ') : null,
-  ].filter(Boolean)
+  ].filter((x): x is string => !!x)
   return (
-    <li>
-      <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block rounded-sm border bg-card p-4 hover:bg-muted/50">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-semibold">
-            {m.name ?? t('Chưa đặt tên')} <Badge className={cn('ml-2', badge.className)}>{badge.label}</Badge>
-          </p>
-          <p className="text-body-sm text-muted-foreground">
-            {m.ratingAverage !== undefined && m.ratingAverage !== null ? `★ ${m.ratingAverage.toLocaleString(intlLocale, { maximumFractionDigits: 1 })} (${m.ratingCount})` : t('Chưa có đánh giá')}
-          </p>
-        </div>
-        <p className="mt-1 text-body-sm text-muted-foreground">
-          {place || t('Chưa có địa chỉ')}{t(' · bán kính ')}{m.deliveryRadiusKm ?? '—'} km · {(m.deliveredOrders ?? 0).toLocaleString(intlLocale)}{t(' đơn đã giao ·')}{' '}
-          {m.activePoints ? t('{v0} điểm phạt', { v0: m.activePoints }) : t('không có điểm phạt')}{t(' · tạo ')}{formatDateTime(m.createdAt)}
-        </p>
-        {flags.length > 0 ? (
-          <p className="mt-2 flex flex-wrap gap-1.5">
-            {flags.map((f) => (
-              <Badge key={f} className="bg-warning-subtle text-warning-fg">
-                {f}
-              </Badge>
+    <TableRow className="cursor-pointer" onClick={onOpen}>
+      <TableCell className="max-w-64">
+        <Link to={consolePath(`/merchants/${m.vendorId}`)} className="block truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+          {m.name ?? t('Chưa đặt tên')}
+        </Link>
+      </TableCell>
+      <TableCell className="max-w-56 truncate text-muted-foreground">{[m.ward, m.province].filter(Boolean).join(', ') || '—'}</TableCell>
+      <TableCell>
+        <StatusPill className={badge.className}>{badge.label}</StatusPill>
+      </TableCell>
+      <TableCell className="text-right tabular-nums">
+        {m.ratingAverage !== undefined && m.ratingAverage !== null ? (
+          <>
+            {m.ratingAverage.toLocaleString(intlLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+            <span className="text-muted-foreground"> ★ · {m.ratingCount}</span>
+          </>
+        ) : (
+          <span className="text-muted-foreground">—</span>
+        )}
+      </TableCell>
+      <TableCell className="text-right tabular-nums">{(m.deliveredOrders ?? 0).toLocaleString(intlLocale)}</TableCell>
+      <TableCell className={cn('text-right tabular-nums', m.activePoints ? 'font-semibold text-warning-fg' : 'text-muted-foreground')}>{m.activePoints || '—'}</TableCell>
+      <TableCell className="text-right tabular-nums text-muted-foreground">{m.deliveryRadiusKm !== undefined && m.deliveryRadiusKm !== null ? `${m.deliveryRadiusKm} km` : '—'}</TableCell>
+      <TableCell>
+        {flags.length ? (
+          <span className="flex gap-1">
+            {flags.map((x) => (
+              <StatusPill key={x} className="bg-warning-subtle text-warning-fg">
+                {x}
+              </StatusPill>
             ))}
-          </p>
+          </span>
         ) : null}
-      </Link>
-    </li>
+      </TableCell>
+      <TableCell className="text-right tabular-nums text-muted-foreground">{formatDay(m.createdAt)}</TableCell>
+    </TableRow>
   )
 }
 
@@ -222,7 +359,7 @@ function Coverage() {
                   <td className="px-3 py-3">{[s.ward, s.province].filter(Boolean).join(', ') || '—'}</td>
                   <td className="px-3 py-3 text-right tabular-nums">
                     {s.radiusKm} km
-                    {s.outlier ? <Badge className="ml-2 bg-warning-subtle text-warning-fg">{t('Xem kỹ')}</Badge> : null}
+                    {s.outlier ? <StatusPill className="ml-2 bg-warning-subtle text-warning-fg">{t('Xem kỹ')}</StatusPill> : null}
                   </td>
                   <td className="px-3 py-3 text-right tabular-nums">{s.provinceMedianRadiusKm} km</td>
                   <td className="px-3 py-3 text-right tabular-nums">{(s.deliveredOrders ?? 0).toLocaleString(intlLocale)}</td>

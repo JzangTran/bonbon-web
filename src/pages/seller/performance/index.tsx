@@ -1,3 +1,4 @@
+import { ListHeader, ListPage } from '@/shared/ui/list-page'
 import { useState } from 'react'
 import {
   APPEAL_LABEL,
@@ -39,14 +40,9 @@ export function SellerPerformancePage() {
   const consequence = CONSEQUENCE[standing?.consequence ?? 'NONE'] ?? CONSEQUENCE.NONE
 
   return (
-    <div className="flex max-w-4xl flex-col gap-10">
+    <ListPage className="gap-6">
       <OrderCaseTabs />
-      <div>
-        <h1 className="text-title-1">{t('Hiệu suất cửa hàng')}</h1>
-        <p className="text-body-sm text-muted-foreground">
-          {t('Đơn thất bại do quán gồm từ chối, không trả lời kịp, không giao đi kịp, huỷ sau khi nhận, khiếu nại hoàn cả đơn và không đến khi giao. Đơn khách huỷ, thanh toán quá hạn và hoàn một phần không bị tính.')}
-        </p>
-      </div>
+      <ListHeader title={t('Hiệu suất cửa hàng')} hint={t('Đơn khách huỷ, thanh toán quá hạn và hoàn một phần không bị tính là lỗi của quán.')} />
 
       {suspension.data && suspension.data.status !== 'NONE' ? (
         <Card className="gap-1 border-danger p-4">
@@ -225,7 +221,7 @@ export function SellerPerformancePage() {
       </section>
       )}
 
-    </div>
+    </ListPage>
   )
 }
 

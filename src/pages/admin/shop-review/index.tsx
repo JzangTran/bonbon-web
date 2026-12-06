@@ -1,19 +1,19 @@
 import { useQuery } from '@tanstack/react-query'
-import { SearchIcon } from 'lucide-react'
 import { useDeferredValue, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatusPill } from '@/shared/ui/list-page'
 import { useSession } from '@/entities/session'
 import { api, problemMessage } from '@/shared/api'
 import { formatRelative } from '@/shared/lib/format'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
-import { Input } from '@/shared/ui/input'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { FormError } from '@/widgets/auth-shell'
-import { PageTabs } from '@/shared/ui/workspace-slots'
 import { consolePath } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
+import { bool, text, useFilters } from '@/shared/lib/use-filters'
+import { FilterChoice, FilterDates, FilterPanel, FilterSelect, FilterSort, FilterYesNo } from '@/shared/ui/filter-panel'
+import { useProvinces } from '@/entities/geo'
 
 const TABS = [
   { status: 'PENDING', label: t('Chờ duyệt') },
@@ -31,17 +31,35 @@ const STATUS_LABEL: Record<string, string> = {
   SUSPENDED: t('Đang bị khoá'),
 }
 
+const FILTERS = ['province', 'businessType', 'resubmitted', 'holderMatches', 'submittedFrom', 'submittedTo', 'sort'] as const
+
 /** Submitted shop applications, oldest first (view-registration-requests.md); drafts never appear. */
 export function ShopReviewQueuePage() {
   const { session } = useSession()
   const [status, setStatus] = useState<Status>('PENDING')
   const [query, setQuery] = useState('')
+  const navigate = useNavigate()
   const deferredQuery = useDeferredValue(query.trim())
+  const f = useFilters(FILTERS)
+  const v = f.values
+  const provinces = useProvinces()
   const queue = useQuery({
-    queryKey: ['admin', 'shop-review', status, deferredQuery],
+    queryKey: ['admin', 'shop-review', status, deferredQuery, v],
     queryFn: async () => {
       const { data, error } = await api.GET('/api/admin/merchant-approval/requests', {
-        params: { query: { status, q: deferredQuery || undefined } },
+        params: {
+          query: {
+            status,
+            q: deferredQuery || undefined,
+            province: text(v.province),
+            businessType: text(v.businessType),
+            resubmitted: bool(v.resubmitted),
+            holderMatches: bool(v.holderMatches),
+            submittedFrom: text(v.submittedFrom),
+            submittedTo: text(v.submittedTo),
+            sort: text(v.sort),
+          },
+        },
       })
       if (error || !data) throw error
       return data
@@ -52,36 +70,28 @@ export function ShopReviewQueuePage() {
     return <p className="text-muted-foreground">{t('Bạn không có quyền duyệt cửa hàng.')}</p>
   }
 
+  const items = queue.data ?? []
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-title-1">{t('Duyệt cửa hàng')}</h1>
-          <p className="text-body-sm text-muted-foreground">{t('Hồ sơ gửi sớm nhất ở trên cùng để không hồ sơ nào bị bỏ quên.')}</p>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <PageTabs
-          label={t('Hồ sơ cửa hàng')}
-          tabs={TABS.map((tItem) => ({ id: tItem.status, label: tItem.label, count: tItem.status === 'PENDING' && queue.data ? queue.data.length : undefined, alert: true }))}
-          value={status}
-          onValueChange={(id) => setStatus(id as Status)}
-        />
-        <div className="relative mb-2 w-full max-w-xs">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            aria-label={t('Tìm cửa hàng')}
-            placeholder={t('Tìm theo tên quán, phường, tỉnh…')}
-            className="pl-8"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-      </div>
-
+    <ListPage>
+      <ListHeader title={t('Duyệt cửa hàng')} count={items.length} hint={t('Hồ sơ gửi sớm nhất ở trên cùng để không hồ sơ nào bị bỏ quên.')} />
+      <ListToolbar
+        views={TABS.map((x) => ({ id: x.status, label: x.label, count: x.status === status ? items.length : undefined }))}
+        view={status}
+        onView={(id) => setStatus(id as Status)}
+        search={<ListSearch value={query} onChange={setQuery} placeholder={t('Tên quán, phường, tỉnh')} label={t('Tìm cửa hàng')} />}
+        filters={
+          <FilterPanel active={f.active} onReset={f.reset}>
+            <FilterSelect label={t('Tỉnh, thành phố')} options={(provinces.data ?? []).map((p) => ({ value: p.name, label: p.name }))} value={v.province} onChange={(x) => f.set('province', x)} />
+            <FilterChoice label={t('Loại hình')} options={[{ value: 'INDIVIDUAL', label: t('Cá nhân') }, { value: 'HOUSEHOLD', label: t('Hộ kinh doanh') }]} value={v.businessType} onChange={(x) => f.set('businessType', x)} />
+            <FilterYesNo label={t('Lần gửi')} yes={t('Gửi lại sau từ chối')} no={t('Lần đầu')} value={v.resubmitted} onChange={(x) => f.set('resubmitted', x)} />
+            <FilterYesNo label={t('Chủ tài khoản nhận tiền')} yes={t('Khớp giấy tờ')} no={t('Không khớp')} value={v.holderMatches} onChange={(x) => f.set('holderMatches', x)} />
+            <FilterDates label={t('Ngày gửi')} from={v.submittedFrom} to={v.submittedTo} onChange={(a, b) => f.setMany({ submittedFrom: a, submittedTo: b })} />
+            <FilterSort options={[{ value: 'oldest', label: t('Chờ lâu nhất trước') }, { value: 'newest', label: t('Mới gửi trước') }]} value={v.sort} onChange={(x) => f.set('sort', x)} />
+          </FilterPanel>
+        }
+      />
       {queue.isError ? <FormError message={problemMessage(queue.error)} /> : null}
-      <div className="overflow-x-auto rounded-xl border border-grey-200">
+      <DenseTable>
         <Table>
           <TableHeader>
             <TableRow>
@@ -113,19 +123,19 @@ export function ShopReviewQueuePage() {
               </TableRow>
             ) : null}
             {queue.data?.map(({ shop, resubmitted }) => (
-              <TableRow key={shop?.vendorId}>
-                <TableCell className="font-medium">{shop?.name ?? t('Chưa đặt tên')}</TableCell>
+              <TableRow key={shop?.vendorId} className="cursor-pointer" onClick={() => navigate(consolePath(`/shop-review/${shop?.vendorId}`))}>
+                <TableCell className="font-semibold text-ink">{shop?.name ?? t('Chưa đặt tên')}</TableCell>
                 <TableCell>{[shop?.ward, shop?.province].filter(Boolean).join(', ') || '—'}</TableCell>
                 <TableCell>{shop?.businessType ? BUSINESS_TYPE[shop.businessType] : '—'}</TableCell>
                 <TableCell title={shop?.submittedAt}>{formatRelative(shop?.submittedAt)}</TableCell>
                 <TableCell>
                   <div className="flex flex-wrap gap-1">
-                    {resubmitted && shop?.status === 'PENDING' ? <Badge variant="secondary">{t('Gửi lại sau từ chối')}</Badge> : null}
+                    {resubmitted && shop?.status === 'PENDING' ? <StatusPill className="bg-info-subtle text-info-fg">{t('Gửi lại sau từ chối')}</StatusPill> : null}
                     {shop?.payoutHolderMatchesIdentity === false ? (
-                      <Badge className="bg-warning-subtle text-warning-fg">{t('Tên chủ TK ≠ CCCD')}</Badge>
+                      <StatusPill className="bg-warning-subtle text-warning-fg">{t('Tên chủ TK ≠ CCCD')}</StatusPill>
                     ) : null}
                     {status === 'ALL' && shop?.status ? (
-                      <Badge variant="outline">{STATUS_LABEL[shop.status] ?? shop.status}</Badge>
+                      <StatusPill className="bg-grey-100 text-ink">{STATUS_LABEL[shop.status] ?? shop.status}</StatusPill>
                     ) : null}
                   </div>
                 </TableCell>
@@ -138,7 +148,7 @@ export function ShopReviewQueuePage() {
             ))}
           </TableBody>
         </Table>
-      </div>
-    </div>
+      </DenseTable>
+    </ListPage>
   )
 }

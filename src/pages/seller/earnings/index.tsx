@@ -5,13 +5,13 @@ import { formatDateTime, formatVnd } from '@/shared/lib/format'
 import { LEDGER_TYPE_LABEL, formatSigned, periodEnd, periodLabel } from '@/shared/lib/ledger'
 import { cn } from '@/shared/lib/utils'
 import { Button } from '@/shared/ui/button'
-import { Card } from '@/shared/ui/card'
-import { Skeleton } from '@/shared/ui/skeleton'
+import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState, StatStrip } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { FormError } from '@/widgets/auth-shell'
 import { FinanceTabs } from '@/widgets/seller-tabs'
 import { Pagination } from '@/shared/ui/pagination'
 import { usePaging } from '@/shared/lib/use-paging'
-import { Segmented, StatsPanel } from '@/shared/ui/section'
+import { Segmented } from '@/shared/ui/section'
 import { ChartPanel, type ChartMetric } from '@/widgets/chart-panel'
 import { t } from '@/shared/i18n'
 
@@ -40,152 +40,166 @@ export function SellerEarningsPage() {
   const s = summary.data
   const owing = (s?.balance ?? 0) < 0
 
+  const periods = statement.data?.periods ?? []
+  const ledgerItems = ledger.data?.items ?? []
+  const pickPeriod = (p: EarningsPeriod) => {
+    setPeriod(period?.start === p.start ? null : p)
+    paging.reset()
+    if (period?.start !== p.start) setView('ledger')
+  }
   return (
-    <div className="flex max-w-5xl flex-col gap-10">
+    <ListPage>
       <FinanceTabs />
-      <div>
-        <h1 className="text-title-1">{t('Thu nhập')}</h1>
-        <p className="text-body-sm text-muted-foreground">{t('Tiền giữa quán và bonbon. Mọi con số lấy từ sổ cái, cùng một sổ mà quản trị viên đối soát.')}</p>
-      </div>
+      <ListHeader title={t('Thu nhập')} hint={t('Mọi con số lấy từ sổ cái, cùng một sổ mà quản trị viên đối soát.')} />
       {summary.isError ? <FormError message={problemMessage(summary.error)} /> : null}
-      {summary.isPending ? <Skeleton className="h-28" /> : null}
-
-      {s ? (
-        <StatsPanel className="gap-2">
-          <p className="text-body-sm text-muted-foreground">{owing ? t('Quán đang nợ bonbon') : t('bonbon đang nợ quán')}</p>
-          <p className={cn('text-display tabular-nums', owing ? 'text-danger-fg' : 'text-success-fg')}>{formatVnd(Math.abs(s.balance ?? 0))}</p>
-          <p className="max-w-2xl text-body-sm">
-            {owing
-              ? t('Đây là hoa hồng của các đơn quán đã thu tiền mặt từ khách. Quán trả lại cho bonbon bằng chuyển khoản; khi quản trị viên ghi nhận, số này giảm đi.')
-              : (s.balance ?? 0) === 0
-                ? t('Hiện hai bên không nợ nhau.')
-                : t('Đây là tiền khách đã thanh toán online cho đơn của quán, đã trừ hoa hồng. bonbon chuyển cho quán theo từng đợt, mỗi lần chuyển hiện ở sổ cái bên dưới kèm mã giao dịch.')}
-          </p>
-          <p className="text-caption text-muted-foreground">
-            {s.lastPayoutAt ? t('Lần chuyển gần nhất: {v0} lúc {v1}.', { v0: formatVnd(s.lastPayoutAmount), v1: formatDateTime(s.lastPayoutAt) }) : t('bonbon chưa chuyển tiền cho quán lần nào.')}
-            {(s.heldForCases ?? 0) > 0 ? t(' Đang giữ {v0} vì khiếu nại chưa có quyết định.', { v0: formatVnd(s.heldForCases) }) : ''}
-          </p>
-        </StatsPanel>
-      ) : null}
-
-      <Segmented
-        label={t('Xem')}
-        options={[
+      <StatStrip
+        loading={summary.isPending}
+        stats={[
+          {
+            label: owing ? t('Quán đang nợ bonbon') : t('bonbon đang nợ quán'),
+            value: <span className={owing ? 'text-danger-fg' : 'text-success-fg'}>{formatVnd(Math.abs(s?.balance ?? 0))}</span>,
+            hint: owing ? t('Hoa hồng của đơn tiền mặt, quán chuyển khoản trả') : (s?.balance ?? 0) === 0 ? t('Hai bên không nợ nhau') : t('Tiền online đã trừ hoa hồng, chuyển theo đợt'),
+          },
+          {
+            label: t('Lần chuyển gần nhất'),
+            value: s?.lastPayoutAt ? formatVnd(s.lastPayoutAmount) : '—',
+            hint: s?.lastPayoutAt ? formatDateTime(s.lastPayoutAt) : t('Chưa chuyển lần nào'),
+          },
+          {
+            label: t('Đang giữ vì khiếu nại'),
+            value: formatVnd(s?.heldForCases ?? 0),
+            hint: (s?.heldForCases ?? 0) > 0 ? t('Chờ quyết định khiếu nại') : t('Không có khoản giữ'),
+            tone: (s?.heldForCases ?? 0) > 0 ? 'warning' : undefined,
+          },
+          {
+            label: t('Hoa hồng kỳ này'),
+            value: formatVnd(periods[0]?.commission ?? 0),
+            hint: periods[0]?.start ? periodLabel(periods[0].start, granularity) : undefined,
+          },
+        ]}
+      />
+      <ListToolbar
+        views={[
           { id: 'statement', label: t('Sao kê theo kỳ') },
           { id: 'ledger', label: period?.start ? t('Sổ cái: {v0}', { v0: periodLabel(period.start, granularity).toLowerCase() }) : t('Sổ cái') },
         ]}
-        value={view}
-        onChange={setView}
-        className="self-start"
+        view={view}
+        onView={(id) => setView(id as 'statement' | 'ledger')}
+        tools={
+          view === 'statement' ? (
+            <Segmented
+              label={t('Chia theo')}
+              options={(Object.keys(GRANULARITY_LABEL) as Granularity[]).map((g) => ({ id: g, label: GRANULARITY_LABEL[g] }))}
+              value={granularity}
+              onChange={(g) => {
+                setGranularity(g)
+                setPeriod(null)
+                paging.reset()
+              }}
+            />
+          ) : period ? (
+            <Button size="sm" variant="outline" onClick={() => setPeriod(null)}>
+              {t('Bỏ lọc kỳ')}
+            </Button>
+          ) : null
+        }
       />
-
       {view === 'statement' ? (
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-h3">{t('Sao kê theo kỳ')}</h2>
-          <Segmented
-            label={t('Chia theo')}
-            options={(Object.keys(GRANULARITY_LABEL) as Granularity[]).map((g) => ({ id: g, label: GRANULARITY_LABEL[g] }))}
-            value={granularity}
-            onChange={(g) => {
-              setGranularity(g)
-              setPeriod(null)
-              paging.reset()
-            }}
-          />
-        </div>
-        {statement.isError ? <FormError message={problemMessage(statement.error)} /> : null}
-        {statement.data && (statement.data.periods ?? []).length > 0 ? (
-          <ChartPanel
-            title={t('Tiền theo kỳ')}
-            metrics={PERIOD_METRICS}
-            current={[...(statement.data.periods ?? [])].reverse()}
-            label={(p) => periodLabel(p.start ?? '', granularity)}
-            full={(p) => periodLabel(p.start ?? '', granularity)}
-          />
-        ) : null}
-        {statement.data && (statement.data.periods ?? []).length === 0 ? <Card className="p-6 text-muted-foreground">{t('Chưa có đơn nào trong 90 ngày gần nhất.')}</Card> : null}
-        <div className="overflow-x-auto rounded-card bg-surface px-2 py-1 border border-border sm:px-3">
-          <table className="w-full text-ui">
-            <thead className="text-small text-muted-foreground">
-              <tr>
-                {[t('Kỳ'), t('Đơn'), t('Tiền món'), t('Giảm giá'), t('Phí giao'), t('Hoa hồng (gồm VAT)'), t('bonbon đã chuyển'), t('Quán đã trả'), t('Số dư cuối'), ''].map((h) => (
-                  <th key={h} className="px-3 py-2.5 text-right font-normal whitespace-nowrap first:text-left">
-                    {h}
-                  </th>
+        <>
+          {statement.isError ? <FormError message={problemMessage(statement.error)} /> : null}
+          {periods.length > 0 ? (
+            <ChartPanel
+              title={t('Tiền theo kỳ')}
+              metrics={PERIOD_METRICS}
+              current={[...periods].reverse()}
+              label={(p) => periodLabel(p.start ?? '', granularity)}
+              full={(p) => periodLabel(p.start ?? '', granularity)}
+            />
+          ) : null}
+          <DenseTable>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  {[t('Kỳ'), t('Đơn'), t('Tiền món'), t('Giảm giá'), t('Phí giao'), t('Hoa hồng gồm VAT'), t('bonbon đã chuyển'), t('Quán đã trả'), t('Số dư cuối')].map((h, i) => (
+                    <TableHead key={h} className={i ? 'text-right' : undefined}>
+                      {h}
+                    </TableHead>
+                  ))}
+                  <TableHead className="text-right">
+                    <span className="sr-only">{t('Thao tác')}</span>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <RowsState pending={statement.isPending} empty={!!statement.data && periods.length === 0} cols={10} emptyText={t('Chưa có đơn nào trong 90 ngày gần nhất.')} />
+                {periods.map((p) => (
+                  <TableRow key={p.start} className={cn('cursor-pointer', period?.start === p.start && 'bg-accent-subtle')} onClick={() => pickPeriod(p)}>
+                    <TableCell className="font-semibold text-ink">{periodLabel(p.start ?? '', granularity)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{p.orders}</TableCell>
+                    <TableCell className="text-right tabular-nums">{formatVnd(p.foodValue)}</TableCell>
+                    <TableCell className="text-right tabular-nums text-muted-foreground">{formatVnd(p.discounts)}</TableCell>
+                    <TableCell className="text-right tabular-nums text-muted-foreground">{formatVnd(p.deliveryFees)}</TableCell>
+                    <TableCell className="text-right tabular-nums" title={t('ròng {v0} + VAT {v1}', { v0: formatVnd(p.commissionNet), v1: formatVnd(p.commissionVat) })}>
+                      {formatVnd(p.commission)}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{formatVnd(p.payouts)}</TableCell>
+                    <TableCell className="text-right tabular-nums">{formatVnd(p.collections)}</TableCell>
+                    <TableCell className="text-right font-semibold tabular-nums">{formatSigned(p.closingBalance)}</TableCell>
+                    <TableCell className="text-right">
+                      <Button size="xs" variant="ghost">
+                        {t('Xem đơn')}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              {(statement.data?.periods ?? []).map((p) => (
-                <tr key={p.start} className={cn('border-t border-grey-200', period?.start === p.start && 'font-medium text-primary-ink')}>
-                  <td className="px-3 py-3">{periodLabel(p.start ?? '', granularity)}</td>
-                  <td className="px-3 py-3 text-right tabular-nums">{p.orders}</td>
-                  <td className="px-3 py-3 text-right tabular-nums">{formatVnd(p.foodValue)}</td>
-                  <td className="px-3 py-3 text-right tabular-nums">{formatVnd(p.discounts)}</td>
-                  <td className="px-3 py-3 text-right tabular-nums">{formatVnd(p.deliveryFees)}</td>
-                  <td className="px-3 py-3 text-right tabular-nums" title={t('ròng {v0} + VAT {v1}', { v0: formatVnd(p.commissionNet), v1: formatVnd(p.commissionVat) })}>
-                    {formatVnd(p.commission)}
-                    <span className="block text-caption text-muted-foreground">
-                      {t('ròng ')}{formatVnd(p.commissionNet)} · VAT {formatVnd(p.commissionVat)}
-                    </span>
-                  </td>
-                  <td className="px-3 py-3 text-right tabular-nums">{formatVnd(p.payouts)}</td>
-                  <td className="px-3 py-3 text-right tabular-nums">{formatVnd(p.collections)}</td>
-                  <td className="px-3 py-3 text-right font-medium tabular-nums">{formatSigned(p.closingBalance)}</td>
-                  <td className="px-3 py-3 text-right">
-                    <Button
-                      size="sm"
-                      variant={period?.start === p.start ? 'default' : 'outline'}
-                      onClick={() => {
-                        setPeriod(period?.start === p.start ? null : p)
-                        paging.reset()
-                        if (period?.start !== p.start) setView('ledger')
-                      }}
-                    >
-                      {period?.start === p.start ? t('Bỏ lọc') : t('Xem đơn')}
-                    </Button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </TableBody>
+            </Table>
+          </DenseTable>
+        </>
       ) : (
-      <section className="flex flex-col gap-3">
-        <h2 className="text-title-3">
-          {t('Sổ cái')}{period?.start ? `: ${periodLabel(period.start, granularity).toLowerCase()}` : ''}
-        </h2>
-        {ledger.isError ? <FormError message={problemMessage(ledger.error)} /> : null}
-        {ledger.data && (ledger.data.items ?? []).length === 0 ? <Card className="p-6 text-muted-foreground">{t('Chưa có khoản nào.')}</Card> : null}
-        <ul className="flex flex-col divide-y rounded-sm border bg-card">
-          {(ledger.data?.items ?? []).map((entry) => (
-            <li key={entry.id} className="flex flex-wrap items-start justify-between gap-2 px-4 py-3 text-body-sm">
-              <div>
-                <p className="font-medium">
-                  {LEDGER_TYPE_LABEL[entry.type ?? ''] ?? entry.type}
-                  {entry.orderNumber ? t(' · đơn #{v0}', { v0: entry.orderNumber }) : ''}
-                </p>
-                {entry.itemsTotal !== undefined ? (
-                  <p className="text-caption text-muted-foreground">
-                    {t('Món ')}{formatVnd(entry.itemsTotal)}
-                    {entry.discount ? t(' · giảm {v0}', { v0: formatVnd(entry.discount) }) : ''}{t(' · phí giao ')}{formatVnd(entry.deliveryFee)}{t(' · hoa hồng ')}{formatVnd(entry.commission)}
-                  </p>
-                ) : null}
-                <p className="text-caption text-muted-foreground">
-                  {formatDateTime(entry.createdAt)}
-                  {entry.reference ? t(' · mã giao dịch {v0}', { v0: entry.reference }) : ''}
-                  {entry.note ? ` · ${entry.note}` : ''}
-                </p>
-              </div>
-              <p className={cn('font-semibold tabular-nums', (entry.amount ?? 0) < 0 ? 'text-danger-fg' : 'text-success-fg')}>{formatSigned(entry.amount)}</p>
-            </li>
-          ))}
-        </ul>
-        <Pagination paging={paging} total={ledger.data?.total ?? 0} />
-      </section>
+        <>
+          {ledger.isError ? <FormError message={problemMessage(ledger.error)} /> : null}
+          <DenseTable footer={<Pagination paging={paging} total={ledger.data?.total ?? 0} />}>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('Khoản')}</TableHead>
+                  <TableHead>{t('Đơn')}</TableHead>
+                  <TableHead className="w-full">{t('Chi tiết')}</TableHead>
+                  <TableHead className="text-right">{t('Lúc')}</TableHead>
+                  <TableHead className="text-right">{t('Số tiền')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <RowsState pending={ledger.isPending} empty={!!ledger.data && ledgerItems.length === 0} cols={5} emptyText={t('Chưa có khoản nào.')} />
+                {ledgerItems.map((entry) => {
+                  const detail = [
+                    entry.itemsTotal !== undefined ? t('Món {v0}', { v0: formatVnd(entry.itemsTotal) }) : null,
+                    entry.discount ? t('giảm {v0}', { v0: formatVnd(entry.discount) }) : null,
+                    entry.itemsTotal !== undefined ? t('phí giao {v0}', { v0: formatVnd(entry.deliveryFee) }) : null,
+                    entry.itemsTotal !== undefined ? t('hoa hồng {v0}', { v0: formatVnd(entry.commission) }) : null,
+                    entry.reference ? t('mã giao dịch {v0}', { v0: entry.reference }) : null,
+                    entry.note || null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                  return (
+                    <TableRow key={entry.id}>
+                      <TableCell className="font-medium text-ink">{LEDGER_TYPE_LABEL[entry.type ?? ''] ?? entry.type}</TableCell>
+                      <TableCell className="tabular-nums text-muted-foreground">{entry.orderNumber ? `#${entry.orderNumber}` : '—'}</TableCell>
+                      <TableCell className="max-w-0 truncate text-muted-foreground" title={detail}>
+                        {detail || '—'}
+                      </TableCell>
+                      <TableCell className="text-right text-muted-foreground tabular-nums">{formatDateTime(entry.createdAt)}</TableCell>
+                      <TableCell className={cn('text-right font-semibold tabular-nums', (entry.amount ?? 0) < 0 ? 'text-danger-fg' : 'text-success-fg')}>{formatSigned(entry.amount)}</TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          </DenseTable>
+        </>
       )}
-    </div>
+    </ListPage>
   )
 }

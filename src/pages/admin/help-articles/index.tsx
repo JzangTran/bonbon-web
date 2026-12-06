@@ -9,19 +9,20 @@ import { api, problemMessage } from '@/shared/api'
 import { consolePath } from '@/shared/config/sites'
 import { SubPage, SubPageActions } from '@/shared/ui/sub-page'
 import { formatRelative } from '@/shared/lib/format'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
-import { Card } from '@/shared/ui/card'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
 import { FormError } from '@/widgets/auth-shell'
-import { PageTabs } from '@/shared/ui/workspace-slots'
 import { Pagination } from '@/shared/ui/pagination'
 import { usePaging } from '@/shared/lib/use-paging'
 import { t } from '@/shared/i18n'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
+import { text, useFilters } from '@/shared/lib/use-filters'
+import { FilterChoice, FilterDates, FilterPanel } from '@/shared/ui/filter-panel'
 
 const FILTERS: { id: HelpStatus | 'ALL_STATUSES'; label: string }[] = [
   { id: 'ALL_STATUSES', label: t('Tất cả') },
@@ -31,6 +32,8 @@ const FILTERS: { id: HelpStatus | 'ALL_STATUSES'; label: string }[] = [
 
 const EMPTY: HelpDraft = { title: '', body: '', audience: 'ALL', keywords: [], status: 'DRAFT' }
 
+const LIST_FILTERS = ['audience', 'updatedFrom', 'updatedTo'] as const
+
 /** The help centre's articles (manage-help-center-content.md): write, publish, unpublish, delete. */
 export function AdminHelpArticlesPage() {
   const { session } = useSession()
@@ -38,82 +41,107 @@ export function AdminHelpArticlesPage() {
   const [filter, setFilter] = useState<HelpStatus | 'ALL_STATUSES'>('ALL_STATUSES')
   const [q, setQ] = useState('')
   const paging = usePaging()
+  const navigate = useNavigate()
+  const f = useFilters(LIST_FILTERS, paging.reset)
+  const v = f.values
   const [deleting, setDeleting] = useState<AdminHelpArticle | null>(null)
-  const articles = useAdminHelpArticles(filter, q, paging.page, paging.size)
+  const articles = useAdminHelpArticles(filter, q, paging.page, paging.size, { audience: text(v.audience), updatedFrom: text(v.updatedFrom), updatedTo: text(v.updatedTo) })
   const remove = useDeleteHelpArticle()
   const total = articles.data?.total ?? 0
 
   if (!allowed) return <p className="text-muted-foreground">{t('Bạn không có quyền soạn bài trợ giúp.')}</p>
 
+  const items = articles.data?.items ?? []
   return (
-    <div className="flex max-w-4xl flex-col gap-10">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-title-1">{t('Bài trợ giúp')}</h1>
-          <p className="text-body-sm text-muted-foreground">{t('Khách và người bán đọc các bài này không cần đăng nhập. Bài nháp chỉ quản trị viên thấy.')}</p>
-        </div>
-        <Button asChild>
-          <Link to={consolePath('/help-articles/new')}>
-            <PlusIcon />{t(' Bài mới')}
-          </Link>
-        </Button>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3">
-        <PageTabs
-          label={t('Bài trợ giúp')}
-          tabs={FILTERS}
-          value={filter}
-          onValueChange={(id) => {
-            setFilter(id as HelpStatus | 'ALL_STATUSES')
-            paging.reset()
-          }}
-        />
-        <Input
-          type="search"
-          className="max-w-xs"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value)
-            paging.reset()
-          }}
-          placeholder={t('Tìm bài')}
-          aria-label={t('Tìm bài')}
-        />
-      </div>
-
+    <ListPage>
+      <ListHeader
+        title={t('Bài trợ giúp')}
+        count={total}
+        hint={t('Khách và người bán đọc các bài này không cần đăng nhập. Bài nháp chỉ quản trị viên thấy.')}
+        actions={
+          <Button asChild size="sm">
+            <Link to={consolePath('/help-articles/new')}>
+              <PlusIcon />
+              {t('Bài mới')}
+            </Link>
+          </Button>
+        }
+      />
+      <ListToolbar
+        views={FILTERS}
+        view={filter}
+        onView={(id) => {
+          setFilter(id as HelpStatus | 'ALL_STATUSES')
+          paging.reset()
+        }}
+        search={
+          <ListSearch
+            value={q}
+            onChange={(x) => {
+              setQ(x)
+              paging.reset()
+            }}
+            placeholder={t('Tìm bài')}
+          />
+        }
+        filters={
+          <FilterPanel active={f.active} onReset={f.reset}>
+            <FilterChoice label={t('Dành cho')} options={[{ value: 'ALL', label: t('Mọi người') }, { value: 'CUSTOMER', label: t('Khách') }, { value: 'SELLER', label: t('Người bán') }]} value={v.audience} onChange={(x) => f.set('audience', x)} />
+            <FilterDates label={t('Sửa lần cuối')} from={v.updatedFrom} to={v.updatedTo} onChange={(a, b) => f.setMany({ updatedFrom: a, updatedTo: b })} />
+          </FilterPanel>
+        }
+      />
       {articles.isError ? <FormError message={problemMessage(articles.error)} /> : null}
-      {articles.isPending ? <Skeleton className="h-32" /> : null}
-      {articles.data && articles.data.items?.length === 0 ? <Card className="p-6 text-muted-foreground">{t('Chưa có bài nào.')}</Card> : null}
-
-      <ul className="flex flex-col gap-3">
-        {(articles.data?.items ?? []).map((a) => (
-          <li key={a.id}>
-            <Card className="gap-2 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold">{a.title}</span>
-                  <Badge variant="outline">{AUDIENCE_LABEL[a.audience ?? ''] ?? a.audience}</Badge>
-                  <Badge className={a.status === 'PUBLISHED' ? 'bg-success-subtle text-success-fg' : 'bg-warning-subtle text-warning-fg'}>{a.status === 'PUBLISHED' ? t('Đã đăng') : t('Nháp')}</Badge>
-                </div>
-                <span className="text-caption text-muted-foreground">{t('Sửa ')}{formatRelative(a.updatedAt)}</span>
-              </div>
-              <p className="line-clamp-2 text-body-sm text-muted-foreground">{a.body}</p>
-              {(a.keywords ?? []).length > 0 ? <p className="text-caption text-muted-foreground">{t('Từ khoá: ')}{a.keywords?.join(', ')}</p> : null}
-              <div className="flex flex-wrap gap-2">
-                <Button asChild size="sm" variant="outline">
-                  <Link to={consolePath(`/help-articles/${a.id}`)}>{t('Sửa')}</Link>
-                </Button>
-                <Button size="sm" variant="outline" onClick={() => setDeleting(a)}>
-                  {t('Xoá')}
-                </Button>
-              </div>
-            </Card>
-          </li>
-        ))}
-      </ul>
-
-      <Pagination paging={paging} total={total} />
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead className="w-full">{t('Tiêu đề')}</TableHead>
+              <TableHead>{t('Dành cho')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead>{t('Từ khoá')}</TableHead>
+              <TableHead className="text-right">{t('Sửa lần cuối')}</TableHead>
+              <TableHead className="text-right">
+                <span className="sr-only">{t('Thao tác')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={articles.isPending} empty={!!articles.data && items.length === 0} cols={6} emptyText={q || f.active ? t('Không có bài nào khớp.') : t('Chưa có bài nào.')} />
+            {items.map((a) => {
+              const to = consolePath(`/help-articles/${a.id}`)
+              return (
+                <TableRow key={a.id} className="cursor-pointer" onClick={() => navigate(to)}>
+                  <TableCell className="max-w-0">
+                    <Link to={to} className="block truncate font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                      {a.title}
+                    </Link>
+                    <span className="block truncate text-caption text-muted-foreground">{a.body}</span>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">{AUDIENCE_LABEL[a.audience ?? ''] ?? a.audience}</TableCell>
+                  <TableCell>
+                    <StatusPill className={a.status === 'PUBLISHED' ? 'bg-success-subtle text-success-fg' : 'bg-warning-subtle text-warning-fg'}>{a.status === 'PUBLISHED' ? t('Đã đăng') : t('Nháp')}</StatusPill>
+                  </TableCell>
+                  <TableCell className="max-w-48 truncate text-muted-foreground">{(a.keywords ?? []).join(', ') || '—'}</TableCell>
+                  <TableCell className="text-right text-muted-foreground tabular-nums">{formatRelative(a.updatedAt)}</TableCell>
+                  <TableCell className="text-right">
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setDeleting(a)
+                      }}
+                    >
+                      {t('Xoá')}
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </DenseTable>
 
       <UnansweredQuestions />
 
@@ -136,7 +164,7 @@ export function AdminHelpArticlesPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </ListPage>
   )
 }
 

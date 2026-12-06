@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type CommissionRates = components['schemas']['CommissionRates']
@@ -63,14 +64,17 @@ export function useSetCommissionRate() {
 
 export type ShopFilter = 'ALL' | 'OWED_TO_SHOP' | 'OWED_BY_SHOP'
 
-export function useSettlementOverview(filter: ShopFilter, page: number, enabled: boolean, size = 25) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type SettlementFilters = ListFilters<'/api/admin/settlement/overview', 'status'>
+
+export function useSettlementOverview(filter: ShopFilter, page: number, enabled: boolean, size = 25, filters: SettlementFilters = {}) {
   return useQuery({
-    queryKey: [...SETTLEMENT_KEY, 'overview', filter, page, size],
+    queryKey: [...SETTLEMENT_KEY, 'overview', filter, page, size, filters],
     enabled,
     placeholderData: keepPreviousData,
     queryFn: async () => {
       const { data, error } = await api.GET('/api/admin/settlement/overview', {
-        params: { query: { page, size, ...(filter === 'ALL' ? {} : { status: filter }) } },
+        params: { query: { page, size, ...filters, ...(filter === 'ALL' ? {} : { status: filter }) } },
       })
       if (error || !data) throw error
       return data

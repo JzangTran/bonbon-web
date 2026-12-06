@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { useFeedback } from '@/shared/ui/feedback'
 import { useSession } from '@/entities/session'
 import { api, problemMessage } from '@/shared/api'
@@ -8,16 +8,18 @@ import { consolePath } from '@/shared/config/sites'
 import { formatDateTime, formatRelative } from '@/shared/lib/format'
 import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
-import { EmptyState } from '@/shared/ui/empty-state'
 import { Label } from '@/shared/ui/label'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { SubPage } from '@/shared/ui/sub-page'
 import { Textarea } from '@/shared/ui/textarea'
-import { PageTabs } from '@/shared/ui/workspace-slots'
 import { FormError } from '@/widgets/auth-shell'
 import { Pagination } from '@/shared/ui/pagination'
 import { usePaging } from '@/shared/lib/use-paging'
 import { t } from '@/shared/i18n'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, RowsState } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
+import { text, useFilters } from '@/shared/lib/use-filters'
+import { FilterChoice, FilterDates, FilterPanel } from '@/shared/ui/filter-panel'
 
 type Status = 'OPEN' | 'ANSWERED' | 'CLOSED'
 const KEY = ['contact-requests'] as const
@@ -34,18 +36,27 @@ const STATUS: Record<string, { label: string; className: string }> = {
 const ROLE: Record<string, string> = { CUSTOMER: t('Khách đặt món'), SELLER: t('Người bán'), OTHER: t('Khác') }
 const TOPIC: Record<string, string> = { ORDER: t('Đơn hàng'), ACCOUNT: t('Tài khoản'), SHOP: t('Mở quán, cửa hàng'), PAYMENT: t('Thanh toán'), OTHER: t('Khác') }
 
+const FILTERS = ['q', 'role', 'topic', 'createdFrom', 'createdTo'] as const
+
+const EMPTY = Object.fromEntries(FILTERS.map((k) => [k, '']))
+
 /** What people wrote on the public contact form of the help site; the one that has waited longest is on top. */
 export function AdminContactRequestsPage() {
   const { session } = useSession()
   const allowed = !!session?.permissions.has('ticket:read')
   const [tab, setTab] = useState<Status>('OPEN')
   const paging = usePaging()
+  const navigate = useNavigate()
+  const f = useFilters(FILTERS, paging.reset)
+  const v = f.values
   const inbox = useQuery({
-    queryKey: [...KEY, tab, paging.page, paging.size],
+    queryKey: [...KEY, tab, paging.page, paging.size, v],
     enabled: allowed,
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/support/contact-requests', { params: { query: { status: tab, page: paging.page, size: paging.size } } })
+      const { data, error } = await api.GET('/api/admin/support/contact-requests', {
+        params: { query: { status: tab, page: paging.page, size: paging.size, q: text(v.q), role: text(v.role), topic: text(v.topic), createdFrom: text(v.createdFrom), createdTo: text(v.createdTo) } },
+      })
       if (error || !data) throw error
       return data
     },
@@ -56,45 +67,64 @@ export function AdminContactRequestsPage() {
   if (!allowed) return <p className="text-muted-foreground">{t('Bạn không có quyền xem yêu cầu liên hệ.')}</p>
 
   return (
-    <div className="flex max-w-4xl flex-col gap-10">
-      <PageTabs
-        label={t('Yêu cầu liên hệ')}
-        tabs={TABS}
-        value={tab}
-        onValueChange={(id) => {
+    <ListPage>
+      <ListHeader title={t('Yêu cầu liên hệ')} count={total} hint={t('Gửi từ trang Liên hệ hỗ trợ; câu trả lời đi tới email người gửi để lại.')} />
+      <ListToolbar
+        views={TABS.map((x) => ({ ...x, count: x.id === tab ? total : undefined }))}
+        view={tab}
+        onView={(id) => {
           setTab(id as Status)
           paging.reset()
         }}
+        search={<ListSearch value={v.q} onChange={(x) => f.set('q', x)} placeholder={t('Họ tên, email, nội dung')} />}
+        filters={
+          <FilterPanel active={f.active - (v.q ? 1 : 0)} onReset={() => f.setMany({ ...EMPTY, q: v.q })}>
+            <FilterChoice label={t('Người gửi là')} options={[{ value: 'CUSTOMER', label: t('Khách') }, { value: 'SELLER', label: t('Người bán') }, { value: 'OTHER', label: t('Khác') }]} value={v.role} onChange={(x) => f.set('role', x)} />
+            <FilterChoice label={t('Chủ đề')} options={[{ value: 'ORDER', label: t('Đơn hàng') }, { value: 'ACCOUNT', label: t('Tài khoản') }, { value: 'SHOP', label: t('Mở quán') }, { value: 'PAYMENT', label: t('Thanh toán') }, { value: 'OTHER', label: t('Khác') }]} value={v.topic} onChange={(x) => f.set('topic', x)} />
+            <FilterDates label={t('Ngày gửi')} from={v.createdFrom} to={v.createdTo} onChange={(a, b) => f.setMany({ createdFrom: a, createdTo: b })} />
+          </FilterPanel>
+        }
       />
-      <div>
-        <h1>{t('Yêu cầu liên hệ')}</h1>
-        <p className="text-body-sm text-muted-foreground">{t('Gửi từ trang Liên hệ hỗ trợ, có thể từ người chưa có tài khoản. Câu trả lời đi tới email họ để lại.')}</p>
-      </div>
       {inbox.isError ? <FormError message={problemMessage(inbox.error)} /> : null}
-      {inbox.isPending ? <Skeleton className="h-32" /> : null}
-      {inbox.data && items.length === 0 ? <EmptyState mascot="all-clear" title={t('Không có yêu cầu nào ở mục này.')} /> : null}
-      <ul className="flex flex-col divide-y divide-grey-200 rounded-xl border border-grey-200">
-        {items.map((r) => (
-          <li key={r.id}>
-            <Link to={consolePath(`/contact-requests/${r.id}`)} className="flex flex-col gap-1 px-4 py-3 outline-none hover:bg-grey-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-medium">
-                  {r.fullName} <span className="font-normal text-muted-foreground">· {r.email}</span>
-                </span>
-                <span className="text-caption text-muted-foreground" title={formatDateTime(r.createdAt)}>
-                  {formatRelative(r.createdAt)}
-                </span>
-              </div>
-              <span className="text-body-sm text-muted-foreground">
-                {ROLE[r.role ?? ''] ?? r.role} · {TOPIC[r.topic ?? ''] ?? r.topic}
-              </span>
-              <span className="line-clamp-2 text-body-sm">{r.preview}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <Pagination paging={paging} total={total} />
-    </div>
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Người gửi')}</TableHead>
+              <TableHead>{t('Email')}</TableHead>
+              <TableHead>{t('Là')}</TableHead>
+              <TableHead>{t('Chủ đề')}</TableHead>
+              <TableHead className="w-full">{t('Nội dung')}</TableHead>
+              <TableHead className="text-right">{t('Gửi lúc')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={inbox.isPending} empty={!!inbox.data && items.length === 0} cols={6} emptyText={f.active ? t('Không có yêu cầu nào khớp bộ lọc.') : t('Không có yêu cầu nào ở mục này.')} />
+            {items.map((r) => {
+              const to = consolePath(`/contact-requests/${r.id}`)
+              return (
+                <TableRow key={r.id} className="cursor-pointer" onClick={() => navigate(to)}>
+                  <TableCell>
+                    <Link to={to} className="font-semibold text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+                      {r.fullName}
+                    </Link>
+                  </TableCell>
+                  <TableCell className="max-w-56 truncate text-muted-foreground">{r.email}</TableCell>
+                  <TableCell className="text-muted-foreground">{ROLE[r.role ?? ''] ?? r.role}</TableCell>
+                  <TableCell>{TOPIC[r.topic ?? ''] ?? r.topic}</TableCell>
+                  <TableCell className="max-w-0 truncate text-muted-foreground" title={r.preview}>
+                    {r.preview}
+                  </TableCell>
+                  <TableCell className="text-right text-muted-foreground tabular-nums" title={formatDateTime(r.createdAt)}>
+                    {formatRelative(r.createdAt)}
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </DenseTable>
+    </ListPage>
   )
 }
 

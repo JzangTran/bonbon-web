@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { CopyButton } from '@/shared/ui/copy-button'
-import { KeyRoundIcon, PlusIcon, SearchIcon, StoreIcon, UserRoundXIcon, UserRoundCheckIcon } from 'lucide-react'
+import { KeyRoundIcon, PlusIcon, StoreIcon, UserRoundXIcon, UserRoundCheckIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useFeedback } from '@/shared/ui/feedback'
 import { useSession } from '@/entities/session'
@@ -17,6 +17,7 @@ import { PasswordStrength } from '@/shared/ui/password-strength'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Stepper } from '@/shared/ui/stepper'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar } from '@/shared/ui/list-page'
 import { FormError } from '@/widgets/auth-shell'
 import { TEAM_KEYS, useMainAccount, useMembers, useRoles, type Member } from './api'
 import { PermissionPicker, PermissionSummary } from './permission-picker'
@@ -60,23 +61,19 @@ export function SellerTeamMembersPage() {
   }, [members.data, query])
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1>{t('Thành viên')}</h1>
-          <p className="text-body-sm text-muted-foreground">{t('Mỗi thành viên đăng nhập bằng tên:mã của riêng mình và chỉ thấy cửa hàng, quyền bạn giao.')}</p>
-        </div>
-        <Button onClick={() => setCreating(true)}>
-          <PlusIcon className="size-4" aria-hidden="true" />
-          {t('Thêm thành viên')}
-        </Button>
-      </div>
-      {members.data?.length ? (
-        <div className="relative max-w-sm">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('Tìm theo tên, tên đăng nhập, số điện thoại')} className="pl-9" aria-label={t('Tìm thành viên')} />
-        </div>
-      ) : null}
+    <ListPage>
+      <ListHeader
+        title={t('Thành viên')}
+        count={members.data?.length}
+        hint={t('Mỗi thành viên đăng nhập bằng tên:mã của riêng mình và chỉ thấy cửa hàng, quyền bạn giao.')}
+        actions={
+          <Button size="sm" onClick={() => setCreating(true)}>
+            <PlusIcon className="size-4" aria-hidden="true" />
+            {t('Thêm thành viên')}
+          </Button>
+        }
+      />
+      {members.data?.length ? <ListToolbar search={<ListSearch value={query} onChange={setQuery} placeholder={t('Tên, tên đăng nhập, điện thoại')} label={t('Tìm thành viên')} />} /> : null}
       {members.isPending ? <Skeleton className="h-48" /> : null}
       {members.isError ? <FormError message={problemMessage(members.error)} /> : null}
       {members.data && !members.data.length ? (
@@ -85,7 +82,7 @@ export function SellerTeamMembersPage() {
         </EmptyState>
       ) : null}
       {shown.length ? (
-        <div className="overflow-x-auto rounded-sm border">
+        <DenseTable>
           <Table>
             <TableHeader>
               <TableRow>
@@ -140,14 +137,14 @@ export function SellerTeamMembersPage() {
               ))}
             </TableBody>
           </Table>
-        </div>
+        </DenseTable>
       ) : members.data?.length ? (
         <p className="text-body-sm text-muted-foreground">{t('Không có thành viên khớp với tìm kiếm.')}</p>
       ) : null}
       {creating ? <CreateMemberDialog onClose={() => setCreating(false)} /> : null}
       {resetFor ? <ResetPasswordDialog member={resetFor} onClose={() => setResetFor(null)} /> : null}
       {editing ? <AssignDialog member={editing} onClose={() => setEditing(null)} /> : null}
-    </div>
+    </ListPage>
   )
 }
 

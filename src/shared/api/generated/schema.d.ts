@@ -3561,7 +3561,7 @@ export interface paths {
         };
         /**
          * Danh sách bài trợ giúp (kể cả nháp)
-         * @description Mới cập nhật trước. `status` lọc DRAFT hoặc PUBLISHED, `q` tìm như phía người dùng.
+         * @description Mới cập nhật trước. `status` lọc DRAFT hoặc PUBLISHED, `q` tìm như phía người dùng. `audience` lọc ALL, CUSTOMER hoặc SELLER; `updatedFrom` và `updatedTo` giữ các bài sửa lần cuối trong khoảng ngày đó, theo giờ Việt Nam.
          *
          *     **Cần đăng nhập**, quyền `help-center:write`.
          */
@@ -5505,7 +5505,7 @@ export interface paths {
         };
         /**
          * Hộp thư phiếu hỗ trợ
-         * @description Theo `status` (mặc định OPEN). OPEN và ANSWERED xếp cũ nhất trước, CLOSED mới nhất trước.
+         * @description Theo `status` (mặc định OPEN). OPEN và ANSWERED xếp cũ nhất trước, CLOSED mới nhất trước. Lọc thêm theo tiêu đề hoặc số đơn (`q`), người gửi, phiếu có gắn đơn, số giờ chưa được cập nhật và khoảng ngày tạo.
          *
          *     **Cần đăng nhập**, quyền `ticket:read`.
          */
@@ -5549,7 +5549,7 @@ export interface paths {
         };
         /**
          * Hộp thư liên hệ
-         * @description Theo `status` (mặc định OPEN). OPEN xếp cũ nhất trước, các trạng thái khác mới nhất trước.
+         * @description Theo `status` (mặc định OPEN). OPEN xếp cũ nhất trước, các trạng thái khác mới nhất trước. Lọc thêm theo họ tên, email hoặc nội dung (`q`), vai trò người gửi, chủ đề và khoảng ngày gửi.
          *
          *     **Cần đăng nhập**, quyền `ticket:read`.
          */
@@ -5659,7 +5659,7 @@ export interface paths {
         };
         /**
          * Các quán đang có điểm phạt
-         * @description Quán có ít nhất `minPoints` điểm còn hiệu lực (mặc định 1), nhiều điểm nhất trước; quán có kháng nghị đang chờ luôn hiện. Kèm hậu quả hiện tại, ngày hạn chế bắt đầu và cờ xem xét đình chỉ (từ 6 điểm).
+         * @description Quán có ít nhất `minPoints` điểm còn hiệu lực (mặc định 1), nhiều điểm nhất trước; quán có kháng nghị đang chờ luôn hiện. Kèm hậu quả hiện tại, ngày hạn chế bắt đầu và cờ xem xét đình chỉ (từ 6 điểm). `maxPoints` giới hạn điểm còn hiệu lực cao nhất; `appealPending` chỉ giữ quán có (true) hoặc không có (false) kháng nghị đang chờ.
          *
          *     **Cần đăng nhập**, quyền `shop-penalty:read`.
          */
@@ -5791,7 +5791,7 @@ export interface paths {
         };
         /**
          * Tổng quan đối soát
-         * @description Số liệu toàn nền tảng (hoa hồng đã tính gồm phần ròng và VAT, tiền đang nợ các quán, tiền các quán nợ) và bảng các quán với số dư, số có thể chi trả, lần chi trả gần nhất, tỷ lệ hoa hồng thực tế và cờ `lowRate` khi thấp hơn hẳn mức chung (dấu hiệu xếp món vào ngành rẻ hơn). `status` lọc quán nền tảng nợ (`OWED_TO_SHOP`) hoặc nợ nền tảng (`OWED_BY_SHOP`).
+         * @description Số liệu toàn nền tảng (hoa hồng đã tính gồm phần ròng và VAT, tiền đang nợ các quán, tiền các quán nợ) và bảng các quán với số dư, số có thể chi trả, lần chi trả gần nhất, tỷ lệ hoa hồng thực tế và cờ `lowRate` khi thấp hơn hẳn mức chung (dấu hiệu xếp món vào ngành rẻ hơn). `status` lọc quán nền tảng nợ (`OWED_TO_SHOP`) hoặc nợ nền tảng (`OWED_BY_SHOP`). Lọc bảng quán theo số dư tuyệt đối tối thiểu, số đơn tối thiểu và số ngày chưa được chi trả; `sort` nhận thêm orders_desc và last_payout_asc. Số liệu toàn nền tảng không đổi theo bộ lọc.
          *
          *     **Cần đăng nhập**, quyền `settlement:read`.
          */
@@ -5813,7 +5813,7 @@ export interface paths {
         };
         /**
          * Danh sách đánh giá
-         * @description Mới nhất trước, gồm cả đánh giá đã ẩn (`hidden`). Lọc theo quán (`vendorId`), trạng thái ẩn (`hidden`) và số sao tối đa (`maxRating`, để tìm đánh giá thấp). Mỗi đánh giá kèm phản hồi của quán, kể cả khi phản hồi đang bị ẩn.
+         * @description Mới nhất trước, gồm cả đánh giá đã ẩn (`hidden`). Lọc theo quán (`vendorId`), trạng thái ẩn (`hidden`) và số sao tối đa (`maxRating`, để tìm đánh giá thấp). Mỗi đánh giá kèm phản hồi của quán, kể cả khi phản hồi đang bị ẩn. Lọc thêm theo số sao thấp nhất, quán đã phản hồi hay chưa, có lời nhận xét hay không, nội dung (`q`) và khoảng ngày viết.
          *
          *     **Cần đăng nhập**, quyền `review:moderate`.
          */
@@ -5835,7 +5835,7 @@ export interface paths {
         };
         /**
          * Hàng đợi báo cáo
-         * @description Mặc định các báo cáo đang mở, báo cáo được khiếu nại lại lên trước, rồi cũ nhất trước. `overdue` là đã quá 24 giờ chưa quyết định.
+         * @description Mặc định các báo cáo đang mở, báo cáo được khiếu nại lại lên trước, rồi cũ nhất trước. `overdue` là đã quá 24 giờ chưa quyết định. Lọc thêm theo lý do, phía người báo cáo, báo cáo quá hạn, báo cáo bị khiếu nại lại và khoảng ngày gửi.
          *
          *     **Cần đăng nhập**, quyền `report:read`.
          */
@@ -5879,7 +5879,7 @@ export interface paths {
         };
         /**
          * Hàng đợi hoàn tiền
-         * @description Mặc định là hàng đợi chuyển khoản đang mở (`REQUESTED` chờ quản trị chuyển, `NEEDS_DESTINATION` chờ khách nhập tài khoản), cũ nhất trước. `status=COMPLETED` xem khoản đã xong, `ALL` xem mọi khoản hoàn kể cả hoàn qua MoMo (để đối soát cuối tháng). Mỗi dòng có số tiền, mã đơn, lý do, mã kết quả MoMo và tài khoản khách nhập (số đầy đủ).
+         * @description Mặc định là hàng đợi chuyển khoản đang mở (`REQUESTED` chờ quản trị chuyển, `NEEDS_DESTINATION` chờ khách nhập tài khoản), cũ nhất trước. `status=COMPLETED` xem khoản đã xong, `ALL` xem mọi khoản hoàn kể cả hoàn qua MoMo (để đối soát cuối tháng). Mỗi dòng có số tiền, mã đơn, lý do, mã kết quả MoMo và tài khoản khách nhập (số đầy đủ). Lọc thêm theo số đơn hoặc tên chủ tài khoản (`q`), cách hoàn, lý do, khoảng tiền và khoảng ngày tạo.
          *
          *     **Cần đăng nhập**, quyền `refund:process`.
          */
@@ -5945,7 +5945,7 @@ export interface paths {
         };
         /**
          * Hàng đợi khiếu nại
-         * @description Mặc định là hàng đợi cần quyết (`OPEN`), cũ nhất trước; các trạng thái khác mới nhất trước. `type` lọc theo loại. `shopBears` là số quán phải chịu nếu được chấp nhận.
+         * @description Mặc định là hàng đợi cần quyết (`OPEN`), cũ nhất trước; các trạng thái khác mới nhất trước. `type` lọc theo loại. `shopBears` là số quán phải chịu nếu được chấp nhận. Lọc thêm theo số đơn hoặc tên khách (`q`), khoảng ngày mở, khoảng tiền hoàn, câu trả lời của quán và khiếu nại quán trả lời trễ hạn.
          *
          *     **Cần đăng nhập**, quyền `order-case:read`.
          */
@@ -6011,7 +6011,7 @@ export interface paths {
         };
         /**
          * Danh sách cửa hàng
-         * @description Mặc định là cửa hàng đang hoạt động (`APPROVED`), mới nhất trước. `status` là PENDING, APPROVED, REJECTED, SUSPENDED, CLOSED hoặc ALL; `q` tìm theo tên, phường, tỉnh, không phân biệt hoa thường và dấu. Mỗi dòng có điểm đánh giá, số đơn đã giao, điểm phạt còn hiệu lực, hạn chế hiển thị, giai đoạn nợ hoa hồng và lịch đình chỉ.
+         * @description Mặc định là cửa hàng đang hoạt động (`APPROVED`), mới nhất trước. `status` là PENDING, APPROVED, REJECTED, SUSPENDED, CLOSED hoặc ALL; `q` tìm theo tên, phường, tỉnh, không phân biệt hoa thường và dấu. Mỗi dòng có điểm đánh giá, số đơn đã giao, điểm phạt còn hiệu lực, hạn chế hiển thị, giai đoạn nợ hoa hồng và lịch đình chỉ. Các bộ lọc còn lại (tỉnh, khoảng điểm đánh giá, điểm phạt, hạn chế hiển thị, nợ hoa hồng, đang nhận đơn, số đơn đã giao, ngày tạo) và `sort` là tuỳ chọn, kết hợp với nhau bằng AND.
          *
          *     **Cần đăng nhập**, quyền `merchant-approval:read`.
          */
@@ -6090,6 +6090,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/merchants/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Số liệu tổng quan cửa hàng
+         * @description Các con số phía trên danh sách: quán đang hoạt động và số tạm ngưng nhận đơn, hồ sơ chờ duyệt và số đã chờ hơn 48 giờ, quán nợ hoa hồng quá hạn, quán bị đình chỉ, quán bị hạn chế hiển thị, quán mới được duyệt trong 30 ngày.
+         *
+         *     **Cần đăng nhập**, quyền `merchant-approval:read`.
+         */
+        get: operations["getMerchantSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/merchants/coverage": {
         parameters: {
             query?: never;
@@ -6143,7 +6165,7 @@ export interface paths {
         };
         /**
          * Hàng chờ duyệt
-         * @description Hồ sơ đã gửi, cũ nhất trước; bản nháp không bao giờ hiện. Lọc theo `status` (PENDING, APPROVED, REJECTED) và tìm theo tên, phường, tỉnh.
+         * @description Hồ sơ đã gửi, cũ nhất trước; bản nháp không bao giờ hiện. Lọc theo `status` (PENDING, APPROVED, REJECTED) và tìm theo tên, phường, tỉnh. Lọc thêm theo tỉnh, loại hình kinh doanh, hồ sơ gửi lại, chủ tài khoản nhận tiền khớp giấy tờ, khoảng ngày gửi; `sort` đổi thứ tự.
          *
          *     **Cần đăng nhập**, quyền `merchant-approval:read`.
          */
@@ -6231,7 +6253,7 @@ export interface paths {
         };
         /**
          * Yêu cầu truy cập API
-         * @description Mặc định các yêu cầu đang chờ, mới nhất trước.
+         * @description Mặc định các yêu cầu đang chờ, mới nhất trước. `q` tìm theo tên, email hoặc công ty, không phân biệt dấu; `createdFrom` và `createdTo` giữ các yêu cầu gửi trong khoảng ngày đó, theo giờ Việt Nam.
          *
          *     **Cần đăng nhập**, quyền `developer-access:decide`.
          */
@@ -6253,7 +6275,7 @@ export interface paths {
         };
         /**
          * Hàng đợi yêu cầu về dữ liệu
-         * @description Mặc định các yêu cầu chưa xong, hạn gần nhất trước; `overdue` là đã quá hạn.
+         * @description Mặc định các yêu cầu chưa xong, hạn gần nhất trước; `overdue` là đã quá hạn. Lọc thêm theo email hoặc tên (`q`), loại yêu cầu, phía tài khoản, yêu cầu quá hạn, yêu cầu đã gia hạn và khoảng ngày nhận.
          *
          *     **Cần đăng nhập**, quyền `data-request:handle`.
          */
@@ -11776,6 +11798,48 @@ export interface components {
         };
         ShopSuspensionHistory: {
             items?: components["schemas"]["ShopSuspension"][];
+        };
+        MerchantSummary: {
+            /**
+             * Format: int64
+             * @description Quán đang hoạt động.
+             */
+            approved?: number;
+            /**
+             * Format: int64
+             * @description Quán đang hoạt động mà tạm ngưng nhận đơn.
+             */
+            notAccepting?: number;
+            /**
+             * Format: int64
+             * @description Hồ sơ chờ duyệt.
+             */
+            pending?: number;
+            /**
+             * Format: int64
+             * @description Hồ sơ chờ duyệt đã gửi hơn 48 giờ.
+             */
+            pendingOver48h?: number;
+            /**
+             * Format: int64
+             * @description Quán nợ hoa hồng quá hạn, mọi giai đoạn.
+             */
+            commissionDebt?: number;
+            /**
+             * Format: int64
+             * @description Quán bị đình chỉ.
+             */
+            suspended?: number;
+            /**
+             * Format: int64
+             * @description Quán bị hạn chế hiển thị vì tỷ lệ đơn lỗi.
+             */
+            restricted?: number;
+            /**
+             * Format: int64
+             * @description Quán được duyệt trong 30 ngày qua.
+             */
+            approvedLast30Days?: number;
         };
         /** @description Vùng phủ thực tế do bán kính giao riêng của từng quán tạo thành. Chỉ đọc. */
         AreaCoverage: {
@@ -25949,6 +26013,9 @@ export interface operations {
             query?: {
                 status?: string;
                 q?: string;
+                audience?: string;
+                updatedFrom?: string;
+                updatedTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -25970,6 +26037,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `audience` không phải ALL, CUSTOMER hoặc SELLER.
+             *     - `INVALID_RANGE`: Khoảng ngày bị ngược.
              *     - `INVALID_STATUS`: `status` không phải DRAFT hoặc PUBLISHED.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
              */
@@ -32581,6 +32650,18 @@ export interface operations {
         parameters: {
             query?: {
                 status?: string;
+                /** @description Một phần tiêu đề, hoặc số đơn liên quan (có hoặc không có #). */
+                q?: string;
+                /** @description Người gửi: `CUSTOMER` hoặc `SHOP`. */
+                audience?: string;
+                /** @description `true`: chỉ phiếu gắn với một đơn; `false`: chỉ phiếu không gắn đơn. */
+                withOrder?: boolean;
+                /** @description Chỉ phiếu không có cập nhật nào trong số giờ này trở lên. */
+                waitingHours?: number;
+                /** @description Tạo từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -32602,6 +32683,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `audience` không phải CUSTOMER hoặc SHOP.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
              *     - `INVALID_STATUS`: `status` không phải OPEN, ANSWERED hoặc CLOSED.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
              */
@@ -32716,6 +32799,16 @@ export interface operations {
         parameters: {
             query?: {
                 status?: string;
+                /** @description Một phần họ tên, email hoặc nội dung, không phân biệt dấu. */
+                q?: string;
+                /** @description Người gửi tự nhận là: `CUSTOMER`, `SELLER` hoặc `OTHER`. */
+                role?: string;
+                /** @description Chủ đề: `ORDER`, `ACCOUNT`, `SHOP`, `PAYMENT` hoặc `OTHER`. */
+                topic?: string;
+                /** @description Gửi từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -32737,6 +32830,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `role` hoặc `topic` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
              *     - `INVALID_STATUS`: `status` không phải OPEN, ANSWERED hoặc CLOSED.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
              */
@@ -33052,6 +33147,8 @@ export interface operations {
         parameters: {
             query?: {
                 minPoints?: number;
+                maxPoints?: number;
+                appealPending?: boolean;
                 page?: number;
                 size?: number;
             };
@@ -33075,6 +33172,7 @@ export interface operations {
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
              *     - `INVALID_MIN_POINTS`: `minPoints` âm.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
+             *     - `INVALID_RANGE`: `minPoints` lớn hơn `maxPoints`.
              */
             400: {
                 headers: {
@@ -33473,6 +33571,12 @@ export interface operations {
             query?: {
                 status?: string;
                 sort?: string;
+                /** @description Số dư tuyệt đối thấp nhất, đồng: bỏ qua các quán gần như cân bằng. */
+                minAmount?: number;
+                /** @description Số đơn đã ghi sổ thấp nhất. */
+                minOrders?: number;
+                /** @description Chỉ quán chưa được chi trả lần nào, hoặc lần chi trả gần nhất đã quá số ngày này. */
+                noPayoutDays?: number;
                 page?: number;
                 size?: number;
             };
@@ -33541,6 +33645,18 @@ export interface operations {
                 vendorId?: string;
                 hidden?: boolean;
                 maxRating?: number;
+                /** @description Số sao thấp nhất, 1–5. */
+                minRating?: number;
+                /** @description `true`: chỉ đánh giá quán đã phản hồi; `false`: chỉ đánh giá chưa phản hồi. */
+                replied?: boolean;
+                /** @description `true`: chỉ đánh giá có lời nhận xét; `false`: chỉ đánh giá chỉ có số sao. */
+                withComment?: boolean;
+                /** @description Một phần lời nhận xét hoặc tên người đánh giá, không phân biệt dấu. */
+                q?: string;
+                /** @description Viết từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Viết đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -33562,6 +33678,7 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
              */
             400: {
@@ -33606,6 +33723,18 @@ export interface operations {
             query?: {
                 status?: string;
                 targetType?: string;
+                /** @description Lý do báo cáo: `SPAM`, `OFFENSIVE`, `SCAM_OR_FRAUD`, `INAPPROPRIATE_IMAGE`, `FALSE_INFORMATION` hoặc `OTHER`. */
+                reasonCode?: string;
+                /** @description Người báo cáo: `CUSTOMER` hoặc `SELLER`. */
+                reporterSide?: string;
+                /** @description `true`: chỉ báo cáo đang mở đã quá thời hạn xử lý. */
+                overdue?: boolean;
+                /** @description `true`: chỉ báo cáo có khiếu nại lại quyết định; `false`: chỉ báo cáo không có. */
+                contested?: boolean;
+                /** @description Gửi từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -33627,6 +33756,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `reasonCode` hoặc `reporterSide` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
              *     - `INVALID_STATUS`: `status` không phải OPEN, ACTIONED, DISMISSED hoặc ALL.
              */
             400: {
@@ -33740,6 +33871,20 @@ export interface operations {
         parameters: {
             query?: {
                 status?: string;
+                /** @description Số đơn (có hoặc không có #) hoặc một phần tên chủ tài khoản nhận. */
+                q?: string;
+                /** @description Cách hoàn: `MANUAL` (quản trị chuyển khoản) hoặc `GATEWAY` (qua cổng thanh toán). */
+                mode?: string;
+                /** @description Lý do: `ORDER_CLOSED`, `LATE_PAYMENT` hoặc `CASE_UPHELD`. */
+                reason?: string;
+                /** @description Số tiền thấp nhất, đồng. */
+                minAmount?: number;
+                /** @description Số tiền cao nhất, đồng. */
+                maxAmount?: number;
+                /** @description Tạo từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -33761,6 +33906,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `mode` hoặc `reason` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
              *     - `INVALID_STATUS`: `status` không thuộc REQUESTED, NEEDS_DESTINATION, COMPLETED, ALL.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
              */
@@ -33941,6 +34088,20 @@ export interface operations {
             query?: {
                 status?: string;
                 type?: string;
+                /** @description Số đơn (có hoặc không có #) hoặc một phần tên khách. */
+                q?: string;
+                /** @description Mở từ ngày, theo giờ Việt Nam. */
+                openedFrom?: string;
+                /** @description Mở đến hết ngày, theo giờ Việt Nam. */
+                openedTo?: string;
+                /** @description Số tiền hoàn thấp nhất, đồng. */
+                minRefund?: number;
+                /** @description Số tiền hoàn cao nhất, đồng. */
+                maxRefund?: number;
+                /** @description Câu trả lời của quán: `ACCEPTED`, `DISPUTED` hoặc `NONE` (chưa trả lời). */
+                shopResponse?: string;
+                /** @description `true`: chỉ khiếu nại quán chưa trả lời mà đã quá hạn trả lời. */
+                shopOverdue?: boolean;
                 page?: number;
                 size?: number;
             };
@@ -33962,6 +34123,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `shopResponse` không phải ACCEPTED, DISPUTED hoặc NONE.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
              *     - `INVALID_STATUS`: `status` không phải AWAITING_SHOP, AWAITING_CUSTOMER, OPEN, UPHELD hoặc DISMISSED.
              *     - `INVALID_TYPE`: `type` không phải một loại khiếu nại.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
@@ -34125,6 +34288,30 @@ export interface operations {
             query?: {
                 status?: string;
                 q?: string;
+                /** @description Tỉnh hoặc thành phố, không phân biệt dấu và tiền tố "Thành phố", "Tỉnh". */
+                province?: string;
+                /** @description Điểm đánh giá trung bình thấp nhất, 1–5. */
+                minRating?: number;
+                /** @description Điểm đánh giá trung bình cao nhất, 1–5. */
+                maxRating?: number;
+                /** @description `true`: chỉ quán chưa có đánh giá nào. */
+                unrated?: boolean;
+                /** @description Điểm phạt còn hiệu lực thấp nhất. */
+                minPoints?: number;
+                /** @description `true`: chỉ quán bị hạn chế hiển thị; `false`: chỉ quán không bị. */
+                restricted?: boolean;
+                /** @description `true`: chỉ quán đang nợ hoa hồng quá hạn ở bất kỳ giai đoạn nào. */
+                commissionDebt?: boolean;
+                /** @description `true`: chỉ quán đang nhận đơn; `false`: chỉ quán đang tạm ngưng nhận đơn. */
+                acceptingOrders?: boolean;
+                /** @description Số đơn đã giao thấp nhất. */
+                minOrders?: number;
+                /** @description Tạo từ ngày, theo giờ Việt Nam. */
+                createdFrom?: string;
+                /** @description Tạo đến hết ngày, theo giờ Việt Nam. */
+                createdTo?: string;
+                /** @description `newest` (mặc định), `oldest`, `rating`, `orders`, `points` hoặc `name`. */
+                sort?: string;
                 page?: number;
                 size?: number;
             };
@@ -34146,6 +34333,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `sort` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng điểm hoặc khoảng ngày bị ngược.
              *     - `STATUS_FILTER_INVALID`: `status` không thuộc các giá trị cho phép.
              *     - `INVALID_PAGE`: `page` âm hoặc `size` ngoài 1–100.
              */
@@ -34396,6 +34585,53 @@ export interface operations {
             };
         };
     };
+    getMerchantSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MerchantSummary"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `merchant-approval:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getAreaCoverage: {
         parameters: {
             query?: {
@@ -34510,6 +34746,20 @@ export interface operations {
             query?: {
                 status?: string;
                 q?: string;
+                /** @description Tỉnh hoặc thành phố, không phân biệt dấu và tiền tố "Thành phố", "Tỉnh". */
+                province?: string;
+                /** @description Loại hình kinh doanh: `INDIVIDUAL` (cá nhân) hoặc `HOUSEHOLD` (hộ kinh doanh). */
+                businessType?: string;
+                /** @description `true`: chỉ hồ sơ gửi lại sau khi bị từ chối; `false`: chỉ hồ sơ gửi lần đầu. */
+                resubmitted?: boolean;
+                /** @description `false`: chỉ hồ sơ có chủ tài khoản nhận tiền khác tên trên giấy tờ. */
+                holderMatches?: boolean;
+                /** @description Gửi từ ngày, theo giờ Việt Nam. */
+                submittedFrom?: string;
+                /** @description Gửi đến hết ngày, theo giờ Việt Nam. */
+                submittedTo?: string;
+                /** @description `oldest` (mặc định, chờ lâu nhất trước) hoặc `newest`. */
+                sort?: string;
             };
             header?: never;
             path?: never;
@@ -34529,6 +34779,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `businessType` hoặc `sort` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày bị ngược.
              *     - `STATUS_FILTER_INVALID`: `status` không thuộc các giá trị cho phép.
              */
             400: {
@@ -34775,6 +35027,9 @@ export interface operations {
         parameters: {
             query?: {
                 status?: string;
+                q?: string;
+                createdFrom?: string;
+                createdTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -34796,6 +35051,7 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: Khoảng ngày bị ngược.
              *     - `INVALID_STATUS`: `status` không phải PENDING, APPROVED, REJECTED, REVOKED hoặc ALL.
              */
             400: {
@@ -34839,6 +35095,20 @@ export interface operations {
         parameters: {
             query?: {
                 status?: string;
+                /** @description Một phần email hoặc tên người yêu cầu, không phân biệt dấu. */
+                q?: string;
+                /** @description Loại yêu cầu: `ACCESS`, `CORRECT`, `WITHDRAW`, `RESTRICT`, `OBJECT` hoặc `DELETE`. */
+                type?: string;
+                /** @description Phía tài khoản: `CUSTOMER` hoặc `SELLER`. */
+                audience?: string;
+                /** @description `true`: chỉ yêu cầu đang mở đã quá hạn trả lời. */
+                overdue?: boolean;
+                /** @description `true`: chỉ yêu cầu đã được gia hạn. */
+                extended?: boolean;
+                /** @description Nhận từ ngày, theo giờ Việt Nam. */
+                receivedFrom?: string;
+                /** @description Nhận đến hết ngày, theo giờ Việt Nam. */
+                receivedTo?: string;
                 page?: number;
                 size?: number;
             };
@@ -34860,6 +35130,8 @@ export interface operations {
             /**
              * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
              *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_FILTER`: `type` hoặc `audience` không thuộc các giá trị cho phép.
+             *     - `INVALID_RANGE`: Khoảng ngày hoặc khoảng số bị ngược.
              *     - `INVALID_STATUS`: `status` không phải OPEN, COMPLETED, REJECTED hoặc ALL.
              */
             400: {

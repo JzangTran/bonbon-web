@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type PenaltyShopRow = components['schemas']['PenaltyShopRow']
@@ -11,14 +12,17 @@ export type ShopSuspension = components['schemas']['ShopSuspension']
 
 export const PENALTIES_KEY = ['admin', 'penalties'] as const
 
-export function usePenaltyShops(page: number, enabled: boolean, size = 25) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type PenaltyShopFilters = ListFilters<'/api/admin/shop-penalties', never>
+
+export function usePenaltyShops(page: number, enabled: boolean, size = 25, filters: PenaltyShopFilters = {}) {
   return useQuery({
-    queryKey: [...PENALTIES_KEY, 'shops', page, size],
+    queryKey: [...PENALTIES_KEY, 'shops', page, size, filters],
     enabled,
     placeholderData: keepPreviousData,
     refetchInterval: 60_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/shop-penalties', { params: { query: { page, size } } })
+      const { data, error } = await api.GET('/api/admin/shop-penalties', { params: { query: { page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },

@@ -4,22 +4,26 @@ import { useFeedback } from '@/shared/ui/feedback'
 import { useSession } from '@/entities/session'
 import { api, problemMessage, type components } from '@/shared/api'
 import { t } from '@/shared/i18n'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { formatDateTime } from '@/shared/lib/format'
 import { usePaging } from '@/shared/lib/use-paging'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
-import { EmptyState } from '@/shared/ui/empty-state'
 import { FormRow } from '@/shared/ui/form-row'
 import { Pagination } from '@/shared/ui/pagination'
-import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
-import { PageTabs } from '@/shared/ui/workspace-slots'
 import { FormError } from '@/widgets/auth-shell'
+import { text, useFilters } from '@/shared/lib/use-filters'
+import { FilterDates, FilterPanel } from '@/shared/ui/filter-panel'
 
 type Request = components['schemas']['AdminDeveloperAccessRequest']
 type Status = 'PENDING' | 'APPROVED' | 'REJECTED' | 'REVOKED' | 'ALL'
 const STATUS: Record<string, string> = { PENDING: 'Chờ duyệt', APPROVED: 'Đã duyệt', REJECTED: 'Từ chối', REVOKED: 'Đã thu hồi' }
+
+const STATUS_CLASS: Record<string, string> = { PENDING: 'bg-warning-subtle text-warning-fg', APPROVED: 'bg-success-subtle text-success-fg', REJECTED: 'bg-danger-subtle text-danger-fg', REVOKED: 'bg-grey-100 text-muted-foreground' }
+
+const FILTERS = ['q', 'createdFrom', 'createdTo'] as const
 
 /**
  * Who asked for the API reference (developer portal), and the decision. Approving gives the DEVELOPER role (a new address also gets a
@@ -30,13 +34,17 @@ export function AdminDeveloperAccessPage() {
   const { session } = useSession()
   const [status, setStatus] = useState<Status>('PENDING')
   const paging = usePaging(25)
+  const f = useFilters(FILTERS, paging.reset)
+  const v = f.values
   const [acting, setActing] = useState<{ request: Request; action: 'reject' | 'revoke' } | null>(null)
   const queryClient = useQueryClient()
   const queue = useQuery({
-    queryKey: ['admin', 'developer-access', status, paging.page, paging.size],
+    queryKey: ['admin', 'developer-access', status, paging.page, paging.size, v],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/developer-access-requests', { params: { query: { status, page: paging.page, size: paging.size } } })
+      const { data, error } = await api.GET('/api/admin/developer-access-requests', {
+        params: { query: { status, page: paging.page, size: paging.size, q: text(v.q), createdFrom: text(v.createdFrom), createdTo: text(v.createdTo) } },
+      })
       if (error || !data) throw error
       return data
     },
@@ -54,81 +62,98 @@ export function AdminDeveloperAccessPage() {
   })
   if (!session?.permissions.has('developer-access:decide')) return <FormError message={t('Bạn không có quyền xem mục này.')} />
 
+  const items = queue.data?.items ?? []
+  const total = queue.data?.total ?? 0
   return (
-    <div className="flex flex-col gap-6">
-      <PageTabs
-        label={t('Truy cập API')}
-        tabs={[
+    <ListPage>
+      <ListHeader title={t('Yêu cầu truy cập API')} count={total} hint={t('Chỉ người được duyệt mới đọc được tài liệu API ở trang dành cho lập trình viên.')} />
+      <ListToolbar
+        views={[
           { id: 'PENDING', label: t('Chờ duyệt') },
           { id: 'APPROVED', label: t('Đã duyệt') },
           { id: 'REJECTED', label: t('Từ chối') },
           { id: 'REVOKED', label: t('Đã thu hồi') },
           { id: 'ALL', label: t('Tất cả') },
-        ]}
-        value={status}
-        onValueChange={(id) => {
+        ].map((x) => ({ ...x, count: x.id === status ? total : undefined }))}
+        view={status}
+        onView={(id) => {
           setStatus(id as Status)
           paging.setPage(0)
         }}
+        search={<ListSearch value={v.q} onChange={(x) => f.set('q', x)} placeholder={t('Tên, email, công ty')} />}
+        filters={
+          <FilterPanel active={f.active - (v.q ? 1 : 0)} onReset={() => f.setMany({ createdFrom: '', createdTo: '' })}>
+            <FilterDates label={t('Ngày gửi')} from={v.createdFrom} to={v.createdTo} onChange={(a, b) => f.setMany({ createdFrom: a, createdTo: b })} />
+          </FilterPanel>
+        }
       />
-      <div className="flex flex-col gap-1">
-        <h1>{t('Yêu cầu truy cập API')}</h1>
-        <p className="text-body-sm text-muted-foreground">{t('Chỉ người được duyệt mới đọc được tài liệu API ở trang dành cho lập trình viên.')}</p>
-      </div>
-      {queue.isPending ? <Skeleton className="h-40" /> : null}
       {queue.isError ? <FormError message={problemMessage(queue.error)} /> : null}
-      {queue.data && !queue.data.items?.length ? <EmptyState title={status === 'PENDING' ? t('Không có yêu cầu chờ duyệt') : t('Chưa có yêu cầu')} /> : null}
-      <ul className="flex flex-col gap-3">
-        {(queue.data?.items ?? []).map((r) => (
-          <li key={r.id} className="flex flex-col gap-3 rounded-sm border bg-card p-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex flex-col gap-1">
-                <p className="font-medium">
-                  {r.name}
-                  {r.company ? ` · ${r.company}` : ''}
-                </p>
-                <p className="text-caption text-muted-foreground">
-                  {r.email} · {t('Gửi {d}').replace('{d}', formatDateTime(r.createdAt))}
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Người gửi')}</TableHead>
+              <TableHead>{t('Công ty')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead className="w-full">{t('Mục đích')}</TableHead>
+              <TableHead className="text-right">{t('Gửi lúc')}</TableHead>
+              <TableHead className="text-right">
+                <span className="sr-only">{t('Thao tác')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={queue.isPending} empty={!!queue.data && items.length === 0} cols={6} emptyText={f.active ? t('Không có yêu cầu nào khớp bộ lọc.') : status === 'PENDING' ? t('Không có yêu cầu chờ duyệt') : t('Chưa có yêu cầu')} />
+            {items.map((r) => (
+              <TableRow key={r.id}>
+                <TableCell className="max-w-64">
+                  <span className="block truncate font-semibold text-ink">{r.name}</span>
+                  <span className="block truncate text-caption text-muted-foreground">{r.email}</span>
+                </TableCell>
+                <TableCell className="max-w-48">
+                  <span className="block truncate">{r.company || '—'}</span>
                   {r.website ? (
-                    <>
-                      {' · '}
-                      <a href={r.website} target="_blank" rel="noreferrer noopener" className="text-link">
-                        {r.website}
-                      </a>
-                    </>
+                    <a href={r.website} target="_blank" rel="noreferrer noopener" className="block truncate text-caption text-link">
+                      {r.website}
+                    </a>
                   ) : null}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                {r.existingAccount ? <Badge variant="outline">{t('Đã có tài khoản bonbon')}</Badge> : null}
-                <Badge variant={r.status === 'APPROVED' ? 'default' : r.status === 'PENDING' ? 'secondary' : 'destructive'}>{t(STATUS[r.status ?? ''] ?? '')}</Badge>
-              </div>
-            </div>
-            <p className="text-body-sm whitespace-pre-line">{r.purpose}</p>
-            {r.reason ? <p className="text-body-sm text-muted-foreground">{t('Lý do: ')}{r.reason}</p> : null}
-            <div className="flex flex-wrap justify-end gap-2">
-              {r.status === 'PENDING' ? (
-                <>
-                  <Button size="sm" variant="outline" onClick={() => setActing({ request: r, action: 'reject' })}>
-                    {t('Từ chối')}
-                  </Button>
-                  <Button size="sm" disabled={approve.isPending} onClick={() => r.id && approve.mutate(r.id)}>
-                    {t('Duyệt')}
-                  </Button>
-                </>
-              ) : null}
-              {r.status === 'APPROVED' ? (
-                <Button size="sm" variant="outline" onClick={() => setActing({ request: r, action: 'revoke' })}>
-                  {t('Thu hồi quyền')}
-                </Button>
-              ) : null}
-            </div>
-          </li>
-        ))}
-      </ul>
-      {queue.data ? <Pagination paging={paging} total={queue.data.total ?? 0} /> : null}
+                </TableCell>
+                <TableCell>
+                  <span className="flex gap-1">
+                    <StatusPill className={STATUS_CLASS[r.status ?? ''] ?? 'bg-grey-100'}>{t(STATUS[r.status ?? ''] ?? '')}</StatusPill>
+                    {r.existingAccount ? <StatusPill className="bg-grey-100 text-ink">{t('Đã có tài khoản')}</StatusPill> : null}
+                  </span>
+                </TableCell>
+                <TableCell className="max-w-0 truncate text-muted-foreground" title={[r.purpose, r.reason].filter(Boolean).join(' — ')}>
+                  {r.reason ? `${t('Lý do: ')}${r.reason}` : r.purpose}
+                </TableCell>
+                <TableCell className="text-right text-muted-foreground tabular-nums">{formatDateTime(r.createdAt)}</TableCell>
+                <TableCell className="text-right">
+                  <span className="flex justify-end gap-1">
+                    {r.status === 'PENDING' ? (
+                      <>
+                        <Button size="xs" variant="ghost" onClick={() => setActing({ request: r, action: 'reject' })}>
+                          {t('Từ chối')}
+                        </Button>
+                        <Button size="xs" disabled={approve.isPending} onClick={() => r.id && approve.mutate(r.id)}>
+                          {t('Duyệt')}
+                        </Button>
+                      </>
+                    ) : null}
+                    {r.status === 'APPROVED' ? (
+                      <Button size="xs" variant="outline" onClick={() => setActing({ request: r, action: 'revoke' })}>
+                        {t('Thu hồi')}
+                      </Button>
+                    ) : null}
+                  </span>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </DenseTable>
       {acting ? <ReasonDialog {...acting} onClose={() => setActing(null)} /> : null}
-    </div>
+    </ListPage>
   )
 }
 

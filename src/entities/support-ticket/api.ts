@@ -1,6 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, type components } from '@/shared/api'
+import type { ListFilters } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 export type TicketSummary = components['schemas']['SupportTicketSummary']
@@ -107,14 +108,17 @@ export function useCloseTicket(id: string) {
 
 // --- the administrators' inbox
 
-export function useTicketInbox(status: TicketStatus, page: number, enabled: boolean, size = 25) {
+/** The optional filters of the list (see the endpoint's documentation). */
+export type TicketFilters = ListFilters<'/api/admin/support/tickets', 'status'>
+
+export function useTicketInbox(status: TicketStatus, page: number, enabled: boolean, size = 25, filters: TicketFilters = {}) {
   return useQuery({
-    queryKey: [...TICKETS_KEY, 'admin', status, page, size],
+    queryKey: [...TICKETS_KEY, 'admin', status, page, size, filters],
     enabled,
     placeholderData: keepPreviousData,
     refetchInterval: 30_000,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/support/tickets', { params: { query: { status, page, size } } })
+      const { data, error } = await api.GET('/api/admin/support/tickets', { params: { query: { status, page, size, ...filters } } })
       if (error || !data) throw error
       return data
     },

@@ -4,19 +4,20 @@ import { useFeedback } from '@/shared/ui/feedback'
 import { useSession } from '@/entities/session'
 import { api, problemMessage, type components } from '@/shared/api'
 import { t } from '@/shared/i18n'
+import { cn } from '@/shared/lib/utils'
+import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, RowsState, StatusPill } from '@/shared/ui/list-page'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { formatDateTime, formatRelative } from '@/shared/lib/format'
 import { usePaging } from '@/shared/lib/use-paging'
-import { Badge } from '@/shared/ui/badge'
 import { Button } from '@/shared/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
-import { EmptyState } from '@/shared/ui/empty-state'
 import { FormRow } from '@/shared/ui/form-row'
 import { Input } from '@/shared/ui/input'
 import { Pagination } from '@/shared/ui/pagination'
-import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
-import { PageTabs } from '@/shared/ui/workspace-slots'
 import { FormError } from '@/widgets/auth-shell'
+import { bool, text, useFilters } from '@/shared/lib/use-filters'
+import { FilterCheck, FilterChoice, FilterDates, FilterPanel } from '@/shared/ui/filter-panel'
 
 type Request = components['schemas']['AdminDataRequest']
 type Status = 'OPEN' | 'COMPLETED' | 'REJECTED' | 'ALL'
@@ -24,6 +25,19 @@ type Action = 'START' | 'COMPLETE' | 'REJECT' | 'EXTEND'
 
 const TYPE: Record<string, string> = { ACCESS: 'Tải dữ liệu', CORRECT: 'Sửa dữ liệu', WITHDRAW: 'Rút lại đồng ý', RESTRICT: 'Hạn chế xử lý', OBJECT: 'Phản đối xử lý', DELETE: 'Xoá dữ liệu' }
 const STATUS: Record<string, string> = { RECEIVED: 'Mới', IN_PROGRESS: 'Đang xử lý', COMPLETED: 'Hoàn thành', REJECTED: 'Từ chối' }
+
+const STATUS_CLASS: Record<string, string> = { RECEIVED: 'bg-warning-subtle text-warning-fg', IN_PROGRESS: 'bg-info-subtle text-info-fg', COMPLETED: 'bg-success-subtle text-success-fg', REJECTED: 'bg-danger-subtle text-danger-fg' }
+
+const FILTERS = ['q', 'type', 'audience', 'overdue', 'extended', 'receivedFrom', 'receivedTo'] as const
+const EMPTY = Object.fromEntries(FILTERS.map((k) => [k, '']))
+const TYPE_OPTIONS = [
+  { value: 'ACCESS', label: t('Xem dữ liệu') },
+  { value: 'CORRECT', label: t('Sửa') },
+  { value: 'WITHDRAW', label: t('Rút đồng ý') },
+  { value: 'RESTRICT', label: t('Hạn chế xử lý') },
+  { value: 'OBJECT', label: t('Phản đối') },
+  { value: 'DELETE', label: t('Xoá') },
+]
 
 /**
  * Requests about personal data (data-subject-requests.md), soonest deadline first, overdue ones marked. Built like the SLA queues of
@@ -33,98 +47,141 @@ export function AdminDataRequestsPage() {
   const { session } = useSession()
   const [status, setStatus] = useState<Status>('OPEN')
   const paging = usePaging(25)
+  const f = useFilters(FILTERS, paging.reset)
+  const v = f.values
   const [acting, setActing] = useState<{ request: Request; action: Action } | null>(null)
   const queue = useQuery({
-    queryKey: ['admin', 'data-requests', status, paging.page, paging.size],
+    queryKey: ['admin', 'data-requests', status, paging.page, paging.size, v],
     placeholderData: keepPreviousData,
     queryFn: async () => {
-      const { data, error } = await api.GET('/api/admin/data-requests', { params: { query: { status, page: paging.page, size: paging.size } } })
+      const { data, error } = await api.GET('/api/admin/data-requests', {
+        params: {
+          query: {
+            status,
+            page: paging.page,
+            size: paging.size,
+            q: text(v.q),
+            type: text(v.type),
+            audience: text(v.audience),
+            overdue: bool(v.overdue),
+            extended: bool(v.extended),
+            receivedFrom: text(v.receivedFrom),
+            receivedTo: text(v.receivedTo),
+          },
+        },
+      })
       if (error || !data) throw error
       return data
     },
   })
   if (!session?.permissions.has('data-request:handle')) return <FormError message={t('Bạn không có quyền xem mục này.')} />
 
+  const items = queue.data?.items ?? []
+  const total = queue.data?.total ?? 0
   return (
-    <div className="flex flex-col gap-6">
-      <PageTabs
-        label={t('Yêu cầu về dữ liệu')}
-        tabs={[
+    <ListPage>
+      <ListHeader title={t('Yêu cầu về dữ liệu cá nhân')} count={total} hint={t('Phản hồi trong 2 ngày làm việc, hoàn thành trong 10–15 ngày; gia hạn được một lần có lý do.')} />
+      <ListToolbar
+        views={[
           { id: 'OPEN', label: t('Cần xử lý') },
           { id: 'COMPLETED', label: t('Hoàn thành') },
           { id: 'REJECTED', label: t('Từ chối') },
           { id: 'ALL', label: t('Tất cả') },
-        ]}
-        value={status}
-        onValueChange={(id) => {
+        ].map((x) => ({ ...x, count: x.id === status ? total : undefined }))}
+        view={status}
+        onView={(id) => {
           setStatus(id as Status)
           paging.setPage(0)
         }}
+        search={<ListSearch value={v.q} onChange={(x) => f.set('q', x)} placeholder={t('Email hoặc tên')} />}
+        filters={
+          <FilterPanel active={f.active - (v.q ? 1 : 0)} onReset={() => f.setMany({ ...EMPTY, q: v.q })}>
+            <FilterChoice label={t('Loại yêu cầu')} options={TYPE_OPTIONS} value={v.type} onChange={(x) => f.set('type', x)} />
+            <FilterChoice label={t('Tài khoản')} options={[{ value: 'CUSTOMER', label: t('Khách') }, { value: 'SELLER', label: t('Người bán') }]} value={v.audience} onChange={(x) => f.set('audience', x)} />
+            <FilterCheck label={t('Chỉ yêu cầu đã quá hạn trả lời')} value={v.overdue} onChange={(x) => f.set('overdue', x)} />
+            <FilterCheck label={t('Chỉ yêu cầu đã gia hạn')} value={v.extended} onChange={(x) => f.set('extended', x)} />
+            <FilterDates label={t('Ngày nhận')} from={v.receivedFrom} to={v.receivedTo} onChange={(a, b) => f.setMany({ receivedFrom: a, receivedTo: b })} />
+          </FilterPanel>
+        }
       />
-      <div className="flex flex-col gap-1">
-        <h1>{t('Yêu cầu về dữ liệu cá nhân')}</h1>
-        <p className="text-body-sm text-muted-foreground">{t('Phản hồi trong 2 ngày làm việc, hoàn thành trong 10–15 ngày; gia hạn được một lần có lý do.')}</p>
-      </div>
-      {queue.isPending ? <Skeleton className="h-48" /> : null}
       {queue.isError ? <FormError message={problemMessage(queue.error)} /> : null}
-      {queue.data && !queue.data.items?.length ? <EmptyState title={status === 'OPEN' ? t('Không còn yêu cầu nào cần xử lý') : t('Chưa có yêu cầu')} /> : null}
-      <ul className="flex flex-col gap-3">
-        {(queue.data?.items ?? []).map((r) => {
-          const open = r.status === 'RECEIVED' || r.status === 'IN_PROGRESS'
-          return (
-            <li key={r.id} className={`flex flex-col gap-3 rounded-sm border bg-card p-4 ${r.overdue ? 'border-destructive/60' : ''}`}>
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                  <p className="font-medium">
-                    {t(TYPE[r.type ?? ''] ?? r.type ?? '')} · {r.name}
-                  </p>
-                  <p className="text-caption text-muted-foreground">
-                    {r.email} · {r.audience === 'SELLER' ? t('Người bán') : t('Khách hàng')} · {t('Gửi {d}').replace('{d}', formatDateTime(r.receivedAt))}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  {r.overdue ? <Badge variant="destructive">{t('Quá hạn')}</Badge> : null}
-                  {r.extended ? <Badge variant="outline">{t('Đã gia hạn')}</Badge> : null}
-                  <Badge variant={open ? 'secondary' : r.status === 'REJECTED' ? 'destructive' : 'default'}>{t(STATUS[r.status ?? ''] ?? '')}</Badge>
-                </div>
-              </div>
-              {r.details ? <p className="text-body-sm whitespace-pre-line">{r.details}</p> : null}
-              {open ? (
-                <p className="text-caption text-muted-foreground">
-                  {t('Hạn hoàn thành {d}, {rel}').replace('{d}', formatDateTime(r.dueAt)).replace('{rel}', formatRelative(r.dueAt))}
-                  {r.status === 'RECEIVED' ? ` · ${t('hạn phản hồi {d}').replace('{d}', formatDateTime(r.ackDueAt))}` : ''}
-                </p>
-              ) : r.responseNote ? (
-                <p className="text-body-sm text-muted-foreground">{t('Trả lời: ')}{r.responseNote}</p>
-              ) : null}
-              {r.extensionReason ? <p className="text-caption text-muted-foreground">{t('Lý do gia hạn: ')}{r.extensionReason}</p> : null}
-              {open ? (
-                <div className="flex flex-wrap justify-end gap-2">
-                  {r.status === 'RECEIVED' ? (
-                    <Button size="sm" variant="outline" onClick={() => setActing({ request: r, action: 'START' })}>
-                      {t('Bắt đầu xử lý')}
-                    </Button>
-                  ) : null}
-                  {!r.extended ? (
-                    <Button size="sm" variant="ghost" onClick={() => setActing({ request: r, action: 'EXTEND' })}>
-                      {t('Gia hạn')}
-                    </Button>
-                  ) : null}
-                  <Button size="sm" variant="outline" onClick={() => setActing({ request: r, action: 'REJECT' })}>
-                    {t('Từ chối')}
-                  </Button>
-                  <Button size="sm" onClick={() => setActing({ request: r, action: 'COMPLETE' })}>
-                    {t('Hoàn thành')}
-                  </Button>
-                </div>
-              ) : null}
-            </li>
-          )
-        })}
-      </ul>
-      {queue.data ? <Pagination paging={paging} total={queue.data.total ?? 0} /> : null}
+      <DenseTable footer={<Pagination paging={paging} total={total} />}>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('Loại')}</TableHead>
+              <TableHead>{t('Người yêu cầu')}</TableHead>
+              <TableHead>{t('Trạng thái')}</TableHead>
+              <TableHead className="w-full">{t('Chi tiết')}</TableHead>
+              <TableHead className="text-right">{t('Nhận lúc')}</TableHead>
+              <TableHead className="text-right">{t('Hạn')}</TableHead>
+              <TableHead className="text-right">
+                <span className="sr-only">{t('Thao tác')}</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <RowsState pending={queue.isPending} empty={!!queue.data && items.length === 0} cols={7} emptyText={f.active ? t('Không có yêu cầu nào khớp bộ lọc.') : status === 'OPEN' ? t('Không còn yêu cầu nào cần xử lý') : t('Chưa có yêu cầu')} />
+            {items.map((r) => {
+              const open = r.status === 'RECEIVED' || r.status === 'IN_PROGRESS'
+              const note = open ? null : r.responseNote
+              return (
+                <TableRow key={r.id} className={cn(r.overdue && 'bg-danger-subtle/30')}>
+                  <TableCell className="font-semibold text-ink">{t(TYPE[r.type ?? ''] ?? r.type ?? '')}</TableCell>
+                  <TableCell className="max-w-64">
+                    <span className="block truncate">{r.name}</span>
+                    <span className="block truncate text-caption text-muted-foreground">
+                      {r.email} · {r.audience === 'SELLER' ? t('Người bán') : t('Khách')}
+                    </span>
+                  </TableCell>
+                  <TableCell>
+                    <span className="flex gap-1">
+                      <StatusPill className={STATUS_CLASS[r.status ?? ''] ?? 'bg-grey-100'}>{t(STATUS[r.status ?? ''] ?? '')}</StatusPill>
+                      {r.overdue ? <StatusPill className="bg-danger-subtle text-danger-fg">{t('Quá hạn')}</StatusPill> : null}
+                      {r.extended ? (
+                        <StatusPill className="bg-grey-100 text-ink">
+                          <span title={r.extensionReason ?? undefined}>{t('Đã gia hạn')}</span>
+                        </StatusPill>
+                      ) : null}
+                    </span>
+                  </TableCell>
+                  <TableCell className="max-w-0 truncate text-muted-foreground" title={[r.details, note].filter(Boolean).join(' — ')}>
+                    {note ? `${t('Trả lời: ')}${note}` : r.details || '—'}
+                  </TableCell>
+                  <TableCell className="text-right text-muted-foreground tabular-nums">{formatDateTime(r.receivedAt)}</TableCell>
+                  <TableCell className={cn('text-right tabular-nums', r.overdue ? 'font-semibold text-danger-fg' : 'text-muted-foreground')} title={open ? formatDateTime(r.dueAt) : undefined}>
+                    {open ? formatRelative(r.dueAt) : '—'}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {open ? (
+                      <span className="flex justify-end gap-1">
+                        {r.status === 'RECEIVED' ? (
+                          <Button size="xs" variant="outline" onClick={() => setActing({ request: r, action: 'START' })}>
+                            {t('Bắt đầu')}
+                          </Button>
+                        ) : null}
+                        {!r.extended ? (
+                          <Button size="xs" variant="ghost" onClick={() => setActing({ request: r, action: 'EXTEND' })}>
+                            {t('Gia hạn')}
+                          </Button>
+                        ) : null}
+                        <Button size="xs" variant="ghost" onClick={() => setActing({ request: r, action: 'REJECT' })}>
+                          {t('Từ chối')}
+                        </Button>
+                        <Button size="xs" onClick={() => setActing({ request: r, action: 'COMPLETE' })}>
+                          {t('Hoàn thành')}
+                        </Button>
+                      </span>
+                    ) : null}
+                  </TableCell>
+                </TableRow>
+              )
+            })}
+          </TableBody>
+        </Table>
+      </DenseTable>
       {acting ? <ActDialog {...acting} onClose={() => setActing(null)} /> : null}
-    </div>
+    </ListPage>
   )
 }
 

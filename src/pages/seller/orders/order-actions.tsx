@@ -13,7 +13,7 @@ type Asking = 'reject' | 'cancel' | null
  * The actions an order allows right now (confirm-order.md, update-order-status.md): accept or reject a new one,
  * the next step for a confirmed one, and cancel with a reason until it leaves the kitchen.
  */
-export function OrderActions({ id, status, size = 'default' }: { id: string; status: OrderStatus; size?: 'default' | 'lg' }) {
+export function OrderActions({ id, status, size = 'default' }: { id: string; status: OrderStatus; size?: 'xs' | 'default' | 'lg' }) {
   const action = useOrderAction(id)
   const [asking, setAsking] = useState<Asking>(null)
   const [reason, setReason] = useState('')
@@ -23,7 +23,7 @@ export function OrderActions({ id, status, size = 'default' }: { id: string; sta
   if (status === 'PLACED') {
     return (
       <>
-        <div className="flex flex-wrap gap-2">
+        <div className={size === 'xs' ? 'flex justify-end gap-1' : 'flex flex-wrap gap-2'}>
           <Button size={size} disabled={action.isPending} onClick={() => run({ kind: 'confirm' })}>
             {t('Nhận đơn')}
           </Button>
@@ -50,8 +50,8 @@ export function OrderActions({ id, status, size = 'default' }: { id: string; sta
     const canCancel = status === 'CONFIRMED' || status === 'PREPARING'
     return (
       <>
-        <div className="flex flex-wrap gap-2">
-          <Button size={size === 'lg' ? 'lg' : 'default'} disabled={action.isPending} onClick={() => run({ kind: 'advance', to: next.to })}>
+        <div className={size === 'xs' ? 'flex justify-end gap-1' : 'flex flex-wrap gap-2'}>
+          <Button size={size} disabled={action.isPending} onClick={() => run({ kind: 'advance', to: next.to })}>
             {next.label}
           </Button>
           {canCancel ? (
