@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { TriangleAlertIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useApplyShop, useShop, type ShopApplication } from '@/entities/shop'
@@ -60,7 +61,7 @@ function InfoCard({ shop }: { shop: ShopApplication }) {
   /** A new place (province, ward or map point) sends the shop back to review; the detail alone does not. */
   const moves = address.provinceCode !== (a?.provinceCode ?? undefined) || address.wardCode !== (a?.wardCode ?? undefined) || address.lat !== (a?.lat ?? undefined) || address.lng !== (a?.lng ?? undefined)
 
-  const submit = () => {
+  const submit = async () => {
     const found: Errors = {}
     requiredText(found, 'name', name, t('tên cửa hàng'), 100)
     const p = compactPhone(phone)
@@ -70,7 +71,7 @@ function InfoCard({ shop }: { shop: ShopApplication }) {
     Object.assign(found, validateShopAddress(address, true))
     setProblems(found)
     if (Object.keys(found).length > 0) return
-    if (moves && !window.confirm(t('Đổi địa chỉ sẽ đưa cửa hàng về trạng thái chờ duyệt và tạm ngừng nhận đơn. Tiếp tục?'))) return
+    if (moves && !await confirmDialog(t('Đổi địa chỉ sẽ đưa cửa hàng về trạng thái chờ duyệt và tạm ngừng nhận đơn. Tiếp tục?'))) return
     save.mutate({
       name: name.trim(),
       phone: p,

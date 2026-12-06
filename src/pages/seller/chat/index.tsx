@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useQueryClient } from '@tanstack/react-query'
 import { ChevronLeftIcon, BanIcon, BotIcon, ImageIcon, SendIcon, Settings2Icon, XIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -202,8 +203,8 @@ function Thread({ conversationId, conversation, live, onBack }: { conversationId
           variant="outline"
           size="sm"
           disabled={block.isPending}
-          onClick={() => {
-            if (blockedByMe || window.confirm(t('Chặn khách này? Khách sẽ không nhắn được cho quán nữa. Đơn hàng không bị ảnh hưởng và bạn có thể bỏ chặn bất cứ lúc nào.'))) {
+          onClick={async () => {
+            if (blockedByMe || await confirmDialog(t('Chặn khách này? Khách sẽ không nhắn được cho quán nữa. Đơn hàng không bị ảnh hưởng và bạn có thể bỏ chặn bất cứ lúc nào.'))) {
               block.mutate(!blockedByMe)
             }
           }}

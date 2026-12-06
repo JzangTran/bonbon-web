@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useEffect, useRef, useState } from 'react'
 import QRCode from 'qrcode'
 import { CheckCircle2Icon, CircleIcon } from 'lucide-react'
@@ -57,8 +58,8 @@ export function CustomerOrderPage() {
       </div>
     )
 
-  const cancel = () => {
-    if (!window.confirm(t('Huỷ đơn này? Bạn có thể huỷ miễn phí cho đến khi quán bắt đầu chuẩn bị.'))) return
+  const cancel = async () => {
+    if (!await confirmDialog(t('Huỷ đơn này? Bạn có thể huỷ miễn phí cho đến khi quán bắt đầu chuẩn bị.'))) return
     action.mutate('cancel', { onSuccess: () => toast.success(t('Đã huỷ đơn. Nếu bạn đã trả trước, bonbon hoàn tiền và báo bạn khi xong.')) })
   }
   const reorder = async () => {
@@ -67,7 +68,7 @@ export function CustomerOrderPage() {
       const result = await reorderLines(data)
       if (!result) return toast.error(t('Không tải được thực đơn của quán lúc này. Hãy thử lại sau.'))
       if (!result.lines.length) return toast.error(t('Các món của đơn này hiện không còn bán.'))
-      if (cart.lines.length && cart.shop?.id !== result.shop.id && !window.confirm(t('Giỏ hàng đang có món của “{v0}”. Đặt lại sẽ xoá giỏ cũ. Tiếp tục?', { v0: cart.shop?.name }))) return
+      if (cart.lines.length && cart.shop?.id !== result.shop.id && !await confirmDialog(t('Giỏ hàng đang có món của “{v0}”. Đặt lại sẽ xoá giỏ cũ. Tiếp tục?', { v0: cart.shop?.name }))) return
       cart.replaceAll(result.shop, result.lines)
       if (result.dropped.length) toast.info(t('Đã bỏ vì không còn bán: {v0}.', { v0: result.dropped.join(', ') }))
       navigate(appPath('/cart'))

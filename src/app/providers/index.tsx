@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { FeedbackHost } from '@/shared/ui/feedback'
 import { useState, type ReactNode } from 'react'
 import { SessionProvider, useSession } from '@/entities/session'
+import { ConfirmHost } from '@/shared/ui/confirm'
 import { Toaster } from '@/shared/ui/sonner'
 import { LegalGate } from './legal-gate'
 import { MaintenanceGate } from './maintenance-gate'
@@ -24,6 +25,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
           <SignedInGates />
         </FeedbackHost>
       </SessionProvider>
+      <ConfirmHost />
       <Toaster />
     </QueryClientProvider>
   )

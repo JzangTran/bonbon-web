@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ChevronLeftIcon } from 'lucide-react'
 import { useState } from 'react'
@@ -157,8 +158,8 @@ function DecisionPanel({ shop }: { shop: Detail }) {
           <Button
             variant="destructive"
             disabled={reason.trim().length < 5 || reject.isPending}
-            onClick={() => {
-              if (window.confirm(t('Từ chối hồ sơ {v0}?', { v0: shop.name }))) reject.mutate()
+            onClick={async () => {
+              if (await confirmDialog(t('Từ chối hồ sơ {v0}?', { v0: shop.name }))) reject.mutate()
             }}
           >
             {t('Từ chối hồ sơ')}

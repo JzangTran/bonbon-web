@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { useState } from 'react'
 import { HeartIcon, MinusIcon, PlusIcon, ShoppingBagIcon, StarIcon, StoreIcon, TicketPercentIcon } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
@@ -42,11 +43,11 @@ export function CustomerShopPage() {
     ? { id: shop.id!, name: shop.name ?? '', deliveryFee: shop.deliveryFee ?? 0, freeDeliveryThreshold: shop.freeDeliveryThreshold, minOrderValue: shop.minOrderValue }
     : null
 
-  const addToCart = (line: Omit<CartLine, 'key'>) => {
+  const addToCart = async (line: Omit<CartLine, 'key'>) => {
     if (!cartShop) return
     if (cart.add(cartShop, line) === 'other-shop') {
       // one shop per cart: starting a new one throws the old one away, so the customer has to agree
-      if (!window.confirm(t('Giỏ hàng đang có món của “{v0}”. Thêm món từ quán này sẽ xoá giỏ cũ. Tiếp tục?', { v0: cart.shop?.name }))) return
+      if (!await confirmDialog(t('Giỏ hàng đang có món của “{v0}”. Thêm món từ quán này sẽ xoá giỏ cũ. Tiếp tục?', { v0: cart.shop?.name }))) return
       cart.replaceWith(cartShop, line)
     }
     toast.success(t('Đã thêm {v0} vào giỏ.', { v0: line.name }))

@@ -1,3 +1,4 @@
+import { confirmDialog } from '@/shared/ui/confirm'
 import { ChevronLeftIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
@@ -295,8 +296,8 @@ function PublishPanel({ id, reaccept, dirty, onDiscarded }: { id: string; reacce
           <Button
             variant="outline"
             disabled={cancel.isPending}
-            onClick={() => {
-              if (window.confirm(t('Bỏ bản nháp này?'))) {
+            onClick={async () => {
+              if (await confirmDialog(t('Bỏ bản nháp này?'))) {
                 cancel.mutate('', { onSuccess: onDiscarded, onError: (e) => setError(problemMessage(e)) })
               }
             }}
@@ -361,8 +362,8 @@ function CancelPanel({ id }: { id: string }) {
           <Button
             variant="destructive"
             disabled={reason.trim() === '' || cancel.isPending}
-            onClick={() => {
-              if (window.confirm(t('Rút lại phiên bản này?'))) {
+            onClick={async () => {
+              if (await confirmDialog(t('Rút lại phiên bản này?'))) {
                 cancel.mutate(reason.trim(), { onSuccess: () => feedback.success(t('Đã rút lại phiên bản. Phiên bản trước đó có hiệu lực trở lại.')), onError: (e) => setError(problemMessage(e)) })
               }
             }}
