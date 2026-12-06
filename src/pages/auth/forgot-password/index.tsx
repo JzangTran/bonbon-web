@@ -26,7 +26,7 @@ export function ForgotPasswordPage() {
   return (
     <AuthShell
       title={t('Quên mật khẩu')}
-      description={t('Nhập email đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu (hiệu lực 1 giờ).')}
+      description={t('Nhập email đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu có hiệu lực 1 giờ.')}
       footer={<a href={siteUrl('merchant', '/login')} className="text-link">{t('Về trang đăng nhập')}</a>}
     >
       {sent ? (

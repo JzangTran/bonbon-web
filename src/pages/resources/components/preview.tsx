@@ -37,14 +37,14 @@ const PREVIEWS: Record<string, ReactNode> = {
   ),
   segmented: (
     <div className="inline-flex gap-0.5 rounded-full bg-grey-100 p-0.5 text-small">
-      <span className="rounded-full bg-white px-3 py-1 font-medium text-primary shadow-sm">{tx('Lựa chọn 1', 'Option 1')}</span>
+      <span className="rounded-full bg-white px-3 py-1 font-medium text-primary-ink shadow-sm">{tx('Lựa chọn 1', 'Option 1')}</span>
       <span className="rounded-full px-3 py-1 text-muted-foreground">{tx('Lựa chọn 2', 'Option 2')}</span>
       <span className="rounded-full px-3 py-1 text-muted-foreground">{tx('Lựa chọn 3', 'Option 3')}</span>
     </div>
   ),
   'page-tabs': (
     <div className="flex w-56 gap-1 border-b border-grey-200 text-ui">
-      <span className="-mb-px border-b-2 border-primary px-3 py-2 font-medium text-primary">Tab 1</span>
+      <span className="-mb-px border-b-2 border-primary px-3 py-2 font-medium text-primary-ink">Tab 1</span>
       <span className="px-3 py-2 text-muted-foreground">Tab 2</span>
       <span className="px-3 py-2 text-muted-foreground">Tab 3</span>
     </div>

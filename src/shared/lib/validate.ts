@@ -92,7 +92,7 @@ export function idNumberProblem(docType: 'CCCD' | 'CMND', number: string): strin
   } else if (!/^\d{12}$/.test(number)) return t('Số CCCD gồm 12 chữ số.')
   if (!PROVINCES.has(number.slice(0, 3))) return t('Ba số đầu của CCCD là mã tỉnh nơi đăng ký khai sinh; mã {v0} không tồn tại.', { v0: number.slice(0, 3) })
   const sexCentury = Number(number[3])
-  if (sexCentury > 3) return t('Số thứ tư của CCCD (giới tính và thế kỷ sinh) phải từ 0 đến 3.')
+  if (sexCentury > 3) return t('Số thứ tư của CCCD cho biết giới tính và thế kỷ sinh, phải từ 0 đến 3.')
   const year = (sexCentury < 2 ? 1900 : 2000) + Number(number.slice(4, 6))
   if (year > new Date().getFullYear()) return t('Năm sinh trong số CCCD nằm ở tương lai; hãy kiểm tra lại.')
   return null

@@ -21,7 +21,7 @@ const STATUS: Record<string, { label: string; className: string }> = {
 }
 const DUPLICATE_REASON: Record<string, string> = {
   TAX_CODE: t('cùng mã số thuế'),
-  POSSIBLE_SAME_PERSON: t('có thể cùng một người (cùng họ tên và 4 số cuối giấy tờ)'),
+  POSSIBLE_SAME_PERSON: t('có thể là cùng một người vì trùng họ tên và 4 số cuối giấy tờ'),
 }
 const SUSPENSION_STATUS: Record<string, string> = {
   SCHEDULED: t('Đã báo, chưa hiệu lực'),
@@ -50,7 +50,7 @@ export function AdminMerchantDetailPage() {
         <ChevronLeftIcon className="size-4" />{t(' Cửa hàng')}
       </Link>
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-title-1">{shop.name ?? t('(chưa đặt tên)')}</h1>
+        <h1 className="text-title-1">{shop.name ?? t('Chưa đặt tên')}</h1>
         <Badge className={status.className}>{status.label}</Badge>
       </div>
 

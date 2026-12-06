@@ -16,7 +16,6 @@ export const FIELD_LABEL: Record<string, string> = {
   ward: t('Phường/Xã'),
   addressDetail: t('Địa chỉ chi tiết'),
   location: t('Vị trí trên bản đồ'),
-  serviceArea: t('Khu vực phục vụ'),
   openingHours: t('Giờ mở cửa'),
   deliveryRadiusKm: t('Bán kính giao'),
   deliveryFee: t('Phí giao hàng'),

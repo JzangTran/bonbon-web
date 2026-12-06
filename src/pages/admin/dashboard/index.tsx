@@ -49,7 +49,7 @@ export function AdminDashboardPage() {
               <Link to={q.to} className="group flex h-full flex-col gap-1 rounded-xl border border-grey-200 p-4 outline-none transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="flex items-center justify-between gap-2 text-ui font-medium">
                   {q.title}
-                  <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden="true" />
+                  <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary-ink" aria-hidden="true" />
                 </span>
                 <span className="text-small text-muted-foreground">{q.text}</span>
               </Link>

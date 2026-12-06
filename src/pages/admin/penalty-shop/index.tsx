@@ -138,7 +138,7 @@ export function AdminPenaltyShopPage() {
               {canSuspend && open?.status === 'APPLIED' ? <Button onClick={() => setAction({ kind: 'reinstate' })}>{t('Khôi phục cửa hàng')}</Button> : null}
             </div>
             <p className="text-body-sm text-muted-foreground">
-              {t('Đình chỉ có lịch báo trước ít nhất 5 ngày (mức tối thiểu theo luật); quán vẫn hoạt động đến ngày đó. Chỉ yêu cầu của cơ quan có thẩm quyền mới đình chỉ ngay.')}
+              {t('Lệnh đình chỉ phải báo trước ít nhất 5 ngày theo luật, quán vẫn hoạt động đến ngày đó. Chỉ yêu cầu của cơ quan có thẩm quyền mới đình chỉ ngay.')}
             </p>
             {suspensions.isError ? <FormError message={problemMessage(suspensions.error)} /> : null}
             {suspensions.data && (suspensions.data.items ?? []).length === 0 ? <Card className="p-6 text-muted-foreground">{t('Quán chưa bị đình chỉ lần nào.')}</Card> : null}
@@ -244,7 +244,7 @@ function Actions({ action, onClose, vendorId }: { action: Action | null; onClose
         <div className="flex flex-col gap-3">
           {action?.kind === 'add' ? (
             <div className="flex flex-col gap-1">
-              <Label htmlFor="points">{t('Số điểm (1 đến 3)')}</Label>
+              <Label htmlFor="points">{t('Số điểm từ 1 đến 3')}</Label>
               <Input id="points" type="number" min={1} max={3} className="w-24" value={points} onChange={(e) => setPoints(Math.min(3, Math.max(1, Number(e.target.value))))} />
             </div>
           ) : null}
@@ -261,7 +261,7 @@ function Actions({ action, onClose, vendorId }: { action: Action | null; onClose
                 </div>
               ) : (
                 <div className="flex flex-col gap-1">
-                  <Label htmlFor="effective">{t('Ngày hiệu lực (để trống là đúng 5 ngày)')}</Label>
+                  <Label htmlFor="effective">{t('Ngày hiệu lực, để trống là sau đúng 5 ngày')}</Label>
                   <Input id="effective" type="date" min={earliest} className="w-44" value={date} onChange={(e) => setDate(e.target.value)} />
                 </div>
               )}

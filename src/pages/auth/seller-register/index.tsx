@@ -58,13 +58,12 @@ function useCurrentDocument(type: 'SELLER_TERMS' | 'CUSTOMER_TERMS' | 'PRIVACY_P
 export function SellerRegisterPage() {
   const navigate = useNavigate()
   const terms = useCurrentDocument('SELLER_TERMS')
-  const customerTerms = useCurrentDocument('CUSTOMER_TERMS')
   const privacy = useCurrentDocument('PRIVACY_POLICY')
-  const [step, setStep] = useState<1 | 2 | 3 | 'link'>(1)
+  const [step, setStep] = useState<1 | 2 | 3>(1)
   const [checking, setChecking] = useState(false)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const form = useForm<Values>({
+  const form = useForm<Values>({ mode: 'onTouched',
     resolver: zodResolver(schema),
     defaultValues: { name: '', email: '', password: '', acceptTerms: false, marketing: false },
   })
@@ -84,12 +83,8 @@ export function SellerRegisterPage() {
       setError(problemMessage(problem))
     } else if (data.status === 'NEW') {
       setStep(2)
-    } else if (data.status === 'ACCOUNT') {
-      setStep('link')
-    } else if (data.status === 'SELLER') {
-      navigate(merchantPath('/login'), { state: { email: email.trim(), notice: t('Email này đã có tài khoản người bán. Nhập mật khẩu của tài khoản để đăng nhập.') } })
     } else {
-      setError(t('Email này đăng nhập bằng Google. Hãy đăng nhập app bonbon rồi chọn Đăng ký trở thành người bán hàng trong Tài khoản.'))
+      navigate(merchantPath('/login'), { state: { email: email.trim(), notice: t('Email này đã có tài khoản người bán. Nhập mật khẩu của tài khoản để đăng nhập.') } })
     }
   }
 
@@ -99,23 +94,22 @@ export function SellerRegisterPage() {
       setError(t('Vui lòng xác nhận bạn không phải robot.'))
       return
     }
-    if (!terms.data?.id || !customerTerms.data?.id || !privacy.data?.id) return
+    if (!terms.data?.id || !privacy.data?.id) return
     const { error: problem } = await api.POST('/api/auth/register', {
       body: {
         email: values.email,
         password: values.password,
         name: values.name,
         role: 'SELLER',
-        acceptedDocumentIds: [terms.data.id, customerTerms.data.id, privacy.data.id],
+        acceptedDocumentIds: [terms.data.id, privacy.data.id],
         marketingConsent: values.marketing,
         captchaToken,
-        alsoCustomer: true,
       },
     })
     if (problem) {
       if (problemCode(problem) === 'LEGAL_DOCUMENTS_CHANGED') {
         form.setValue('acceptTerms', false)
-        await Promise.all([terms.refetch(), customerTerms.refetch(), privacy.refetch()])
+        await Promise.all([terms.refetch(), privacy.refetch()])
       }
       setError(problemMessage(problem))
       return
@@ -161,7 +155,6 @@ export function SellerRegisterPage() {
   }
 
   if (step === 3) return <SentStep email={email} />
-  if (step === 'link') return <LinkAccountStep email={email.trim()} onBack={() => setStep(1)} />
 
   const longEnough = password.length >= 8 && password.length <= 100
   return (
@@ -202,10 +195,7 @@ export function SellerRegisterPage() {
             <a href={legalUrl('SELLER_TERMS')} target="_blank" rel="noreferrer" className="text-link">
               {terms.data?.title ?? t('Điều khoản dành cho người bán')}
             </a>
-            {', '}
-            <a href={legalUrl('CUSTOMER_TERMS')} target="_blank" rel="noreferrer" className="text-link">
-              {customerTerms.data?.title ?? t('Điều khoản sử dụng')}
-            </a>{' '}
+{' '}
             {t('và đã đọc')}{' '}
             <a href={legalUrl('PRIVACY_POLICY')} target="_blank" rel="noreferrer" className="text-link">
               {privacy.data?.title ?? t('Chính sách quyền riêng tư')}
@@ -216,7 +206,7 @@ export function SellerRegisterPage() {
         {errors.acceptTerms ? <p role="alert" className="text-body-sm text-destructive">{errors.acceptTerms.message}</p> : null}
         <label className="flex items-start gap-2 text-body-sm text-muted-foreground">
           <input type="checkbox" className="mt-1" {...form.register('marketing')} />
-          {t('Nhận tin khuyến mãi và hướng dẫn bán hàng qua email (không bắt buộc).')}
+          {t('Nhận tin khuyến mãi và hướng dẫn bán hàng qua email nếu bạn muốn.')}
         </label>
 
         <Captcha onToken={setCaptchaToken} />
@@ -229,73 +219,6 @@ export function SellerRegisterPage() {
   )
 }
 
-/** An email that already has a customer account: its password adds selling to that same account. */
-function LinkAccountStep({ email, onBack }: { email: string; onBack: () => void }) {
-  const navigate = useNavigate()
-  const terms = useCurrentDocument('SELLER_TERMS')
-  const privacy = useCurrentDocument('PRIVACY_POLICY')
-  const [password, setPassword] = useState('')
-  const [accepted, setAccepted] = useState(false)
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError(null)
-    if (!captchaToken) return setError(t('Vui lòng xác nhận bạn không phải robot.'))
-    if (!terms.data?.id || !privacy.data?.id) return
-    setBusy(true)
-    const { error: problem } = await api.POST('/api/auth/register', {
-      body: { email, password, role: 'SELLER', acceptedDocumentIds: [terms.data.id, privacy.data.id], captchaToken },
-    })
-    setBusy(false)
-    if (problem) {
-      setError(problemMessage(problem))
-      return
-    }
-    navigate(merchantPath('/login'), { state: { email, notice: t('Đã thêm kênh bán hàng vào tài khoản của bạn. Đăng nhập để mở quán.') } })
-  }
-
-  return (
-    <AuthStepPage
-      heading={t('Đăng ký')}
-      steps={STEPS}
-      current={2}
-      title={t('Email này đã có tài khoản bonbon')}
-      description={t('Nhập mật khẩu của tài khoản {v0} để dùng chung tài khoản này cho việc bán hàng.', { v0: email })}
-      onBack={onBack}
-    >
-      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="account-password">{t('Mật khẩu')}</Label>
-          <PasswordInput id="account-password" autoComplete="current-password" className="h-11" value={password} onChange={(e) => setPassword(e.target.value)} />
-        </div>
-        <label className="flex items-start gap-2 text-body-sm">
-          <input type="checkbox" className="mt-1" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} />
-          <span>
-            {t('Tôi đồng ý với')}{' '}
-            <a href={legalUrl('SELLER_TERMS')} target="_blank" rel="noreferrer" className="text-link">
-              {terms.data?.title ?? t('Điều khoản dành cho người bán')}
-            </a>{' '}
-            {t('và đã đọc')}{' '}
-            <a href={legalUrl('PRIVACY_POLICY')} target="_blank" rel="noreferrer" className="text-link">
-              {privacy.data?.title ?? t('Chính sách quyền riêng tư')}
-            </a>
-            .
-          </span>
-        </label>
-        <Captcha onToken={setCaptchaToken} />
-        <FormError message={error} />
-        <Button type="submit" size="lg" disabled={busy || password.length < 8 || !accepted}>
-          {t('Thêm kênh bán hàng')}
-        </Button>
-      </form>
-    </AuthStepPage>
-  )
-}
-
-/** Step three: the link is on its way. The resend button waits a minute, like the code screens it replaces. */
 function SentStep({ email }: { email: string }) {
   const navigate = useNavigate()
   const [wait, setWait] = useState(RESEND_SECONDS)

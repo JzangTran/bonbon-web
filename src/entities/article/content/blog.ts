@@ -14,7 +14,7 @@ export const BLOG: Article[] = [
     blocks: [
       { t: 'p', text: 'Nhiều quán ăn nhỏ có khách quen ngay quanh quán nhưng khó bán xa hơn vì phí giao cao và món nguội trên đường. Giao hàng nội khu giải quyết đúng chỗ đó.' },
       { t: 'h2', text: 'Nội khu là gì' },
-      { t: 'p', text: 'Nội khu là một khu vực nhỏ có ranh giới rõ, ví dụ một chung cư, một khu đô thị hoặc một khu công nghiệp. Trên bonbon, mỗi khu vực phục vụ có tâm, bán kính và mức bán kính giao tối đa do quản trị viên thiết lập.' },
+      { t: 'p', text: 'Nội khu là một khu vực nhỏ có ranh giới rõ, ví dụ một chung cư, một khu đô thị hoặc một khu công nghiệp. Trên bonbon, khu vực của mỗi quán là vòng tròn quanh quán theo bán kính giao mà quán tự đặt, nên quán ở đâu cũng có thể mở cửa hàng.' },
       { t: 'h2', text: 'Quán tự giao' },
       { t: 'p', text: 'Không có tài xế trung gian: quán tự mang món tới cho khách trong khu. Phí giao hàng do quán tự đặt và là thu nhập của quán.' },
       { t: 'h2', text: 'Lợi ích cho quán và cho khách' },

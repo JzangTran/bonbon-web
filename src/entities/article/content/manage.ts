@@ -28,9 +28,8 @@ export const MANAGE: Article[] = [
       { t: 'h2', text: 'Đổi địa chỉ hoặc vị trí' },
       {
         t: 'p',
-        text: 'Khi đổi Tỉnh/Phường hoặc ghim lại vị trí trên bản đồ, cửa hàng tạm ẩn cho tới khi được duyệt lại, vì khu vực phục vụ và bán kính giao phụ thuộc vào vị trí. Vị trí mới phải nằm trong một khu vực bonbon đang phục vụ.',
+        text: 'Khi đổi Tỉnh/Phường hoặc ghim lại vị trí trên bản đồ, cửa hàng tạm ẩn cho tới khi được duyệt lại, vì khách thấy quán hay không phụ thuộc vào vị trí.',
       },
-      { t: 'note', text: 'Nếu bán kính giao hiện tại lớn hơn mức tối đa của khu vực mới, hệ thống báo lỗi và bạn cần giảm bán kính trước.' },
     ],
   },
   {
@@ -48,7 +47,7 @@ export const MANAGE: Article[] = [
       { t: 'p', text: 'Mỗi ngày trong tuần có thể có nhiều khung giờ. Khung giờ có thể qua nửa đêm (ví dụ 18:00 đến 02:00) nhưng các khung trong cùng một ngày không được chồng lên nhau. Giờ tính theo giờ Việt Nam.' },
       { t: 'img', src: '/images/guides/van-chuyen.jpg', alt: 'Cài đặt giờ mở cửa và giao hàng', caption: 'Giờ mở cửa và các thông số giao hàng.' },
       { t: 'h2', text: 'Bán kính giao' },
-      { t: 'p', text: 'Bán kính tính theo đường chim bay từ cửa hàng. Mức tối đa do khu vực phục vụ của quán quy định và được hiển thị ngay dưới ô nhập.' },
+      { t: 'p', text: 'Bán kính tính theo đường chim bay từ cửa hàng. Mức tối đa do bonbon quy định chung cho mọi quán và được hiển thị ngay dưới ô nhập.' },
       { t: 'h2', text: 'Phí giao, miễn phí giao và đơn tối thiểu' },
       {
         t: 'ul',

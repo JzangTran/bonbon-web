@@ -166,7 +166,7 @@ function ReasonDialog({ request, action, onClose }: { request: Request; action: 
             save.mutate()
           }}
         >
-          <FormRow label={t('Lý do (người gửi đọc được)')} htmlFor="dev-reason" required>
+          <FormRow label={t('Lý do, người gửi đọc được')} htmlFor="dev-reason" required>
             <Textarea id="dev-reason" rows={3} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
           </FormRow>
           <FormError message={error} />

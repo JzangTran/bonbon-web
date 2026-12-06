@@ -71,7 +71,7 @@ export function AcceptingOrdersSwitch() {
             </div>
           </fieldset>
           <fieldset className="flex flex-col gap-2">
-            <legend className="mb-2 text-label">{t('Lý do (không bắt buộc)')}</legend>
+            <legend className="mb-2 text-label">{t('Lý do nếu có')}</legend>
             <div className="flex flex-wrap gap-2">
               {REASONS.map((r) => (
                 <Button key={r} type="button" size="sm" variant={reason === r ? 'secondary' : 'outline'} aria-pressed={reason === r}

@@ -65,7 +65,7 @@ export function SellerClosingPage() {
                 detail={
                   (b.balance ?? 0) > 0
                     ? t('Nền tảng nợ bạn {v0}: sẽ được chi trả vào tài khoản nhận tiền', { v0: formatVnd(b.balance) })
-                    : t('Bạn nợ nền tảng {v0} (hoa hồng đơn tiền mặt): hãy liên hệ hỗ trợ để thanh toán hoặc được xử lý', { v0: formatVnd(Math.abs(b.balance ?? 0)) })
+                    : t('Bạn nợ nền tảng {v0} tiền hoa hồng đơn tiền mặt. Hãy liên hệ hỗ trợ để thanh toán hoặc được xử lý', { v0: formatVnd(Math.abs(b.balance ?? 0)) })
                 }
                 to={(b.balance ?? 0) > 0 ? merchantPath('/earnings') : merchantPath('/support-tickets')}
                 action={(b.balance ?? 0) > 0 ? t('Xem thu nhập') : t('Liên hệ hỗ trợ')}

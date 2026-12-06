@@ -65,14 +65,14 @@ function Preview({ title, summary, content }: { title: string; summary: string; 
         <CardTitle>{t('Xem trước')}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        <h2 className="text-title-2">{title || t('(chưa có tiêu đề)')}</h2>
+        <h2 className="text-title-2">{title || t('Chưa có tiêu đề')}</h2>
         {summary ? (
           <div className="rounded-sm bg-muted px-3 py-2 text-body-sm">
             <p className="font-medium">{t('Tóm tắt thay đổi')}</p>
             <p className="whitespace-pre-line">{summary}</p>
           </div>
         ) : null}
-        <article className="leading-7 whitespace-pre-line">{content || t('(chưa có nội dung)')}</article>
+        <article className="leading-7 whitespace-pre-line">{content || t('Chưa có nội dung')}</article>
       </CardContent>
     </Card>
   )
@@ -104,7 +104,7 @@ function Fields({
         <Input id="legal-title" maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="legal-summary">{t('Tóm tắt thay đổi (người dùng đọc trước khi đồng ý)')}</Label>
+        <Label htmlFor="legal-summary">{t('Tóm tắt thay đổi cho người dùng đọc trước khi đồng ý')}</Label>
         <Textarea id="legal-summary" rows={3} maxLength={2000} value={summary} onChange={(e) => setSummary(e.target.value)} />
       </div>
       <div className="flex flex-col gap-1.5">
@@ -197,7 +197,7 @@ function VersionView({ detail }: { detail: LegalDetail }) {
                 <span className="text-muted-foreground">{t('Đăng:')}</span> {formatDateTime(v.publishedAt)} · <span className="text-muted-foreground">{t('Hiệu lực:')}</span> {formatDateTime(v.effectiveAt)}
               </p>
               <p>
-                <span className="text-muted-foreground">{t('Đồng ý lại:')}</span> {v.requiresReacceptance ? t('bắt buộc') : t('không (thay đổi nhỏ)')} ·{' '}
+                <span className="text-muted-foreground">{t('Đồng ý lại:')}</span> {v.requiresReacceptance ? t('bắt buộc') : t('không, chỉ là thay đổi nhỏ')} ·{' '}
                 <span className="text-muted-foreground">{t('Đã đồng ý:')}</span> {(v.accepted ?? 0).toLocaleString(intlLocale)} · <span className="text-muted-foreground">{t('Chưa:')}</span>{' '}
                 {(v.pending ?? 0).toLocaleString(intlLocale)}
               </p>
@@ -280,7 +280,7 @@ function PublishPanel({ id, reaccept, dirty, onDiscarded }: { id: string; reacce
       <CardContent className="flex flex-col gap-3">
         <p className="text-body-sm text-muted-foreground">
           {reaccept
-            ? t('Thay đổi quan trọng: ngày hiệu lực phải cách bây giờ ít nhất {v0} ngày (bỏ trống là đúng {v1} ngày). Mọi người thuộc đối tượng được báo trong ứng dụng và qua email, và phải đồng ý lại khi có hiệu lực.', { v0: MIN_NOTICE_DAYS, v1: MIN_NOTICE_DAYS })
+            ? t('Thay đổi quan trọng phải có hiệu lực sau ít nhất {v0} ngày, bỏ trống là đúng {v1} ngày. Mọi người liên quan được báo trong ứng dụng và qua email, và phải đồng ý lại khi văn bản có hiệu lực.', { v0: MIN_NOTICE_DAYS, v1: MIN_NOTICE_DAYS })
             : t('Thay đổi nhỏ: bỏ trống là có hiệu lực ngay. Mọi người thuộc đối tượng vẫn được báo, nhưng không phải đồng ý lại.')}{' '}
           {t('Đã đăng thì nội dung không sửa được nữa.')}
         </p>
@@ -353,7 +353,7 @@ function CancelPanel({ id }: { id: string }) {
       <CardContent className="flex flex-col gap-3">
         <p className="text-body-sm text-muted-foreground">{t('Phiên bản chưa đến ngày hiệu lực có thể rút lại. Mọi người được báo là thay đổi sẽ không áp dụng, kèm lý do.')}</p>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="cancel-reason">{t('Lý do (người dùng sẽ thấy)')}</Label>
+          <Label htmlFor="cancel-reason">{t('Lý do, người dùng sẽ thấy')}</Label>
           <Textarea id="cancel-reason" rows={2} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
         <FormError message={error} />

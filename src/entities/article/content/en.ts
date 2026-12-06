@@ -67,7 +67,7 @@ export const EN_ARTICLES: Record<string, ArticleText> = {
       { t: 'h2', text: '2. Delivery and hours' },
       {
         t: 'p',
-        text: "You see the shop's service area, set the delivery radius (no more than the area's maximum), the delivery fee, the free delivery threshold and the minimum order (the last two are optional), then set opening hours for each day of the week.",
+        text: "You set the delivery radius (no more than bonbon's maximum), the delivery fee, the free delivery threshold and the minimum order (the last two are optional), then set opening hours for each day of the week.",
       },
       { t: 'img', src: '/images/guides/mo-shop-2.jpg', alt: 'The Delivery and hours part', caption: 'Part 2: Delivery and hours.' },
       { t: 'h2', text: '3. Tax and payout' },
@@ -133,7 +133,7 @@ export const EN_ARTICLES: Record<string, ArticleText> = {
       { t: 'h2', text: 'Change the address or location' },
       {
         t: 'p',
-        text: 'When you change the province/ward or re-pin the location on the map, the shop is hidden until it is approved again, because the service area and delivery radius depend on the location. The new location must be inside an area bonbon serves.',
+        text: 'When you change the province/ward or re-pin the location on the map, the shop is hidden until it is approved again, because who can see the shop depends on the location. The new location must be inside an area bonbon serves.',
       },
       { t: 'note', text: "If the current delivery radius is larger than the new area's maximum, the system shows an error and you need to reduce the radius first." },
     ],
@@ -152,7 +152,7 @@ export const EN_ARTICLES: Record<string, ArticleText> = {
       },
       { t: 'img', src: '/images/guides/van-chuyen.jpg', alt: 'Opening hours and delivery settings', caption: 'Opening hours and delivery settings.' },
       { t: 'h2', text: 'Delivery radius' },
-      { t: 'p', text: "The radius is measured in a straight line from the shop. The maximum is set by the shop's service area and shown right under the field." },
+      { t: 'p', text: "The radius is measured in a straight line from the shop. The maximum is set by bonbon for every shop and shown right under the field." },
       { t: 'h2', text: 'Delivery fee, free delivery and minimum order' },
       {
         t: 'ul',
@@ -353,7 +353,7 @@ export const EN_ARTICLES: Record<string, ArticleText> = {
     blocks: [
       { t: 'p', text: 'Many small food shops have regulars right around them but struggle to sell further away, because delivery is expensive and food goes cold on the way. In-area delivery solves exactly that.' },
       { t: 'h2', text: 'What an area is' },
-      { t: 'p', text: 'An area is a small zone with clear borders, for example an apartment complex, an urban township or an industrial park. On bonbon, every service area has a centre, a radius and a maximum delivery radius set by administrators.' },
+      { t: 'p', text: 'An area is a small zone with clear borders, for example an apartment complex, an urban township or an industrial park. On bonbon, each shop's area is the circle around it given by the delivery radius the shop sets, so a shop can open anywhere.' },
       { t: 'h2', text: 'Shops deliver themselves' },
       { t: 'p', text: 'There are no middleman drivers: the shop brings the food to customers in its area. The shop sets its own delivery fee, and that fee is shop income.' },
       { t: 'h2', text: 'Good for shops and customers' },

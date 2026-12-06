@@ -248,7 +248,7 @@ function RecordDialog({ vendorId, kind, payable, owed, onClose }: { vendorId: st
             </div>
           ) : null}
           <div className="flex flex-col gap-1.5">
-            <Label htmlFor="note">{kind === 'ADJUSTMENT' ? t('Lý do (bắt buộc)') : t('Ghi chú (không bắt buộc)')}</Label>
+            <Label htmlFor="note">{kind === 'ADJUSTMENT' ? t('Lý do') : t('Ghi chú nếu có')}</Label>
             <Textarea id="note" rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
           </div>
           {record.isError ? <FormError message={problemMessage(record.error)} /> : null}

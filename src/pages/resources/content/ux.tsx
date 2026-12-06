@@ -69,7 +69,7 @@ const contentDesign: ResourceDoc = {
       body: (
         <List
           items={[
-            tx('Tiền là đồng, không số lẻ, ký hiệu ₫ sau số: 129.000 ₫ (tiếng Anh: 129,000 ₫).', 'Money is in dong, no decimals, ₫ after the number: 129.000 ₫ (English: 129,000 ₫).'),
+            tx('Tiền là đồng, không số lẻ, ký hiệu ₫ sau số: 129.000 ₫, tiếng Anh viết 129,000 ₫.', 'Money is in dong, no decimals, ₫ after the number: 129.000 ₫ (English: 129,000 ₫).'),
             tx('Giờ theo giờ Việt Nam, 24 giờ: 18:40.', 'Times in Vietnam time, 24-hour: 18:40.'),
             tx('So sánh luôn kèm mốc: "+12% so với kỳ trước".', 'Comparisons always state the baseline: "+12% vs previous period".'),
           ]}
@@ -130,7 +130,7 @@ const designTokens: ResourceDoc = {
           head={[tx('Nền tảng', 'Platform'), tx('Tệp', 'File'), tx('Giao diện tối', 'Dark theme')]}
           rows={[
             ['Web', <C>web/src/shared/ui/tokens.css</C>, tx('lớp .dark ghi đè cùng tên', 'the .dark class overrides the same names')],
-            ['Android / iOS', <C>mobile/src/shared/ui/tokens.ts</C>, <><C>colors.dark</C>{tx(', đọc qua useTheme()', ', read through useTheme()')}</>],
+            ['Android / iOS', <C>mobile/src/shared/ui/tokens.ts</C>, <><C>colors.dark</C>{tx(', đọc qua useTheme', ', read through useTheme()')}</>],
           ]}
         />
       ),
@@ -166,7 +166,7 @@ const handoffs: ResourceDoc = {
         <DataTable
           head={[tx('Mục', 'Item'), tx('Cần có', 'Must include')]}
           rows={[
-            [tx('Tên', 'Names'), tx('Tên component đúng như trong mã (Button, PageTabs, StatTile)', 'Component names exactly as in code (Button, PageTabs, StatTile)')],
+            [tx('Tên', 'Names'), tx('Tên component đúng như trong mã, ví dụ Button, PageTabs, StatTile', 'Component names exactly as in code (Button, PageTabs, StatTile)')],
             [tx('Token', 'Tokens'), tx('Tên token cho mọi màu, bo góc, khoảng cách', 'Token names for every colour, radius, spacing')],
             [tx('Trạng thái', 'States'), tx('Mặc định, rê chuột, chọn bằng bàn phím, không dùng được, đang tải, trống, lỗi', 'Default, hover, keyboard focus, disabled, loading, empty, error')],
             [tx('Chữ', 'Text'), tx('Câu tiếng Việt và tiếng Anh cuối cùng, kể cả câu lỗi', 'Final Vietnamese and English text, error messages included')],
@@ -243,7 +243,7 @@ const onboarding: ResourceDoc = {
           <List
             items={[
               tx('Hiện bước đang ở và tổng số bước.', 'Show the current step and the total.'),
-              tx('Nói trước cần chuẩn bị gì (giấy tờ, số tài khoản).', 'Say up front what to have ready (documents, account number).'),
+              tx('Nói trước cần chuẩn bị gì như giấy tờ, số tài khoản.', 'Say up front what to have ready (documents, account number).'),
               tx('Sau khi gửi, nói rõ việc tiếp theo và bao lâu.', 'After submitting, say what happens next and how long it takes.'),
             ]}
           />
@@ -257,7 +257,7 @@ const onboarding: ResourceDoc = {
       body: (
         <P>
           {tx(
-            'Khi hồ sơ được duyệt hoặc đơn đầu tiên được giao, báo bằng một câu và việc nên làm tiếp (bật nhận đơn, xem đơn). Không dùng pháo giấy hay hoạt hình dài.',
+            'Khi hồ sơ được duyệt hoặc đơn đầu tiên được giao, báo bằng một câu và việc nên làm tiếp như bật nhận đơn, xem đơn. Không dùng pháo giấy hay hoạt hình dài.',
             'When an application is approved or a first order is delivered, say so in one sentence with the next useful step (start taking orders, view the order). No confetti or long animations.',
           )}
         </P>
@@ -269,7 +269,7 @@ const onboarding: ResourceDoc = {
 
 const waitUx: ResourceDoc = {
   summary: tx(
-    'Chờ là lúc hệ thống đang tải, đang gửi hoặc đang chờ người khác (quán nhận đơn, quản trị viên duyệt). Chờ được thiết kế tốt nói rõ điều gì đang xảy ra và giữ người dùng ở nguyên chỗ.',
+    'Chờ là lúc hệ thống đang tải, đang gửi hoặc đang chờ người khác như quán nhận đơn hay quản trị viên duyệt. Chờ được thiết kế tốt nói rõ điều gì đang xảy ra và giữ người dùng ở nguyên chỗ.',
     'Waiting is when the system is loading, sending or waiting on someone else (a shop accepting, an administrator reviewing). A well-designed wait says clearly what is happening and keeps people where they are.',
   ),
   sections: [
@@ -283,7 +283,7 @@ const waitUx: ResourceDoc = {
             rows={[
               [tx('Dưới 1 giây', 'Under 1 s'), tx('Không hiện gì', 'Nothing'), tx('Đổi tab, lọc danh sách', 'Switching tabs, filtering')],
               [tx('1–3 giây', '1–3 s'), tx('Nút đổi chữ và không bấm được nữa, hoặc vòng quay nhỏ', 'The button changes its text and locks, or a small spinner'), tx('Đang gửi…', 'Sending…')],
-              [tx('Tải nội dung', 'Loading content'), tx('Khung xương (Skeleton) theo hình nội dung', 'A Skeleton shaped like the content'), tx('Danh sách đơn, thống kê', 'Order list, statistics')],
+              [tx('Tải nội dung', 'Loading content'), tx('Khung xương Skeleton theo hình nội dung', 'A Skeleton shaped like the content'), tx('Danh sách đơn, thống kê', 'Order list, statistics')],
               [tx('Chờ người khác', 'Waiting on people'), tx('Trạng thái rõ + thời hạn + sẽ được báo thế nào', 'A clear status + the deadline + how they will be told'), tx('Chờ quán xác nhận; hồ sơ chờ duyệt', 'Waiting for the shop to confirm; application pending review')],
             ]}
           />

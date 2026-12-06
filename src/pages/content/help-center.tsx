@@ -52,7 +52,7 @@ function HelpRow({ article }: { article: HelpArticle }) {
   return (
     <li>
       <Link to={articlePath(article.id)} className="group flex flex-col gap-2 rounded-xl border border-grey-200 p-5 outline-none transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="text-caption font-medium text-primary">{AUDIENCE_LABEL[article.audience ?? 'ALL'] ?? t('Mọi người')}</span>
+        <span className="text-caption font-medium text-primary-ink">{AUDIENCE_LABEL[article.audience ?? 'ALL'] ?? t('Mọi người')}</span>
         <span className="text-body font-medium text-ink">{article.title}</span>
         {article.keywords?.length ? <TagList tags={article.keywords} oneLine /> : null}
       </Link>
@@ -94,7 +94,7 @@ export function HelpCenterPage() {
             <span className="text-body font-medium">{t('Chưa thấy câu trả lời?')}</span>
             <span className="text-ui text-muted-foreground">{t('Gửi câu hỏi cho đội hỗ trợ bonbon.')}</span>
           </span>
-          <ChevronRightIcon className="size-5 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+          <ChevronRightIcon className="size-5 text-primary-ink transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
       </div>
     </HelpFrame>
@@ -207,7 +207,7 @@ export function ContactPage() {
       <PageSeo title={t('Liên hệ hỗ trợ')} description={t('Gửi câu hỏi cho đội ngũ bonbon; câu trả lời đến email của bạn.')} path={path} trail={trail} site="help" />
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,40rem)] lg:gap-16">
         <div className="flex flex-col gap-5 lg:pt-6">
-          <span className="text-caption font-medium text-primary">{t('Liên hệ hỗ trợ')}</span>
+          <span className="text-caption font-medium text-primary-ink">{t('Liên hệ hỗ trợ')}</span>
           <h1 className="text-display tracking-[-0.025em] sm:text-display sm:leading-[3.375rem]">{t('Đội ngũ bonbon luôn sẵn sàng giúp bạn')}</h1>
           <p className="text-lead text-muted-foreground">
             {t('Khách đặt món, chủ quán hay bất kỳ ai cũng gửi được, không cần đăng nhập. Chúng tôi trả lời qua email bạn để lại, thường trong một ngày làm việc.')}
@@ -227,7 +227,7 @@ export function ContactPage() {
           <div className="bb-auth relative rounded-xl bg-beige-50 p-6 sm:p-8">
             {sent ? (
               <div role="status" className="flex flex-col items-start gap-4 py-6">
-                <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary">
+                <span className="flex size-12 items-center justify-center rounded-full bg-accent text-primary-ink">
                   <CheckIcon className="size-6" aria-hidden="true" />
                 </span>
                 <h2 className="text-h2">{t('Đã gửi yêu cầu')}</h2>

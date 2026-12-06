@@ -1,6 +1,6 @@
 import { GlobeIcon } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
-import { locale, setLocale, t, type Locale } from '@/shared/i18n'
+import { ENGLISH_ENABLED, locale, setLocale, t, type Locale } from '@/shared/i18n'
 
 // each language is named in itself, so it can be found whichever one is showing
 const LANGUAGES: { id: Locale; short: string; name: string }[] = [
@@ -10,6 +10,7 @@ const LANGUAGES: { id: Locale; short: string; name: string }[] = [
 
 /** "Ngôn ngữ": Vietnamese or English, remembered on this device. `compact` is one globe button that switches to the other language. */
 export function LanguageSwitch({ className, tone = 'default', compact = false }: { className?: string; tone?: 'default' | 'light'; compact?: boolean }) {
+  if (!ENGLISH_ENABLED) return null
   if (compact) {
     const other = LANGUAGES.find((l) => l.id !== locale)!
     return (
@@ -45,7 +46,7 @@ export function LanguageSwitch({ className, tone = 'default', compact = false }:
                 'flex h-8 min-w-8 items-center justify-center rounded-full px-1.5 text-caption font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 tone === 'light'
                   ? selected ? 'bg-white text-ink' : 'text-white hover:bg-white/10'
-                  : selected ? 'text-primary ring-1 ring-primary/40' : 'text-muted-foreground hover:text-ink',
+                  : selected ? 'text-primary-ink ring-1 ring-primary/40' : 'text-muted-foreground hover:text-ink',
               )}
             >
               {l.short}

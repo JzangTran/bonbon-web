@@ -139,11 +139,11 @@ function CaseItem({ c, busy, acting, onDone, onResolve, onAppeal, onConfirm }: {
       <p className="text-body-sm text-muted-foreground">{t('Lý do: ')}{c.reason}</p>
       {c.status === 'RESTRICTED' ? <p className="text-body-sm text-danger-fg">{t('Sửa trước ')}{formatDateTime(c.deadlineAt)}{t(', sau đó hệ thống tự chuyển. Món đang bị ẩn khỏi tìm kiếm.')}</p> : null}
       {c.status === 'AUTO_CORRECTED' ? <p className="text-body-sm text-warning-fg">{t('Đồng ý hoặc kháng nghị trước ')}{formatDateTime(c.appealDeadlineAt)}.</p> : null}
-      {c.status === 'APPEALED' ? <p className="text-body-sm text-muted-foreground">{t('Chờ quản trị viên quyết định (thường 3–5 ngày làm việc). Trong lúc chờ món giữ ngành hệ thống đã đặt.')}</p> : null}
+      {c.status === 'APPEALED' ? <p className="text-body-sm text-muted-foreground">{t('Chờ quản trị viên quyết định, thường 3 đến 5 ngày làm việc. Trong lúc chờ, món giữ ngành hệ thống đã đặt.')}</p> : null}
       {c.appealNote ? <p className="rounded-sm bg-muted px-3 py-2 text-body-sm">{t('Bạn giải thích: ')}{c.appealNote}</p> : null}
       {c.decisionReason ? (
         <p className="text-body-sm text-muted-foreground">
-          {t('Quyết định (')}{formatDateTime(c.decidedAt)}): {c.decisionReason}
+          {t('Quyết định lúc ')}{formatDateTime(c.decidedAt)}: {c.decisionReason}
         </p>
       ) : null}
       {acting ? <ActionForm key={acting} kase={c} kind={acting} onClose={onDone} /> : null}

@@ -7,7 +7,7 @@ import { SHAPES, type IllustrationName } from './shapes'
  */
 export function Illustration({ name, className }: { name: IllustrationName; className?: string }) {
   return (
-    <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false" className={cn('h-auto w-40 max-w-full text-primary', className)} fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 160 120" aria-hidden="true" focusable="false" className={cn('h-auto w-40 max-w-full text-primary-ink', className)} fill="none" strokeLinecap="round" strokeLinejoin="round">
       {SHAPES[name].map((s, i) =>
         s.tone === 'soft' ? (
           <path key={i} d={s.d} fill="currentColor" fillOpacity={0.14} stroke="none" />

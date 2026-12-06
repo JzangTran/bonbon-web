@@ -159,7 +159,7 @@ export function AdminLookupOrderPage() {
               {(o.cases ?? []).map((c) => {
                 const st = CASE_STATUS[c.status ?? ''] ?? { label: c.status ?? '', className: '' }
                 return (
-                  <Link key={c.id} to={consolePath(`/order-cases/${c.id}`)} className="flex flex-wrap items-center gap-2 text-primary underline">
+                  <Link key={c.id} to={consolePath(`/order-cases/${c.id}`)} className="flex flex-wrap items-center gap-2 text-primary-ink underline">
                     {CASE_TYPE_LABEL[c.type ?? ''] ?? c.type}
                     <Badge className={st.className}>{st.label}</Badge>
                     <span className="text-muted-foreground no-underline">{formatVnd(c.refundAmount)}</span>
@@ -174,7 +174,7 @@ export function AdminLookupOrderPage() {
               <h2 className="font-semibold">{t('Trò chuyện giữa khách và quán')}</h2>
               {canChat ? (
                 <Link className="text-link" to={consolePath(`/conversations/${o.conversationId}`)}>
-                  {t('Đọc cuộc trò chuyện (được ghi nhật ký)')}
+                  {t('Đọc cuộc trò chuyện, có ghi nhật ký')}
                 </Link>
               ) : (
                 <p className="text-muted-foreground">{t('Có cuộc trò chuyện, nhưng bạn không có quyền đọc.')}</p>

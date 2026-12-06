@@ -28,7 +28,7 @@ export function SellerMenuPage({ startNewDish = false, tab = 'dishes' }: { start
         <p className="text-body-sm text-muted-foreground">
           {quick
             ? t('Bấm vào nút của món hoặc lựa chọn để báo hết hoặc bán lại. Khách thấy thay đổi ngay.')
-            : t('Mục thực đơn là cách bạn nhóm món cho khách xem. Nhóm lựa chọn (cỡ ly, topping…) dùng lại được cho nhiều món.')}
+            : t('Mục thực đơn là cách bạn nhóm món cho khách xem. Nhóm lựa chọn như cỡ ly, topping dùng lại được cho nhiều món.')}
         </p>
       </div>
       {openCases > 0 && !quick ? (

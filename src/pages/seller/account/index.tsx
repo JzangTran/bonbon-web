@@ -13,7 +13,7 @@ import { Label } from '@/shared/ui/label'
 import { FormError, FormSuccess } from '@/widgets/auth-shell'
 import { merchantPath } from '@/shared/config/sites'
 import { PageTabs } from '@/shared/ui/workspace-slots'
-import { t } from '@/shared/i18n'
+import { ENGLISH_ENABLED, t } from '@/shared/i18n'
 import { compactPhone, isPersonName, isVnPhone, passwordProblem } from '@/shared/lib/validate'
 import { PasswordStrength } from '@/shared/ui/password-strength'
 import { LanguageSwitch } from '@/shared/ui/language-switch'
@@ -50,7 +50,6 @@ export function SellerAccountPage() {
         tabs={[
           { id: 'profile', label: t('Thông tin cá nhân') },
           { id: 'security', label: t('Đăng nhập và bảo mật') },
-          { id: 'team', label: t('Tài khoản chính') },
           { id: 'privacy', label: t('Quyền riêng tư') },
         ]}
         value={tab}
@@ -77,6 +76,7 @@ export function SellerAccountPage() {
 
 /** The language of the pages, remembered on this device. */
 function LanguageCard() {
+  if (!ENGLISH_ENABLED) return null
   return (
     <Card>
       <CardHeader>
@@ -122,7 +122,7 @@ function ProfileCard() {
     <Card>
       <CardHeader>
         <CardTitle>{t('Thông tin cá nhân')}</CardTitle>
-        <CardDescription>{t('Email đăng nhập: ')}{profile.data?.email ?? '…'}{t(' (không đổi được)')}</CardDescription>
+        <CardDescription>{t('Email đăng nhập: ')}{profile.data?.email ?? '…'}{t(', không đổi được')}</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={form.handleSubmit((v) => save.mutate(v))} className="flex flex-col gap-4" noValidate>

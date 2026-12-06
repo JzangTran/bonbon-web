@@ -48,7 +48,7 @@ export function OpeningHoursEditor({ value, onChange }: { value: OpeningWindow[]
                   value={w.closesAt}
                   onChange={(e) => update(i, { closesAt: e.target.value })}
                 />
-                {w.closesAt < w.opensAt ? <span className="text-caption text-muted-foreground">{t('(qua đêm)')}</span> : null}
+                {w.closesAt < w.opensAt ? <span className="text-caption text-muted-foreground">{t('qua đêm')}</span> : null}
                 <Button type="button" variant="ghost" size="icon-sm" aria-label={t('Xoá khung giờ {v0}', { v0: name })} onClick={() => remove(i)}>
                   <XIcon />
                 </Button>

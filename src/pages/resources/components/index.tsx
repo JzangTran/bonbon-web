@@ -108,7 +108,7 @@ function PlatformTabs({ value, onChange }: { value: Platform; onChange: (p: Plat
             onClick={() => onChange(p.id)}
             className={cn(
               '-mb-px min-h-10 border-b-2 px-3 text-ui outline-none transition-colors hover:bg-grey-100 hover:text-ink focus-visible:ring-2 focus-visible:ring-ring',
-              on ? 'border-primary font-medium text-primary' : 'border-transparent text-muted-foreground',
+              on ? 'border-primary font-medium text-primary-ink' : 'border-transparent text-muted-foreground',
             )}
           >
             {p.label}
@@ -169,7 +169,7 @@ function ComponentDocPage({ doc }: { doc: ComponentDoc }) {
               <Section id="source" title={tx('Mã nguồn', 'Source')}>
                 <P>
                   {tx(
-                    'Android và iOS dùng chung component này trong bonbon-mobile (React Native), cùng tên với web.',
+                    'Android và iOS dùng chung component này trong bonbon-mobile viết bằng React Native, cùng tên với web.',
                     'Android and iOS share this component in bonbon-mobile (React Native), with the same name as on the web.',
                   )}
                 </P>

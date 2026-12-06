@@ -56,7 +56,7 @@ export function AdminCommissionPage() {
       </p>
       <div className="flex max-w-xs flex-col gap-2">
         <Label htmlFor="rate">
-          {target.name}{t(': tỷ lệ (%), từ 0 đến ')}{data?.maxRate ?? 30}
+          {target.name}{t(': tỷ lệ phần trăm từ 0 đến ')}{data?.maxRate ?? 30}
         </Label>
         <Input id="rate" autoFocus inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} placeholder="10" />
         {net !== null ? <p className="text-caption text-muted-foreground">{t('Phần ròng ')}{percent(Math.round(net * 100) / 100)}{t(', còn lại là VAT.')}</p> : null}
@@ -99,7 +99,7 @@ export function AdminCommissionPage() {
             <div className="flex flex-col gap-6">
           <Card className="flex-row flex-wrap items-center justify-between gap-4 bg-beige-50 p-5">
             <div>
-              <p className="text-body-sm text-muted-foreground">{t('Tỷ lệ mặc định (ngành không có tỷ lệ riêng)')}</p>
+              <p className="text-body-sm text-muted-foreground">{t('Tỷ lệ mặc định cho ngành không có tỷ lệ riêng')}</p>
               <p className="text-title-1 tabular-nums">{percent(data.defaultRate)}</p>
               <p className="text-caption text-muted-foreground">
                 {t('Phần ròng ')}{percent(Math.round(((data.defaultRate ?? 0) / (1 + (data.vatPercent ?? 0) / 100)) * 100) / 100)} + VAT

@@ -78,7 +78,7 @@ export const START: Article[] = [
       { t: 'h2', text: '2. Giao hàng và thời gian' },
       {
         t: 'p',
-        text: 'Bạn xem khu vực phục vụ của quán, đặt bán kính giao (không vượt mức tối đa của khu vực), phí giao hàng, mức miễn phí giao và đơn tối thiểu (hai mục sau là tuỳ chọn), rồi đặt giờ mở cửa cho từng ngày trong tuần.',
+        text: 'Bạn đặt bán kính giao (không vượt mức tối đa của bonbon), phí giao hàng, mức miễn phí giao và đơn tối thiểu (hai mục sau là tuỳ chọn), rồi đặt giờ mở cửa cho từng ngày trong tuần.',
       },
       { t: 'img', src: '/images/guides/mo-shop-2.jpg', alt: 'Phần Giao hàng và thời gian', caption: 'Phần 2: Giao hàng và thời gian.' },
       { t: 'h2', text: '3. Thuế và nhận tiền' },

@@ -25,7 +25,7 @@ const PLATFORMS: { id: AppPlatform; label: string }[] = [
 ]
 const LEVELS: { id: MaintenanceLevel; label: string; hint: string }[] = [
   { id: 'NONE', label: t('Tắt'), hint: t('Hệ thống hoạt động bình thường.') },
-  { id: 'READ_ONLY', label: t('Chỉ xem'), hint: t('Xem được, mọi thao tác ghi (đặt món, cập nhật...) bị từ chối.') },
+  { id: 'READ_ONLY', label: t('Chỉ xem'), hint: t('Xem được, mọi thao tác ghi như đặt món hay cập nhật đều bị từ chối.') },
   { id: 'FULL', label: t('Dừng hoàn toàn'), hint: t('Chỉ còn cấu hình, kiểm tra sức khoẻ, đăng nhập quản trị và webhook thanh toán.') },
 ]
 const VERSION = /^[0-9]+(\.[0-9]+){0,3}$/
@@ -151,7 +151,7 @@ function VersionCard({ platform, label, policy }: { platform: AppPlatform; label
           <Textarea id={`${platform}-message`} rows={2} maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)} />
         </div>
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor={`${platform}-reason`}>{t('Lý do thay đổi (được ghi lại)')}</Label>
+          <Label htmlFor={`${platform}-reason`}>{t('Lý do thay đổi, sẽ được ghi lại')}</Label>
           <Input id={`${platform}-reason`} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
         <FormError message={error} />
@@ -261,11 +261,11 @@ function MaintenanceCard({ current }: { current: MaintenanceStatus | undefined }
           <>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="maint-start">{t('Bắt đầu (bỏ trống là ngay)')}</Label>
+                <Label htmlFor="maint-start">{t('Bắt đầu, bỏ trống là ngay')}</Label>
                 <Input id="maint-start" type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <Label htmlFor="maint-end">{t('Kết thúc dự kiến (bỏ trống là chưa biết)')}</Label>
+                <Label htmlFor="maint-end">{t('Kết thúc dự kiến, bỏ trống nếu chưa biết')}</Label>
                 <Input id="maint-end" type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} />
               </div>
             </div>
@@ -277,7 +277,7 @@ function MaintenanceCard({ current }: { current: MaintenanceStatus | undefined }
           </>
         ) : null}
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor="maint-reason">{t('Lý do thay đổi (được ghi lại)')}</Label>
+          <Label htmlFor="maint-reason">{t('Lý do thay đổi, sẽ được ghi lại')}</Label>
           <Input id="maint-reason" maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
         </div>
         {level === 'FULL' ? (

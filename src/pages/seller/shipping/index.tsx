@@ -106,22 +106,22 @@ function ShippingCard({ shop }: { shop: ShopApplication }) {
         >
           <div className="flex flex-wrap gap-4">
             <div className="flex flex-1 flex-col gap-2">
-              <Label htmlFor="sh-radius">{t('Bán kính giao (km)')}</Label>
+              <Label htmlFor="sh-radius">{t('Bán kính giao, km')}</Label>
               <Input id="sh-radius" inputMode="decimal" maxLength={4} value={radius} onChange={(e) => setRadius(e.target.value.replace(',', '.').replace(/[^\d.]/g, ''))} />
               <p className="text-caption text-muted-foreground">{t('Tối đa ')}{shop.maxDeliveryRadiusKm} km.</p>
             </div>
             <div className="flex flex-1 flex-col gap-2">
-              <Label htmlFor="sh-fee">{t('Phí giao hàng (₫)')}</Label>
+              <Label htmlFor="sh-fee">{t('Phí giao hàng')}</Label>
               <Input id="sh-fee" inputMode="numeric" maxLength={7} value={fee} onChange={(e) => setFee(e.target.value.replace(/\D/g, ''))} />
             </div>
           </div>
           <div className="flex flex-wrap gap-4">
             <div className="flex flex-1 flex-col gap-2">
-              <Label htmlFor="sh-free">{t('Miễn phí giao từ (₫, để trống = không áp dụng)')}</Label>
+              <Label htmlFor="sh-free">{t('Miễn phí giao từ, để trống nếu không áp dụng')}</Label>
               <Input id="sh-free" inputMode="numeric" maxLength={9} value={free} onChange={(e) => setFree(e.target.value.replace(/\D/g, ''))} />
             </div>
             <div className="flex flex-1 flex-col gap-2">
-              <Label htmlFor="sh-min">{t('Đơn tối thiểu (₫, để trống = không áp dụng)')}</Label>
+              <Label htmlFor="sh-min">{t('Đơn tối thiểu, để trống nếu không áp dụng')}</Label>
               <Input id="sh-min" inputMode="numeric" maxLength={9} value={min} onChange={(e) => setMin(e.target.value.replace(/\D/g, ''))} />
             </div>
           </div>

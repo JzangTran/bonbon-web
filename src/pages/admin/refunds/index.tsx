@@ -21,7 +21,7 @@ import { t } from '@/shared/i18n'
 const TABS = [
   { id: 'OPEN', label: t('Cần xử lý') },
   { id: 'COMPLETED', label: t('Đã xong') },
-  { id: 'ALL', label: t('Tất cả (đối soát)') },
+  { id: 'ALL', label: t('Tất cả, để đối soát') },
 ] as const
 type Tab = (typeof TABS)[number]['id']
 

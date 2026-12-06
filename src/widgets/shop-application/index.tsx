@@ -71,7 +71,7 @@ export function ShopApplicationSections({ shop, canViewIdentity }: { shop: Detai
         {shop.businessLicenseUrl ? (
           <Row label={t('Giấy phép kinh doanh')}>
             <a className="text-link" href={shop.businessLicenseUrl} target="_blank" rel="noreferrer">
-              {t('Mở tệp (liên kết hết hạn sau 5 phút)')}
+              {t('Mở tệp, liên kết hết hạn sau 5 phút')}
             </a>
           </Row>
         ) : null}
@@ -81,7 +81,7 @@ export function ShopApplicationSections({ shop, canViewIdentity }: { shop: Detai
         {shop.payoutHolderMatchesIdentity === false ? (
           <p className="flex items-center gap-2 rounded-md bg-warning-subtle px-3 py-2 text-body-sm text-warning-fg">
             <TriangleAlertIcon className="size-4 shrink-0" />
-            {t('Tên chủ tài khoản không khớp tên trên giấy tờ (')}{shop.identityFullName}{t('). Kiểm tra kỹ.')}
+            {t('Tên chủ tài khoản không khớp tên trên giấy tờ là ')}{shop.identityFullName}{t('. Kiểm tra kỹ.')}
           </p>
         ) : null}
       </Section>
@@ -126,7 +126,7 @@ function IdentitySection({ shop, canView }: { shop: Detail; canView: boolean }) 
       ) : canView ? (
         <div>
           <Button variant="outline" disabled={reveal.isPending} onClick={() => reveal.mutate()}>
-            <EyeIcon />{t(' Xem giấy tờ (được ghi nhật ký)')}
+            <EyeIcon />{t(' Xem giấy tờ, có ghi nhật ký')}
           </Button>
         </div>
       ) : (
