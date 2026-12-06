@@ -1,4 +1,4 @@
-import { ClipboardListIcon, LifeBuoyIcon, MessageCircleIcon, SettingsIcon, ShieldCheckIcon, ShoppingBagIcon, StoreIcon, TicketPercentIcon, UserRoundIcon, UsersRoundIcon, UtensilsIcon, WalletIcon } from 'lucide-react'
+import { BellIcon, ChartColumnIcon, CircleXIcon, ClipboardListIcon, LandmarkIcon, LifeBuoyIcon, MessageCircleIcon, PlusIcon, SettingsIcon, ShieldCheckIcon, ShoppingBagIcon, StarIcon, StoreIcon, TicketPercentIcon, TruckIcon, Undo2Icon, UserRoundIcon, UsersRoundIcon, UtensilsIcon, WalletIcon } from 'lucide-react'
 import { Navigate, useLocation } from 'react-router'
 import { useSession, type Session } from '@/entities/session'
 import { shopStatus, useShop } from '@/entities/shop'
@@ -22,9 +22,9 @@ const SELLING_NAV: NavParent[] = [
     label: t('Quản lý đơn hàng'),
     icon: ClipboardListIcon,
     children: [
-      { to: merchantPath('/orders'), label: t('Tất cả') },
-      { to: merchantPath('/orders/cancelled'), label: t('Đơn hủy') },
-      { to: merchantPath('/order-cases'), label: t('Trả hàng/hoàn tiền') },
+      { to: merchantPath('/orders'), icon: ClipboardListIcon, label: t('Tất cả') },
+      { to: merchantPath('/orders/cancelled'), icon: CircleXIcon, label: t('Đơn hủy') },
+      { to: merchantPath('/order-cases'), icon: Undo2Icon, label: t('Trả hàng/hoàn tiền') },
     ],
   },
   {
@@ -32,8 +32,8 @@ const SELLING_NAV: NavParent[] = [
     label: t('Quản lý thực đơn'),
     icon: UtensilsIcon,
     children: [
-      { to: merchantPath('/menu'), label: t('Tất cả món ăn') },
-      { to: merchantPath('/menu/new'), label: t('Thêm món ăn') },
+      { to: merchantPath('/menu'), icon: UtensilsIcon, label: t('Tất cả món ăn') },
+      { to: merchantPath('/menu/new'), icon: PlusIcon, label: t('Thêm món ăn') },
     ],
   },
   { key: 'vouchers', label: t('Voucher của quán'), icon: TicketPercentIcon, to: merchantPath('/vouchers') },
@@ -42,8 +42,8 @@ const SELLING_NAV: NavParent[] = [
     label: t('Chăm sóc khách hàng'),
     icon: MessageCircleIcon,
     children: [
-      { to: merchantPath('/chat'), label: t('Quản lý chat') },
-      { to: merchantPath('/reviews'), label: t('Quản lý đánh giá') },
+      { to: merchantPath('/chat'), icon: MessageCircleIcon, label: t('Quản lý chat') },
+      { to: merchantPath('/reviews'), icon: StarIcon, label: t('Quản lý đánh giá') },
     ],
   },
   {
@@ -51,8 +51,8 @@ const SELLING_NAV: NavParent[] = [
     label: t('Tài chính'),
     icon: WalletIcon,
     children: [
-      { to: merchantPath('/statistics'), label: t('Doanh thu') },
-      { to: merchantPath('/earnings'), label: t('Thu nhập và sao kê') },
+      { to: merchantPath('/statistics'), icon: ChartColumnIcon, label: t('Doanh thu') },
+      { to: merchantPath('/earnings'), icon: WalletIcon, label: t('Thu nhập và sao kê') },
     ],
   },
 ]
@@ -70,9 +70,9 @@ const SETTINGS_NAV: NavParent[] = [
     label: t('Cửa hàng'),
     icon: StoreIcon,
     children: [
-      { to: merchantPath('/shop'), label: t('Hồ sơ cửa hàng') },
-      { to: merchantPath('/shipping'), label: t('Cài đặt vận chuyển') },
-      { to: merchantPath('/bank-account'), label: t('Tài khoản ngân hàng') },
+      { to: merchantPath('/shop'), icon: StoreIcon, label: t('Hồ sơ cửa hàng') },
+      { to: merchantPath('/shipping'), icon: TruckIcon, label: t('Cài đặt vận chuyển') },
+      { to: merchantPath('/bank-account'), icon: LandmarkIcon, label: t('Tài khoản ngân hàng') },
     ],
   },
   {
@@ -80,15 +80,15 @@ const SETTINGS_NAV: NavParent[] = [
     label: t('Tài khoản'),
     icon: UserRoundIcon,
     children: [
-      { to: merchantPath('/account'), label: t('Tài khoản và bảo mật') },
-      { to: merchantPath('/notification-settings'), label: t('Cài đặt thông báo') },
+      { to: merchantPath('/account'), icon: UserRoundIcon, label: t('Tài khoản và bảo mật') },
+      { to: merchantPath('/notification-settings'), icon: BellIcon, label: t('Cài đặt thông báo') },
     ],
   },
   {
     key: 'support',
     label: t('Hỗ trợ'),
     icon: LifeBuoyIcon,
-    children: [{ to: merchantPath('/support-tickets'), label: t('Yêu cầu hỗ trợ của tôi') }],
+    children: [{ to: merchantPath('/support-tickets'), icon: LifeBuoyIcon, label: t('Yêu cầu hỗ trợ của tôi') }],
   },
 ]
 

@@ -1,9 +1,11 @@
-import { useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { SearchIcon } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import { t } from '@/shared/i18n'
 import { ChipsHostProvider } from './filter-panel'
 import { Input } from './input'
+import { TopBarActions, TopBarTitle } from './workspace-slots'
 
 /**
  * The frame of a working list (console and seller web), edge to edge like a CRM view: a short title row, the views with the
@@ -11,21 +13,29 @@ import { Input } from './input'
  * runs to both edges of the work area. Parts marked `data-bleed` reach the edges; anything else a page puts inside keeps the
  * usual side margins. The parts order themselves (title, toolbar, numbers), so a page may write them in any order.
  */
+const ActionsHost = createContext<{ host: HTMLElement | null; setHost: (el: HTMLElement | null) => void } | null>(null)
+
 export function ListPage({ children, className }: { children: ReactNode; className?: string }) {
+  const [host, setHost] = useState<HTMLElement | null>(null)
   return (
-    <div
-      className={cn(
-        'bb-list -mx-4 flex min-w-0 flex-col sm:-mx-8',
-        '[&>:not([data-bleed])]:mx-4 [&>:not([data-bleed])]:my-3 sm:[&>:not([data-bleed])]:mx-8',
-        className,
-      )}
-    >
-      {children}
-    </div>
+    <ActionsHost.Provider value={{ host, setHost }}>
+      <div
+        className={cn(
+          'bb-list -mx-4 flex min-w-0 flex-col sm:-mx-8',
+          '[&>:not([data-bleed])]:mx-4 [&>:not([data-bleed])]:my-3 sm:[&>:not([data-bleed])]:mx-8',
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </ActionsHost.Provider>
   )
 }
 
-/** Title (the only semibold text of the frame), a lighter count next to it, an optional one-line hint, and the page's main actions on the right. */
+/**
+ * The page's title. Level 1 goes into the workspace top bar (icon, title, a lighter count and the hint on one line), and its
+ * actions go to the right end of the views row, as in a CRM view; level 2 is a section title further down the page.
+ */
 export function ListHeader({
   title,
   count,
@@ -42,28 +52,34 @@ export function ListHeader({
   /** 2 for a section further down the page: an h2 that stays where it is written */
   level?: 1 | 2
 }) {
+  const list = useContext(ActionsHost)
   const H = level === 1 ? 'h1' : 'h2'
-  return (
-    <div
-      data-bleed={level === 1 ? '' : undefined}
-      className={cn('flex flex-wrap items-center justify-between gap-3', level === 1 && 'order-[-3] min-h-13 border-b border-grey-200 px-4 py-2.5 sm:px-8')}
-    >
-      <div className="flex min-w-0 items-center gap-2.5">
-        {Icon ? (
-          <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-md border border-grey-200 bg-card text-muted-foreground">
-            <Icon className="size-4" />
-          </span>
-        ) : null}
-        <div className={cn('min-w-0', level === 1 && 'flex items-baseline gap-3')}>
-          <H className="flex shrink-0 items-baseline gap-2 text-title-3 font-semibold text-ink">
-            {title}
-            {count !== undefined ? <span className="text-ui font-normal text-text-tertiary tabular-nums">{count.toLocaleString('vi-VN')}</span> : null}
-          </H>
-          {hint ? <p className="min-w-0 truncate text-caption text-text-tertiary" title={typeof hint === 'string' ? hint : undefined}>{hint}</p> : null}
-        </div>
-      </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+  const heading = (
+    <div className="flex min-w-0 items-center gap-2">
+      {Icon ? <Icon className="size-4 shrink-0 text-muted-foreground" /> : null}
+      <H className="flex shrink-0 items-baseline gap-2 text-title-3 font-semibold text-ink">
+        {title}
+        {count !== undefined ? <span className="text-ui font-normal text-text-tertiary tabular-nums">{count.toLocaleString('vi-VN')}</span> : null}
+      </H>
+      {hint ? (
+        <p className="min-w-0 truncate text-caption text-text-tertiary" title={typeof hint === 'string' ? hint : undefined}>
+          {hint}
+        </p>
+      ) : null}
     </div>
+  )
+  if (level === 2)
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {heading}
+        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      </div>
+    )
+  return (
+    <>
+      <TopBarTitle>{heading}</TopBarTitle>
+      {actions ? list?.host ? createPortal(actions, list.host) : <TopBarActions>{actions}</TopBarActions> : null}
+    </>
   )
 }
 
@@ -167,12 +183,19 @@ export function ListToolbar({
             {search}
             {filters}
             {tools}
+            <ToolbarActions />
           </div>
         </div>
         <div ref={setChips} className="border-b border-grey-200 px-4 py-2 empty:hidden sm:px-8" />
       </div>
     </ChipsHostProvider>
   )
+}
+
+/** Where the title's actions land: the right end of the views row. */
+function ToolbarActions() {
+  const list = useContext(ActionsHost)
+  return <div ref={list?.setHost} className="contents" />
 }
 
 /** The toolbar's search box: small, with an icon; what is typed is applied 350 ms after the person stops typing, or on Enter. */

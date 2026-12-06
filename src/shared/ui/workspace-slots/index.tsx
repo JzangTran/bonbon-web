@@ -7,8 +7,12 @@ import { Context, PanelStore, useSlots } from './context'
 export function WorkspaceSlotsProvider({ children }: { children: ReactNode }) {
   const [panelHost, setPanelHost] = useState<HTMLElement | null>(null)
   const [tabsHost, setTabsHost] = useState<HTMLElement | null>(null)
+  const [titleHost, setTitleHost] = useState<HTMLElement | null>(null)
+  const [actionsHost, setActionsHost] = useState<HTMLElement | null>(null)
   const [store] = useState(() => new PanelStore())
-  return <Context.Provider value={{ panelHost, setPanelHost, tabsHost, setTabsHost, store }}>{children}</Context.Provider>
+  return (
+    <Context.Provider value={{ panelHost, setPanelHost, tabsHost, setTabsHost, titleHost, setTitleHost, actionsHost, setActionsHost, store }}>{children}</Context.Provider>
+  )
 }
 
 /**
@@ -102,4 +106,18 @@ function TabLabel({ tab }: { tab: PageTab }) {
       ) : null}
     </>
   )
+}
+
+/** Puts a page's title (and count, hint) in the left of the workspace top bar, in place of the page name; inline outside the shell. */
+export function TopBarTitle({ children }: { children: ReactNode }) {
+  const slots = useSlots()
+  if (!slots) return <>{children}</>
+  return slots.titleHost ? createPortal(children, slots.titleHost) : null
+}
+
+/** Puts a page's main actions in the right of the workspace top bar; inline outside the shell. */
+export function TopBarActions({ children }: { children: ReactNode }) {
+  const slots = useSlots()
+  if (!slots) return <>{children}</>
+  return slots.actionsHost ? createPortal(children, slots.actionsHost) : null
 }

@@ -1,4 +1,4 @@
-import { BookOpenIcon, LayersIcon, LifeBuoyIcon, MapPinnedIcon, SettingsIcon, ShieldCheckIcon, StoreIcon, UsersIcon, WalletIcon, WorkflowIcon } from 'lucide-react'
+import { BookOpenIcon, BookOpenTextIcon, DatabaseIcon, FileCheckIcon, FlagIcon, GaugeIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, LifeBuoyIcon, MailIcon, MapPinnedIcon, MessageSquareWarningIcon, NetworkIcon, PercentIcon, ScaleIcon, ScrollTextIcon, SearchIcon, SettingsIcon, ShieldCheckIcon, StarIcon, StoreIcon, TagIcon, Undo2Icon, UsersIcon, WalletIcon, WorkflowIcon } from 'lucide-react'
 import { WorkspaceShell, type ExtraPage, type FooterLink, type NavParent, type Space } from './workspace'
 import { consolePath, siteUrl } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
@@ -10,8 +10,8 @@ const OPERATIONS: NavParent[] = [
     label: t('Cửa hàng'),
     icon: StoreIcon,
     children: [
-      { to: consolePath('/shop-review'), label: t('Duyệt hồ sơ') },
-      { to: consolePath('/merchants'), label: t('Danh sách và vùng phủ') },
+      { to: consolePath('/shop-review'), icon: FileCheckIcon, label: t('Duyệt hồ sơ') },
+      { to: consolePath('/merchants'), icon: StoreIcon, label: t('Danh sách và vùng phủ') },
     ],
   },
   {
@@ -19,9 +19,9 @@ const OPERATIONS: NavParent[] = [
     label: t('Tiền'),
     icon: WalletIcon,
     children: [
-      { to: consolePath('/settlement'), label: t('Đối soát') },
-      { to: consolePath('/commission'), label: t('Hoa hồng') },
-      { to: consolePath('/refunds'), label: t('Hoàn tiền') },
+      { to: consolePath('/settlement'), icon: ScaleIcon, label: t('Đối soát') },
+      { to: consolePath('/commission'), icon: PercentIcon, label: t('Hoa hồng') },
+      { to: consolePath('/refunds'), icon: Undo2Icon, label: t('Hoàn tiền') },
     ],
   },
   {
@@ -29,10 +29,10 @@ const OPERATIONS: NavParent[] = [
     label: t('Chất lượng'),
     icon: ShieldCheckIcon,
     children: [
-      { to: consolePath('/order-cases'), label: t('Khiếu nại đơn hàng') },
-      { to: consolePath('/penalties'), label: t('Điểm phạt các quán') },
-      { to: consolePath('/reviews'), label: t('Kiểm duyệt đánh giá') },
-      { to: consolePath('/reports'), label: t('Báo cáo vi phạm') },
+      { to: consolePath('/order-cases'), icon: MessageSquareWarningIcon, label: t('Khiếu nại đơn hàng') },
+      { to: consolePath('/penalties'), icon: GaugeIcon, label: t('Điểm phạt các quán') },
+      { to: consolePath('/reviews'), icon: StarIcon, label: t('Kiểm duyệt đánh giá') },
+      { to: consolePath('/reports'), icon: FlagIcon, label: t('Báo cáo vi phạm') },
     ],
   },
   {
@@ -40,10 +40,10 @@ const OPERATIONS: NavParent[] = [
     label: t('Hỗ trợ'),
     icon: LifeBuoyIcon,
     children: [
-      { to: consolePath('/support-tickets'), label: t('Phiếu hỗ trợ') },
-      { to: consolePath('/contact-requests'), label: t('Yêu cầu liên hệ') },
-      { to: consolePath('/data-requests'), label: t('Yêu cầu về dữ liệu') },
-      { to: consolePath('/lookup'), label: t('Tra cứu đơn và tài khoản') },
+      { to: consolePath('/support-tickets'), icon: LifeBuoyIcon, label: t('Phiếu hỗ trợ') },
+      { to: consolePath('/contact-requests'), icon: MailIcon, label: t('Yêu cầu liên hệ') },
+      { to: consolePath('/data-requests'), icon: DatabaseIcon, label: t('Yêu cầu về dữ liệu') },
+      { to: consolePath('/lookup'), icon: SearchIcon, label: t('Tra cứu đơn và tài khoản') },
     ],
   },
 ]
@@ -60,9 +60,9 @@ const CONTENT: NavParent[] = [
     label: t('Ngành hàng'),
     icon: LayersIcon,
     children: [
-      { to: consolePath('/categories'), label: t('Cây ngành hàng') },
-      { to: consolePath('/display-categories'), label: t('Danh mục trang chủ') },
-      { to: consolePath('/category-moderation'), label: t('Món sai ngành') },
+      { to: consolePath('/categories'), icon: NetworkIcon, label: t('Cây ngành hàng') },
+      { to: consolePath('/display-categories'), icon: LayoutGridIcon, label: t('Danh mục trang chủ') },
+      { to: consolePath('/category-moderation'), icon: TagIcon, label: t('Món sai ngành') },
     ],
   },
   {
@@ -70,8 +70,8 @@ const CONTENT: NavParent[] = [
     label: t('Tài liệu'),
     icon: BookOpenIcon,
     children: [
-      { to: consolePath('/help-articles'), label: t('Bài trợ giúp') },
-      { to: consolePath('/legal-documents'), label: t('Văn bản pháp lý') },
+      { to: consolePath('/help-articles'), icon: BookOpenTextIcon, label: t('Bài trợ giúp') },
+      { to: consolePath('/legal-documents'), icon: ScrollTextIcon, label: t('Văn bản pháp lý') },
     ],
   },
 ]
@@ -82,15 +82,15 @@ const SETTINGS: NavParent[] = [
     key: 'platform',
     label: t('Nền tảng'),
     icon: MapPinnedIcon,
-    children: [{ to: consolePath('/delivery-radius'), label: t('Bán kính giao tối đa') }],
+    children: [{ to: consolePath('/delivery-radius'), icon: MapPinnedIcon, label: t('Bán kính giao tối đa') }],
   },
   {
     key: 'access',
     label: t('Truy cập'),
     icon: UsersIcon,
     children: [
-      { to: consolePath('/admins'), label: t('Quản trị viên') },
-      { to: consolePath('/developer-access'), label: t('Truy cập API') },
+      { to: consolePath('/admins'), icon: UsersIcon, label: t('Quản trị viên') },
+      { to: consolePath('/developer-access'), icon: KeyRoundIcon, label: t('Truy cập API') },
     ],
   },
 ]

@@ -1,5 +1,5 @@
 import { t } from '@/shared/i18n'
-import { ActivityIcon } from 'lucide-react'
+import { ActivityIcon, SlidersHorizontalIcon } from 'lucide-react'
 import { WorkspaceShell, type FooterLink, type NavParent } from './workspace'
 import { opsPath, siteUrl } from '@/shared/config/sites'
 
@@ -11,8 +11,8 @@ const NAV: NavParent[] = [
     icon: ActivityIcon,
     defaultOpen: true,
     children: [
-      { to: opsPath(), label: t('Tình trạng hệ thống') },
-      { to: opsPath('/app-config'), label: t('Cấu hình app') },
+      { to: opsPath(), icon: ActivityIcon, label: t('Tình trạng hệ thống') },
+      { to: opsPath('/app-config'), icon: SlidersHorizontalIcon, label: t('Cấu hình app') },
     ],
   },
 ]

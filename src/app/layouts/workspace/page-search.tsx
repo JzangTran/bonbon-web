@@ -14,7 +14,7 @@ const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/
  * The search field in the middle of the header, after the GitBook docs: it finds a page of this workspace by its name (or its group's
  * name) and opens it. Ctrl K or ⌘K puts the cursor in it; arrows move through the results, Enter opens one, Esc leaves.
  */
-export function PageSearch({ nav, extras, className }: { nav: NavParent[]; extras: ExtraPage[]; className?: string }) {
+export function PageSearch({ nav, extras, className, compact }: { nav: NavParent[]; extras: ExtraPage[]; className?: string; /** the sidebar's search row */ compact?: boolean }) {
   const navigate = useNavigate()
   const listId = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -61,7 +61,14 @@ export function PageSearch({ nav, extras, className }: { nav: NavParent[]; extra
   const shown = open && hits.length > 0
   return (
     <div className={cn('relative', className)}>
-      <div className="flex h-10 items-center gap-2 rounded-control border border-grey-300 bg-white px-3.5 text-muted-foreground focus-within:border-primary">
+      <div
+        className={cn(
+          'flex items-center gap-2 text-muted-foreground',
+          compact
+            ? 'h-8 rounded-md border border-transparent px-2 hover:bg-grey-100 focus-within:border-grey-200 focus-within:bg-card'
+            : 'h-10 rounded-control border border-grey-300 bg-white px-3.5 focus-within:border-primary',
+        )}
+      >
         <SearchIcon className="size-4 shrink-0" aria-hidden="true" />
         <input
           ref={input}
@@ -71,7 +78,7 @@ export function PageSearch({ nav, extras, className }: { nav: NavParent[]; extra
           aria-controls={listId}
           aria-activedescendant={shown ? `${listId}-${active}` : undefined}
           value={query}
-          placeholder={t('Tìm trang...')}
+          placeholder={compact ? t('Tìm kiếm') : t('Tìm trang...')}
           onChange={(e) => {
             setQuery(e.target.value)
             setActive(0)
@@ -96,10 +103,10 @@ export function PageSearch({ nav, extras, className }: { nav: NavParent[]; extra
           }}
           className="min-w-0 flex-1 bg-transparent text-ui text-ink outline-none placeholder:text-muted-foreground"
         />
-        <kbd className="hidden rounded border border-grey-300 px-1.5 font-mono text-caption leading-4 text-muted-foreground lg:inline">Ctrl K</kbd>
+        <kbd className="hidden rounded border border-grey-200 px-1 font-sans text-[11px] leading-4 text-text-tertiary lg:inline">Ctrl K</kbd>
       </div>
       {shown ? (
-        <ul id={listId} role="listbox" aria-label={t('Trang')} className="bb-pop-menu absolute inset-x-0 top-12 z-50 max-h-80 overflow-y-auto rounded-xl bg-popover p-1.5 shadow-float">
+        <ul id={listId} role="listbox" aria-label={t('Trang')} className={cn('bb-pop-menu absolute z-50', compact ? 'top-9 left-0 w-72' : 'inset-x-0 top-12', 'max-h-80 overflow-y-auto rounded-xl bg-popover p-1.5 shadow-float')}>
           {hits.map((hit, i) => (
             <li
               key={hit.to}

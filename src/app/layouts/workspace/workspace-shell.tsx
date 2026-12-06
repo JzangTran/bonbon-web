@@ -1,11 +1,11 @@
-import { BellIcon, ChevronDownIcon, MenuIcon, PanelRightIcon } from 'lucide-react'
+import { CheckIcon, ChevronsUpDownIcon, CircleHelpIcon, EllipsisIcon, HomeIcon, InboxIcon, MenuIcon, PanelRightIcon } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, Outlet, useLocation, useNavigate } from 'react-router'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { LanguageSwitch } from '@/shared/ui/language-switch'
-import { NotificationFeed, useNotifications } from '@/entities/notification'
+import { useNotifications } from '@/entities/notification'
 import { useSession } from '@/entities/session'
 import { useMediaQuery } from '@/shared/lib/use-media-query'
-import { Lockup } from '@/shared/ui/brand'
+import { Mark } from '@/shared/ui/brand'
 import { cn } from '@/shared/lib/utils'
 import {
   DropdownMenu,
@@ -16,11 +16,11 @@ import {
   DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu'
 import { FeedbackRegion } from '@/shared/ui/feedback'
-import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover'
 import { WorkspaceSlotsProvider } from '@/shared/ui/workspace-slots'
 import { useSlotHosts } from '@/shared/ui/workspace-slots/context'
 import { locate } from './locate'
-import { NavTree } from './nav-tree'
+import { NavRowBody, NavTree } from './nav-tree'
+import { navRowClass } from './nav-row'
 import { PageSearch } from './page-search'
 import type { AccountLink, FooterLink, Space } from './types'
 import { t } from '@/shared/i18n'
@@ -45,12 +45,11 @@ export type WorkspaceProps = {
 }
 
 /**
- * The seller, admin and ops workspace, after Microsoft Teams (design v6.1): three neutral layers with gentle steps between them. The
- * global frame (grey) holds a slim top bar (logo, page search, account) and, with two or more spaces, an app rail down the left
- * (icon with a small fixed-size label under it). Inside the frame, a panel with a rounded corner: the navigation pane (light grey)
- * and the content (white). A right column appears only when the page puts something in it (RightPanel); notifications live under
- * the bell. The page never scrolls: the body regions scroll on their own. Below 1280 px the right column becomes a drawer; below
- * 768 px so does the navigation.
+ * The seller, admin and ops workspace, after a CRM (owner 2026-12-06): one light grey sidebar (workspace switcher, search, inbox,
+ * the pages with icons in folding groups, help and the account at the bottom) and the content on a white card with a slim top
+ * bar (the page's icon and name, or a list page's own title; the workspace's controls on the right). No global header, app rail,
+ * breadcrumb or footer. A right column appears only when the page puts something in it (RightPanel). Below 1280 px the right
+ * column becomes a drawer; below 768 px so does the sidebar.
  */
 export function WorkspaceShell(props: WorkspaceProps) {
   return (
@@ -60,7 +59,7 @@ export function WorkspaceShell(props: WorkspaceProps) {
   )
 }
 
-function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPath, headerExtra, orderPath, focus }: WorkspaceProps) {
+function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPath, headerExtra, focus }: WorkspaceProps) {
   const { session, signOut } = useSession()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -69,16 +68,16 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
   const { space, location } = here
   const allNav = spaces.flatMap((s) => s.nav)
   const allExtras = spaces.flatMap((s) => s.extras ?? [])
-  const { setPanelHost, setTabsHost, custom } = useSlotHosts()
+  const { setPanelHost, setTabsHost, setTitleHost, setActionsHost, custom } = useSlotHosts()
   const notifications = useNotifications(20, !session?.team)
   const unread = notifications.data?.unread ?? 0
+  const inboxPath = `${homePath.replace(/\/$/, '')}/notifications`
 
   const wideNav = useMediaQuery('(min-width: 768px)')
   // in focus there is no right column, so no button to open it either
   const widePanel = useMediaQuery('(min-width: 1280px)') || Boolean(focus)
   const [navOpen, setNavOpen] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false)
-  const [bellOpen, setBellOpen] = useState(false)
 
   useEffect(() => {
     if (!navOpen && !panelOpen) return
@@ -97,92 +96,85 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
     navigate(loginPath, { replace: true })
   }
   const name = session?.name || session?.email || ''
+  const page = location.page
+  const pageChild = location.parent?.children?.find((c) => c.to === page?.to)
+  const PageIcon = pageChild?.icon ?? location.parent?.icon ?? HomeIcon
+  const close = () => setNavOpen(false)
 
   return (
-    <div className="ws-root flex h-svh flex-col bg-frame text-body-sm text-ink">
+    <div className="ws-root flex h-svh bg-pane text-body-sm text-ink">
       <a
         href="#main"
-        className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-body-sm font-medium text-primary-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2 focus:ring-ring"
+        className="sr-only z-50 rounded-sm bg-card px-3 py-2 text-body-sm font-medium focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2 focus:ring-ring"
       >
         {t('Bỏ qua đến nội dung chính')}
       </a>
 
-      <header className="relative z-20 flex h-12 shrink-0 items-center gap-4 bg-frame px-3 text-ink sm:px-4">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
-          {!wideNav ? (
-            <button
-              type="button"
-              aria-label={t('Mở menu')}
-              aria-expanded={navOpen}
-              onClick={() => setNavOpen((o) => !o)}
-              className="flex size-9 items-center justify-center rounded-full hover:bg-muted"
-            >
-              <MenuIcon className="size-[18px]" aria-hidden="true" />
-            </button>
-          ) : null}
-          <Link to={homePath} className="flex items-center">
-            <Lockup className="h-8" />
-          </Link>
-          {focus ? (
-            <span className="hidden rounded-xs bg-accent px-3 py-1 text-caption font-medium text-accent-foreground sm:inline">{focus.label}</span>
-          ) : (
-            <span className="hidden text-body-sm text-text-secondary lg:inline">{area}</span>
-          )}
+      {navOpen && !wideNav ? <button type="button" aria-label={t('Đóng')} tabIndex={-1} onClick={close} className="bb-overlay fixed inset-0 z-30 bg-overlay" /> : null}
+
+      {/* the one sidebar (owner 2026-12-06, after a CRM): workspace switcher, search, the pages with icons, the account at the bottom */}
+      <aside
+        inert={!wideNav && !navOpen}
+        className={cn(
+          'fixed inset-y-0 left-0 z-40 flex w-60 shrink-0 flex-col bg-pane shadow-float transition-transform md:static md:z-auto md:translate-x-0 md:shadow-none md:transition-none',
+          navOpen ? 'translate-x-0' : '-translate-x-full',
+        )}
+      >
+        <div className="flex h-12 shrink-0 items-center gap-1 px-2">
+          <SpaceSwitcher area={focus ? focus.label : area} spaces={focus ? [] : spaces} current={space.key} onNavigate={close} />
         </div>
-
-        {!focus ? <PageSearch nav={allNav} extras={allExtras} className="hidden w-full max-w-[25rem] md:block" /> : null}
-
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
-          {headerExtra}
-          {session?.team ? null : (
-            <Popover open={bellOpen} onOpenChange={setBellOpen}>
-              <PopoverTrigger asChild>
-                <button
-            type="button"
-            aria-label={unread > 0 ? t('Thông báo, {v0} chưa đọc', { v0: unread }) : t('Thông báo')}
-            className="relative flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-ink"
-          >
-            <BellIcon className="size-[18px]" aria-hidden="true" />
-            {unread > 0 ? (
-              <span className="absolute top-0.5 right-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-primary px-1 text-caption font-medium text-primary-foreground tabular-nums">
-                {unread > 99 ? '99+' : unread}
-              </span>
-            ) : null}
-          </button>
-              </PopoverTrigger>
-              <PopoverContent align="end" className="w-96 max-w-[calc(100vw-2rem)] p-4">
-                <NotificationFeed orderPath={orderPath} limit={5} />
-                <Link
-                  to={`${homePath.replace(/\/$/, '')}/notifications`}
-                  onClick={() => setBellOpen(false)}
-                  className="mt-3 flex h-10 items-center justify-center rounded-control text-label text-link hover:bg-surface-subtle"
-                >
-                  {t('Xem tất cả trong Hộp thư')}
-                </Link>
-              </PopoverContent>
-            </Popover>
-          )}
-          {!widePanel && custom ? (
-            <button
-              type="button"
-              aria-label={t('Thông tin bổ sung')}
-              aria-expanded={panelOpen}
-              onClick={() => setPanelOpen((o) => !o)}
-              className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-ink"
-            >
-              <PanelRightIcon className="size-[18px]" aria-hidden="true" />
-            </button>
+        {!focus ? (
+          <div className="shrink-0 px-2 pb-2">
+            <PageSearch compact nav={allNav} extras={allExtras} />
+          </div>
+        ) : null}
+        <nav aria-label={area} className="min-h-0 flex-1 overflow-y-auto px-2 pt-1 pb-4">
+          <NavTree
+            nav={space.nav}
+            location={location}
+            homePath={space === spaces[0] && !focus ? homePath : undefined}
+            top={
+              !focus && !session?.team ? (
+                <li>
+                  <NavLink to={inboxPath} onClick={close} className={({ isActive }) => navRowClass(isActive)}>
+                    <NavRowBody icon={InboxIcon} label={t('Hộp thư')} count={unread} />
+                  </NavLink>
+                </li>
+              ) : null
+            }
+            onNavigate={close}
+          />
+        </nav>
+        <div className="flex shrink-0 flex-col gap-px px-2 pb-2">
+          {!focus && footerLinks.length ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger className={cn(navRowClass(false), 'justify-start text-left')}>
+                <NavRowBody icon={CircleHelpIcon} label={t('Trợ giúp và pháp lý')} />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent side="top" align="start" className="w-56">
+                {footerLinks.map((link) => (
+                  <DropdownMenuItem key={link.to} asChild>
+                    {link.external ? <a href={link.to}>{link.label}</a> : <Link to={link.to}>{link.label}</Link>}
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator />
+                <div className="flex items-center justify-between gap-2 px-2 py-1.5 text-caption text-text-tertiary">
+                  <span>{t('bonbon · phiên bản ')}{__APP_VERSION__}</span>
+                  <LanguageSwitch className="[&_button]:h-6 [&_button]:min-w-6" />
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : null}
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex h-9 items-center gap-2 rounded-control pr-2 pl-1 text-body-sm outline-none hover:bg-background/70 focus-visible:ring-2 focus-visible:ring-ring">
-              <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-full bg-accent text-caption font-medium text-primary-ink">
+            <DropdownMenuTrigger className="flex h-9 w-full items-center gap-2 rounded-md px-2 text-ui outline-none hover:bg-grey-100 focus-visible:ring-2 focus-visible:ring-ring">
+              <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded-full bg-grey-200 text-[10px] font-medium text-ink">
                 {name.trim().charAt(0).toUpperCase() || '?'}
               </span>
-              <span className="hidden max-w-40 truncate sm:inline">{name}</span>
-              <ChevronDownIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate text-left font-medium">{name}</span>
+              <EllipsisIcon className="size-4 shrink-0 text-text-tertiary" aria-hidden="true" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuLabel>{session?.email}</DropdownMenuLabel>
+            <DropdownMenuContent side="top" align="start" className="w-56">
+              <DropdownMenuLabel className="truncate font-normal text-text-tertiary">{session?.email}</DropdownMenuLabel>
               {account.map((link) => (
                 <DropdownMenuItem key={link.to} asChild>
                   {link.external ? <a href={link.to}>{link.label}</a> : <Link to={link.to}>{link.label}</Link>}
@@ -193,48 +185,61 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-      </header>
-      <div className="flex min-h-0 flex-1">
-      {spaces.length > 1 && wideNav && !focus ? <AppRail spaces={spaces} current={space.key} /> : null}
-      <div className={cn('relative flex min-h-0 min-w-0 flex-1 overflow-hidden bg-background', wideNav && 'rounded-tl-card border-t border-l border-border', wideNav && !(spaces.length > 1 && !focus) && 'ml-2')}>
-        {(navOpen && !wideNav) || (panelOpen && !widePanel) ? (
-          <button
-            type="button"
-            aria-label={t('Đóng')}
-            tabIndex={-1}
-            onClick={() => {
-              setNavOpen(false)
-              setPanelOpen(false)
-            }}
-            className="bb-overlay absolute inset-0 z-30 bg-overlay"
-          />
+      </aside>
+
+      <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden border-grey-200 bg-background md:my-2 md:mr-2 md:rounded-lg md:border">
+        {panelOpen && !widePanel ? (
+          <button type="button" aria-label={t('Đóng')} tabIndex={-1} onClick={() => setPanelOpen(false)} className="bb-overlay absolute inset-0 z-30 bg-overlay" />
         ) : null}
 
-        <aside
-          inert={!wideNav && !navOpen}
-          className={cn(
-            'absolute inset-y-0 left-0 z-40 w-64 shrink-0 overflow-y-auto border-r border-border bg-pane px-3 py-4 shadow-float transition-transform wsnav:static wsnav:z-auto wsnav:translate-x-0 wsnav:shadow-none wsnav:transition-none',
-            navOpen ? 'translate-x-0' : '-translate-x-full',
-          )}
-        >
-          {!wideNav && !focus ? <PageSearch nav={allNav} extras={allExtras} className="mb-6" /> : null}
-          <nav aria-label={area}>
-            {!wideNav && spaces.length > 1 ? <SpaceTabs spaces={spaces} current={space.key} onNavigate={() => setNavOpen(false)} /> : null}
-            <NavTree nav={space.nav} location={location} homePath={space === spaces[0] && !focus ? homePath : undefined} onNavigate={() => setNavOpen(false)} />
-          </nav>
-        </aside>
-
-        <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto bg-background outline-none">
-          {/* no breadcrumb (owner 2026-12-06): the navigation pane already shows where the page is. A list page (ListPage, .bb-list)
-              starts at the top edge, like a CRM view; the page tabs run edge to edge above it. */}
-          <div key={pathname} className="ws-content group/ws bb-page-in px-4 py-5 has-[.bb-list]:pt-0 sm:px-8 sm:py-6">
-            <div ref={setTabsHost} className="-mx-4 -mt-5 mb-6 border-b border-grey-200 px-2 empty:hidden group-has-[.bb-list]/ws:mt-0 group-has-[.bb-list]/ws:mb-0 sm:-mx-8 sm:-mt-6 sm:px-6" />
-            {/* where this page's results and errors appear (design v5 feedback ladder, rung 2) */}
-            <FeedbackRegion>
-              <Outlet />
-            </FeedbackRegion>
+        <main id="main" tabIndex={-1} className="flex min-w-0 flex-1 flex-col outline-none">
+          {/* the top bar of the content: the page's icon and name (a list page puts its own title here) on the left, the
+              workspace's controls on the right. No breadcrumb (owner 2026-12-06). */}
+          <header className="flex h-12 shrink-0 items-center gap-3 border-b border-grey-200 px-4 sm:px-6">
+            {!wideNav ? (
+              <button
+                type="button"
+                aria-label={t('Mở menu')}
+                aria-expanded={navOpen}
+                onClick={() => setNavOpen((o) => !o)}
+                className="-ml-1 flex size-8 items-center justify-center rounded-md hover:bg-grey-100"
+              >
+                <MenuIcon className="size-4" aria-hidden="true" />
+              </button>
+            ) : null}
+            <div className="flex min-w-0 flex-1 items-center">
+              <div ref={setTitleHost} className="peer flex min-w-0 flex-1 items-center empty:hidden" />
+              <div className="flex min-w-0 items-center gap-2 peer-[:not(:empty)]:hidden">
+                <PageIcon className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.75} aria-hidden="true" />
+                <span className="truncate text-ui font-medium text-ink">{page?.label ?? t('Trang chủ')}</span>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <div ref={setActionsHost} className="flex items-center gap-2 empty:hidden" />
+              {headerExtra}
+              {!widePanel && custom ? (
+                <button
+                  type="button"
+                  aria-label={t('Thông tin bổ sung')}
+                  aria-expanded={panelOpen}
+                  onClick={() => setPanelOpen((o) => !o)}
+                  className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-grey-100 hover:text-ink"
+                >
+                  <PanelRightIcon className="size-4" aria-hidden="true" />
+                </button>
+              ) : null}
+            </div>
+          </header>
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            {/* A list page (ListPage, .bb-list) starts right under the bar, edge to edge; the page tabs run edge to edge above it. */}
+            <div key={pathname} className="ws-content group/ws bb-page-in px-4 py-5 has-[.bb-list]:pt-0 sm:px-8 sm:py-6">
+              <div ref={setTabsHost} className="-mx-4 -mt-5 mb-6 border-b border-grey-200 px-2 empty:hidden group-has-[.bb-list]/ws:mt-0 group-has-[.bb-list]/ws:mb-0 sm:-mx-8 sm:-mt-6 sm:px-6" />
+              {/* where this page's results and errors appear (design v5 feedback ladder, rung 2) */}
+              <FeedbackRegion>
+                <Outlet />
+              </FeedbackRegion>
+            </div>
           </div>
-          {!focus ? <ShellFooter links={footerLinks} className="mt-2 wsnav:hidden" /> : null}
         </main>
 
         {!focus ? (
@@ -251,10 +256,6 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
           </aside>
         ) : null}
       </div>
-      </div>
-
-      {!focus ? <ShellFooter links={footerLinks} className="hidden wsnav:flex" /> : null}
-
     </div>
   )
 }
@@ -262,96 +263,41 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
 /** The first page of a space: its first single page or the first page of its first group. */
 const firstPage = (s: Space) => s.nav[0]?.to ?? s.nav[0]?.children?.[0]?.to ?? '/'
 
-/** The spaces as a short list at the top of the navigation drawer on a narrow screen. */
-function SpaceTabs({ spaces, current, onNavigate }: { spaces: Space[]; current: string; vertical?: boolean; onNavigate?: () => void }) {
-  return (
-    <nav aria-label={t('Khu vực làm việc')} className="mb-5 flex flex-col gap-0.5">
-      {spaces.map((s) => {
-        const Icon = s.icon
-        const on = s.key === current
-        return (
-          <Link
-            key={s.key}
-            to={firstPage(s)}
-            onClick={onNavigate}
-            aria-current={on ? 'page' : undefined}
-            className={cn(
-              'flex min-h-9 items-center gap-2.5 rounded-control px-3 text-body-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
-              on ? 'bg-background font-medium text-ink' : 'text-text-secondary hover:bg-surface-strong hover:text-ink',
-            )}
-          >
-            <Icon className={cn('size-[18px]', on && 'text-primary-ink')} aria-hidden="true" />
-            {s.label}
-          </Link>
-        )
-      })}
-    </nav>
-  )
-}
-
 /**
- * The app rail, after Microsoft Teams: one button per space down the left of the frame, an icon with its name under it in a
- * small fixed size (10 px, whatever the icon). The current one has a white tile, the icon in the signal blue and a short blue
- * mark at the left; choosing one gives the icon a quick little wiggle.
+ * The top of the sidebar, like a CRM workspace switcher: the bonbon mark and the area's name; with two or more spaces it opens a
+ * menu to move between them (operations, content, settings), the current one ticked.
  */
-function AppRail({ spaces, current }: { spaces: Space[]; current: string }) {
-  const [wiggle, setWiggle] = useState<string | null>(null)
-  return (
-    <nav aria-label={t('Khu vực làm việc')} className="flex w-[68px] shrink-0 flex-col items-center gap-1 pt-1">
-      {spaces.map((s) => {
-        const Icon = s.icon
-        const on = s.key === current
-        return (
-          <Link
-            key={s.key}
-            to={firstPage(s)}
-            aria-current={on ? 'page' : undefined}
-            onClick={() => setWiggle(s.key + Date.now())}
-            className={cn(
-              'group relative flex w-14 flex-col items-center gap-1 rounded-control py-2 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
-              on ? 'text-primary-ink' : 'text-text-secondary hover:bg-background/60 hover:text-ink',
-            )}
-          >
-            {on ? <span aria-hidden="true" className="absolute top-1/2 left-0 h-5 w-[3px] -translate-y-1/2 rounded-full bg-brand-500" /> : null}
-            <Icon
-              key={wiggle?.startsWith(s.key) ? wiggle : s.key}
-              className={cn('size-6', wiggle?.startsWith(s.key) && 'bb-wiggle')}
-              strokeWidth={on ? 1.75 : 1.5}
-              aria-hidden="true"
-            />
-            <span className={cn('line-clamp-2 max-w-full px-0.5 text-center text-[10px] leading-3 break-words', on ? 'font-medium' : '')}>{s.label}</span>
-          </Link>
-        )
-      })}
-    </nav>
-  )
-}
-
-/**
- * Where the page is, and a way to move: every step but the last is a link. The group step opens a short menu of its pages, so a
- * neighbouring page is one click away.
- */
-/** Copyright, version and links. Below md it ends the scrolling work area instead of taking a fixed strip of the screen. */
-function ShellFooter({ links, className }: { links: FooterLink[]; className?: string }) {
-  return (
-    <footer className={cn('flex min-h-8 shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-0.5 bg-frame px-4 py-1.5 text-caption text-text-tertiary sm:px-5', className)}>
-      <span>
-        © {new Date().getFullYear()}{t(' bonbon · phiên bản ')}{__APP_VERSION__}
+function SpaceSwitcher({ area, spaces, current, onNavigate }: { area: string; spaces: Space[]; current: string; onNavigate?: () => void }) {
+  const label = (
+    <>
+      <Mark className="size-5 shrink-0 rounded-sm object-contain" />
+      <span className="min-w-0 flex-1 truncate text-left text-ui font-medium text-ink">
+        {area}
       </span>
-      <LanguageSwitch className="[&_button]:h-6 [&_button]:min-w-6" />
-      <nav aria-label={t('Liên kết chân trang')} className="flex flex-wrap gap-x-5">
-        {links.map((link) => (
-          link.external ? (
-            <a key={link.to} href={link.to} className="hover:text-foreground">
-              {link.label}
-            </a>
-          ) : (
-            <Link key={link.to} to={link.to} className="hover:text-foreground">
-              {link.label}
-            </Link>
+    </>
+  )
+  if (spaces.length < 2) return <div className="flex h-8 min-w-0 flex-1 items-center gap-2 px-2">{label}</div>
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-2 outline-none hover:bg-grey-100 focus-visible:ring-2 focus-visible:ring-ring">
+        {label}
+        <ChevronsUpDownIcon className="size-3.5 shrink-0 text-text-tertiary" aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-56">
+        <DropdownMenuLabel className="font-normal text-text-tertiary">{t('Khu vực làm việc')}</DropdownMenuLabel>
+        {spaces.map((s) => {
+          const Icon = s.icon
+          return (
+            <DropdownMenuItem key={s.key} asChild>
+              <Link to={firstPage(s)} onClick={onNavigate} aria-current={s.key === current ? 'page' : undefined} className="flex items-center gap-2">
+                <Icon className="size-4 text-text-tertiary" aria-hidden="true" />
+                <span className="flex-1">{s.label}</span>
+                {s.key === current ? <CheckIcon className="size-4" aria-hidden="true" /> : null}
+              </Link>
+            </DropdownMenuItem>
           )
-        ))}
-      </nav>
-    </footer>
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
