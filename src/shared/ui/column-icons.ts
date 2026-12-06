@@ -22,6 +22,7 @@ import {
   StarIcon,
   StoreIcon,
   TagIcon,
+  TrendingUpIcon,
   TriangleAlertIcon,
   TypeIcon,
   UserIcon,
@@ -39,6 +40,7 @@ const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/
  */
 const RULES: [RegExp, LucideIcon][] = [
   [/^#$/, HashIcon],
+  [/xu huong|tang truong/, TrendingUpIcon],
   [/trang thai|quyet dinh|hieu luc|cong khai/, CircleDotIcon],
   [/ma (don|giao dich)|^ma$/, HashIcon],
   [/email/, MailIcon],

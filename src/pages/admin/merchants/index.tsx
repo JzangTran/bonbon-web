@@ -14,6 +14,7 @@ import { FormError } from '@/widgets/auth-shell'
 import { PageTabs } from '@/shared/ui/workspace-slots'
 import { consolePath } from '@/shared/config/sites'
 import { Pagination } from '@/shared/ui/pagination'
+import { Sparkline, TrendChange } from '@/shared/ui/sparkline'
 import { usePaging } from '@/shared/lib/use-paging'
 import { bool, num, text, useFilters } from '@/shared/lib/use-filters'
 import { FilterChoice, FilterDates, FilterPanel, FilterSelect, FilterSort, FilterYesNo } from '@/shared/ui/filter-panel'
@@ -231,6 +232,7 @@ function Directory() {
               <TableHead>{t('Trạng thái')}</TableHead>
               <TableHead className="text-right">{t('Đánh giá')}</TableHead>
               <TableHead className="text-right">{t('Đơn đã giao')}</TableHead>
+              <TableHead>{t('Xu hướng 8 tuần')}</TableHead>
               <TableHead className="text-right">{t('Điểm phạt')}</TableHead>
               <TableHead className="text-right">{t('Bán kính')}</TableHead>
               <TableHead>{t('Cần chú ý')}</TableHead>
@@ -241,7 +243,7 @@ function Directory() {
             {merchants.isPending
               ? Array.from({ length: 8 }, (_, i) => (
                   <TableRow key={i}>
-                    <TableCell colSpan={9}>
+                    <TableCell colSpan={10}>
                       <Skeleton className="h-4" />
                     </TableCell>
                   </TableRow>
@@ -249,7 +251,7 @@ function Directory() {
               : null}
             {data && items.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={9} className="py-10 text-center text-muted-foreground">
+                <TableCell colSpan={10} className="py-10 text-center text-muted-foreground">
                   {q || active ? t('Không có cửa hàng nào khớp.') : t('Chưa có cửa hàng nào ở mục này.')}
                 </TableCell>
               </TableRow>
@@ -299,6 +301,12 @@ function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) 
         )}
       </TableCell>
       <TableCell className="text-right tabular-nums">{(m.deliveredOrders ?? 0).toLocaleString(intlLocale)}</TableCell>
+      <TableCell>
+        <span className="flex items-center gap-2">
+          <Sparkline values={m.weeklyDelivered ?? []} label={t('Đơn đã giao 8 tuần: {v0}', { v0: (m.weeklyDelivered ?? []).join(', ') })} />
+          <TrendChange values={m.weeklyDelivered ?? []} />
+        </span>
+      </TableCell>
       <TableCell className={cn('text-right tabular-nums', m.activePoints ? 'font-medium text-warning-fg' : 'text-muted-foreground')}>{m.activePoints || '—'}</TableCell>
       <TableCell className="text-right tabular-nums text-muted-foreground">{m.deliveryRadiusKm !== undefined && m.deliveryRadiusKm !== null ? `${m.deliveryRadiusKm} km` : '—'}</TableCell>
       <TableCell>

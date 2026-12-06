@@ -11643,6 +11643,8 @@ export interface components {
              * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
              */
             createdAt?: string;
+            /** @description Số đơn đã giao trong từng tuần của 8 tuần gần nhất, tuần cũ nhất trước; mỗi tuần là 7 ngày tính lùi từ lúc xem. */
+            weeklyDelivered?: number[];
         };
         AdminMerchantDetail: {
             shop?: components["schemas"]["ShopApplicationDetail"];
