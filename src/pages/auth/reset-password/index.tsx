@@ -11,7 +11,7 @@ import { PasswordStrength } from '@/shared/ui/password-strength'
 import { passwordProblem } from '@/shared/lib/validate'
 import { Label } from '@/shared/ui/label'
 import { AuthShell, FormError, FormSuccess } from '@/widgets/auth-shell'
-import { siteUrl } from '@/shared/config/sites'
+import { loginUrlFor, siteUrl } from '@/shared/config/sites'
 
 const schema = z
   .object({
@@ -47,7 +47,7 @@ export function SetPasswordPage({ mode }: { mode: 'reset' | 'initial' }) {
     else setDone(true)
   })
 
-  const loginUrl = mode === 'initial' ? siteUrl('console', '/login') : siteUrl('merchant', '/login')
+  const loginUrl = mode === 'initial' ? siteUrl('console', '/login') : loginUrlFor(params.get('for'))
   return (
     <AuthShell title={mode === 'reset' ? t('Đặt lại mật khẩu') : t('Đặt mật khẩu quản trị')}>
       {done ? (

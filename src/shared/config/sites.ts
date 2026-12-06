@@ -98,3 +98,19 @@ export function pageAudience(pathname: string): 'public' | 'seller' | 'staff' {
   }
   return 'public'
 }
+
+/** The sign-in page of an account type (as in a password link's {@code for}), or of the site this page is on. */
+export function loginUrlFor(account: string | null | undefined): string {
+  switch (account) {
+    case 'customer':
+      return siteUrl('public', '/login')
+    case 'seller':
+      return siteUrl('merchant', '/login')
+    case 'admin':
+      return siteUrl('console', '/login')
+    case 'developer':
+      return siteUrl('developers', '/login')
+  }
+  if (SITE === 'merchant' || SITE === 'console' || SITE === 'developers') return siteUrl(SITE, '/login')
+  return siteUrl('public', '/login')
+}

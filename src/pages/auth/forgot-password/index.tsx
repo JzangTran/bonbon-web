@@ -5,7 +5,7 @@ import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { AuthShell, FormError, FormSuccess } from '@/widgets/auth-shell'
-import { siteUrl } from '@/shared/config/sites'
+import { loginUrlFor } from '@/shared/config/sites'
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState('')
@@ -27,7 +27,7 @@ export function ForgotPasswordPage() {
     <AuthShell
       title={t('Quên mật khẩu')}
       description={t('Nhập email đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu có hiệu lực 1 giờ.')}
-      footer={<a href={siteUrl('merchant', '/login')} className="text-link">{t('Về trang đăng nhập')}</a>}
+      footer={<a href={loginUrlFor(null)} className="text-link">{t('Về trang đăng nhập')}</a>}
     >
       {sent ? (
         <FormSuccess message={t('Nếu email này có tài khoản, chúng tôi đã gửi liên kết đặt lại mật khẩu.')} />
