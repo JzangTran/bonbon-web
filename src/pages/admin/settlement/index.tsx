@@ -117,7 +117,10 @@ export function AdminSettlementPage() {
                     </span>
                   </TableCell>
                   <TableCell className={cn('text-right font-medium tabular-nums', owes ? 'text-danger-fg' : 'text-success-fg')}>
-                    {owes ? `−${formatVnd(shop.owed)}` : formatVnd(shop.payable)}
+                    {owes ? `−${formatVnd(shop.owed)}` : formatVnd(shop.balance ?? 0)}
+                    {!owes && (shop.payable ?? 0) !== (shop.balance ?? 0) ? (
+                      <span className="block text-caption font-normal text-muted-foreground">{t('Chi trả được {v0}', { v0: formatVnd(shop.payable ?? 0) })}</span>
+                    ) : null}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{shop.orders}</TableCell>
                   <TableCell className="text-right tabular-nums text-muted-foreground">{formatVnd(shop.foodValue)}</TableCell>
