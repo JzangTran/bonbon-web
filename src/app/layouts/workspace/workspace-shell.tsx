@@ -1,5 +1,5 @@
-import { BellIcon, ChevronDownIcon, ChevronRightIcon, MenuIcon, PanelRightIcon } from 'lucide-react'
-import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { BellIcon, ChevronDownIcon, MenuIcon, PanelRightIcon } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { NotificationFeed, useNotifications } from '@/entities/notification'
@@ -97,7 +97,6 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
     navigate(loginPath, { replace: true })
   }
   const name = session?.name || session?.email || ''
-  const atHome = pathname === homePath
 
   return (
     <div className="ws-root flex h-svh flex-col bg-frame text-body-sm text-ink">
@@ -226,9 +225,10 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
         </aside>
 
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto bg-background outline-none">
-          <div key={pathname} className="ws-content bb-page-in px-4 py-5 sm:px-8 sm:py-6">
-            {!focus ? <Breadcrumb homePath={homePath} atHome={atHome} location={location} /> : null}
-            <div ref={setTabsHost} className="mb-6 empty:hidden" />
+          {/* no breadcrumb (owner 2026-12-06): the navigation pane already shows where the page is. A list page (ListPage, .bb-list)
+              starts at the top edge, like a CRM view; the page tabs run edge to edge above it. */}
+          <div key={pathname} className="ws-content group/ws bb-page-in px-4 py-5 has-[.bb-list]:pt-0 sm:px-8 sm:py-6">
+            <div ref={setTabsHost} className="-mx-4 -mt-5 mb-6 border-b border-grey-200 px-2 empty:hidden group-has-[.bb-list]/ws:mt-0 group-has-[.bb-list]/ws:mb-0 sm:-mx-8 sm:-mt-6 sm:px-6" />
             {/* where this page's results and errors appear (design v5 feedback ladder, rung 2) */}
             <FeedbackRegion>
               <Outlet />
@@ -331,60 +331,6 @@ function AppRail({ spaces, current }: { spaces: Space[]; current: string }) {
  * Where the page is, and a way to move: every step but the last is a link. The group step opens a short menu of its pages, so a
  * neighbouring page is one click away.
  */
-function Breadcrumb({ homePath, atHome, location }: { homePath: string; atHome: boolean; location: ReturnType<typeof locate> }) {
-  const step = 'inline-flex h-7 items-center gap-1 rounded-control px-2 text-text-secondary outline-none transition-colors hover:bg-surface-strong hover:text-ink focus-visible:ring-2 focus-visible:ring-ring'
-  const group = location.parent?.children && location.page ? location.parent : null
-  return (
-    <nav aria-label={t('Đường dẫn')} className="-ml-2 mb-3">
-      <ol className="flex flex-wrap items-center gap-0.5 text-caption">
-        <li>
-          {atHome ? (
-            <span aria-current="page" className="inline-flex h-7 items-center px-2 text-ink">{t('Trang chủ')}</span>
-          ) : (
-            <Link to={homePath} className={step}>
-              {t('Trang chủ')}
-            </Link>
-          )}
-        </li>
-        {group ? (
-          <Fragment>
-            <li aria-hidden="true" className="text-text-tertiary">
-              <ChevronRightIcon className="size-3" />
-            </li>
-            <li>
-              <DropdownMenu>
-                <DropdownMenuTrigger className={step}>
-                  {group.label}
-                  <ChevronDownIcon className="size-3" aria-hidden="true" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start">
-                  {group.children!.map((c) => (
-                    <DropdownMenuItem key={c.to} asChild>
-                      <Link to={c.to} aria-current={c.to === location.page?.to ? 'page' : undefined} className={c.to === location.page?.to ? 'font-medium' : undefined}>
-                        {c.label}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </li>
-          </Fragment>
-        ) : null}
-        {location.page ? (
-          <Fragment>
-            <li aria-hidden="true" className="text-text-tertiary">
-              <ChevronRightIcon className="size-3" />
-            </li>
-            <li aria-current="page" className="inline-flex h-7 items-center px-2 text-ink">
-              {location.page.label}
-            </li>
-          </Fragment>
-        ) : null}
-      </ol>
-    </nav>
-  )
-}
-
 /** Copyright, version and links. Below md it ends the scrolling work area instead of taking a fixed strip of the screen. */
 function ShellFooter({ links, className }: { links: FooterLink[]; className?: string }) {
   return (

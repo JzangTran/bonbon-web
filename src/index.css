@@ -203,7 +203,7 @@
   letter-spacing: -0.01em;
 }
 
-/* The page title in the workspace, as on the GitBook docs: large, under the small breadcrumb. Outside the layers so it wins over the
+/* The page title in the workspace (other than list pages): large. Outside the layers so it wins over the
    size each page set when its title was hidden. */
 /* the work area reads at Fluent Body 1 (14/20) */
 .ws-content {
@@ -216,6 +216,14 @@
   line-height: var(--bb-text-title-1-line);
   font-weight: var(--bb-text-title-1-weight);
   letter-spacing: var(--bb-text-title-1-tracking);
+}
+
+/* a list page (shared/ui/list-page) titles its top bar small, like a CRM view, not with the large page title */
+.ws-content .bb-list h1 {
+  font-size: var(--bb-text-title-3);
+  line-height: var(--bb-text-title-3-line);
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 /* A link in running text (design v5): the link colour (the darker orange, readable at 14 px) with an underline that thickens on

@@ -15,7 +15,7 @@ export function ListPage({ children, className }: { children: ReactNode; classNa
   return (
     <div
       className={cn(
-        '-mx-4 flex min-w-0 flex-col sm:-mx-8',
+        'bb-list -mx-4 flex min-w-0 flex-col sm:-mx-8',
         '[&>:not([data-bleed])]:mx-4 [&>:not([data-bleed])]:my-3 sm:[&>:not([data-bleed])]:mx-8',
         className,
       )}
@@ -44,19 +44,22 @@ export function ListHeader({
 }) {
   const H = level === 1 ? 'h1' : 'h2'
   return (
-    <div className={cn('flex flex-wrap items-center justify-between gap-3', level === 1 && 'order-[-3] !mt-0 !mb-2')}>
+    <div
+      data-bleed={level === 1 ? '' : undefined}
+      className={cn('flex flex-wrap items-center justify-between gap-3', level === 1 && 'order-[-3] min-h-13 border-b border-grey-200 px-4 py-2.5 sm:px-8')}
+    >
       <div className="flex min-w-0 items-center gap-2.5">
         {Icon ? (
           <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-md border border-grey-200 bg-card text-muted-foreground">
             <Icon className="size-4" />
           </span>
         ) : null}
-        <div className="min-w-0">
-          <H className={cn('flex items-baseline gap-2 font-semibold text-ink', level === 1 ? 'text-title-2' : 'text-title-3')}>
+        <div className={cn('min-w-0', level === 1 && 'flex items-baseline gap-3')}>
+          <H className="flex shrink-0 items-baseline gap-2 text-title-3 font-semibold text-ink">
             {title}
             {count !== undefined ? <span className="text-ui font-normal text-text-tertiary tabular-nums">{count.toLocaleString('vi-VN')}</span> : null}
           </H>
-          {hint ? <p className="truncate text-caption text-text-tertiary">{hint}</p> : null}
+          {hint ? <p className="min-w-0 truncate text-caption text-text-tertiary" title={typeof hint === 'string' ? hint : undefined}>{hint}</p> : null}
         </div>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -132,7 +135,7 @@ export function ListToolbar({
   return (
     <ChipsHostProvider value={chips}>
       <div data-bleed="" className="order-[-2] flex flex-col">
-        <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-y border-grey-200 px-4 py-1.5 sm:px-8">
+        <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-grey-200 px-4 py-1.5 sm:px-8">
           {views ? (
             <div role="tablist" aria-label={t('Chế độ xem')} className="-ml-2 flex flex-wrap items-center gap-0.5">
               {views.map((v) => {
