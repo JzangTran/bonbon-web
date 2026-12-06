@@ -35,7 +35,7 @@ function OldAppAddress() {
 const routes: RouteObject[] = [
   ...(showLanding ? [
   {
-    path: '/gioi-thieu',
+    path: '/about',
     lazy: () => import('@/pages/landing').then((m) => ({ Component: m.LandingPage })),
   },
   // the ordering pages used to live under /app

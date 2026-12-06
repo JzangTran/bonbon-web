@@ -1,7 +1,7 @@
 import { ChevronRightIcon } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { cn } from '@/shared/lib/utils'
-import { t, tx } from '@/shared/i18n'
+import { t } from '@/shared/i18n'
 import { Toc } from '@/widgets/article/article-view'
 import { Breadcrumb } from '@/widgets/article/parts'
 import { PageSeo } from '@/widgets/article/seo'
@@ -54,10 +54,7 @@ export function ComponentsIndexPage() {
           <h1 className="text-[3rem] leading-[3.5rem] font-semibold tracking-[-0.03em]">{SECTION}</h1>
           <p className="text-lead text-ink">{t('Những mảnh ghép dựng nên mọi màn hình của bonbon. Mỗi trang nói thành phần đó là gì, khi nào dùng và khi nào dùng thứ khác, các loại, cách nó phản hồi, nên và không nên, trợ năng và cách viết chữ cho nó.')}</p>
           <p className="text-body text-ink">
-            {tx(
-              'Tên component luôn là tiếng Anh và trùng tên trong mã nguồn. Android và iOS dùng chung một component React Native.',
-              'Component names are always English and match the source code. Android and iOS share one React Native component.',
-            )}
+            {'Tên component luôn là tiếng Anh và trùng tên trong mã nguồn. Android và iOS dùng chung một component React Native.'}
           </p>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -96,7 +93,7 @@ export function ComponentPage() {
 
 function PlatformTabs({ value, onChange }: { value: Platform; onChange: (p: Platform) => void }) {
   return (
-    <div role="tablist" aria-label={tx('Nền tảng', 'Platform')} className="flex gap-1 border-b border-grey-200">
+    <div role="tablist" aria-label={'Nền tảng'} className="flex gap-1 border-b border-grey-200">
       {PLATFORM_TABS.map((p) => {
         const on = p.id === value
         return (
@@ -136,7 +133,7 @@ function ComponentDocPage({ doc }: { doc: ComponentDoc }) {
   const sections =
     platform === 'web'
       ? [
-          { id: 'source', text: tx('Mã nguồn', 'Source') },
+          { id: 'source', text: 'Mã nguồn' },
           doc.types?.length ? { id: 'types', text: t('Các loại') } : null,
           doc.behavior?.length ? { id: 'behavior', text: t('Hành vi') } : null,
           doc.layout ? { id: 'layout', text: t('Bố cục') } : null,
@@ -145,8 +142,8 @@ function ComponentDocPage({ doc }: { doc: ComponentDoc }) {
         ].filter((x): x is { id: string; text: string } => !!x)
       : info?.mobile
         ? [
-            { id: 'source', text: tx('Mã nguồn', 'Source') },
-            { id: 'notes', text: tx('Khác với web', 'Differences from the web') },
+            { id: 'source', text: 'Mã nguồn' },
+            { id: 'notes', text: 'Khác với web' },
           ]
         : []
 
@@ -166,16 +163,13 @@ function ComponentDocPage({ doc }: { doc: ComponentDoc }) {
         {platform !== 'web' ? (
           info?.mobile ? (
             <>
-              <Section id="source" title={tx('Mã nguồn', 'Source')}>
+              <Section id="source" title={'Mã nguồn'}>
                 <P>
-                  {tx(
-                    'Android và iOS dùng chung component này trong bonbon-mobile viết bằng React Native, cùng tên với web.',
-                    'Android and iOS share this component in bonbon-mobile (React Native), with the same name as on the web.',
-                  )}
+                  {'Android và iOS dùng chung component này trong bonbon-mobile viết bằng React Native, cùng tên với web.'}
                 </P>
                 <Code>{`${info.mobile.source}\n\n${info.mobile.code}`}</Code>
               </Section>
-              <Section id="notes" title={tx('Khác với web', 'Differences from the web')}>
+              <Section id="notes" title={'Khác với web'}>
                 <List items={info.mobile.notes} />
                 <Point title={platform === 'android' ? 'Android' : 'iOS'}>
                   <p>{platform === 'android' ? info.mobile.android : info.mobile.ios}</p>
@@ -183,12 +177,12 @@ function ComponentDocPage({ doc }: { doc: ComponentDoc }) {
               </Section>
             </>
           ) : (
-            <div className="rounded-xl bg-beige-50 p-6 text-body text-ink">{info?.mobileInstead ?? tx('Chưa có trên Android/iOS.', 'Not on Android/iOS yet.')}</div>
+            <div className="rounded-xl bg-beige-50 p-6 text-body text-ink">{info?.mobileInstead ?? 'Chưa có trên Android/iOS.'}</div>
           )
         ) : (
           <>
             {info ? (
-              <Section id="source" title={tx('Mã nguồn', 'Source')}>
+              <Section id="source" title={'Mã nguồn'}>
                 <Code>{info.web}</Code>
               </Section>
             ) : null}

@@ -1,6 +1,6 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { cn } from '@/shared/lib/utils'
-import { intlLocale, locale, t } from '@/shared/i18n'
+import { intlLocale, t } from '@/shared/i18n'
 
 export type ChartSeries = { key: string; label: string }
 /** One position on the x axis: a short label under the axis, a full one for the tooltip and the table, a value per series. */
@@ -31,8 +31,8 @@ function ticks(max: number): number[] {
 export function compactNumber(n: number): string {
   const abs = Math.abs(n)
   if (abs >= 1e9) return t('{v0} tỷ', { v0: (n / 1e9).toLocaleString(intlLocale, { maximumFractionDigits: 1 }) })
-  if (abs >= 1e6) return `${(n / 1e6).toLocaleString(intlLocale, { maximumFractionDigits: 1 })}${locale === 'vi' ? ' tr' : 'M'}`
-  if (abs >= 1e3) return `${(n / 1e3).toLocaleString(intlLocale, { maximumFractionDigits: 1 })}${locale === 'vi' ? ' N' : 'K'}`
+  if (abs >= 1e6) return `${(n / 1e6).toLocaleString(intlLocale, { maximumFractionDigits: 1 })} tr`
+  if (abs >= 1e3) return `${(n / 1e3).toLocaleString(intlLocale, { maximumFractionDigits: 1 })} N`
   return n.toLocaleString(intlLocale)
 }
 

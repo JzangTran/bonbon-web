@@ -1,5 +1,4 @@
 import tokensCss from '@/shared/ui/tokens.css?raw'
-import { tx } from '@/shared/i18n'
 
 // ---------------------------------------------------------------- read the tokens from the stylesheet itself, so this page cannot drift
 
@@ -30,9 +29,9 @@ export const ROWS: Row[] = [...LIGHT.entries()]
   }))
 
 export const TOKEN_GROUPS: { id: string; title: string; test: (n: string) => boolean }[] = [
-  { id: 'palette', title: tx('Bảng màu', 'Palette'), test: (n) => /^(orange|grey|amber|beige|ink$|image-slot)/.test(n) },
-  { id: 'surface-and-text', title: tx('Bề mặt và chữ', 'Surface and text'), test: (n) => /^(background|foreground|card|popover|primary|button|secondary|muted|accent|destructive|border|input|ring|headline-soft|pill-pale)/.test(n) },
-  { id: 'states', title: tx('Trạng thái', 'States'), test: (n) => /^(success|warning|info|danger|highlight)/.test(n) },
-  { id: 'charts', title: tx('Biểu đồ', 'Charts'), test: (n) => n.startsWith('chart-') },
-  { id: 'workspace', title: tx('Khu làm việc', 'Workspace'), test: (n) => n.startsWith('ws-') },
+  { id: 'palette', title: 'Bảng màu', test: (n) => /^(orange|grey|amber|beige|ink$|image-slot)/.test(n) },
+  { id: 'surface-and-text', title: 'Bề mặt và chữ', test: (n) => /^(background|foreground|card|popover|primary|button|secondary|muted|accent|destructive|border|input|ring|headline-soft|pill-pale)/.test(n) },
+  { id: 'states', title: 'Trạng thái', test: (n) => /^(success|warning|info|danger|highlight)/.test(n) },
+  { id: 'charts', title: 'Biểu đồ', test: (n) => n.startsWith('chart-') },
+  { id: 'workspace', title: 'Khu làm việc', test: (n) => n.startsWith('ws-') },
 ]

@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import { ChevronDownIcon, MenuIcon, XIcon } from 'lucide-react'
 import { useLocation } from 'react-router'
 import { cn } from '@/shared/lib/utils'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { t } from '@/shared/i18n'
 import type { ResourceColumn, ResourceLink } from './resources'
 
@@ -153,7 +152,6 @@ export function MobileMenu({
           <div className="flex flex-col gap-3 border-t border-grey-200 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
             <div className="grid grid-cols-2 gap-2 [&>*]:w-full">{actions}</div>
             <div className="flex items-center justify-center text-small text-muted-foreground">
-              <LanguageSwitch />
             </div>
           </div>
         </div>,

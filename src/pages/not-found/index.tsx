@@ -4,7 +4,6 @@ import { siteUrl } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
 import { Lockup } from '@/shared/ui/brand'
 import { buttonClass } from '@/shared/ui/button'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
 
 /**
  * An address with nothing behind it: the bonbon bear scratching its head behind a 404 road sign, a line saying what happened, and the
@@ -18,7 +17,6 @@ export function NotFoundPage() {
         <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')}>
           <Lockup className="h-9" />
         </a>
-        <LanguageSwitch compact />
       </header>
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center gap-8 px-6 pb-12 md:flex-row md:gap-16">
         {picture ? <img src={picture} alt="" aria-hidden="true" className="w-52 shrink-0 mix-blend-multiply sm:w-64 md:order-2 md:w-80" /> : null}

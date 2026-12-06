@@ -1,6 +1,6 @@
 import { articlePath, articlesOf, COLLECTION_BASE, type Article } from '@/entities/article'
 import { legalUrl, siteUrl } from '@/shared/config/sites'
-import { t, tx } from '@/shared/i18n'
+import { t } from '@/shared/i18n'
 
 export type ResourceLink = { label: string; to?: string; href?: string; external?: boolean }
 export type ResourceColumn = { label: string; links: ResourceLink[] }
@@ -8,22 +8,22 @@ export type ResourceColumn = { label: string; links: ResourceLink[] }
 /** The sources behind "Tài nguyên": the brand, the API for developers, reading, help and legal. */
 export const RESOURCE_COLUMNS: ResourceColumn[] = [
   {
-    label: tx('Thiết kế', 'Design'),
+    label: 'Thiết kế',
     links: [
-      { label: tx('Bắt đầu', 'Get started'), to: '/resources/design/get-started/whats-new' },
+      { label: 'Bắt đầu', to: '/resources/design/get-started/whats-new' },
       { label: 'Logo', to: '/resources/design/design-language/logo' },
-      { label: tx('Màu sắc', 'Color'), to: '/resources/design/design-language/color' },
-      { label: tx('Kiểu chữ', 'Typography'), to: '/resources/design/design-language/typography' },
-      { label: tx('Thành phần', 'Components'), to: '/resources/design/components' },
+      { label: 'Màu sắc', to: '/resources/design/design-language/color' },
+      { label: 'Kiểu chữ', to: '/resources/design/design-language/typography' },
+      { label: 'Thành phần', to: '/resources/design/components' },
     ],
   },
   {
-    label: tx('Nhà phát triển', 'Developers'),
+    label: 'Nhà phát triển',
     links: [
-      { label: tx('Tổng quan API', 'API overview'), to: '/resources/developers/get-started/overview' },
-      { label: tx('Tài liệu API', 'API reference'), href: siteUrl('developers'), external: true },
-      { label: tx('Xác thực', 'Authentication'), to: '/resources/developers/get-started/authentication' },
-      { label: tx('Mã lỗi', 'Errors'), to: '/resources/developers/api/errors' },
+      { label: 'Tổng quan API', to: '/resources/developers/get-started/overview' },
+      { label: 'Tài liệu API', href: siteUrl('developers'), external: true },
+      { label: 'Xác thực', to: '/resources/developers/get-started/authentication' },
+      { label: 'Mã lỗi', to: '/resources/developers/api/errors' },
     ],
   },
   {

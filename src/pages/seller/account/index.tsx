@@ -1,9 +1,7 @@
 import { useState } from 'react'
 import { merchantPath } from '@/shared/config/sites'
 import { PageTabs } from '@/shared/ui/workspace-slots'
-import { ENGLISH_ENABLED, t } from '@/shared/i18n'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/shared/ui/card'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
+import { t } from '@/shared/i18n'
 import { PasswordCard, ProfileCard, SessionsCard, useProfile } from '@/features/account-settings'
 import { PrivacyTab } from './privacy-tab'
 
@@ -31,7 +29,6 @@ export function SellerAccountPage() {
       {tab === 'profile' ? (
         <div className="flex flex-col gap-12">
           <ProfileCard />
-          <LanguageCard />
         </div>
       ) : null}
       {tab === 'security' ? (
@@ -42,22 +39,6 @@ export function SellerAccountPage() {
       ) : null}
       {tab === 'privacy' ? <PrivacyTab /> : null}
     </div>
-  )
-}
-
-/** The language of the pages, remembered on this device. */
-function LanguageCard() {
-  if (!ENGLISH_ENABLED) return null
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{t('Ngôn ngữ')}</CardTitle>
-        <CardDescription>{t('Tiếng Việt hoặc tiếng Anh, ghi nhớ trên thiết bị này.')}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <LanguageSwitch className="[&>span]:hidden" />
-      </CardContent>
-    </Card>
   )
 }
 

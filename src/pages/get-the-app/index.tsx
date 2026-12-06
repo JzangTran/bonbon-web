@@ -3,7 +3,6 @@ import { pictureOf } from '@/shared/assets/mascot-pictures'
 import { siteUrl } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
 import { Lockup } from '@/shared/ui/brand'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { StoreButtons } from '@/shared/ui/store-buttons'
 
 /**
@@ -20,7 +19,6 @@ export function GetTheAppPage({ audience }: { audience: 'seller' | 'staff' }) {
         <a href={siteUrl('public')} aria-label={t('bonbon, trang chủ')}>
           <Lockup className="h-9" />
         </a>
-        <LanguageSwitch compact />
       </header>
       <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pb-12 text-center">
         {staff ? (

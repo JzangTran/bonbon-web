@@ -6,7 +6,6 @@ import { legalUrl, siteUrl } from '@/shared/config/sites'
 import { cn } from '@/shared/lib/utils'
 import { Lockup } from '@/shared/ui/brand'
 import { buttonClass } from '@/shared/ui/button'
-import { LanguageSwitch } from '@/shared/ui/language-switch'
 import { t } from '@/shared/i18n'
 
 export type DocsTab = { key: string; label: string; icon: LucideIcon; to: string }
@@ -138,7 +137,6 @@ export function DocsFrame({ label, tabs, tab, sidebar, aside, wide = false, sear
       <footer className="border-t border-grey-200 bg-pane">
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-small text-muted-foreground sm:px-6">
           <span>© {new Date().getFullYear()} bonbon</span>
-          <LanguageSwitch />
           <nav aria-label={t('Pháp lý')} className="flex flex-wrap gap-x-5">
             <a href={legalUrl('CUSTOMER_TERMS')} className="hover:text-ink">
               {t('Điều khoản sử dụng')}
