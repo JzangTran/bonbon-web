@@ -42,6 +42,8 @@ export type WorkspaceProps = {
    * breadcrumb, right column and footer are left out, so only the navigation given in `spaces` and the page remain.
    */
   focus?: { label: string }
+  /** how much waits behind each page, by its path: a number at the right of its row in the sidebar */
+  counts?: Record<string, number | undefined>
 }
 
 /**
@@ -59,7 +61,7 @@ export function WorkspaceShell(props: WorkspaceProps) {
   )
 }
 
-function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPath, headerExtra, focus }: WorkspaceProps) {
+function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPath, headerExtra, focus, counts }: WorkspaceProps) {
   const { session, signOut } = useSession()
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -132,6 +134,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
           <NavTree
             nav={space.nav}
             location={location}
+            counts={counts}
             homePath={space === spaces[0] && !focus ? homePath : undefined}
             top={
               !focus && !session?.team ? (

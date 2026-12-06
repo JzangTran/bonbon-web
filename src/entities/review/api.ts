@@ -10,9 +10,10 @@ export type ReviewPage = components['schemas']['ReviewPage']
 export const REVIEWS_KEY = ['reviews'] as const
 
 /** The shop's own reviews, newest first; {@code unreplied} keeps the ones still waiting for an answer. */
-export function useSellerReviews(unreplied: boolean, page: number, size = 25) {
+export function useSellerReviews(unreplied: boolean, page: number, size = 25, enabled = true) {
   return useQuery({
     queryKey: [...REVIEWS_KEY, 'seller', unreplied, page, size],
+    enabled,
     placeholderData: keepPreviousData,
     queryFn: async () => {
       const { data, error } = await api.GET('/api/merchant/reviews', { params: { query: { unreplied, page, size } } })

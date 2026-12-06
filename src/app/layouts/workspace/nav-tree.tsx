@@ -21,8 +21,10 @@ export function NavRowBody({ icon: Icon, label, count }: { icon?: LucideIcon; la
  * The navigation of the sidebar: the home page and the single pages on top, then each group under a small label that folds it
  * away (a chevron next to the label), every page a row with its icon.
  */
-export function NavTree({ nav, location, homePath, top, onNavigate }: {
+export function NavTree({ nav, location, homePath, top, counts, onNavigate }: {
   nav: NavParent[]
+  /** how much waits behind a page, by its path, shown at the right of its row */
+  counts?: Record<string, number | undefined>
   location: Location
   /** the workspace home, shown as the first row in the first space only */
   homePath?: string
@@ -50,7 +52,7 @@ export function NavTree({ nav, location, homePath, top, onNavigate }: {
           return (
             <li key={parent.key}>
               <NavLink to={parent.to!} end onClick={onNavigate} aria-current={current ? 'page' : 'false'} className={navRowClass(current)}>
-                <NavRowBody icon={parent.icon} label={parent.label} />
+                <NavRowBody icon={parent.icon} label={parent.label} count={counts?.[parent.to!]} />
               </NavLink>
             </li>
           )
@@ -77,7 +79,7 @@ export function NavTree({ nav, location, homePath, top, onNavigate }: {
                   return (
                     <li key={child.to}>
                       <NavLink to={child.to} end onClick={onNavigate} aria-current={current ? 'page' : 'false'} className={navRowClass(current)}>
-                        <NavRowBody icon={child.icon ?? parent.icon} label={child.label} />
+                        <NavRowBody icon={child.icon ?? parent.icon} label={child.label} count={counts?.[child.to]} />
                       </NavLink>
                     </li>
                   )

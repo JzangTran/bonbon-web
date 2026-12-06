@@ -1,4 +1,5 @@
 import { BookOpenIcon, BookOpenTextIcon, DatabaseIcon, FileCheckIcon, FlagIcon, GaugeIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, LifeBuoyIcon, MailIcon, MapPinnedIcon, MessageSquareWarningIcon, NetworkIcon, PercentIcon, ScaleIcon, ScrollTextIcon, SearchIcon, SettingsIcon, ShieldCheckIcon, StarIcon, StoreIcon, TagIcon, Undo2Icon, UsersIcon, WalletIcon, WorkflowIcon } from 'lucide-react'
+import { useAdminNavCounts } from './nav-counts'
 import { WorkspaceShell, type ExtraPage, type FooterLink, type NavParent, type Space } from './workspace'
 import { consolePath, siteUrl } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
@@ -104,5 +105,6 @@ const SPACES: Space[] = [
 const FOOTER: FooterLink[] = [{ to: siteUrl('help', '/legal/PRIVACY_POLICY'), label: t('Chính sách riêng tư'), external: true }]
 
 export function AdminLayout() {
-  return <WorkspaceShell area={t('Quản trị')} homePath={consolePath()} spaces={SPACES} footerLinks={FOOTER} loginPath={consolePath('/login')} />
+  const counts = useAdminNavCounts()
+  return <WorkspaceShell area={t('Quản trị')} homePath={consolePath()} spaces={SPACES} footerLinks={FOOTER} loginPath={consolePath('/login')} counts={counts} />
 }

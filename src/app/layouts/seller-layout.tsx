@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router'
 import { useSession, type Session } from '@/entities/session'
 import { shopStatus, useShop } from '@/entities/shop'
 import { TeamSwitcher } from './team-switcher'
+import { useSellerNavCounts } from './nav-counts'
 import { AcceptingOrdersSwitch } from '@/features/accepting-orders'
 import { SellingFocusToggle, useSellingFocus } from '@/features/selling-focus'
 import { WorkspaceShell, type AccountLink, type ExtraPage, type FooterLink, type NavParent, type Space } from './workspace'
@@ -182,6 +183,8 @@ export function SellerLayout() {
   const approved = status === 'APPROVED'
   const sellingFocus = useSellingFocus()
   const focus = sellingFocus && approved && !team
+  // the team console (a main account without a shop chosen) has no shop queues to count
+  const counts = useSellerNavCounts(approved && !!session && team?.shopId !== null)
 
   if (team && session) {
     const console = team.shopId === null
@@ -215,6 +218,7 @@ export function SellerLayout() {
           </>
         }
         orderPath={() => merchantPath('/orders')}
+        counts={counts}
       />
     )
   }
@@ -253,6 +257,7 @@ export function SellerLayout() {
         ) : null
       }
       orderPath={() => merchantPath('/orders')}
+      counts={counts}
     />
   )
 }
