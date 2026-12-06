@@ -32,3 +32,4 @@ $env:SELLER_EMAIL='quan@example.com'; $env:SELLER_PASSWORD='...'; npm run demo:g
 3. `npm run demo:xac-nhan-don` (quán nhận đơn)
 4. `npm run demo:giao-don` (quán làm món và giao đi)
 5. `mobile/demo/nhan-hang.yaml` (khách xác nhận đã nhận món)
+6. `mobile/demo/danh-gia.yaml` (khách đánh giá quán)
