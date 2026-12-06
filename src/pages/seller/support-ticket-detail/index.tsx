@@ -13,7 +13,7 @@ import { merchantPath } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
 
 /** One ticket with the whole conversation; the shop can write again or close it. */
-export function SellerSupportTicketDetailPage() {
+export function SellerSupportTicketDetailPage({ listPath = merchantPath('/support-tickets') }: { listPath?: string } = {}) {
   const { id = '' } = useParams()
   const ticket = useMyTicket(id)
   const reply = useReplyTicket(id)
@@ -25,7 +25,7 @@ export function SellerSupportTicketDetailPage() {
 
   return (
     <div className="flex max-w-3xl flex-col gap-10">
-      <Link to={merchantPath('/support-tickets')} className="inline-flex items-center gap-1 text-body-sm text-muted-foreground hover:text-foreground">
+      <Link to={listPath} className="inline-flex items-center gap-1 text-body-sm text-muted-foreground hover:text-foreground">
         <ChevronLeftIcon className="size-4" />{t(' Phiếu hỗ trợ')}
       </Link>
       {ticket.isError ? <FormError message={problemMessage(ticket.error)} /> : null}
