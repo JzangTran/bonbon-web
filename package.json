@@ -14,7 +14,8 @@
     "demo:duyet-quan": "playwright test --config demo/playwright.config.ts duyet-quan",
     "demo:giao-don": "playwright test --config demo/playwright.config.ts giao-don",
     "demo:tra-loi-danh-gia": "playwright test --config demo/playwright.config.ts tra-loi-danh-gia",
-    "demo:tra-loi-chat": "playwright test --config demo/playwright.config.ts tra-loi-chat"
+    "demo:tra-loi-chat": "playwright test --config demo/playwright.config.ts tra-loi-chat",
+    "demo": "playwright test --config demo/playwright.config.ts --ui"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0",

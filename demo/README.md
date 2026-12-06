@@ -2,6 +2,8 @@
 
 Trình duyệt tự mở, chạy chậm để người xem theo kịp, mỗi bước có dòng chú thích màu cam ở cuối trang. Video lưu ở `demo/recordings/`.
 
+Cách dễ nhất: `npm run demo` mở cửa sổ Playwright liệt kê mọi kịch bản, bấm ▶ cạnh kịch bản muốn chạy. Đặt email và mật khẩu vào biến môi trường trong cùng cửa sổ PowerShell trước khi chạy lệnh.
+
 ## Xác nhận đơn (nối tiếp demo đặt món trên điện thoại)
 1. Chạy `mobile/demo/dat-mon.yaml` để khách đặt đơn.
 2. Chạy phía người bán:
