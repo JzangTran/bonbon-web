@@ -81,9 +81,9 @@ export function CustomerShopPage() {
   return (
     <div className="flex flex-col gap-5">
       <section className="overflow-hidden rounded-lg border border-grey-200">
-        <div className="relative h-40 bg-grey-100 sm:h-52">{shop.coverUrl ? <img src={shop.coverUrl} alt="" className="size-full object-cover" /> : null}</div>
+        <div className={cn('relative bg-grey-100', shop.coverUrl ? 'h-40 sm:h-52' : 'h-20 sm:h-24')}>{shop.coverUrl ? <img src={shop.coverUrl} alt="" className="size-full object-cover" /> : null}</div>
         <div className="flex flex-wrap items-start gap-4 p-4 sm:p-5">
-          <span className="-mt-12 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border-4 border-background bg-grey-100">
+          <span className="relative z-10 -mt-12 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border-4 border-background bg-grey-100">
             {shop.logoUrl ? <img src={shop.logoUrl} alt="" className="size-full object-cover" /> : <StoreIcon className="size-8 text-text-tertiary" aria-hidden="true" />}
           </span>
           <div className="min-w-0 flex-1">
