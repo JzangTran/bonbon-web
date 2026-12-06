@@ -22,6 +22,16 @@ test('Người bán thêm món vào thực đơn', async ({ page }) => {
 
   await page.goto('./menu')
   await caption(page, '2. Thực đơn hiện tại của quán')
+  const empty = page.getByText('Thực đơn đang trống')
+  await expect(empty.or(page.getByRole('button', { name: 'Thêm mục thực đơn' })).first()).toBeVisible({ timeout: 15_000 })
+  if (await empty.isVisible()) {
+    // a new shop has no menu section yet, and every dish belongs to one
+    await caption(page, 'Quán mới: tạo mục thực đơn đầu tiên')
+    await page.getByRole('button', { name: 'Thêm mục thực đơn' }).click()
+    await page.getByPlaceholder('Tên mục, ví dụ Cơm').fill(process.env.SECTION ?? 'Bún, phở')
+    await page.getByRole('button', { name: 'Thêm', exact: true }).click()
+    await expect(empty).toBeHidden({ timeout: 15_000 })
+  }
   await page.goto('./menu/new')
   const sheet = page.getByRole('dialog')
   await expect(sheet.getByLabel('Tên món')).toBeVisible({ timeout: 15_000 })
