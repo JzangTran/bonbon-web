@@ -1,6 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useFeedback } from '@/shared/ui/feedback'
-import { api, type components } from '@/shared/api'
+import { api, isApiProblem, type components } from '@/shared/api'
 
 export type Conversation = components['schemas']['ConversationSummary']
 export type ChatMessage = components['schemas']['ChatMessage']
@@ -75,6 +75,51 @@ export function useSendMessage(conversationId: string) {
         params: { path: { id: conversationId } },
         body: { text: input.text.trim() || undefined, imageKey, replyToMessageId: input.replyToMessageId },
       })
+      if (error || !data) throw error
+      return data
+    },
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: CHAT_KEY }),
+    onError: (error) => feedback.error(error),
+  })
+}
+
+// --- the customer
+
+/** The conversation the customer already has with this shop, or null (they have not written yet). */
+export function useShopConversation(vendorId: string | undefined) {
+  return useQuery({
+    queryKey: [...CHAT_KEY, 'with-shop', vendorId],
+    enabled: !!vendorId,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/shops/{vendorId}/conversation', { params: { path: { vendorId: vendorId! } } })
+      if (isApiProblem(error) && error.status === 404) return null
+      if (error || !data) throw error
+      return data
+    },
+  })
+}
+
+/** A customer's message: into the conversation when there is one, otherwise to the shop, which opens it. */
+export function useSendToShop(target: { conversationId: string | null; vendorId?: string }) {
+  const feedback = useFeedback()
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: { text: string; image: File | null; replyToMessageId?: string }) => {
+      let imageKey: string | undefined
+      if (input.image) {
+        const form = new FormData()
+        form.append('file', input.image)
+        const { data, error } = await api.POST('/api/conversations/images', {
+          body: form as unknown as { file: string },
+          bodySerializer: (body) => body as unknown as FormData,
+        })
+        if (error || !data) throw error
+        imageKey = data.imageKey
+      }
+      const body = { text: input.text.trim() || undefined, imageKey, replyToMessageId: input.replyToMessageId }
+      const { data, error } = target.conversationId
+        ? await api.POST('/api/conversations/{id}/messages', { params: { path: { id: target.conversationId } }, body })
+        : await api.POST('/api/shops/{vendorId}/messages', { params: { path: { vendorId: target.vendorId! } }, body })
       if (error || !data) throw error
       return data
     },

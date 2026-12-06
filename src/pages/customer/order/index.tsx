@@ -1,7 +1,7 @@
 import { confirmDialog } from '@/shared/ui/confirm'
 import { useEffect, useRef, useState } from 'react'
 import QRCode from 'qrcode'
-import { CheckCircle2Icon, CircleIcon } from 'lucide-react'
+import { CheckCircle2Icon, CircleIcon, MessageCircleIcon } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { useCart } from '@/entities/cart'
@@ -20,7 +20,7 @@ import { appPath } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
 import { formatDateTime, formatVnd } from '@/shared/lib/format'
 import { cn } from '@/shared/lib/utils'
-import { Button } from '@/shared/ui/button'
+import { Button, buttonClass } from '@/shared/ui/button'
 import { CopyButton } from '@/shared/ui/copy-button'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { OrderFeedback } from './order-feedback'
@@ -93,6 +93,12 @@ export function CustomerOrderPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          {data.shop?.id ? (
+            <Link to={`${appPath('/messages')}?shop=${data.shop.id}&name=${encodeURIComponent(data.shop.name ?? '')}`} className={buttonClass({ variant: 'outline' })}>
+              <MessageCircleIcon />
+              {t('Nhắn quán')}
+            </Link>
+          ) : null}
           {CANCELLABLE.includes(status) ? (
             <Button variant="outline" disabled={action.isPending} onClick={cancel}>
               {status === 'PENDING_PAYMENT' ? t('Huỷ đơn chưa thanh toán') : t('Huỷ đơn')}

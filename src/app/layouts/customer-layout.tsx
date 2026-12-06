@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { BellIcon, ChevronDownIcon, HeartIcon, LogOutIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
+import { BellIcon, ChevronDownIcon, HeartIcon, LogOutIcon, MapPinIcon, MessageCircleIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router'
 import { CartProvider, useCart } from '@/entities/cart'
+import { useConversations } from '@/entities/chat'
 import { useDeliveryPoint } from '@/entities/delivery'
 import { useSession } from '@/entities/session'
 import { ChoosePlaceDialog } from '@/features/delivery-place'
@@ -90,6 +91,7 @@ function TopBar() {
               {t('Đơn hàng')}
             </NavLink>
           ) : null}
+          {customer ? <MessagesLink /> : null}
           <NavLink to={appPath('/cart')} aria-label={t('Giỏ hàng, {v0} món', { v0: cart.totals.count })} className={({ isActive }) => cn(buttonClass({ variant: 'ghost' }), 'relative', isActive && 'bg-grey-100')}>
             <ShoppingBagIcon />
             <span className="hidden sm:inline">{t('Giỏ hàng')}</span>
@@ -111,6 +113,10 @@ function TopBar() {
                 <DropdownMenuItem onSelect={() => navigate(appPath('/orders'))}>
                   <ReceiptTextIcon />
                   {t('Đơn hàng')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate(appPath('/messages'))}>
+                  <MessageCircleIcon />
+                  {t('Tin nhắn')}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate(appPath('/notifications'))}>
                   <BellIcon />
@@ -140,5 +146,22 @@ function TopBar() {
       </div>
       <ChoosePlaceDialog open={choosing} onOpenChange={setChoosing} />
     </header>
+  )
+}
+
+/** Tin nhắn in the header, with a dot while a shop's reply is unread. Polls slowly; the page itself refreshes faster. */
+function MessagesLink() {
+  const list = useConversations(0, true)
+  const unread = list.data?.unreadConversations ?? 0
+  return (
+    <NavLink
+      to={appPath('/messages')}
+      aria-label={unread ? t('Tin nhắn, {v0} cuộc chưa đọc', { v0: unread }) : t('Tin nhắn')}
+      className={({ isActive }) => cn(buttonClass({ variant: 'ghost' }), 'relative hidden sm:inline-flex', isActive && 'bg-grey-100')}
+    >
+      <MessageCircleIcon />
+      {t('Tin nhắn')}
+      {unread ? <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-brand" aria-hidden="true" /> : null}
+    </NavLink>
   )
 }
