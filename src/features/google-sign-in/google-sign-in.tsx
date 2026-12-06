@@ -118,7 +118,10 @@ export function GoogleSignIn({ role = 'SELLER', then, consent }: { role?: 'SELLE
   return (
     <div className="flex flex-col gap-3">
       <OrDivider />
-      <GoogleButton onCredential={onCredential} />
+      {consent && !consent.accepted ? <p className="text-body-sm text-muted-foreground">{t('Tích đồng ý Điều khoản và Chính sách ở trên để tiếp tục với Google.')}</p> : null}
+      <div inert={!!consent && !consent.accepted} className={consent && !consent.accepted ? 'opacity-50' : undefined}>
+        <GoogleButton onCredential={onCredential} />
+      </div>
 
       {step.kind === 'consent' && idToken ? (
         <div className="flex flex-col gap-3 rounded-lg border p-4">
