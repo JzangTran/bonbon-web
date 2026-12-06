@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BellIcon, ChevronDownIcon, HeartIcon, LogOutIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
+import { BellIcon, ChevronDownIcon, HeartIcon, LifeBuoyIcon, LogOutIcon, MessageCircleIcon, MapPinIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router'
 import { CartProvider, useCart } from '@/entities/cart'
 import { useDeliveryPoint } from '@/entities/delivery'
@@ -111,6 +111,10 @@ function TopBar() {
                   <ReceiptTextIcon />
                   {t('Đơn hàng')}
                 </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate(appPath('/chat'))}>
+                  <MessageCircleIcon />
+                  {t('Tin nhắn')}
+                </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate(appPath('/notifications'))}>
                   <BellIcon />
                   {t('Hộp thư')}
@@ -118,6 +122,10 @@ function TopBar() {
                 <DropdownMenuItem onSelect={() => navigate(appPath('/favorites'))}>
                   <HeartIcon />
                   {t('Quán yêu thích')}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => navigate(appPath('/support'))}>
+                  <LifeBuoyIcon />
+                  {t('Yêu cầu hỗ trợ')}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate(appPath('/account'))}>
                   <UserIcon />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { HeartIcon, MinusIcon, PlusIcon, ShoppingBagIcon, StarIcon, StoreIcon, TicketPercentIcon } from 'lucide-react'
+import { HeartIcon, MessageCircleIcon, MinusIcon, PlusIcon, ShoppingBagIcon, StarIcon, StoreIcon, TicketPercentIcon } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { lineTotal, useCart, type CartLine, type CartShop } from '@/entities/cart'
@@ -106,6 +106,9 @@ export function CustomerShopPage() {
             <span className={cn('rounded-md px-2 py-1 text-caption', shop.open ? 'bg-success-subtle text-success-fg' : 'bg-grey-100 text-text-secondary')}>
               {shop.open ? t('Đang mở cửa') : t('Đang đóng cửa')}
             </span>
+            <Link to={customer ? appPath(`/chat?shop=${id}`) : appPath('/login')} state={customer ? undefined : { from: appPath(`/chat?shop=${id}`) }} className={buttonClass({ variant: 'outline', size: 'icon' })} aria-label={t('Nhắn tin cho quán')} title={t('Nhắn tin cho quán')}>
+              <MessageCircleIcon />
+            </Link>
             <Button variant="outline" size="icon" aria-label={favorite ? t('Bỏ khỏi mục yêu thích') : t('Thêm vào mục yêu thích')} aria-pressed={favorite} onClick={onHeart}>
               <HeartIcon className={cn(favorite && 'fill-current text-danger-fg')} />
             </Button>
