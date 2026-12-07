@@ -1,6 +1,6 @@
 name: Pages
 
-# The web app on Cloudflare Pages (owner 2026-12-07), next to the VPS deploy until Pages has proved itself.
+# The web app on Cloudflare Pages (owner 2026-12-07); the VPS only serves the API.
 # After CI passes on develop: build the static app with the public VITE_* settings and upload it, with functions/ (robots.txt and
 # sitemap.xml per host), to the Pages project. The API stays on the server, so the build points at its own host.
 # Needs repository secrets CLOUDFLARE_API_TOKEN (permission "Cloudflare Pages: Edit") and CLOUDFLARE_ACCOUNT_ID.
