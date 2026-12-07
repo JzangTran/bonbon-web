@@ -1,0 +1,81 @@
+name: Pages
+
+# The web app on Cloudflare Pages (owner 2026-12-07), next to the VPS deploy until Pages has proved itself.
+# After CI passes on develop: build the static app with the public VITE_* settings and upload it, with functions/ (robots.txt and
+# sitemap.xml per host), to the Pages project. The API stays on the server, so the build points at its own host.
+# Needs repository secrets CLOUDFLARE_API_TOKEN (permission "Cloudflare Pages: Edit") and CLOUDFLARE_ACCOUNT_ID.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: bonbon-web
+  BRANCH: develop
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: API host
+        id: api
+        env:
+          API_URL: ${{ vars.VITE_API_URL }}
+          SITE_URL: ${{ vars.VITE_SITE_URL }}
+        # https://bonbon.pro.vn gives https://api.bonbon.pro.vn unless VITE_API_URL says otherwise
+        run: |
+          url="${API_URL:-${SITE_URL/https:\/\//https://api.}}"
+          test -n "$url" || { echo "Set the repository variable VITE_SITE_URL or VITE_API_URL"; exit 1; }
+          echo "url=${url%/}" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: npm run build
+        env:
+          VITE_API_URL: ${{ steps.api.outputs.url }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_SUBDOMAINS: ${{ vars.VITE_SUBDOMAINS }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY }}
+          VITE_SUPPORT_EMAIL: ${{ vars.VITE_SUPPORT_EMAIL }}
+      # The same policy Caddy sends on the server, with the API host added: on Pages the API is another origin.
+      - name: Content Security Policy
+        env:
+          API: ${{ steps.api.outputs.url }}
+        run: |
+          WS="${API/https:/wss:}"
+          cat >> dist/_headers <<HEADERS
+
+          /*
+            Strict-Transport-Security: max-age=31536000; includeSubDomains
+            Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com https://www.google.com https://www.gstatic.com; frame-src https://accounts.google.com https://www.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' $API $WS https://accounts.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+          /assets/*
+            Cache-Control: public, max-age=31536000, immutable
+          HEADERS
+          cat dist/_headers
+      - name: Upload to Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages project list | grep -q "$PROJECT" \
+            || npx --yes wrangler@4 pages project create "$PROJECT" --production-branch="$BRANCH"
+          npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch="$BRANCH" \
+            --commit-hash="${{ github.event.workflow_run.head_sha || github.sha }}" --commit-dirty=true
