@@ -30,6 +30,9 @@ export type SlotsContext = {
   /** the right of the shell's top bar, before the workspace's own controls: the page's main actions */
   actionsHost: HTMLElement | null
   setActionsHost: (node: HTMLElement | null) => void
+  /** over the content block: a record opened from a list, beside it or over all of it (DetailPane) */
+  paneHost: HTMLElement | null
+  setPaneHost: (node: HTMLElement | null) => void
   store: PanelStore
 }
 export const Context = createContext<SlotsContext | null>(null)
@@ -44,5 +47,5 @@ export function useSlotHosts() {
   const ctx = useContext(Context)
   if (!ctx) throw new Error('WorkspaceSlotsProvider is missing')
   const custom = useSyncExternalStore(ctx.store.subscribe, ctx.store.getSnapshot) > 0
-  return { setPanelHost: ctx.setPanelHost, setTabsHost: ctx.setTabsHost, setTitleHost: ctx.setTitleHost, setActionsHost: ctx.setActionsHost, titleHost: ctx.titleHost, custom }
+  return { setPanelHost: ctx.setPanelHost, setTabsHost: ctx.setTabsHost, setTitleHost: ctx.setTitleHost, setActionsHost: ctx.setActionsHost, setPaneHost: ctx.setPaneHost, titleHost: ctx.titleHost, custom }
 }

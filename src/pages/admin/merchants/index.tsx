@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArchiveIcon, BanIcon, CircleCheckIcon, ClockIcon, LayersIcon, StoreIcon, XCircleIcon } from 'lucide-react'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import { useAreaCoverage, useMerchantSummary, useMerchants, type MerchantRow, type MerchantStatus } from '@/entities/merchant-directory'
 import { useSession } from '@/entities/session'
 import { problemMessage } from '@/shared/api'
@@ -13,7 +13,6 @@ import { Input } from '@/shared/ui/input'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { FormError } from '@/widgets/auth-shell'
 import { PageTabs } from '@/shared/ui/workspace-slots'
-import { consolePath } from '@/shared/config/sites'
 import { Pagination } from '@/shared/ui/pagination'
 import { Sparkline, TrendChange } from '@/shared/ui/sparkline'
 import { usePaging } from '@/shared/lib/use-paging'
@@ -23,6 +22,8 @@ import { useProvinces } from '@/entities/geo'
 import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill, TableGroup, ListGroupBy, type View } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { ShopMap } from './shop-map'
+import { ShopPane } from './shop-pane'
+import { useShopPane } from './use-shop-pane'
 import { intlLocale, t } from '@/shared/i18n'
 
 const STATUS_TABS: View[] = [
@@ -74,6 +75,7 @@ export function AdminMerchantsPage() {
         onValueChange={(id) => setTab(id as Tab)}
       />
       {tab === 'list' ? <Directory /> : tab === 'map' ? <ShopMap /> : <Coverage />}
+      <ShopPane />
     </ListPage>
   )
 }
@@ -108,7 +110,7 @@ function Directory() {
   const q = v.q
   const provinces = useProvinces()
   const summary = useMerchantSummary(true)
-  const navigate = useNavigate()
+  const pane = useShopPane()
   const merchants = useMerchants(status, q, paging.page, true, paging.size, {
     province: text(v.province),
     minRating: v.rating === 'low' || v.rating === 'none' ? undefined : num(v.rating),
@@ -266,11 +268,11 @@ function Directory() {
               ? groupRows(items, (m) => (groupBy === 'status' ? (STATUS_BADGE[m.status ?? '']?.label ?? m.status ?? '—') : m.province || t('Chưa có tỉnh'))).map(([key, rows]) => (
                   <TableGroup key={key} label={key} count={rows.length}>
                     {rows.map((m) => (
-                      <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />
+                      <MerchantRowView key={m.vendorId} m={m} href={pane.href(m.vendorId ?? '')} onOpen={() => pane.open(m.vendorId ?? '')} selected={pane.id === m.vendorId} />
                     ))}
                   </TableGroup>
                 ))
-              : items.map((m) => <MerchantRowView key={m.vendorId} m={m} onOpen={() => navigate(consolePath(`/merchants/${m.vendorId}`))} />)}
+              : items.map((m) => <MerchantRowView key={m.vendorId} m={m} href={pane.href(m.vendorId ?? '')} onOpen={() => pane.open(m.vendorId ?? '')} selected={pane.id === m.vendorId} />)}
           </TableBody>
         </Table>
       </DenseTable>
@@ -278,7 +280,7 @@ function Directory() {
   )
 }
 
-function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) {
+function MerchantRowView({ m, href, onOpen, selected }: { m: MerchantRow; href: string; onOpen: () => void; selected: boolean }) {
   const badge = STATUS_BADGE[m.status ?? ''] ?? { label: m.status ?? '', className: '' }
   // each kind of trouble keeps its own colour, as the tags of a CRM column do
   const flags = [
@@ -288,11 +290,11 @@ function MerchantRowView({ m, onOpen }: { m: MerchantRow; onOpen: () => void }) 
   ].filter((x): x is { text: string; className: string } => !!x)
   const area = [shortPlace(m.ward), shortPlace(m.province)].filter(Boolean).join(', ')
   return (
-    <TableRow className="cursor-pointer" onClick={onOpen}>
+    <TableRow className={cn('cursor-pointer', selected && 'bg-grey-100')} onClick={onOpen} aria-selected={selected}>
       <TableCell className="max-w-64">
         <span className="flex min-w-0 items-center gap-2">
           <Avatar size="xs" square name={m.name ?? '?'} src={m.logoUrl} className="bg-grey-100 text-text-secondary" />
-          <Link to={consolePath(`/merchants/${m.vendorId}`)} className="truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
+          <Link to={href} className="truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
             {m.name ?? t('Chưa đặt tên')}
           </Link>
         </span>
@@ -343,6 +345,7 @@ function Coverage() {
   const [ward, setWard] = useState('')
   const [applied, setApplied] = useState({ province: '', ward: '' })
   const coverage = useAreaCoverage(applied.province, applied.ward, true)
+  const pane = useShopPane()
   const data = coverage.data
   const items = data?.items ?? []
   const outliers = items.filter((s) => s.outlier).length
@@ -390,7 +393,7 @@ function Coverage() {
               {items.map((s) => (
                 <tr key={s.vendorId} className={cn('border-t border-grey-100 hover:bg-grey-50', s.outlier && 'bg-warning-subtle/40')}>
                   <td className="px-3 py-3">
-                    <Link to={consolePath(`/merchants/${s.vendorId}`)} className="text-link font-medium">
+                    <Link to={pane.href(s.vendorId ?? '')} className="text-link font-medium">
                       {s.name}
                     </Link>
                     <p className="text-caption text-muted-foreground">{s.address}</p>

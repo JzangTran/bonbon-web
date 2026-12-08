@@ -5,13 +5,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useAreaCoverage, type CoverageShop } from '@/entities/merchant-directory'
 import { problemMessage } from '@/shared/api'
-import { consolePath } from '@/shared/config/sites'
 import { intlLocale, t } from '@/shared/i18n'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { StatusPill } from '@/shared/ui/list-page'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { FormError } from '@/widgets/auth-shell'
+import { useShopPane } from './use-shop-pane'
 
 const TILES = import.meta.env.VITE_MAP_TILE_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 /** Hà Nội, when there is no shop to frame. */
@@ -110,6 +110,7 @@ export function ShopMap() {
 }
 
 function ShopCard({ shop, onClose }: { shop: CoverageShop; onClose: () => void }) {
+  const pane = useShopPane()
   return (
     <div className="absolute top-3 right-3 z-[1000] flex w-80 max-w-[calc(100%-1.5rem)] flex-col gap-3 rounded-xl border border-grey-200 bg-card p-4 shadow-lg">
       <div className="flex items-start justify-between gap-2">
@@ -131,7 +132,7 @@ function ShopCard({ shop, onClose }: { shop: CoverageShop; onClose: () => void }
         <dd className="text-right tabular-nums">{(shop.deliveredOrders ?? 0).toLocaleString(intlLocale)}</dd>
       </dl>
       <Button asChild size="sm">
-        <Link to={consolePath(`/merchants/${shop.vendorId}`)}>{t('Xem chi tiết cửa hàng')}</Link>
+        <Link to={pane.href(shop.vendorId ?? '')}>{t('Xem chi tiết cửa hàng')}</Link>
       </Button>
     </div>
   )
