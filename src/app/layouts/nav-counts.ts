@@ -9,6 +9,7 @@ import { useRefunds } from '@/entities/refund'
 import { useReports } from '@/entities/report'
 import { useSellerReviews } from '@/entities/review'
 import { useSession } from '@/entities/session'
+import { useStuckDeliveries } from '@/entities/stuck-delivery'
 import { useTicketInbox } from '@/entities/support-ticket'
 import { api } from '@/shared/api'
 import { consolePath, merchantPath } from '@/shared/config/sites'
@@ -24,6 +25,7 @@ export function useAdminNavCounts(): Record<string, number | undefined> {
   const shops = useMerchantSummary(can('merchant-approval:read'))
   const cases = useAdminCases('OPEN', 0, can('order-case:read'), 1)
   const refunds = useRefunds('OPEN', 0, can('refund:process'), 1)
+  const stuck = useStuckDeliveries(can('admin-order:read'))
   const appeals = usePenaltyAppeals(0, can('shop-penalty:read'), 1)
   const reports = useReports('OPEN', undefined, 0, can('report:read'), 1)
   const tickets = useTicketInbox('OPEN', 0, can('ticket:read'), 1)
@@ -42,6 +44,7 @@ export function useAdminNavCounts(): Record<string, number | undefined> {
     [consolePath('/shop-review')]: shops.data?.pending,
     [consolePath('/order-cases')]: cases.data?.total,
     [consolePath('/refunds')]: refunds.data?.total,
+    [consolePath('/stuck-deliveries')]: stuck.data?.length,
     [consolePath('/penalties')]: appeals.data?.total,
     [consolePath('/reports')]: reports.data?.total,
     [consolePath('/support-tickets')]: tickets.data?.total,
