@@ -13,10 +13,10 @@ if (SITE === 'merchant' || SITE === 'console' || SITE === 'ops' || SITE === 'dev
   robots.name = 'robots'
   robots.content = 'noindex, nofollow'
   document.head.append(robots)
-  document.title = { merchant: t('bonbon — Kênh người bán'), console: t('bonbon — Quản trị'), ops: t('bonbon — Vận hành'), developers: t('bonbon — Lập trình viên') }[SITE]
+  document.title = { merchant: t('Kênh người bán | bonbon'), console: t('Quản trị | bonbon'), ops: t('Vận hành | bonbon'), developers: t('Lập trình viên | bonbon') }[SITE]
 } else {
   // index.html carries the Vietnamese title; pages without their own title show it in the chosen language
-  document.title = t('bonbon — Đặt món từ quán ăn ngay trong khu của bạn')
+  document.title = t('Đặt món từ quán ăn ngay trong khu của bạn | bonbon')
 }
 
 createRoot(document.getElementById('root')!).render(
