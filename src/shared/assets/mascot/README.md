@@ -23,6 +23,7 @@ file is here; until then they keep the old line illustration.
 | `search.webp` | App: page not found |
 | `update.webp` | App: update required |
 | `seller-desk.webp` | Seller sign-in and sign-up, right half (landscape, has a background) |
+| `discover.webp` | Hỏi AI, while the assistant is answering |
 
 The app keeps 600 px copies of the ones it uses in `mobile/assets/mascot/`. The PNG originals stay out of git.
 

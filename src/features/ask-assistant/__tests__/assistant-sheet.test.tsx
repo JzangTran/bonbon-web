@@ -33,6 +33,16 @@ describe('AssistantSheet', () => {
     expect(screen.getByRole('link', { name: /Bún chả/ })).toHaveAttribute('href', expect.stringContaining('/shops/s1'))
   })
 
+  it('links to what the answer is about', async () => {
+    mutate.mockReset()
+    mutate.mockImplementation((_body, { onSuccess }) =>
+      onSuccess({ reply: 'Đơn #12 đang giao.', dishes: [], link: { kind: 'ORDER', id: 'o1', label: 'Xem đơn #12' } }),
+    )
+    show({ lat: 21, lng: 105.7 })
+    await userEvent.click(screen.getByRole('button', { name: 'Đơn của tôi đâu rồi?' }))
+    expect(screen.getByRole('link', { name: /Xem đơn #12/ })).toHaveAttribute('href', expect.stringContaining('/orders/o1'))
+  })
+
   it('asks for an address first when there is none', () => {
     show(null)
     expect(screen.getByText(/Chọn địa chỉ giao hàng trước/)).toBeInTheDocument()
