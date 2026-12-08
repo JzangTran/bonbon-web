@@ -4,7 +4,12 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { App } from '@/app'
 import { SITE } from '@/shared/config/sites'
+import { reloadForNewBuild } from '@/shared/lib/stale-build'
 
+// A chunk of an older build is gone after a deploy (Vite reports it before the import fails): load the new build once.
+window.addEventListener('vite:preloadError', (event) => {
+  if (reloadForNewBuild()) event.preventDefault()
+})
 
 // The merchant, console and ops hosts share the public site's robots.txt, so they ask not to be indexed on the page itself.
 // (The help center is public and sets its own title and description.)
