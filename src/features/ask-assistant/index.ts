@@ -1,0 +1,1 @@
+export { AskAssistantBubble } from './bubble'

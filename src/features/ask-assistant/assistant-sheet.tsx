@@ -19,7 +19,7 @@ const WELCOME = t('Chào bạn! Bạn đang thèm gì, ăn mấy người, tầm
 const STARTERS = [t('Trưa nay ăn gì dưới 50k?'), t('Một món nước nóng hổi'), t('Đồ ăn vặt cho 3 người'), t('Món healthy ít dầu mỡ')]
 
 /**
- * "Hỏi AI" on the web (the app has it as a tab): a chat with the dish assistant beside the shop's menu. Answers may carry a few
+ * "Hỏi AI" on the web (the app has it as a tab): a chat with the dish assistant, opened from the floating bubble. Answers may carry a few
  * dishes, each from a shop that delivers to the delivery point; a dish opens its shop. The conversation lives in this sheet only.
  */
 export function AssistantSheet({ open, onOpenChange, point, place }: { open: boolean; onOpenChange: (open: boolean) => void; point: Point | null; place?: string }) {

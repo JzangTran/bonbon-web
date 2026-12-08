@@ -1,6 +1,6 @@
 import { confirmDialog } from '@/shared/ui/confirm'
 import { useState } from 'react'
-import { HeartIcon, MessageCircleIcon, MinusIcon, PlusIcon, ShoppingBagIcon, SparklesIcon, StarIcon, StoreIcon, TicketPercentIcon } from 'lucide-react'
+import { HeartIcon, MessageCircleIcon, MinusIcon, PlusIcon, ShoppingBagIcon, StarIcon, StoreIcon, TicketPercentIcon } from 'lucide-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
 import { lineTotal, useCart, type CartLine, type CartShop } from '@/entities/cart'
@@ -15,7 +15,6 @@ import { formatRelative, formatVnd } from '@/shared/lib/format'
 import { cn } from '@/shared/lib/utils'
 import { Button, buttonClass } from '@/shared/ui/button'
 import { Skeleton } from '@/shared/ui/skeleton'
-import { AssistantSheet } from './assistant-sheet'
 import { DishDialog } from './dish-dialog'
 
 /**
@@ -34,7 +33,6 @@ export function CustomerShopPage() {
   const toggleFavorite = useFavoriteToggle()
   const cart = useCart()
   const [dish, setDish] = useState<ShopDish | null>(null)
-  const [asking, setAsking] = useState(false)
   const shop = menu.data?.shop
   const sections = (menu.data?.sections ?? []).filter((s) => (s.items ?? []).length)
   // a shop seen from outside its delivery radius can be looked at, not ordered from
@@ -60,11 +58,6 @@ export function CustomerShopPage() {
   const quickAdd = (item: ShopDish) => {
     if ((item.optionGroups ?? []).length > 0) return setDish(item)
     addToCart({ menuItemId: item.id!, name: item.name ?? '', basePrice: item.price ?? 0, options: [], quantity: 1 })
-  }
-  // the assistant answers signed-in customers only, for their delivery point
-  const onAsk = () => {
-    if (!customer) return navigate(appPath('/login'), { state: { from: appPath(`/shops/${id}`) } })
-    setAsking(true)
   }
   const onHeart = () => {
     if (!customer) return navigate(appPath('/login'), { state: { from: appPath(`/shops/${id}`) } })
@@ -115,10 +108,6 @@ export function CustomerShopPage() {
             <span className={cn('rounded-md px-2 py-1 text-caption', shop.open ? 'bg-success-subtle text-success-fg' : 'bg-grey-100 text-text-secondary')}>
               {shop.open ? t('Đang mở cửa') : t('Đang đóng cửa')}
             </span>
-            <Button variant="outline" onClick={onAsk}>
-              <SparklesIcon className="text-primary" />
-              {t('Hỏi AI')}
-            </Button>
             <Link to={`${appPath('/messages')}?shop=${shop.id}&name=${encodeURIComponent(shop.name ?? '')}`} className={buttonClass({ variant: 'outline' })}>
               <MessageCircleIcon />
               {t('Nhắn quán')}
@@ -226,7 +215,6 @@ export function CustomerShopPage() {
         </Link>
       ) : null}
       <DishDialog dish={dish} canOrder={orderable} why={why} onAdd={addToCart} onClose={() => setDish(null)} />
-      {customer ? <AssistantSheet open={asking} onOpenChange={setAsking} point={point.position} place={point.text} /> : null}
     </div>
   )
 }
