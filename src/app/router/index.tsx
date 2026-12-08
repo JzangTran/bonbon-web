@@ -481,6 +481,10 @@ const routes: RouteObject[] = [
             lazy: () => import('@/pages/admin/order-case-detail').then((m) => ({ Component: m.AdminOrderCaseDetailPage })),
           },
           {
+            path: 'stuck-deliveries',
+            lazy: () => import('@/pages/admin/stuck-deliveries').then((m) => ({ Component: m.AdminStuckDeliveriesPage })),
+          },
+          {
             path: 'refunds',
             lazy: () => import('@/pages/admin/refunds').then((m) => ({ Component: m.AdminRefundsPage })),
           },

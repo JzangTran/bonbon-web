@@ -14,6 +14,7 @@ import { intlLocale, t } from '@/shared/i18n'
 
 const QUEUES = [
   { to: consolePath('/shop-review'), title: t('Duyệt hồ sơ cửa hàng'), text: t('Hồ sơ người bán chờ duyệt hoặc cần xem lại.') },
+  { to: consolePath('/stuck-deliveries'), title: t('Đơn giao bị kẹt'), text: t('Đơn đang giao trễ nhiều mà quán chưa xử lý.') },
   { to: consolePath('/order-cases'), title: t('Khiếu nại đơn hàng'), text: t('Vụ khách báo lỗi mà quán phản đối hoặc không trả lời kịp.') },
   { to: consolePath('/refunds'), title: t('Hoàn tiền'), text: t('Khoản hoàn tiền chờ chuyển khoản.') },
   { to: consolePath('/support-tickets'), title: t('Phiếu hỗ trợ'), text: t('Yêu cầu từ khách và người bán đang chờ phản hồi.') },

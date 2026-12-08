@@ -1,4 +1,4 @@
-import { BanknoteIcon, BookOpenIcon, BookOpenTextIcon, DatabaseIcon, FileCheckIcon, FlagIcon, GaugeIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, LifeBuoyIcon, MailIcon, MapPinnedIcon, MessageSquareWarningIcon, NetworkIcon, PercentIcon, ScaleIcon, ScrollTextIcon, SearchIcon, SettingsIcon, ShieldCheckIcon, StarIcon, StoreIcon, TagIcon, Undo2Icon, UsersIcon, WalletIcon, WorkflowIcon } from 'lucide-react'
+import { BanknoteIcon, BookOpenIcon, BookOpenTextIcon, DatabaseIcon, FileCheckIcon, FlagIcon, GaugeIcon, KeyRoundIcon, LayersIcon, LayoutGridIcon, LifeBuoyIcon, MailIcon, MapPinnedIcon, MessageSquareWarningIcon, NetworkIcon, PercentIcon, ScaleIcon, ScrollTextIcon, SearchIcon, SettingsIcon, ShieldCheckIcon, StarIcon, StoreIcon, TagIcon, TruckIcon, Undo2Icon, UsersIcon, WalletIcon, WorkflowIcon } from 'lucide-react'
 import { useAdminNavCounts } from './nav-counts'
 import { WorkspaceShell, type ExtraPage, type FooterLink, type NavParent, type Space } from './workspace'
 import { consolePath, siteUrl } from '@/shared/config/sites'
@@ -31,6 +31,7 @@ const OPERATIONS: NavParent[] = [
     label: t('Chất lượng'),
     icon: ShieldCheckIcon,
     children: [
+      { to: consolePath('/stuck-deliveries'), icon: TruckIcon, label: t('Đơn giao bị kẹt') },
       { to: consolePath('/order-cases'), icon: MessageSquareWarningIcon, label: t('Khiếu nại đơn hàng') },
       { to: consolePath('/penalties'), icon: GaugeIcon, label: t('Điểm phạt các quán') },
       { to: consolePath('/reviews'), icon: StarIcon, label: t('Kiểm duyệt đánh giá') },
