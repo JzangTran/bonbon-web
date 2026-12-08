@@ -22,7 +22,7 @@ const btnPale = cn(btn, 'bg-pill-pale text-ink hover:bg-grey-200')
 export function LandingPage() {
   return (
     <div className="bg-background text-ink">
-      <title>{t('bonbon — Đặt món từ quán ăn ngay trong khu của bạn')}</title>
+      <title>{t('Đặt món từ quán ăn ngay trong khu của bạn | bonbon')}</title>
       <meta
         name="description"
         content={t('Đặt cơm, bún, đồ uống từ các quán ngay trong chung cư và khu công nghiệp của bạn. Quán tự giao trong khu, phí giao thấp. Chủ quán trả hoa hồng thấp hơn các ứng dụng lớn.')}
