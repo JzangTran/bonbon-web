@@ -69,7 +69,7 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
   const { space, location } = here
   const allNav = spaces.flatMap((s) => s.nav)
   const allExtras = spaces.flatMap((s) => s.extras ?? [])
-  const { setPanelHost, setTabsHost, setTitleHost, setActionsHost, custom } = useSlotHosts()
+  const { setPanelHost, setTabsHost, setTitleHost, setActionsHost, setPaneHost, custom } = useSlotHosts()
   const notifications = useNotifications(20, true)
   const unread = notifications.data?.unread ?? 0
   const inboxPath = `${homePath.replace(/\/$/, '')}/notifications`
@@ -256,6 +256,8 @@ function Shell({ area, homePath, spaces, account = [], footerLinks = [], loginPa
             <div ref={setPanelHost} className="flex flex-col gap-6 empty:hidden" />
           </aside>
         ) : null}
+        {/* a record opened from a list (DetailPane) is placed against this block, beside the list or over all of it */}
+        <div ref={setPaneHost} className="contents" />
       </div>
     </div>
   )

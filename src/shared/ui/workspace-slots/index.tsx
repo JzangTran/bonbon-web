@@ -9,9 +9,10 @@ export function WorkspaceSlotsProvider({ children }: { children: ReactNode }) {
   const [tabsHost, setTabsHost] = useState<HTMLElement | null>(null)
   const [titleHost, setTitleHost] = useState<HTMLElement | null>(null)
   const [actionsHost, setActionsHost] = useState<HTMLElement | null>(null)
+  const [paneHost, setPaneHost] = useState<HTMLElement | null>(null)
   const [store] = useState(() => new PanelStore())
   return (
-    <Context.Provider value={{ panelHost, setPanelHost, tabsHost, setTabsHost, titleHost, setTitleHost, actionsHost, setActionsHost, store }}>{children}</Context.Provider>
+    <Context.Provider value={{ panelHost, setPanelHost, tabsHost, setTabsHost, titleHost, setTitleHost, actionsHost, setActionsHost, paneHost, setPaneHost, store }}>{children}</Context.Provider>
   )
 }
 
@@ -121,3 +122,5 @@ export function TopBarActions({ children }: { children: ReactNode }) {
   if (!slots) return <>{children}</>
   return slots.actionsHost ? createPortal(children, slots.actionsHost) : null
 }
+export { DetailPane } from './detail-pane'
+export type { PaneMode } from './detail-pane'
