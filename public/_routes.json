@@ -1,5 +1,9 @@
 {
   "version": 1,
-  "include": ["/robots.txt", "/sitemap.xml"],
+  "include": [
+    "/robots.txt",
+    "/sitemap.xml",
+    "/assets/*"
+  ],
   "exclude": []
 }
