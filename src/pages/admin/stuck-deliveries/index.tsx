@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { useAdminOrder } from '@/entities/lookup'
 import { useSession } from '@/entities/session'
 import { useCancelStuckDelivery, useStuckDeliveries, type StuckDelivery } from '@/entities/stuck-delivery'
 import { problemMessage } from '@/shared/api'
@@ -13,6 +14,9 @@ import { DenseTable, ListHeader, ListPage, RowsState, StatusPill } from '@/share
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { Textarea } from '@/shared/ui/textarea'
 import { FormError } from '@/widgets/auth-shell'
+import { cn } from '@/shared/lib/utils'
+import { DetailPane, useOpenRecord } from '@/shared/ui/workspace-slots'
+import { AdminOrderDetail } from '@/widgets/admin-order'
 
 const REASONS: Record<string, string> = {
   VEHICLE: t('Xe hỏng'),
@@ -36,6 +40,7 @@ export function AdminStuckDeliveriesPage() {
   const canCancel = !!session?.permissions.has('admin-order:write')
   const list = useStuckDeliveries(canRead)
   const cancel = useCancelStuckDelivery()
+  const pane = useOpenRecord('order')
   const [cancelling, setCancelling] = useState<StuckDelivery | null>(null)
   const [reason, setReason] = useState('')
   const items = list.data ?? []
@@ -69,14 +74,14 @@ export function AdminStuckDeliveriesPage() {
           <TableBody>
             <RowsState pending={list.isPending} empty={!!list.data && items.length === 0} cols={8} emptyText={t('Không có đơn nào bị kẹt.')} />
             {items.map((o) => (
-              <TableRow key={o.orderId}>
+              <TableRow key={o.orderId} className={cn('cursor-pointer', pane.id === o.orderId && 'bg-grey-100')} onClick={() => pane.open(o.orderId ?? '')}>
                 <TableCell className="font-medium text-ink">
-                  <Link to={consolePath(`/lookup/orders/${o.orderId}`)} className="hover:underline">
+                  <Link to={pane.href(o.orderId ?? '')} className="hover:underline" onClick={(e) => e.stopPropagation()}>
                     #{o.orderNumber}
                   </Link>
                 </TableCell>
                 <TableCell className="max-w-48 truncate">
-                  <Link to={consolePath(`/merchants/${o.vendorId}`)} className="hover:underline" title={o.vendorName}>
+                  <Link to={consolePath(`/merchants?shop=${o.vendorId}`)} className="hover:underline" title={o.vendorName} onClick={(e) => e.stopPropagation()}>
                     {o.vendorName}
                   </Link>
                 </TableCell>
@@ -105,7 +110,8 @@ export function AdminStuckDeliveriesPage() {
                     <Button
                       size="xs"
                       variant="outline"
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation()
                         setReason('')
                         setCancelling(o)
                       }}
@@ -119,6 +125,12 @@ export function AdminStuckDeliveriesPage() {
           </TableBody>
         </Table>
       </DenseTable>
+
+      {pane.id ? (
+        <DetailPane title={<OrderTitle id={pane.id} />} mode={pane.mode} onModeChange={pane.setMode} onClose={pane.close} pageHref={consolePath(`/lookup/orders/${pane.id}`)}>
+          <AdminOrderDetail id={pane.id} />
+        </DetailPane>
+      ) : null}
 
       <Dialog open={cancelling !== null} onOpenChange={(open) => (open ? undefined : setCancelling(null))}>
         <DialogContent>
@@ -149,5 +161,14 @@ export function AdminStuckDeliveriesPage() {
         </DialogContent>
       </Dialog>
     </ListPage>
+  )
+}
+
+function OrderTitle({ id }: { id: string }) {
+  const n = useAdminOrder(id).data?.number
+  return (
+    <>
+      {t('Đơn giao bị kẹt')} <span className="px-1">/</span> <span className="text-ink">{n ? `#${n}` : '…'}</span>
+    </>
   )
 }

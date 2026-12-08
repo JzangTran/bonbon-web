@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
-import { CASE_STATUS, CASE_TYPE_LABEL, useAdminCases, type CaseStatus } from '@/entities/order-case'
+import { Link } from 'react-router'
+import { CASE_STATUS, CASE_TYPE_LABEL, useAdminCase, useAdminCases, type CaseStatus } from '@/entities/order-case'
 import { useSession } from '@/entities/session'
 import { problemMessage } from '@/shared/api'
 import { formatDateTime, formatRelative, formatVnd } from '@/shared/lib/format'
@@ -14,6 +14,8 @@ import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, RowsState, S
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { bool, num, text, useFilters } from '@/shared/lib/use-filters'
 import { FilterCheck, FilterChoice, FilterDates, FilterPanel, FilterRange } from '@/shared/ui/filter-panel'
+import { DetailPane, useOpenRecord } from '@/shared/ui/workspace-slots'
+import { AdminOrderCaseDetail } from '@/widgets/admin-order-case'
 
 const TABS: { id: CaseStatus; label: string }[] = [
   { id: 'OPEN', label: t('Cần quyết') },
@@ -37,7 +39,7 @@ export function AdminOrderCasesPage() {
   const allowed = !!session?.permissions.has('order-case:read')
   const [tab, setTab] = useState<CaseStatus>('OPEN')
   const paging = usePaging()
-  const navigate = useNavigate()
+  const pane = useOpenRecord('case')
   const f = useFilters(FILTERS, paging.reset)
   const v = f.values
   const cases = useAdminCases(tab, paging.page, allowed, paging.size, {
@@ -96,9 +98,9 @@ export function AdminOrderCasesPage() {
             <RowsState pending={cases.isPending} empty={!!data && items.length === 0} cols={8} emptyText={f.active ? t('Không có khiếu nại nào khớp bộ lọc.') : t('Không có khiếu nại nào ở mục này.')} />
             {items.map((item) => {
               const status = CASE_STATUS[item.status ?? ''] ?? { label: item.status ?? '', className: '' }
-              const to = consolePath(`/order-cases/${item.id}`)
+              const to = pane.href(item.id ?? '')
               return (
-                <TableRow key={item.id} className="cursor-pointer" onClick={() => navigate(to)}>
+                <TableRow key={item.id} className={cn('cursor-pointer', pane.id === item.id && 'bg-grey-100')} onClick={() => pane.open(item.id ?? '')}>
                   <TableCell>
                     <Link to={to} className="font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                       #{item.orderNumber}
@@ -121,6 +123,20 @@ export function AdminOrderCasesPage() {
           </TableBody>
         </Table>
       </DenseTable>
+      {pane.id ? (
+        <DetailPane title={<CaseTitle id={pane.id} />} mode={pane.mode} onModeChange={pane.setMode} onClose={pane.close} pageHref={consolePath(`/order-cases/${pane.id}`)}>
+          <AdminOrderCaseDetail id={pane.id} />
+        </DetailPane>
+      ) : null}
     </ListPage>
+  )
+}
+
+function CaseTitle({ id }: { id: string }) {
+  const n = useAdminCase(id, true).data?.orderCase?.orderNumber
+  return (
+    <>
+      {t('Khiếu nại đơn hàng')} <span className="px-1">/</span> <span className="text-ink">{n ? `#${n}` : '…'}</span>
+    </>
   )
 }
