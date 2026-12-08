@@ -90,7 +90,7 @@ export function PageSearch({ nav, extras, className, compact }: { nav: NavParent
             if (e.key === 'ArrowDown') {
               e.preventDefault()
               setActive((i) => Math.min(i + 1, hits.length - 1))
-            } else if (e.key === 'ChevronUp') {
+            } else if (e.key === 'ArrowUp') {
               e.preventDefault()
               setActive((i) => Math.max(i - 1, 0))
             } else if (e.key === 'Enter') {
@@ -106,7 +106,13 @@ export function PageSearch({ nav, extras, className, compact }: { nav: NavParent
         <kbd className="hidden rounded border border-grey-200 px-1 font-sans text-[11px] leading-4 text-text-tertiary lg:inline">Ctrl K</kbd>
       </div>
       {shown ? (
-        <ul id={listId} role="listbox" aria-label={t('Trang')} className={cn('bb-pop-menu absolute z-50', compact ? 'top-9 left-0 w-72' : 'inset-x-0 top-12', 'max-h-80 overflow-y-auto rounded-xl bg-popover p-1.5 shadow-float')}>
+        <ul id={listId} role="listbox" aria-label={t('Trang')} className={cn(
+            'bb-pop-menu absolute inset-x-0 z-50 max-h-80 overflow-y-auto rounded-xl p-1.5 shadow-float',
+            // in the sidebar: as wide as the sidebar (the content card beside it would cover a wider list) and on its dark ground,
+            // since the sidebar's light text colours apply inside it too
+            compact ? 'top-9 border border-grey-200 bg-card' : 'top-12 bg-popover',
+          )}
+        >
           {hits.map((hit, i) => (
             <li
               key={hit.to}
@@ -121,7 +127,7 @@ export function PageSearch({ nav, extras, className, compact }: { nav: NavParent
               className={cn('flex cursor-pointer items-baseline justify-between gap-3 rounded-lg px-2.5 py-2 text-ui', i === active ? 'bg-grey-100 text-ink' : 'text-ink')}
             >
               <span className="truncate">{hit.label}</span>
-              {hit.group ? <span className="shrink-0 text-caption text-muted-foreground">{hit.group}</span> : null}
+              {hit.group ? <span className="max-w-[45%] shrink-0 truncate text-caption text-muted-foreground">{hit.group}</span> : null}
             </li>
           ))}
         </ul>
