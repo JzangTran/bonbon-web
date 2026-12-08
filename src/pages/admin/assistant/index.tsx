@@ -25,6 +25,9 @@ const INTENT: Record<string, string> = {
   SHOP_INFO: t('Thông tin quán'),
   APP_HELP: t('Cách dùng app'),
   DISH: t('Chọn món'),
+  DISH_SIZE: t('Kích thước, khẩu phần'),
+  SENSITIVE: t('Nhạy cảm, đã từ chối'),
+  OFF_TOPIC: t('Ngoài phạm vi'),
   OTHER: t('Khác'),
 }
 const SOURCE: Record<string, string> = {

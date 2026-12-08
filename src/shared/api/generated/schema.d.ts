@@ -8964,7 +8964,7 @@ export interface components {
              * @description Câu hỏi thuộc loại nào.
              * @enum {string}
              */
-            intent?: "GREETING" | "THANKS" | "GOODBYE" | "ABOUT" | "HISTORY" | "MY_ORDER" | "SHOP_INFO" | "APP_HELP" | "DISH" | "OTHER";
+            intent?: "GREETING" | "THANKS" | "GOODBYE" | "ABOUT" | "HISTORY" | "MY_ORDER" | "SHOP_INFO" | "APP_HELP" | "DISH" | "DISH_SIZE" | "SENSITIVE" | "OFF_TOPIC" | "OTHER";
             /**
              * @description Câu trả lời lấy từ đâu: SAVED câu trả lời mẫu, RULE luật, CACHE câu trả lời trước đó, MODEL mô hình, FALLBACK luật khi mô hình chậm hoặc lỗi.
              * @enum {string}
@@ -11924,7 +11924,7 @@ export interface components {
             question?: string;
             questionKey?: string;
             /** @enum {string} */
-            intent?: "GREETING" | "THANKS" | "GOODBYE" | "ABOUT" | "HISTORY" | "MY_ORDER" | "SHOP_INFO" | "APP_HELP" | "DISH" | "OTHER";
+            intent?: "GREETING" | "THANKS" | "GOODBYE" | "ABOUT" | "HISTORY" | "MY_ORDER" | "SHOP_INFO" | "APP_HELP" | "DISH" | "DISH_SIZE" | "SENSITIVE" | "OFF_TOPIC" | "OTHER";
             /** Format: int64 */
             times?: number;
             /**
