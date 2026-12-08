@@ -672,6 +672,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assistant/saved-answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Danh sách câu trả lời mẫu
+         * @description Mọi câu trả lời mẫu của Hỏi AI, câu mới sửa trước, kèm câu hỏi gốc và lúc sửa.
+         *
+         *     **Cần đăng nhập**, quyền `help-center:write`.
+         */
+        get: operations["listAssistantSavedAnswers"];
+        /**
+         * Lưu câu trả lời mẫu
+         * @description Khi khách hỏi đúng câu này (so khớp không dấu, không phân biệt hoa thường, bỏ dấu câu), trợ lý đưa nguyên văn câu trả lời ngay, không qua luật hay mô hình. Câu hỏi đã có câu trả lời mẫu thì thay bằng câu mới.
+         *
+         *     **Cần đăng nhập**, quyền `help-center:write`.
+         */
+        put: operations["saveAssistantAnswer"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app-config/version-policy/{platform}": {
         parameters: {
             query?: never;
@@ -3430,8 +3458,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Hỏi trợ lý AI gợi ý món
-         * @description Khách nói muốn ăn gì (vd "trưa nay ăn gì dưới 50k"), trợ lý chọn 1 đến 4 món trong các quán giao tới điểm đã gửi (các quán đang mở ở trang chủ, trừ quán khách đã ẩn). Trợ lý không chọn được món nào (câu hỏi ngoài chuyện ăn uống, hay không món nào hợp) thì trả một câu cố định, không có món. Mô hình ngôn ngữ chạy trên server của nền tảng (Ollama), không gửi cuộc trò chuyện ra ngoài; server không lưu cuộc trò chuyện, app gửi lại cả đoạn mỗi lần hỏi. Món mô hình tự bịa bị bỏ, nên mọi món trả về đều đặt được. Giới hạn 10 câu mỗi phút, 60 câu mỗi giờ.
+         * Hỏi trợ lý AI
+         * @description Khách hỏi về món ăn, các quán quanh điểm giao hàng, đơn gần nhất của mình, cách dùng app, hoặc chào hỏi. Phần lớn câu được trả lời ngay bằng luật từ dữ liệu của nền tảng: câu trả lời mẫu quản trị viên lưu, chào/cảm ơn, giới thiệu, nhắc lại câu đã hỏi, đơn gần nhất, thông tin quán (giờ mở cửa, phí giao, đơn tối thiểu, khoảng cách, đánh giá), bài trợ giúp, món theo tên hoặc theo ngân sách. Chỉ câu mơ hồ ("món gì nóng hổi", "rẻ hơn chút") mới hỏi mô hình ngôn ngữ chạy trên server của nền tảng (Ollama, không gửi ra ngoài); câu trả lời của mô hình được dùng lại 30 phút cho cùng câu hỏi. Mô hình chậm, bận hay tắt thì luật trả lời thay, không báo lỗi. Món gợi ý (0 đến 4) đều thuộc quán đang mở giao tới điểm đã gửi, trừ quán khách đã ẩn. Server chỉ lưu câu hỏi (không kèm khách) để thống kê. Giới hạn 20 câu mỗi phút, 200 câu mỗi giờ.
          *
          *     **Cần đăng nhập**, quyền `order:create`.
          */
@@ -5982,6 +6010,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assistant/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Thống kê câu hỏi Hỏi AI
+         * @description Trong {days} ngày gần nhất (1 đến 90, mặc định 7): tổng số câu hỏi, thời gian trả lời trung bình và phân vị 90 (ms), số câu theo loại (chào hỏi, món, quán, đơn, trợ giúp...) và theo nguồn trả lời (mẫu, luật, dùng lại, mô hình, luật thay mô hình), số câu mỗi ngày (giờ Việt Nam), và 30 câu hỏi hay gặp nhất (gộp câu giống nhau khi bỏ dấu, hoa thường, dấu câu) kèm đã có câu trả lời mẫu chưa. Không có thông tin khách nào.
+         *
+         *     **Cần đăng nhập**, quyền `platform-stats:read`.
+         */
+        get: operations["assistantUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/app/config": {
         parameters: {
             query?: never;
@@ -6087,6 +6137,28 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `vendor:write`.
          */
         delete: operations["cancelMyPayoutRequest"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistant/saved-answers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Xoá câu trả lời mẫu
+         * @description Từ đó câu hỏi này lại được trả lời bằng luật hoặc mô hình như mọi câu khác.
+         *
+         *     **Cần đăng nhập**, quyền `help-center:write`.
+         */
+        delete: operations["deleteAssistantSavedAnswer"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6751,6 +6823,27 @@ export interface components {
              */
             id?: string;
             name?: string;
+        };
+        /** @description Câu trả lời mẫu cho một câu hỏi hay gặp; câu hỏi so khớp không dấu, không phân biệt hoa thường, bỏ dấu câu. */
+        AssistantSavedAnswerRequest: {
+            /** @description Câu hỏi, tối đa 200 ký tự. */
+            question: string;
+            /** @description Câu trả lời trợ lý sẽ đưa nguyên văn, tối đa 1000 ký tự. */
+            answer: string;
+        };
+        AssistantSavedAnswer: {
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            question?: string;
+            answer?: string;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            updatedAt?: string;
         };
         SetVersionPolicyRequest: {
             /** @description Bản thấp nhất còn được hỗ trợ, dạng 1.10.0 (so từng phần số, không so chuỗi). Chỉ nâng sau khi bản mới đã lên cả hai cửa hàng ứng dụng. */
@@ -8859,7 +8952,7 @@ export interface components {
             /** @description Nội dung, tối đa 500 ký tự. */
             text: string;
         };
-        /** @description Câu trả lời của trợ lý và các món nó gợi ý, món nào cũng đặt được ở quán giao tới điểm đã gửi. */
+        /** @description Câu trả lời của trợ lý, các món nó gợi ý (món nào cũng đặt được ở quán giao tới điểm đã gửi) và chỗ nên mở tiếp. */
         AssistantChatReply: {
             /** @description Câu trả lời, tiếng Việt. */
             reply?: string;
@@ -8867,6 +8960,32 @@ export interface components {
             dishes?: components["schemas"]["AssistantSuggestion"][];
             /** @description Không quán nào giao tới điểm này, nên không có gợi ý. */
             outOfArea?: boolean;
+            /**
+             * @description Câu hỏi thuộc loại nào.
+             * @enum {string}
+             */
+            intent?: "GREETING" | "THANKS" | "GOODBYE" | "ABOUT" | "HISTORY" | "MY_ORDER" | "SHOP_INFO" | "APP_HELP" | "DISH" | "OTHER";
+            /**
+             * @description Câu trả lời lấy từ đâu: SAVED câu trả lời mẫu, RULE luật, CACHE câu trả lời trước đó, MODEL mô hình, FALLBACK luật khi mô hình chậm hoặc lỗi.
+             * @enum {string}
+             */
+            source?: "SAVED" | "RULE" | "CACHE" | "MODEL" | "FALLBACK";
+            /** @description Chỗ nên mở tiếp (quán, đơn của khách, bài trợ giúp); vắng khi không có. */
+            link?: components["schemas"]["AssistantLink"];
+        };
+        AssistantLink: {
+            /**
+             * @description SHOP: id quán; ORDER: id đơn của khách; HELP_ARTICLE: id bài trợ giúp.
+             * @enum {string}
+             */
+            kind?: "SHOP" | "ORDER" | "HELP_ARTICLE";
+            /**
+             * Format: uuid
+             * @description UUID.
+             */
+            id?: string;
+            /** @description Chữ trên nút, vd "Xem quán". */
+            label?: string;
         };
         AssistantSuggestion: {
             dish?: components["schemas"]["FeedDish"];
@@ -11789,6 +11908,45 @@ export interface components {
              * @description UUID.
              */
             actedById?: string;
+        };
+        AssistantCount: {
+            name?: string;
+            /** Format: int64 */
+            count?: number;
+        };
+        AssistantDayCount: {
+            /** Format: date */
+            day?: string;
+            /** Format: int64 */
+            count?: number;
+        };
+        AssistantTopQuestion: {
+            question?: string;
+            questionKey?: string;
+            /** @enum {string} */
+            intent?: "GREETING" | "THANKS" | "GOODBYE" | "ABOUT" | "HISTORY" | "MY_ORDER" | "SHOP_INFO" | "APP_HELP" | "DISH" | "OTHER";
+            /** Format: int64 */
+            times?: number;
+            /**
+             * Format: date-time
+             * @description Thời điểm ISO 8601 theo UTC; hiển thị theo giờ Việt Nam.
+             */
+            lastAskedAt?: string;
+            saved?: boolean;
+        };
+        AssistantUsage: {
+            /** Format: int32 */
+            days?: number;
+            /** Format: int64 */
+            total?: number;
+            /** Format: int32 */
+            averageLatencyMs?: number;
+            /** Format: int32 */
+            p90LatencyMs?: number;
+            byIntent?: components["schemas"]["AssistantCount"][];
+            bySource?: components["schemas"]["AssistantCount"][];
+            perDay?: components["schemas"]["AssistantDayCount"][];
+            topQuestions?: components["schemas"]["AssistantTopQuestion"][];
         };
         /** @description Những gì app cần biết lúc khởi động và khi quay lại từ nền. */
         AppConfig: {
@@ -14989,6 +15147,117 @@ export interface operations {
             };
             /** @description - `CATEGORY_NOT_FOUND`: Ngành không tồn tại. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listAssistantSavedAnswers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantSavedAnswer"][];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    saveAssistantAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistantSavedAnswerRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantSavedAnswer"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_QUESTION`: Câu hỏi không có chữ hay số nào.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25448,7 +25717,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description - `TOO_MANY_REQUESTS`: Hỏi quá 10 câu một phút hoặc 60 câu một giờ. */
+            /** @description - `TOO_MANY_REQUESTS`: Hỏi quá 20 câu một phút hoặc 200 câu một giờ. */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -25459,15 +25728,6 @@ export interface operations {
             };
             /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
             500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description - `ASSISTANT_UNAVAILABLE`: Mô hình đang tắt, đang bận trả lời người khác, quá chậm hoặc trả lời hỏng. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33889,6 +34149,68 @@ export interface operations {
             };
         };
     };
+    assistantUsage: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantUsage"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: Số ngày ngoài 1 đến 90.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getAppConfig: {
         parameters: {
             query?: never;
@@ -34148,6 +34470,74 @@ export interface operations {
             };
             /** @description - `PAYOUT_NOT_OPEN`: Yêu cầu đã được xử lý hoặc đã huỷ. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteAssistantSavedAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `help-center:write`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SAVED_ANSWER_NOT_FOUND`: Không có câu trả lời mẫu này. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -19,6 +19,7 @@ export type MascotPose =
   | 'search'
   | 'update'
   | 'seller-desk'
+  | 'discover'
 
 // rendered pictures of the mascot, one per pose (mascot/<pose>.webp, transparent background); see mascot/README.md
 const PICTURES = import.meta.glob<string>('./mascot/*.webp', { eager: true, query: '?url', import: 'default' })
