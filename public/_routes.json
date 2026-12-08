@@ -3,7 +3,8 @@
   "include": [
     "/robots.txt",
     "/sitemap.xml",
-    "/assets/*"
+    "/assets/*",
+    "/reset-cache"
   ],
   "exclude": []
 }
