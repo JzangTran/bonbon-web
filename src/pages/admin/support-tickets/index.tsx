@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
-import { TICKET_STATUS, useTicketInbox, type TicketStatus } from '@/entities/support-ticket'
+import { Link } from 'react-router'
+import { TICKET_STATUS, useAdminTicket, useTicketInbox, type TicketStatus } from '@/entities/support-ticket'
 import { useSession } from '@/entities/session'
 import { problemMessage } from '@/shared/api'
 import { formatRelative } from '@/shared/lib/format'
@@ -13,6 +13,9 @@ import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, RowsState, S
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 import { bool, num, text, useFilters } from '@/shared/lib/use-filters'
 import { FilterChoice, FilterDates, FilterPanel, FilterYesNo } from '@/shared/ui/filter-panel'
+import { cn } from '@/shared/lib/utils'
+import { DetailPane, useOpenRecord } from '@/shared/ui/workspace-slots'
+import { AdminSupportTicketDetail } from '@/widgets/admin-support-ticket'
 
 const TABS: { id: TicketStatus; label: string }[] = [
   { id: 'OPEN', label: t('Chờ trả lời') },
@@ -30,7 +33,7 @@ export function AdminSupportTicketsPage() {
   const allowed = !!session?.permissions.has('ticket:read')
   const [tab, setTab] = useState<TicketStatus>('OPEN')
   const paging = usePaging()
-  const navigate = useNavigate()
+  const pane = useOpenRecord('ticket')
   const f = useFilters(FILTERS, paging.reset)
   const v = f.values
   const inbox = useTicketInbox(tab, paging.page, allowed, paging.size, {
@@ -83,9 +86,9 @@ export function AdminSupportTicketsPage() {
             <RowsState pending={inbox.isPending} empty={!!inbox.data && items.length === 0} cols={6} emptyText={f.active ? t('Không có phiếu nào khớp bộ lọc.') : t('Không có phiếu nào ở mục này.')} />
             {items.map((x) => {
               const status = TICKET_STATUS[x.status ?? ''] ?? { label: x.status ?? '', className: '' }
-              const to = consolePath(`/support-tickets/${x.id}`)
+              const to = pane.href(x.id ?? '')
               return (
-                <TableRow key={x.id} className="cursor-pointer" onClick={() => navigate(to)}>
+                <TableRow key={x.id} className={cn('cursor-pointer', pane.id === x.id && 'bg-grey-100')} onClick={() => pane.open(x.id ?? '')}>
                   <TableCell className="max-w-0">
                     <Link to={to} className="block truncate font-medium text-ink hover:underline" onClick={(e) => e.stopPropagation()}>
                       {x.subject}
@@ -104,6 +107,20 @@ export function AdminSupportTicketsPage() {
           </TableBody>
         </Table>
       </DenseTable>
+      {pane.id ? (
+        <DetailPane title={<TicketTitle id={pane.id} />} mode={pane.mode} onModeChange={pane.setMode} onClose={pane.close} pageHref={consolePath(`/support-tickets/${pane.id}`)}>
+          <AdminSupportTicketDetail id={pane.id} />
+        </DetailPane>
+      ) : null}
     </ListPage>
+  )
+}
+
+function TicketTitle({ id }: { id: string }) {
+  const subject = useAdminTicket(id, true).data?.subject
+  return (
+    <>
+      {t('Phiếu hỗ trợ')} <span className="px-1">/</span> <span className="text-ink">{subject ?? '…'}</span>
+    </>
   )
 }

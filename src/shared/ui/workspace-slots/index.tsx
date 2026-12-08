@@ -124,3 +124,4 @@ export function TopBarActions({ children }: { children: ReactNode }) {
 }
 export { DetailPane } from './detail-pane'
 export type { PaneMode } from './detail-pane'
+export { useOpenRecord } from './use-open-record'
