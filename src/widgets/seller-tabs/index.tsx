@@ -41,6 +41,7 @@ export function FinanceTabs() {
       label={t('Doanh thu')}
       tabs={[
         { id: 'statistics', label: t('Thống kê'), to: merchantPath('/statistics') },
+        { id: 'trends', label: t('Xu hướng khách'), to: merchantPath('/statistics/trends') },
         { id: 'earnings', label: t('Thu nhập và sao kê'), to: merchantPath('/earnings') },
       ]}
     />

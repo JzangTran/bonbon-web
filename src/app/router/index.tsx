@@ -228,6 +228,10 @@ const routes: RouteObject[] = [
             lazy: () => import('@/pages/seller/statistics').then((m) => ({ Component: m.SellerStatisticsPage })),
           },
           {
+            path: 'statistics/trends',
+            lazy: () => import('@/pages/seller/trends').then((m) => ({ Component: m.SellerTrendsPage })),
+          },
+          {
             path: 'performance',
             lazy: () => import('@/pages/seller/performance').then((m) => ({ Component: m.SellerPerformancePage })),
           },
