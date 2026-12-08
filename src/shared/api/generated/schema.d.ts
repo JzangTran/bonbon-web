@@ -4242,6 +4242,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/stats/anomalies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Điểm bất thường
+         * @description Những con số tuần qua (hôm qua và 6 ngày trước, giờ Việt Nam) lệch xa mức thường thấy: chỉ số toàn sàn theo ngày so với cùng thứ của 4 tuần trước; cửa hàng có số đơn tăng vọt, giảm mạnh, tỷ lệ đơn hỏng tăng hoặc một khách chiếm phần lớn đơn; một máy cài app hay một số điện thoại nhận hàng dùng cho nhiều tài khoản khách (30 ngày); từ khoá nhiều người tìm mà không ra kết quả. Mỗi mục chỉ nêu cái gì lệch và so với gì, không kết luận vi phạm: quản trị viên mở cửa hàng hoặc tài khoản để xem và tự quyết.
+         *
+         *     **Cần đăng nhập**, quyền `platform-stats:read`.
+         */
+        get: operations["getAnomalies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/shops/{vendorId}/conversation": {
         parameters: {
             query?: never;
@@ -9564,6 +9586,63 @@ export interface components {
              * @description Số người bán có cửa hàng hoạt động (bằng số cửa hàng vì mỗi tài khoản bán hàng một cửa hàng).
              */
             activeSellers?: number;
+        };
+        /** @description Những con số lệch khỏi mức thường thấy, để quản trị viên xem thêm. Chỉ nêu cái gì lệch, lệch bao nhiêu và so với gì: không kết luận vi phạm. */
+        Anomalies: {
+            /**
+             * Format: date
+             * @description Ngày đầu của tuần được xét (giờ Việt Nam).
+             */
+            since?: string;
+            /**
+             * Format: date
+             * @description Ngày cuối, gồm cả ngày này (hôm qua).
+             */
+            until?: string;
+            findings?: components["schemas"]["Anomaly"][];
+        };
+        /**
+         * @description Một điểm lệch. `kind`:
+         *     - `PLATFORM_METRIC`: chỉ số toàn sàn của một ngày (`day`) khác xa trung vị của cùng thứ trong 4 tuần trước (`expected`). `metric`: ORDERS, FAILED_SHARE (tỷ lệ đơn bị từ chối/huỷ/không giao được), AVERAGE_ORDER_VALUE, NEW_CUSTOMERS, ACTIVE_DEVICES, EMPTY_SEARCH_SHARE (tỷ lệ lượt tìm không ra kết quả).
+         *     - `SHOP_ORDERS_SPIKE` / `SHOP_ORDERS_DROP`: số đơn tuần qua của quán (`value`) so với trung bình mỗi tuần của 4 tuần trước (`expected`).
+         *     - `SHOP_FAILED_SHARE`: tỷ lệ đơn hỏng tuần qua so với 4 tuần trước.
+         *     - `SHOP_ONE_CUSTOMER`: một khách (`accounts[0]`) chiếm phần lớn (`value`) trong `count` đơn tuần qua của quán.
+         *     - `SHARED_DEVICE`: một máy cài app dùng `count` tài khoản khách trong 30 ngày.
+         *     - `SHARED_PHONE`: một số điện thoại nhận hàng (chỉ hiện 3 số cuối, ở `subjectName`) của `value` tài khoản trong 30 ngày; `count` là số đơn có dùng voucher.
+         *     - `SEARCH_NO_RESULT`: từ khoá (`subjectName`) `count` người tìm tuần qua mà không ra kết quả.
+         */
+        Anomaly: {
+            /** @enum {string} */
+            kind?: "PLATFORM_METRIC" | "SHOP_ORDERS_SPIKE" | "SHOP_ORDERS_DROP" | "SHOP_FAILED_SHARE" | "SHOP_ONE_CUSTOMER" | "SHARED_DEVICE" | "SHARED_PHONE" | "SEARCH_NO_RESULT";
+            /** @enum {string} */
+            subjectType?: "PLATFORM" | "SHOP" | "DEVICE" | "PHONE" | "TERM";
+            /** @description Id cửa hàng (SHOP) hoặc máy cài app (DEVICE). */
+            subjectId?: string;
+            /** @description Tên cửa hàng, số điện thoại đã che hoặc từ khoá. */
+            subjectName?: string;
+            metric?: string;
+            /**
+             * Format: date
+             * @description Ngày được nói tới, với chỉ số theo ngày.
+             */
+            day?: string;
+            /**
+             * Format: double
+             * @description Giá trị thấy được; tỷ lệ là số từ 0 đến 1.
+             */
+            value?: number;
+            /**
+             * Format: double
+             * @description Mức thường thấy để so; null khi không có.
+             */
+            expected?: number;
+            /**
+             * Format: int64
+             * @description Số đơn, tài khoản hoặc người mà điểm lệch dựa trên.
+             */
+            count?: number;
+            /** @description Các tài khoản khách liên quan. */
+            accounts?: string[];
         };
         SettlementVendor: {
             /**
@@ -28643,6 +28722,62 @@ export interface operations {
             };
             /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
             500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAnomalies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Anomalies"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `ANOMALIES_UNAVAILABLE`: Dịch vụ phân tích đang tắt hoặc không trả lời kịp. */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

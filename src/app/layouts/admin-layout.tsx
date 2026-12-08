@@ -52,6 +52,7 @@ const OPERATIONS: NavParent[] = [
 
 const OPERATIONS_EXTRAS: ExtraPage[] = [
   { to: consolePath('/statistics'), label: t('Thống kê hệ thống') },
+  { to: consolePath('/anomalies'), label: t('Điểm bất thường') },
   { to: consolePath('/conversations'), label: t('Hội thoại'), parentKey: 'support' },
 ]
 

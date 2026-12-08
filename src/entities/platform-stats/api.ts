@@ -5,6 +5,8 @@ export type PlatformOverview = components['schemas']['PlatformOverview']
 export type PlatformOverviewBucket = components['schemas']['PlatformOverviewBucket']
 export type MerchantRevenueRow = components['schemas']['MerchantRevenueRow']
 export type UserGrowthReport = components['schemas']['UserGrowthReport']
+export type Anomalies = components['schemas']['Anomalies']
+export type Anomaly = components['schemas']['Anomaly']
 export type StatsGranularity = 'day' | 'week' | 'month'
 export type MerchantSort = 'revenue' | 'orders' | 'commission' | 'name'
 
@@ -48,6 +50,21 @@ export function useUserGrowth(range: Range, granularity: StatsGranularity, enabl
     enabled,
     queryFn: async () => {
       const { data, error } = await api.GET('/api/stats/user-growth', { params: { query: { ...range, granularity } } })
+      if (error || !data) throw error
+      return data
+    },
+  })
+}
+
+/** What left its usual range over the last full week (insight). Fails with ANOMALIES_UNAVAILABLE when the analysis service is off. */
+export function useAnomalies(enabled: boolean) {
+  return useQuery({
+    queryKey: [...PLATFORM_STATS_KEY, 'anomalies'],
+    enabled,
+    staleTime: 10 * 60_000,
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/stats/anomalies')
       if (error || !data) throw error
       return data
     },
