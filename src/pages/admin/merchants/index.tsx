@@ -22,6 +22,7 @@ import { FilterChoice, FilterDates, FilterPanel, FilterSelect, FilterSort, Filte
 import { useProvinces } from '@/entities/geo'
 import { DenseTable, ListHeader, ListPage, ListSearch, ListToolbar, StatStrip, StatusPill, TableGroup, ListGroupBy, type View } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
+import { ShopMap } from './shop-map'
 import { intlLocale, t } from '@/shared/i18n'
 
 const STATUS_TABS: View[] = [
@@ -50,7 +51,7 @@ const COMMISSION_STAGE: Record<string, string> = {
 /** A ward or province without its kind ("Phường Hoàn Kiếm" → "Hoàn Kiếm", "Thành phố Hà Nội" → "Hà Nội"), to fit a list column; the full name is in the cell's title. */
 const shortPlace = (name?: string | null) => (name ?? '').replace(/^(Phường|Xã|Đặc khu|Thị trấn|Quận|Huyện|Thành phố|Tỉnh)\s+/u, '').trim()
 
-type Tab = 'list' | 'coverage'
+type Tab = 'list' | 'map' | 'coverage'
 
 /** Every shop in any status, and the area the shops' own delivery radii add up to (view-merchant-directory.md, view-area-coverage.md). */
 export function AdminMerchantsPage() {
@@ -66,12 +67,13 @@ export function AdminMerchantsPage() {
         label={t('Cửa hàng')}
         tabs={[
           { id: 'list', label: t('Danh sách') },
+          { id: 'map', label: t('Bản đồ') },
           { id: 'coverage', label: t('Vùng phủ') },
         ]}
         value={tab}
         onValueChange={(id) => setTab(id as Tab)}
       />
-      {tab === 'list' ? <Directory /> : <Coverage />}
+      {tab === 'list' ? <Directory /> : tab === 'map' ? <ShopMap /> : <Coverage />}
     </ListPage>
   )
 }
