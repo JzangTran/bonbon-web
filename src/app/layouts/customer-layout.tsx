@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { BellIcon, ChevronDownIcon, HeartIcon, LogOutIcon, MapPinIcon, MessageCircleIcon, ReceiptTextIcon, SearchIcon, ShoppingBagIcon, UserIcon } from 'lucide-react'
-import { Link, NavLink, Outlet, useNavigate, useSearchParams } from 'react-router'
+import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { CartProvider, useCart } from '@/entities/cart'
 import { useConversations } from '@/entities/chat'
 import { useDeliveryPoint } from '@/entities/delivery'
 import { useSession } from '@/entities/session'
+import { AskAssistantBubble } from '@/features/ask-assistant'
 import { ChoosePlaceDialog } from '@/features/delivery-place'
 import { appPath, siteUrl } from '@/shared/config/sites'
 import { t } from '@/shared/i18n'
@@ -19,6 +20,8 @@ import { Input } from '@/shared/ui/input'
  * page, from phone width to desktop. The cart lives in this browser, so it is provided here, around the pages that use it.
  */
 export function CustomerLayout() {
+  // the chat page has its own composer in that corner
+  const chatting = useLocation().pathname.startsWith(appPath('/messages'))
   return (
     <CartProvider>
       <div className="flex min-h-svh flex-col bg-background text-ink">
@@ -35,6 +38,7 @@ export function CustomerLayout() {
           </nav>
           <p>{t('bonbon · Đặt món từ quán trong khu của bạn')}</p>
         </footer>
+        {chatting ? null : <AskAssistantBubble />}
       </div>
     </CartProvider>
   )
