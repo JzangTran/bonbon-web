@@ -4,6 +4,7 @@ import { api, type components } from '@/shared/api'
 export type RevenueReport = components['schemas']['RevenueReport']
 export type RevenueBucket = components['schemas']['RevenueBucket']
 export type BestSellingDish = components['schemas']['BestSellingDish']
+export type ShopTrends = components['schemas']['ShopTrends']
 export type StatsGranularity = 'day' | 'week' | 'month'
 
 export const STATS_KEY = ['merchant', 'stats'] as const
@@ -44,6 +45,25 @@ export function useDishTrends(enabled = true) {
       const { data, error } = await api.GET('/api/merchant/stats/dish-trends')
       if (error || !data) throw error
       return { weeks: data.weeks ?? 8, byDish: new Map((data.items ?? []).map((d) => [d.menuItemId!, d.weeklyQuantity ?? []])) }
+    },
+  })
+}
+
+/**
+ * What the shop's customers did over the range next to as many days just before (insight). Fails with TRENDS_UNAVAILABLE when the
+ * analysis service is off or slow; revenue and best sellers do not depend on it.
+ */
+export function useShopTrends(range: { from: string; to: string }, enabled = true) {
+  return useQuery({
+    queryKey: [...STATS_KEY, 'trends', range],
+    enabled,
+    placeholderData: keepPreviousData,
+    staleTime: 5 * 60_000,
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/merchant/stats/trends', { params: { query: range } })
+      if (error || !data) throw error
+      return data
     },
   })
 }

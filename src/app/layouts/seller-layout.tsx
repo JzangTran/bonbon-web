@@ -61,6 +61,7 @@ const SELLING_NAV: NavParent[] = [
 const SELLING_EXTRAS: ExtraPage[] = [
   { to: merchantPath('/performance'), label: t('Hiệu suất và điểm phạt'), under: merchantPath('/order-cases') },
   { to: merchantPath('/category-cases'), label: t('Món sai ngành'), under: merchantPath('/menu') },
+  { to: merchantPath('/statistics/trends'), label: t('Xu hướng khách'), under: merchantPath('/statistics') },
 ]
 
 /** Settings: how the shop is set up, the person's account and security, and their own support requests. Nothing about selling day to day. */

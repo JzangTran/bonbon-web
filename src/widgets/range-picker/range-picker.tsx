@@ -11,14 +11,25 @@ const day = (d: string) => d.split('-').reverse().join('/')
  * The filter row above a statistics page, scoping everything under it: the period (presets, or two dates), the time step and the
  * comparison with the period just before. One row, left-aligned; each control group sits apart from the next.
  */
-export function RangePicker({ state, steps = true, comparable = true }: { state: StatsRange; steps?: boolean; comparable?: boolean }) {
+export function RangePicker({
+  state,
+  steps = true,
+  comparable = true,
+  presets = Object.keys(PRESET_LABEL) as RangePreset[],
+}: {
+  state: StatsRange
+  steps?: boolean
+  comparable?: boolean
+  /** the presets offered, in order; all by default */
+  presets?: RangePreset[]
+}) {
   const { today, preset, setPreset, custom, setCustom, granularity, setGranularity, compare, setCompare, range, previous, invalid } = state
   return (
     <div className="flex flex-col gap-3">
       <Toolbar>
         <Segmented
           label={t('Khoảng thời gian')}
-          options={(Object.keys(PRESET_LABEL) as RangePreset[]).map((p) => ({
+          options={presets.map((p) => ({
             id: p,
             label:
               p === 'custom' ? (
