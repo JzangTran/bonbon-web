@@ -200,7 +200,10 @@ function OrderRow({ order, now, onOpen }: { order: ShopOrderSummary; now: number
       <TableCell>
         <OrderStatusBadge status={status} />
       </TableCell>
-      <TableCell className="max-w-44 truncate">{order.customerName}</TableCell>
+      <TableCell className="max-w-44 truncate">
+        {order.customerName}
+        {order.groupSize ? <span className="ml-2 text-xs text-muted-foreground">{t('Đơn nhóm · {v0} người', { v0: order.groupSize })}</span> : null}
+      </TableCell>
       <TableCell className="max-w-0 truncate text-muted-foreground" title={order.itemsPreview}>
         {order.itemsPreview}
       </TableCell>
