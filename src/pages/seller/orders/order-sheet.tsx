@@ -99,6 +99,7 @@ export function OrderSheet({ id, onClose }: { id: string | null; onClose: () => 
                     <span className="w-8 font-medium tabular-nums">{line.quantity}×</span>
                     <div className="min-w-0 flex-1">
                       <p className="font-medium">{line.name}</p>
+                      {line.orderedBy ? <p className="text-body-sm text-muted-foreground">{t('{v0} chọn', { v0: line.orderedBy })}</p> : null}
                       {(line.options ?? []).length > 0 ? (
                         <p className="text-body-sm text-muted-foreground">{(line.options ?? []).map((o) => o.name).join(', ')}</p>
                       ) : null}
