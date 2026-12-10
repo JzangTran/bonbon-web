@@ -4754,6 +4754,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/stats/delivery-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chuyến giao: đơn gom so với đơn lẻ
+         * @description Mọi cửa hàng, đơn đã giao trong khoảng `from`–`to` (mặc định 30 ngày gần nhất, theo lúc giao, giờ Việt Nam): số chuyến, đơn mỗi chuyến, thời gian giao trung bình và tỉ lệ trễ của đơn gom so với đơn đi lẻ.
+         *
+         *     **Cần đăng nhập**, quyền `platform-stats:read`.
+         */
+        get: operations["getPlatformDeliveryRunStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/stats/anomalies": {
         parameters: {
             query?: never;
@@ -5494,6 +5516,28 @@ export interface paths {
          *     **Cần đăng nhập**, quyền `stats:read`.
          */
         get: operations["getDishTrends"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/merchant/stats/delivery-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Chuyến giao: đơn gom so với đơn lẻ
+         * @description Đơn đã giao trong khoảng `from`–`to` (mặc định 30 ngày gần nhất, theo lúc giao, giờ Việt Nam): số chuyến, đơn mỗi chuyến, thời gian giao trung bình và tỉ lệ trễ của đơn gom so với đơn đi lẻ.
+         *
+         *     **Cần đăng nhập**, quyền `stats:read`.
+         */
+        get: operations["getShopDeliveryRunStats"];
         put?: never;
         post?: never;
         delete?: never;
@@ -10671,6 +10715,47 @@ export interface components {
              * @description Số người bán có cửa hàng hoạt động (bằng số cửa hàng vì mỗi tài khoản bán hàng một cửa hàng).
              */
             activeSellers?: number;
+        };
+        /** @description Đơn đã giao trong khoảng (theo lúc giao): đi trong chuyến giao ghép so với đi lẻ. */
+        DeliveryRunStats: {
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            /**
+             * Format: int64
+             * @description Số chuyến giao có đơn đã giao trong khoảng.
+             */
+            runs?: number;
+            /** Format: int64 */
+            batchedOrders?: number;
+            /** Format: int64 */
+            singleOrders?: number;
+            /**
+             * Format: double
+             * @description Số đơn trung bình mỗi chuyến; vắng khi chưa có chuyến.
+             */
+            ordersPerRun?: number;
+            /**
+             * Format: double
+             * @description Phút trung bình từ lúc ra giao tới lúc giao xong, đơn gom.
+             */
+            batchedMinutes?: number;
+            /**
+             * Format: double
+             * @description Như trên, đơn đi lẻ.
+             */
+            singleMinutes?: number;
+            /**
+             * Format: double
+             * @description Tỉ lệ (0–1) đơn gom bị tính trễ.
+             */
+            batchedLateShare?: number;
+            /**
+             * Format: double
+             * @description Tỉ lệ (0–1) đơn đi lẻ bị tính trễ.
+             */
+            singleLateShare?: number;
         };
         /** @description Những con số lệch khỏi mức thường thấy, để quản trị viên xem thêm. Chỉ nêu cái gì lệch, lệch bao nhiêu và so với gì: không kết luận vi phạm. */
         Anomalies: {
@@ -32041,6 +32126,69 @@ export interface operations {
             };
         };
     };
+    getPlatformDeliveryRunStats: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeliveryRunStats"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: `from` sau `to`.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `platform-stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getAnomalies: {
         parameters: {
             query?: never;
@@ -34305,6 +34453,78 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DishTrends"];
+                };
+            };
+            /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `FORBIDDEN`: Vai trò đang dùng không có quyền `stats:read`. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `SHOP_NOT_APPROVED`: Người gọi chưa có cửa hàng được duyệt. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description - `INTERNAL_ERROR`: Lỗi không lường trước ở máy chủ. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getShopDeliveryRunStats: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeliveryRunStats"];
+                };
+            };
+            /**
+             * @description - `VALIDATION_FAILED`: Dữ liệu gửi lên không hợp lệ; `errors` liệt kê từng trường và lý do.
+             *     - `INVALID_CHARACTER`: Văn bản có ký tự điều khiển hoặc ký tự đảo chiều chữ không được phép (xuống dòng và tab thì được).
+             *     - `INVALID_RANGE`: `from` sau `to`.
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
             /** @description - `UNAUTHENTICATED`: Thiếu access token, token sai hoặc đã hết hạn. */

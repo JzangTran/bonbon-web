@@ -1,7 +1,7 @@
 import { SearchIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useSession } from '@/entities/session'
-import { usePlatformOverview, useRevenueByMerchant, useUserGrowth, type MerchantSort, type PlatformOverviewBucket, type UserGrowthReport } from '@/entities/platform-stats'
+import { usePlatformDeliveryRuns, usePlatformOverview, useRevenueByMerchant, useUserGrowth, type MerchantSort, type PlatformOverviewBucket, type UserGrowthReport } from '@/entities/platform-stats'
 import { problemMessage } from '@/shared/api'
 import { shortLabel } from '@/shared/lib/date-range'
 import { deltaText } from '@/shared/lib/delta'
@@ -76,6 +76,7 @@ export function AdminPlatformStatsPage() {
 function Overview({ state }: { state: StatsRange }) {
   const { range, previous, granularity, compare, invalid } = state
   const overview = usePlatformOverview(range, granularity, !invalid)
+  const runs = usePlatformDeliveryRuns(range, !invalid)
   const before = usePlatformOverview(previous, granularity, compare && !invalid)
   const totals = overview.data?.totals
   const prev = compare ? before.data?.totals : undefined
@@ -95,6 +96,21 @@ function Overview({ state }: { state: StatsRange }) {
             <StatTile label={t('Khách hoạt động')} value={number(totals.activeCustomers)} hint={t('có ít nhất một đơn đã giao')} />
             <StatTile label={t('Người bán có quán hoạt động')} value={number(totals.activeSellers)} hint={t('mỗi tài khoản một cửa hàng')} />
           </StatRow>
+          {runs.data ? (
+            <StatRow className="border-t border-grey-200 pt-6">
+              <StatTile
+                label={t('Chuyến giao ghép')}
+                value={number(runs.data.runs)}
+                hint={runs.data.ordersPerRun != null ? t('{v0} đơn mỗi chuyến', { v0: runs.data.ordersPerRun.toLocaleString(intlLocale) }) : t('chưa có chuyến nào')}
+              />
+              <StatTile
+                label={t('Phút giao trung bình')}
+                value={`${minutes(runs.data.batchedMinutes)} / ${minutes(runs.data.singleMinutes)}`}
+                hint={t('đơn gom / đơn lẻ ({v0} / {v1} đơn)', { v0: number(runs.data.batchedOrders), v1: number(runs.data.singleOrders) })}
+              />
+              <StatTile label={t('Tỉ lệ giao trễ')} value={`${share(runs.data.batchedLateShare)} / ${share(runs.data.singleLateShare)}`} hint={t('đơn gom / đơn lẻ')} />
+            </StatRow>
+          ) : null}
         </StatsPanel>
       ) : null}
       {overview.data ? (
@@ -219,4 +235,12 @@ function ByMerchant({ range, enabled }: { range: { from: string; to: string }; e
       <Pagination paging={paging} total={data?.total ?? 0} />
     </Section>
   )
+}
+
+function minutes(v: number | null | undefined): string {
+  return v == null ? '—' : Math.round(v).toLocaleString(intlLocale)
+}
+
+function share(v: number | null | undefined): string {
+  return v == null ? '—' : `${Math.round(v * 100)}%`
 }

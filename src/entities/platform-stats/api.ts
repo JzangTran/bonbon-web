@@ -7,6 +7,7 @@ export type MerchantRevenueRow = components['schemas']['MerchantRevenueRow']
 export type UserGrowthReport = components['schemas']['UserGrowthReport']
 export type Anomalies = components['schemas']['Anomalies']
 export type Anomaly = components['schemas']['Anomaly']
+export type DeliveryRunStats = components['schemas']['DeliveryRunStats']
 export type StatsGranularity = 'day' | 'week' | 'month'
 export type MerchantSort = 'revenue' | 'orders' | 'commission' | 'name'
 
@@ -65,6 +66,20 @@ export function useAnomalies(enabled: boolean) {
     retry: false,
     queryFn: async () => {
       const { data, error } = await api.GET('/api/stats/anomalies')
+      if (error || !data) throw error
+      return data
+    },
+  })
+}
+
+/** Run-delivered orders against lone ones across every shop over the range. */
+export function usePlatformDeliveryRuns(range: Range, enabled: boolean) {
+  return useQuery({
+    queryKey: [...PLATFORM_STATS_KEY, 'delivery-runs', range],
+    placeholderData: keepPreviousData,
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/stats/delivery-runs', { params: { query: range } })
       if (error || !data) throw error
       return data
     },

@@ -1,4 +1,4 @@
-import { useBestSellingDishes, useRevenueStats, type RevenueBucket } from '@/entities/statistics'
+import { useBestSellingDishes, useDeliveryRunStats, useRevenueStats, type RevenueBucket } from '@/entities/statistics'
 import { problemMessage } from '@/shared/api'
 import { shortLabel } from '@/shared/lib/date-range'
 import { deltaText } from '@/shared/lib/delta'
@@ -25,6 +25,7 @@ export function SellerStatisticsPage() {
   const revenue = useRevenueStats(range, granularity)
   const before = useRevenueStats(previous, granularity, compare)
   const dishes = useBestSellingDishes(range)
+  const runs = useDeliveryRunStats(range)
   const totals = revenue.data?.totals
   const prev = compare ? before.data?.totals : undefined
   const buckets = revenue.data?.buckets ?? []
@@ -95,6 +96,33 @@ export function SellerStatisticsPage() {
           </TableBody>
         </Table>
       </DenseTable>
+
+      <ListHeader level={2} title={t('Chuyến giao')} hint={t('Đơn đã giao trong khoảng: đi chung một chuyến so với đi lẻ. Thời gian tính từ lúc ra giao tới lúc giao xong.')} />
+      {runs.isError ? <FormError message={problemMessage(runs.error)} /> : null}
+      <div data-bleed="">
+        <StatStrip
+          foldable={false}
+          loading={runs.isPending}
+          stats={[
+            {
+              label: t('Chuyến giao'),
+              value: (runs.data?.runs ?? 0).toLocaleString(intlLocale),
+              hint: runs.data?.ordersPerRun != null ? t('{v0} đơn mỗi chuyến', { v0: runs.data.ordersPerRun.toLocaleString(intlLocale) }) : t('Chưa có chuyến nào'),
+            },
+            { label: t('Đơn gom / đơn lẻ'), value: `${runs.data?.batchedOrders ?? 0} / ${runs.data?.singleOrders ?? 0}` },
+            { label: t('Phút giao trung bình'), value: `${minutes(runs.data?.batchedMinutes)} / ${minutes(runs.data?.singleMinutes)}`, hint: t('đơn gom / đơn lẻ') },
+            { label: t('Tỉ lệ giao trễ'), value: `${share(runs.data?.batchedLateShare)} / ${share(runs.data?.singleLateShare)}`, hint: t('đơn gom / đơn lẻ') },
+          ]}
+        />
+      </div>
     </ListPage>
   )
+}
+
+function minutes(v: number | null | undefined): string {
+  return v == null ? '—' : Math.round(v).toLocaleString(intlLocale)
+}
+
+function share(v: number | null | undefined): string {
+  return v == null ? '—' : `${Math.round(v * 100)}%`
 }
