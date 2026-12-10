@@ -5,6 +5,7 @@ export type RevenueReport = components['schemas']['RevenueReport']
 export type RevenueBucket = components['schemas']['RevenueBucket']
 export type BestSellingDish = components['schemas']['BestSellingDish']
 export type ShopTrends = components['schemas']['ShopTrends']
+export type DeliveryRunStats = components['schemas']['DeliveryRunStats']
 export type StatsGranularity = 'day' | 'week' | 'month'
 
 export const STATS_KEY = ['merchant', 'stats'] as const
@@ -62,6 +63,20 @@ export function useShopTrends(range: { from: string; to: string }, enabled = tru
     retry: false,
     queryFn: async () => {
       const { data, error } = await api.GET('/api/merchant/stats/trends', { params: { query: range } })
+      if (error || !data) throw error
+      return data
+    },
+  })
+}
+
+/** Run-delivered orders against lone ones over the range (by delivery time, Vietnam days, both ends inclusive). */
+export function useDeliveryRunStats(range: { from: string; to: string }, enabled = true) {
+  return useQuery({
+    queryKey: [...STATS_KEY, 'delivery-runs', range],
+    enabled,
+    placeholderData: keepPreviousData,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/merchant/stats/delivery-runs', { params: { query: range } })
       if (error || !data) throw error
       return data
     },
