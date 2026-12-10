@@ -1,23 +1,28 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useFeedback } from '@/shared/ui/feedback'
 import { api, problemMessage } from '@/shared/api'
 import { Button } from '@/shared/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
+import { Skeleton } from '@/shared/ui/skeleton'
 import { Textarea } from '@/shared/ui/textarea'
 import { t } from '@/shared/i18n'
 
 export type ReportTarget = { type: 'SHOP' | 'MESSAGE' | 'REVIEW' | 'REVIEW_RESPONSE'; id: string }
-type Reason = 'SPAM' | 'OFFENSIVE' | 'SCAM_OR_FRAUD' | 'INAPPROPRIATE_IMAGE' | 'FALSE_INFORMATION' | 'OTHER'
 
-const REASONS: { id: Reason; label: string; hint: string }[] = [
-  { id: 'OFFENSIVE', label: t('Xúc phạm, quấy rối'), hint: t('Lời lẽ thô tục, đe doạ, kỳ thị.') },
-  { id: 'SCAM_OR_FRAUD', label: t('Lừa đảo'), hint: t('Đòi trả tiền hay liên hệ ngoài ứng dụng.') },
-  { id: 'SPAM', label: t('Tin rác, quảng cáo'), hint: t('Gửi lặp lại hoặc không liên quan.') },
-  { id: 'INAPPROPRIATE_IMAGE', label: t('Hình ảnh không phù hợp'), hint: t('Ảnh phản cảm hoặc không liên quan.') },
-  { id: 'FALSE_INFORMATION', label: t('Thông tin sai sự thật'), hint: t('Giá, món, hoặc đánh giá không đúng thực tế.') },
-  { id: 'OTHER', label: t('Lý do khác'), hint: t('Ghi rõ bên dưới.') },
-]
+/** The reasons the admins keep for this kind of content; "Khác" comes last and needs a note. */
+function useReasonOptions(type: ReportTarget['type'] | undefined) {
+  return useQuery({
+    queryKey: ['report-reasons', type],
+    enabled: !!type,
+    staleTime: 10 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/reports/reasons', { params: { query: { targetType: type ?? 'SHOP' } } })
+      if (error || !data) throw error
+      return data
+    },
+  })
+}
 
 /**
  * Report a message, review, reply or shop (report-content.md): a reason, an optional note (required for "other"), sent once. The content
@@ -25,7 +30,8 @@ const REASONS: { id: Reason; label: string; hint: string }[] = [
  */
 export function ReportDialog({ target, open, onOpenChange }: { target: ReportTarget | null; open: boolean; onOpenChange: (open: boolean) => void }) {
   const feedback = useFeedback()
-  const [reason, setReason] = useState<Reason | null>(null)
+  const reasons = useReasonOptions(open ? target?.type : undefined)
+  const [reason, setReason] = useState<string | null>(null)
   const [note, setNote] = useState('')
   const send = useMutation({
     mutationFn: async () => {
@@ -43,7 +49,8 @@ export function ReportDialog({ target, open, onOpenChange }: { target: ReportTar
       onOpenChange(false)
     },
   })
-  const needsNote = reason === 'OTHER' && note.trim() === ''
+  const chosen = reasons.data?.find((r) => r.code === reason)
+  const needsNote = !!chosen?.needsNote && note.trim() === ''
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -56,19 +63,18 @@ export function ReportDialog({ target, open, onOpenChange }: { target: ReportTar
         </DialogHeader>
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-1 text-label">{t('Lý do')}</legend>
-          {REASONS.map((r) => (
-            <label key={r.id} className="flex cursor-pointer items-start gap-2 rounded-md border p-2 text-body-sm has-checked:border-primary has-checked:bg-accent">
-              <input type="radio" name="report-reason" className="mt-1" checked={reason === r.id} onChange={() => setReason(r.id)} />
-              <span>
-                <span className="font-medium">{r.label}</span>
-                <span className="block text-caption text-muted-foreground">{r.hint}</span>
-              </span>
+          {reasons.isPending ? <Skeleton className="h-32" /> : null}
+          {reasons.isError ? <p className="text-body-sm text-destructive">{problemMessage(reasons.error)}</p> : null}
+          {(reasons.data ?? []).map((r) => (
+            <label key={r.code} className="flex cursor-pointer items-start gap-2 rounded-md border p-2 text-body-sm has-checked:border-primary has-checked:bg-accent">
+              <input type="radio" name="report-reason" className="mt-1" checked={reason === r.code} onChange={() => setReason(r.code)} />
+              <span className="font-medium">{r.label}</span>
             </label>
           ))}
         </fieldset>
         <div className="flex flex-col gap-1">
           <label htmlFor="report-note" className="text-label">
-            {reason === 'OTHER' ? t('Mô tả') : t('Mô tả thêm nếu có')}
+            {chosen?.needsNote ? t('Mô tả') : t('Mô tả thêm nếu có')}
           </label>
           <Textarea id="report-note" maxLength={500} rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
           <span className="self-end text-caption text-muted-foreground">{note.length}/500</span>

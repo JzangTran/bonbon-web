@@ -42,11 +42,18 @@ export function SellerShopPage() {
   )
 }
 
+/** What the seller typed, with https:// in front when they left it out; empty stays empty (clears the site). */
+function withScheme(value: string) {
+  const v = value.trim()
+  return v === '' || /^https?:\/\//i.test(v) ? v : `https://${v}`
+}
+
 function InfoCard({ shop }: { shop: ShopApplication }) {
   const a = shop.shop?.address
   const [name, setName] = useState(shop.shop?.name ?? '')
   const [phone, setPhone] = useState(shop.shop?.phone ?? '')
   const [email, setEmail] = useState(shop.shop?.email ?? '')
+  const [website, setWebsite] = useState(shop.shop?.website ?? '')
   const [address, setAddress] = useState<ShopAddressValue>({
     provinceCode: a?.provinceCode ?? undefined,
     wardCode: a?.wardCode ?? undefined,
@@ -68,6 +75,8 @@ function InfoCard({ shop }: { shop: ShopApplication }) {
     if (p === '') found.phone = t('Hãy nhập số điện thoại cửa hàng.')
     else if (!isVnPhone(p, 'any')) found.phone = t('Số điện thoại không hợp lệ: số di động hoặc số bàn có mã vùng, ví dụ 0912345678 hay 02838123456.')
     if (!isEmail(email.trim())) found.email = t('Email không hợp lệ.')
+    const site = withScheme(website)
+    if (site !== '' && !/^https?:\/\/[^\s.]+\.\S+$/.test(site)) found.website = t('Địa chỉ trang web không hợp lệ, ví dụ facebook.com/quancuaban.')
     Object.assign(found, validateShopAddress(address, true))
     setProblems(found)
     if (Object.keys(found).length > 0) return
@@ -76,6 +85,7 @@ function InfoCard({ shop }: { shop: ShopApplication }) {
       name: name.trim(),
       phone: p,
       email: email.trim(),
+      website: site,
       addressDetail: address.detail.trim(),
       ...(moves ? { provinceCode: address.provinceCode, wardCode: address.wardCode, lat: address.lat, lng: address.lng } : {}),
     })
@@ -110,6 +120,9 @@ function InfoCard({ shop }: { shop: ShopApplication }) {
           </FormRow>
           <FormRow label="Email" required htmlFor="info-email" error={errors.email}>
             <Input id="info-email" type="email" autoComplete="email" maxLength={255} value={email} onChange={(e) => setEmail(e.target.value)} />
+          </FormRow>
+          <FormRow label={t('Trang web')} htmlFor="info-website" hint={t('Trang web hoặc fanpage của quán. Khách thấy ở mục Chi tiết trên trang quán. Để trống nếu không có.')} error={errors.website}>
+            <Input id="info-website" type="url" inputMode="url" maxLength={300} placeholder="facebook.com/quancuaban" value={website} onChange={(e) => setWebsite(e.target.value)} />
           </FormRow>
           <Button type="submit" className="self-end" disabled={disabled}>
             {t('Lưu thông tin')}

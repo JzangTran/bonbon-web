@@ -33,7 +33,7 @@ export function AdminReportDetailPage() {
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">{TARGET_LABEL[r.targetType ?? ''] ?? r.targetType}</Badge>
-          <Badge variant="outline">{REASON_LABEL[r.reasonCode ?? ''] ?? r.reasonCode}</Badge>
+          <Badge variant="outline">{r.reasonLabel ?? REASON_LABEL[r.reasonCode ?? ''] ?? r.reasonCode}</Badge>
           {r.decisionCode ? <Badge>{DECISION_LABEL[r.decisionCode] ?? r.decisionCode}</Badge> : null}
         </div>
         <h1 className="text-title-2">{r.targetLabel}</h1>

@@ -148,3 +148,48 @@ export function useUnansweredQuestions(enabled: boolean) {
     },
   })
 }
+
+export type ReportReason = components['schemas']['ReportReason']
+const REASONS_KEY = ['admin', 'report-reasons'] as const
+
+/** The reasons people pick when reporting, kept by the admins; "Khác" is always offered last and is not in this list. */
+export function useReportReasons(enabled: boolean) {
+  return useQuery({
+    queryKey: REASONS_KEY,
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await api.GET('/api/report-reasons')
+      if (error || !data) throw error
+      return data
+    },
+  })
+}
+
+export function useReasonActions() {
+  const feedback = useFeedback()
+  const queryClient = useQueryClient()
+  const done = () => void queryClient.invalidateQueries({ queryKey: REASONS_KEY })
+  const onError = (error: unknown) => feedback.error(error)
+  const create = useMutation({
+    mutationFn: async (body: components['schemas']['ReportReasonCreateRequest']) => {
+      const { data, error } = await api.POST('/api/report-reasons', { body })
+      if (error || !data) throw error
+      return data
+    },
+    onSuccess: () => {
+      feedback.success(t('Đã thêm lý do. Người dùng thấy lý do này ngay khi báo cáo.'))
+      done()
+    },
+    onError,
+  })
+  const update = useMutation({
+    mutationFn: async ({ code, ...body }: components['schemas']['ReportReasonUpdateRequest'] & { code: string }) => {
+      const { data, error } = await api.PUT('/api/report-reasons/{code}', { params: { path: { code } }, body })
+      if (error || !data) throw error
+      return data
+    },
+    onSuccess: done,
+    onError,
+  })
+  return { create, update }
+}
