@@ -1886,6 +1886,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/report-reasons": {
+        parameters: { query?: never; header?: never; path?: never; cookie?: never };
+        /**
+         * Danh sách lý do báo cáo
+         * @description Mọi lý do, kể cả đã tắt, theo thứ tự hiển thị. `OTHER` (Khác) không nằm trong bảng: luôn được thêm cuối.
+         *
+         *     **Cần đăng nhập**, quyền `report:decide`.
+         */
+        get: {
+            parameters: { query?: never; header?: never; path?: never; cookie?: never };
+            requestBody?: never;
+            responses: { 200: { headers: { [name: string]: unknown }; content: { "application/json": components["schemas"]["ReportReason"][] } }; 401: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } }; 403: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } } };
+        };
+        put?: never;
+        /**
+         * Thêm lý do báo cáo
+         * @description **Cần đăng nhập**, quyền `report:decide`.
+         */
+        post: {
+            parameters: { query?: never; header?: never; path?: never; cookie?: never };
+            requestBody: { content: { "application/json": components["schemas"]["ReportReasonCreateRequest"] } };
+            responses: { 201: { headers: { [name: string]: unknown }; content: { "application/json": components["schemas"]["ReportReason"] } }; 400: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } }; 401: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } }; 403: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } }; 409: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } } };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/report-reasons/{code}": {
+        parameters: { query?: never; header?: never; path?: never; cookie?: never };
+        get?: never;
+        /**
+         * Sửa lý do báo cáo
+         * @description Trường bỏ trống giữ nguyên. **Cần đăng nhập**, quyền `report:decide`.
+         */
+        put: {
+            parameters: { query?: never; header?: never; path: { code: string }; cookie?: never };
+            requestBody: { content: { "application/json": components["schemas"]["ReportReasonUpdateRequest"] } };
+            responses: { 200: { headers: { [name: string]: unknown }; content: { "application/json": components["schemas"]["ReportReason"] } }; 400: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } }; 401: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } }; 403: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } }; 404: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } } };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reports/reasons": {
+        parameters: { query?: never; header?: never; path?: never; cookie?: never };
+        /** Lý do người dùng chọn khi báo cáo một loại nội dung */
+        get: {
+            parameters: { query: { targetType: string }; header?: never; path?: never; cookie?: never };
+            requestBody?: never;
+            responses: { 200: { headers: { [name: string]: unknown }; content: { "application/json": components["schemas"]["ReportReasonOption"][] } }; 400: { headers: { [name: string]: unknown }; content: { "application/problem+json": components["schemas"]["Problem"] } } };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/moderation-terms": {
         parameters: {
             query?: never;
@@ -7062,6 +7126,7 @@ export interface components {
             address?: components["schemas"]["ShopAddress"];
             logoUrl?: string;
             coverUrl?: string;
+            website?: string;
         };
         ShopApplicationStep: {
             /** Format: int32 */
@@ -8213,6 +8278,8 @@ export interface components {
              */
             targetVendorId?: string;
             reasonCode?: string;
+            /** @description Tên lý do như người báo cáo thấy. */
+            reasonLabel?: string;
             note?: string;
             /** @description `CUSTOMER` hoặc `SELLER`. */
             reporterSide?: string;
@@ -8878,6 +8945,46 @@ export interface components {
             term: string;
         };
         /** @description Một từ hoặc cụm từ bị che bằng *** trong tin nhắn người nhận đọc. */
+        /** @description Một lý do báo cáo, như quản trị viên thấy. */
+        ReportReason: {
+            code: string;
+            label: string;
+            /** @description Loại nội dung dùng lý do này: `SHOP`, `MESSAGE`, `REVIEW`, `REVIEW_RESPONSE`. */
+            appliesTo: string[];
+            /** Format: int32 */
+            position: number;
+            active: boolean;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        /** @description Một lý do người dùng chọn khi báo cáo. */
+        ReportReasonOption: {
+            code: string;
+            label: string;
+            /** @description true với `OTHER` (Khác): bắt buộc ghi chú. */
+            needsNote: boolean;
+        };
+        ReportReasonCreateRequest: {
+            /** @description Mã viết hoa, ví dụ `HATE_SPEECH`; không được là `OTHER`. */
+            code: string;
+            label: string;
+            appliesTo: string[];
+            /**
+             * Format: int32
+             * @description Thứ tự hiển thị, nhỏ trước.
+             */
+            position?: number;
+        };
+        /** @description Trường bỏ trống giữ nguyên. Lý do đã tắt vẫn đúng với các báo cáo cũ. */
+        ReportReasonUpdateRequest: {
+            label?: string;
+            appliesTo?: string[];
+            /** Format: int32 */
+            position?: number;
+            active?: boolean;
+        };
         ModerationTerm: {
             /**
              * Format: uuid
@@ -10206,6 +10313,8 @@ export interface components {
             name?: string;
             phone?: string;
             email?: string;
+            /** @description Trang web hoặc trang mạng xã hội của quán, bắt đầu bằng http:// hoặc https://; chuỗi rỗng để xoá. */
+            website?: string;
             /** Format: int32 */
             provinceCode?: number;
             /** Format: int32 */
@@ -11083,6 +11192,8 @@ export interface components {
             targetId?: string;
             targetLabel?: string;
             reasonCode?: string;
+            /** @description Tên lý do như người báo cáo thấy. */
+            reasonLabel?: string;
             status?: string;
             decisionCode?: string;
             /** @description Đã quá 24 giờ mà chưa quyết định. */

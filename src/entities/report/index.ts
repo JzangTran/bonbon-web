@@ -6,9 +6,11 @@ export {
   TARGET_LABEL,
   useDecideReport,
   useModerationTerms,
+  useReasonActions,
   useReport,
+  useReportReasons,
   useReports,
   useTermActions,
   useUnansweredQuestions,
 } from './api'
-export type { ModerationTerm, ReportDetail, ReportRow, ReportStatus } from './api'
+export type { ModerationTerm, ReportReason, ReportDetail, ReportRow, ReportStatus } from './api'

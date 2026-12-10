@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useSession } from '@/entities/session'
+import { ReasonsPanel } from './reasons-panel'
 import {
   DECISION_LABEL,
   REASON_LABEL,
   TARGET_LABEL,
   useModerationTerms,
+  useReportReasons,
   useReports,
   useTermActions,
   type ReportStatus,
@@ -25,11 +27,12 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { bool, text, useFilters } from '@/shared/lib/use-filters'
 import { FilterCheck, FilterChoice, FilterDates, FilterPanel, FilterYesNo } from '@/shared/ui/filter-panel'
 
-type Tab = ReportStatus | 'TERMS'
+type Tab = ReportStatus | 'TERMS' | 'REASONS'
 const TABS: { id: Tab; label: string }[] = [
   { id: 'OPEN', label: t('Cần xử lý') },
   { id: 'ACTIONED', label: t('Đã xử lý') },
   { id: 'DISMISSED', label: t('Không vi phạm') },
+  { id: 'REASONS', label: t('Lý do báo cáo') },
   { id: 'TERMS', label: t('Từ bị che') },
 ]
 const TYPES = ['MESSAGE', 'REVIEW', 'REVIEW_RESPONSE', 'SHOP']
@@ -45,7 +48,8 @@ export function AdminReportsPage() {
   const navigate = useNavigate()
   const f = useFilters(FILTERS, paging.reset)
   const v = f.values
-  const reports = useReports(tab === 'TERMS' ? 'OPEN' : tab, text(v.type), paging.page, allowed && tab !== 'TERMS', paging.size, {
+  const listing = tab !== 'TERMS' && tab !== 'REASONS'
+  const reports = useReports(listing ? tab : 'OPEN', text(v.type), paging.page, allowed && listing, paging.size, {
     reasonCode: text(v.reasonCode),
     reporterSide: text(v.reporterSide),
     overdue: bool(v.overdue),
@@ -54,25 +58,31 @@ export function AdminReportsPage() {
     createdTo: text(v.createdTo),
   })
   const items = reports.data?.items ?? []
+  // the reasons now live in the database; the fixed labels cover codes switched off or removed since
+  const kept = useReportReasons(allowed && !!session?.permissions.has('report:decide'))
+  const reasonOptions = [
+    ...(kept.data ?? Object.entries(REASON_LABEL).filter(([c]) => c !== 'OTHER').map(([code, label]) => ({ code, label }))).map((r) => ({ value: r.code, label: r.label })),
+    { value: 'OTHER', label: t('Khác') },
+  ]
   const total = reports.data?.total ?? 0
 
   if (!allowed) return <p className="text-muted-foreground">{t('Bạn không có quyền xem báo cáo vi phạm.')}</p>
 
   return (
     <ListPage>
-      <ListHeader title={t('Báo cáo vi phạm')} count={tab === 'TERMS' ? undefined : total} hint={t('Báo cáo không tự ẩn hay phạt ai; bạn quyết định kèm lý do. Mục tiêu: xử lý trong 24 giờ.')} />
+      <ListHeader title={t('Báo cáo vi phạm')} count={listing ? total : undefined} hint={t('Báo cáo không tự ẩn hay phạt ai; bạn quyết định kèm lý do. Mục tiêu: xử lý trong 24 giờ.')} />
       <ListToolbar
-        views={TABS.map((x) => ({ id: x.id, label: x.label, count: x.id === tab && tab !== 'TERMS' ? total : undefined }))}
+        views={TABS.map((x) => ({ id: x.id, label: x.label, count: x.id === tab && listing ? total : undefined }))}
         view={tab}
         onView={(id) => {
           setTab(id as Tab)
           paging.reset()
         }}
         filters={
-          tab === 'TERMS' ? null : (
+          !listing ? null : (
             <FilterPanel active={f.active} onReset={f.reset}>
               <FilterChoice label={t('Loại nội dung')} options={TYPES.map((x) => ({ value: x, label: TARGET_LABEL[x] ?? x }))} value={v.type} onChange={(x) => f.set('type', x)} />
-              <FilterChoice label={t('Lý do')} options={Object.entries(REASON_LABEL).map(([value, label]) => ({ value, label }))} value={v.reasonCode} onChange={(x) => f.set('reasonCode', x)} />
+              <FilterChoice label={t('Lý do')} options={reasonOptions} value={v.reasonCode} onChange={(x) => f.set('reasonCode', x)} />
               <FilterChoice label={t('Người báo cáo')} options={[{ value: 'CUSTOMER', label: t('Khách') }, { value: 'SELLER', label: t('Quán') }]} value={v.reporterSide} onChange={(x) => f.set('reporterSide', x)} />
               <FilterCheck label={t('Chỉ báo cáo quá 24 giờ chưa xử lý')} value={v.overdue} onChange={(x) => f.set('overdue', x)} />
               <FilterYesNo label={t('Khiếu nại lại quyết định')} yes={t('Có')} no={t('Không')} value={v.contested} onChange={(x) => f.set('contested', x)} />
@@ -83,6 +93,8 @@ export function AdminReportsPage() {
       />
       {tab === 'TERMS' ? (
         <TermsPanel canEdit={!!session?.permissions.has('moderation:write')} />
+      ) : tab === 'REASONS' ? (
+        <ReasonsPanel canEdit={!!session?.permissions.has('report:decide')} />
       ) : (
         <>
           {reports.isError ? <FormError message={problemMessage(reports.error)} /> : null}
@@ -110,7 +122,7 @@ export function AdminReportsPage() {
                           {r.targetLabel}
                         </Link>
                       </TableCell>
-                      <TableCell>{REASON_LABEL[r.reasonCode ?? ''] ?? r.reasonCode}</TableCell>
+                      <TableCell>{r.reasonLabel ?? REASON_LABEL[r.reasonCode ?? ''] ?? r.reasonCode}</TableCell>
                       <TableCell>
                         <span className="flex gap-1">
                           {r.overdue ? <StatusPill className="bg-danger-subtle text-danger-fg">{t('Quá 24 giờ')}</StatusPill> : null}
