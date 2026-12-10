@@ -133,6 +133,11 @@ const routes: RouteObject[] = [
   },
   ] : []),
   {
+    // a group cart invitation: opens the app on the join screen (group-order.md)
+    path: '/g/:code',
+    lazy: () => import('@/pages/group-invite').then((m) => ({ Component: m.GroupInvitePage })),
+  },
+  {
     path: '/verify-email',
     lazy: () => import('@/pages/auth/verify-email').then((m) => ({ Component: m.VerifyEmailPage })),
   },
