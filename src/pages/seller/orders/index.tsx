@@ -19,6 +19,7 @@ import { cn } from '@/shared/lib/utils'
 import { Button } from '@/shared/ui/button'
 import { type PageTab } from '@/shared/ui/workspace-slots'
 import { FormError } from '@/widgets/auth-shell'
+import { DeliveryRuns } from './delivery-runs'
 import { OrderActions } from './order-actions'
 import { OrderSheet } from './order-sheet'
 import { countdown, useNow } from './use-now'
@@ -28,7 +29,7 @@ import { FilterChoice, FilterDates, FilterPanel } from '@/shared/ui/filter-panel
 import { DenseTable, ListHeader, ListPage, ListToolbar, RowsState, StatStrip } from '@/shared/ui/list-page'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table'
 
-type Tab = 'new' | 'progress' | 'history'
+type Tab = 'new' | 'progress' | 'runs' | 'history'
 
 const IN_PROGRESS: OrderStatus[] = ['CONFIRMED', 'PREPARING', 'OUT_FOR_DELIVERY']
 const FINISHED: OrderStatus[] = ['DELIVERED', 'REJECTED', 'CANCELLED', 'NOT_DELIVERED']
@@ -107,6 +108,7 @@ export function SellerOrdersPage() {
   const tabs: PageTab[] = [
     { id: 'new', label: t('Mới'), count: waiting, alert: true },
     { id: 'progress', label: t('Đang làm'), count: progress.data?.total ?? 0 },
+    { id: 'runs', label: t('Chuyến giao') },
     { id: 'history', label: t('Lịch sử') },
   ]
 
@@ -142,6 +144,7 @@ export function SellerOrdersPage() {
           <ListToolbar views={tabs} view={tab} onView={(id) => setTab(id as Tab)} />
           {tab === 'new' ? <OrderList query={fresh} empty={t('Chưa có đơn mới. Đơn mới sẽ hiện ở đây ngay khi khách đặt.')} onOpen={setOpenId} /> : null}
           {tab === 'progress' ? <OrderList query={progress} empty={t('Không có đơn nào đang làm.')} onOpen={setOpenId} /> : null}
+          {tab === 'runs' ? <DeliveryRuns live={live} onOpen={setOpenId} /> : null}
         </>
       )}
       <OrderSheet id={openId} onClose={() => setOpenId(null)} />
